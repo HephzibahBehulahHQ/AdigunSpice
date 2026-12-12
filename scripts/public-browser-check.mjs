@@ -32,6 +32,13 @@ try{
  report.checks.push({name:'Native educational divider with actual input edits and load',expected:{unloaded:3.258,loaded:2.04},actual:{unloaded,loaded}});
  const count=await frame.$$eval('.calc-side .calc-item',items=>items.length);assert.equal(count,18);
  report.checks.push({name:'All 17 native calculators available, plus overview',passed:true});
+ // A cold remote index can arrive after the input debounce. The latest query must survive.
+ await page.setRequestInterception(true);
+ const delayedIndex=request=>{
+  if(new URL(request.url()).pathname==='/manual/search-index.js')setTimeout(()=>void request.continue(),750);
+  else void request.continue();
+ };
+ page.on('request',delayedIndex);
  await page.goto(base+'/manual/',{waitUntil:'networkidle2',timeout:60000});
  await page.type('#msq','resistor');
  await page.waitForSelector('#msr a',{timeout:15000});
@@ -39,7 +46,9 @@ try{
  assert.ok(result.href.startsWith(base+'/manual/'),result.href);
  await Promise.all([page.waitForNavigation({waitUntil:'networkidle2',timeout:30000}),page.click('#msr a')]);
  assert.ok(new URL(page.url()).pathname.startsWith('/manual/s'));
- report.checks.push({name:'Manual search loads local index and opens captured chapter',result});
+ report.checks.push({name:'Manual search retains query while cold index loads and opens captured chapter',result});
+ await page.setRequestInterception(false);
+ page.off('request',delayedIndex);
  await page.goto(base+'/part/1-5ke350a',{waitUntil:'networkidle2',timeout:30000});
  assert.match(await page.$eval('h1',e=>e.textContent),/1\.5KE350A/);
  report.checks.push({name:'Component catalog detail served locally',passed:true});

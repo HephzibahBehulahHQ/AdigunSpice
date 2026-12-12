@@ -1,4 +1,5 @@
-import { readFileSync,writeFileSync } from 'node:fs';
+import { readFileSync,writeFileSync,readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 /** Adapt the original page behaviors to the fixed corporate content region; native Studio scripts are untouched. */
 export function adaptScrollScript(source) {
@@ -14,6 +15,27 @@ export function adaptScrollScript(source) {
 }
 export function adaptPageRuntimes(root) {
   for(const name of ['assets/site.js','assets/pages.js','manual/manual.js']) {
-    const path=resolve(root,name);writeFileSync(path,adaptScrollScript(readFileSync(path,'utf8')));
+    const path=resolve(root,name);
+    let script=adaptScrollScript(readFileSync(path,'utf8'));
+    if(name==='manual/manual.js') {
+      // Focus starts loading the index. Input may arrive while that request is pending;
+      // rerun with the current query after it loads instead of dropping those keystrokes.
+      const before='prep(window.BSManualIndex); then(); } };';
+      if(!script.includes(before))throw Error('Manual search loader changed; review its pending-query handling.');
+      script=script.replace(before,'prep(window.BSManualIndex); then(); run(); } };');
+    }
+    writeFileSync(path,script);
   }
+  const hash=createHash('sha256').update(readFileSync(resolve(root,'manual/manual.js'))).digest('hex').slice(0,12);
+  function versionManual(directory) {
+    for(const entry of readdirSync(directory,{withFileTypes:true})) {
+      const path=resolve(directory,entry.name);
+      if(entry.isDirectory())versionManual(path);
+      else if(entry.name.endsWith('.html')) {
+        const html=readFileSync(path,'utf8');
+        writeFileSync(path,html.replace(/(\/manual\/manual\.js\?v=)[^"']+/g,`$1${hash}`));
+      }
+    }
+  }
+  versionManual(resolve(root,'manual'));
 }
