@@ -47,16 +47,24 @@ const icons={
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 2.5M12 17h.01"/>'
 };
 const toolbar=document.createElement('div');toolbar.className='hb-utilities';toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','Product controls');
-const panel=document.createElement('section');panel.className='hb-utility-panel';panel.id='hb-utility-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');
+const panel=document.createElement('section');panel.className='hb-utility-panel';panel.id='hb-utility-panel';panel.hidden=true;panel.setAttribute('role','region');
 const heading=document.createElement('h2');heading.id='hb-utility-title';panel.setAttribute('aria-labelledby',heading.id);
 const close=document.createElement('button');close.type='button';close.className='hb-panel-close';close.textContent='×';
 const body=document.createElement('div');body.className='hb-panel-body';panel.append(heading,close,body);
-header.append(toolbar);document.body.append(panel);
-let active=null,opener=null,searchRevision=0,requestedTheme=null;
+header.append(toolbar);toolbar.append(panel);
+let active=null,opener=null,searchRevision=0,requestedTheme=null,leaveTimer;
+function cancelLeave(){clearTimeout(leaveTimer);leaveTimer=undefined;}
 const triggers=new Map();
 function persist(key,value){try{localStorage.setItem('adigunspice.'+key,value);}catch{}}
-function hide(restore=false){searchRevision++;panel.hidden=true;active=null;for(const button of triggers.values())button.setAttribute('aria-expanded','false');if(restore)opener?.focus();}
-function position(){if(panel.hidden)return;panel.style.top=(header.getBoundingClientRect().bottom+4)+'px';const footer=document.querySelector('.foundation-footer');panel.style.maxHeight=Math.max(100,(footer?.getBoundingClientRect().top??innerHeight)-header.getBoundingClientRect().bottom-12)+'px';}
+function hide(restore=false){cancelLeave();searchRevision++;panel.hidden=true;header.classList.remove('hb-dropdown-open');active=null;for(const button of triggers.values())button.setAttribute('aria-expanded','false');if(restore)opener?.focus();}
+function position(){
+ if(panel.hidden||!opener)return;
+ const trigger=opener.getBoundingClientRect(),shell=opener.parentElement.getBoundingClientRect();
+ const width=Math.min(380,innerWidth-16),left=Math.max(8,Math.min(trigger.right-width,innerWidth-width-8));
+ panel.style.width=width+'px';panel.style.left=(left-shell.left)+'px';panel.style.right='auto';panel.style.top=(trigger.bottom-shell.top+4)+'px';
+ const bottom=document.querySelector('.foundation-footer')?.getBoundingClientRect().top??innerHeight;
+ panel.style.maxHeight=Math.max(100,bottom-trigger.bottom-12)+'px';
+}
 function el(tag,text,parent=body){const node=document.createElement(tag);if(text){node.dataset.hbText=text;node.textContent=t(text);}parent.append(node);return node;}
 function native(action,value){if(!frame?.contentWindow||!frame.getAttribute('src'))return;if(action==='theme')requestedTheme=value;frame.contentWindow.postMessage({type:'adigunspice:host-control',action,value},location.origin);}
 function applyTheme(id,send=true){if(!themeNames.includes(id))return;preferredTheme=id;persist('theme',id);document.documentElement.dataset.theme=['light','gray'].includes(id)?'light':'dark';document.documentElement.dataset.hbTheme=id;if(send)native('theme',id);}
@@ -75,7 +83,7 @@ function translatedShell(){
 const original=new WeakMap();
 function setLocale(value){if(!Object.hasOwn(LANGUAGES,value))return;locale=value;persist('locale',value);native('locale',value);translatedShell();if(active)render(active);}
 const openLinks=[['User manual','/manual/'],['Quick start','/manual/quick'],['Tutorials','/tutorials/'],['Calculators','/calculators/']];
-function link(label,url,parent=body){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener';return a;}
+function link(label,url,parent=body){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>hide());return a;}
 let indexPromise;
 async function searchIndex(){
  if(!indexPromise)indexPromise=fetch('/manual/search-index.js').then(async response=>{
@@ -90,13 +98,13 @@ function render(kind){
  body.replaceChildren();heading.textContent=t(kind[0].toUpperCase()+kind.slice(1));close.setAttribute('aria-label',t('Close'));
  if(kind==='language'){
   el('p','Choose language');const choices=el('div');choices.className='hb-language-choices';
-  for(const [value,name] of Object.entries(LANGUAGES)){const b=el('button',null,choices);b.type='button';b.textContent=name;b.lang=value;b.setAttribute('aria-pressed',String(locale===value));b.addEventListener('click',()=>{setLocale(value);body.querySelector(`[lang="${value}"]`)?.focus();});}
+  for(const [value,name] of Object.entries(LANGUAGES)){const b=el('button',null,choices);b.type='button';b.textContent=name;b.lang=value;b.setAttribute('aria-pressed',String(locale===value));b.addEventListener('click',()=>{setLocale(value);hide(true);});}
   el('p','Header and main Studio menus use your selected language. Some Studio tools and the manual remain in English.').className='hb-panel-note';
  }else if(kind==='theme'){
   el('h3','Theme');const choices=el('div');choices.className='hb-theme-choices';
   const studio=location.hash==='#studio',offered=studio?themeNames:['dark','light'];
   const selected=studio?(preferredTheme??'dark'):(['light','gray'].includes(preferredTheme)?'light':'dark');
-  for(const id of offered){const b=el('button',id[0].toUpperCase()+id.slice(1),choices);b.type='button';b.dataset.themeChoice=id;b.setAttribute('aria-pressed',String(selected===id));b.addEventListener('click',()=>{applyTheme(id);for(const node of choices.children)node.setAttribute('aria-pressed',String(node===b));});}
+  for(const id of offered){const b=el('button',id[0].toUpperCase()+id.slice(1),choices);b.type='button';b.dataset.themeChoice=id;b.setAttribute('aria-pressed',String(selected===id));b.addEventListener('click',()=>{applyTheme(id);for(const node of choices.children)node.setAttribute('aria-pressed',String(node===b));hide(true);});}
  }else if(kind==='account'){
   el('h3','Not signed in');el('p','Sign-in is currently unavailable. Your open project stays in Studio. Use File > Save to keep a copy.').setAttribute('role','status');
  }else if(kind==='help'){
@@ -128,15 +136,18 @@ function render(kind){
  position();
 }
 for(const kind of ['account','language','theme','search']){
+ const shell=document.createElement('div');shell.className='hb-utility-shell';shell.dataset.hbShell=kind;toolbar.append(shell);
  const button=document.createElement('button');button.type='button';button.className='hb-utility-button';button.dataset.hbControl=kind;
  button.innerHTML=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[kind]}</svg>`;
- button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');toolbar.append(button);triggers.set(kind,button);
- button.addEventListener('click',()=>{if(active===kind){hide();return;}hide();active=kind;opener=button;button.setAttribute('aria-expanded','true');panel.hidden=false;render(kind);(body.querySelector('input,button,a')??close).focus();});
+ button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-expanded','false');shell.append(button);triggers.set(kind,button);
+ shell.addEventListener('pointerenter',cancelLeave);
+ shell.addEventListener('pointerleave',event=>{if(event.pointerType!=='mouse'||active!==kind)return;cancelLeave();leaveTimer=setTimeout(()=>{if(active===kind&&!shell.matches(':hover'))hide();},180);});
+ button.addEventListener('click',()=>{if(active===kind){hide();return;}hide();active=kind;opener=button;shell.append(panel);header.classList.add('hb-dropdown-open');button.setAttribute('aria-expanded','true');panel.hidden=false;render(kind);(body.querySelector('input,button,a')??close).focus();});
 }
 close.addEventListener('click',()=>hide(true));
-document.addEventListener('pointerdown',event=>{if(!panel.hidden&&!panel.contains(event.target)&&!toolbar.contains(event.target))hide();});
+document.addEventListener('pointerdown',event=>{if(!panel.hidden&&!panel.contains(event.target)&&!opener?.parentElement.contains(event.target))hide();});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();hide(true);}});
-function visibility(){hide();const studio=location.hash==='#studio';for(const kind of ['account','search'])triggers.get(kind).hidden=!studio;}
+function visibility(){hide();const studio=location.hash==='#studio';for(const kind of ['account','search']){triggers.get(kind).hidden=!studio;triggers.get(kind).parentElement.hidden=!studio;}}
 window.addEventListener('resize',position);window.addEventListener('hashchange',visibility);
 frame?.addEventListener('load',()=>{try{frame.contentDocument.addEventListener('pointerdown',()=>hide());}catch{}});
 window.addEventListener('message',event=>{
