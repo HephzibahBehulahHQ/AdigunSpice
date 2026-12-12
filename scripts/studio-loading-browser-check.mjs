@@ -28,6 +28,7 @@ try{
    assert.equal(await frame.$('.menu .mark'),null,'The check must happen before the native app renders');
    assert.match(frame.url(),/\/native\/\?v=[a-f0-9]{7,40}$/,'Studio HTML needs a release-specific cache key');
    assert.ok(pending.length>0,'Native scripts must actually be held');
+   await frame.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    mkdirSync('.work',{recursive:true});if(action==='entry')await page.screenshot({path:`.work/studio-loading-${viewport.width}.png`});
    report.checks.push({action,viewport,beforeApp:true,landingWordmark:true,originalHandoffTiming:true});
    hold=false;await Promise.all(pending.splice(0).map(request=>request.continue().catch(()=>{})));

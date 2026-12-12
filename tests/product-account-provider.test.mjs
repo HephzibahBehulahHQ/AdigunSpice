@@ -20,3 +20,24 @@ test('throttle never interprets non-boolean output as success; provider errors c
  const env=productServerEnvironment(configured({fetcher:async()=>Response.json('true')}));assert.deepEqual(await env.ACCOUNT_LIMITER.limit({key:'guest:edge-global'}),{success:false});
  const down=productServerEnvironment(configured({fetcher:async()=>Response.json({error:'private-provider-detail'},{status:403})}));await assert.rejects(down.GUEST_TRIALS.claim('c'.repeat(64)),/PRODUCT_ACCOUNT_PROVIDER_UNAVAILABLE/);
 });
+
+test('session issuance carries the provider token only to the fixed product registry RPC',async()=>{
+ const calls=[];const env=productServerEnvironment(configured({fetcher:async(url,init)=>{calls.push({url,init});return Response.json(null);}}));
+ const key='c'.repeat(64);await env.ACCOUNT_SESSIONS.issue(key,'server-provider-token');await env.ACCOUNT_SESSIONS.read(key);await env.ACCOUNT_SESSIONS.revoke(key);
+ assert.deepEqual(calls.map(c=>c.url),['issue','read','revoke'].map(verb=>base+'/rest/v1/rpc/adigunspice_'+verb+'_ui_session'));
+ assert.equal(calls[0].init.headers.Authorization,'Bearer server-provider-token');
+ for(const call of calls.slice(1))assert.equal(call.init.headers.Authorization,undefined);
+ for(const call of calls){assert.equal(JSON.parse(call.init.body).session_key,key);assert.equal(JSON.parse(call.init.body).worker_proof,proof);}
+});
+
+test('challenge creation, cancellation and atomic completion stay on product RPCs',async()=>{
+ const calls=[];const env=productServerEnvironment(configured({fetcher:async(url,init)=>{calls.push({url,init,body:JSON.parse(init.body)});return Response.json(true);}}));
+ const key='c'.repeat(64),session='d'.repeat(64);
+ await env.ACCOUNT_CHALLENGES.begin(key,'sign-in','fixture@example.test','e'.repeat(64));
+ await env.ACCOUNT_CHALLENGES.cancel(key);await env.ACCOUNT_CHALLENGES.finish(key,session,'server-provider-token');
+ assert.deepEqual(calls.map(c=>c.url),['begin','cancel','finish'].map(verb=>base+'/rest/v1/rpc/adigunspice_'+verb+'_challenge'));
+ assert.equal(calls[0].body.challenge_mode,'sign-in');assert.equal(calls[0].body.password_proof,'e'.repeat(64));
+ for(const c of calls){assert.equal(c.body.challenge_key,key);assert.equal(c.body.worker_proof,proof);}
+ assert.equal(calls[0].init.headers.Authorization,undefined);assert.equal(calls[1].init.headers.Authorization,undefined);
+ assert.equal(calls[2].init.headers.Authorization,'Bearer server-provider-token');assert.equal(calls[2].body.session_key,session);
+});
