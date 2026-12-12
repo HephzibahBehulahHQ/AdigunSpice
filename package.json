@@ -23,7 +23,8 @@
     "test:accounts:database": "node scripts/account-database-check.mjs",
     "check:native-locales": "node scripts/native-locale-inventory.mjs",
     "test:dropdowns": "node scripts/dropdown-browser-check.mjs",
-    "test:my-parts-locales": "node scripts/my-parts-locale-browser-check.mjs"
+    "test:my-parts-locales": "node scripts/my-parts-locale-browser-check.mjs",
+    "test:datasheet-locales": "node scripts/datasheet-locale-browser-check.mjs"
   },
   "engines": {
     "node": ">=22"
