@@ -86,3 +86,17 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:var(--bg)}
 :root[data-theme=light]{--ground:#fff;--text:#10243a;--soft:#40576f;--muted:#51657b;--surface:#f5f7fa;--raised:#e8eef5;--rule:#b5c3d0;--accent:#075b74;--accent-hi:#06465b;--on-accent:#fff}
 
 .hb-utility-shell{position:relative;display:flex;flex:none}.foundation-header.hb-dropdown-open{z-index:100}
+
+/* Preference icons disclose compact vertical dropdown lists in their own shells. */
+.hb-utility-panel.hb-choice-dropdown{padding:4px;border-radius:5px;box-shadow:0 6px 18px #0006}
+.hb-choice-dropdown h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hb-choice-dropdown .hb-panel-close{display:none}
+.hb-choice-dropdown .hb-panel-body{display:block}
+.hb-choice-dropdown .hb-panel-body :is(.hb-language-choices,.hb-theme-choices){display:flex;flex-direction:column;gap:0}
+.hb-choice-dropdown .hb-panel-body button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:2px;box-shadow:none;background:transparent}
+.hb-choice-dropdown .hb-panel-body button:hover,.hb-choice-dropdown .hb-panel-body button:focus-visible{background:#17334b}
+.hb-choice-dropdown .hb-panel-body button[aria-pressed=true]{background:#16364b;box-shadow:none}
+.hb-choice-dropdown .hb-panel-body button[aria-pressed=true]::after{content:'✓';color:#22d3ee}
+:root[data-theme=light] .hb-choice-dropdown .hb-panel-body button{background:transparent}
+:root[data-theme=light] .hb-choice-dropdown .hb-panel-body button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e2f5f9}
+:root[data-theme=light] .hb-choice-dropdown .hb-panel-body button[aria-pressed=true]::after{color:#075b74}
