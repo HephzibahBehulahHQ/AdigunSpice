@@ -1,0 +1,152 @@
+# cargo-deny policy for the BetterSPICE Rust workspace (audit item 2.6).
+# Run: `cargo deny check` from the repository root. The weekly and prerelease tiers run it
+# (tools/test/tiers.d/ia5.json), next to `cargo audit`.
+#
+# Licences: the list below is the set of licences already named in THIRD-PARTY-NOTICES.md
+# (made by tools/gen_notices.py from `cargo metadata`). It adds no new licence policy.
+# A crate that offers a choice (`MIT OR Apache-2.0 OR LGPL-2.1-or-later`) passes on the
+# permissive part, so LGPL-2.1-or-later is not listed here.
+
+[graph]
+all-features = true
+
+[advisories]
+# A vulnerability or an unsound crate fails the check. Notices (unmaintained, yanked) are
+# warnings, as they are for cargo audit. An exception goes in `ignore` with a dated reason.
+version = 2
+yanked = "warn"
+unmaintained = "workspace"
+# Empty since item 2.9 (2026-12-08) moved zip 2.6.1 to 9.9.0 and ed25519-dalek 2.2.0 to 3.0.0 (curve25519-dalek 5.1.0),
+# which cleared RUSTSEC-2026-0367, -0368, -0369, -0429, -0545, -0548 and -0620.
+ignore = []
+
+[licenses]
+version = 2
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-1-Clause",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+# The workspace crates carry `license-file = "LICENSE"` (the Commons Clause on the GNU Affero
+# General Public License, at the repository root) and no SPDX expression. cargo-deny reads that
+# file as AGPL-3.0-or-later. These exceptions allow that for the workspace crates only, as the
+# file ships today. They decide nothing about the licence: the owner owns that (see the report).
+exceptions = [
+    { crate = "betterspice", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-cli", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-cols", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-doc", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-engine", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-import", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-live", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-models", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-ngspice", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-parts", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-unzip", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-update", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-verify", allow = ["AGPL-3.0-or-later"] },
+    { crate = "bs-wasm", allow = ["AGPL-3.0-or-later"] },
+    { crate = "workspace-hack", allow = ["AGPL-3.0-or-later"] },
+]
+
+# Each workspace crate points at the one LICENSE file at the repository root.
+[[licenses.clarify]]
+crate = "betterspice"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-cli"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-cols"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-doc"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-engine"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-import"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-live"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-models"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-ngspice"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-parts"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-unzip"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-update"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-verify"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "bs-wasm"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[[licenses.clarify]]
+crate = "workspace-hack"
+expression = "AGPL-3.0-or-later"
+license-files = [{ path = "../../LICENSE", hash = 0x00000000 }]
+
+[bans]
+# Two versions of one crate are common in a tree this size and are not an error.
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+# Every crate comes from crates.io, the only source in Cargo.lock today.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

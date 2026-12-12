@@ -1,0 +1,66 @@
+{
+  "bsc": 1,
+  "name": "Flyback with three secondaries: +12 V, -12 V and +5 V from one core",
+  "category": "Transformers",
+  "description": "One 24-turn primary and three secondary windings of 12, 12 and 5 turns on one gapped core. Every winding sees the same volts per turn, so each output follows its own turns: 12.5 V and 5.2 V before the diode and winding drops (the -12 V winding has its dot on the diode and its other end on ground, for a negative rail). Open loop, so the outputs move together with the load and against each other with the unequal loads (cross-regulation): the report lists the figures. Design: DCM, 100 kHz, D = 0.4, 14.6 W out, Ipk about 3.4 A.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":30,"simulate":{"stop":0.002,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[6,18],[6,22]],"p":{"v":24}},
+    {"id":"T1","type":"xfmr_wdg","pins":[[21,18],[21,20],[27,18],[27,20],[27,22],[27,24],[27,26],[27,28]],"p":{"windings":[{"name":"Pri","pins":["P1","P2"],"turns":[24],"side":"l","r":0.04,"llk":5e-7},{"name":"S+12","pins":["A1","A2"],"turns":[12],"side":"r","r":0.03,"llk":1.2e-7},{"name":"S-12","pins":["B1","B2"],"turns":[12],"side":"r","r":0.03,"llk":1.2e-7},{"name":"S+5","pins":["C1","C2"],"turns":[5],"side":"r","r":0.01,"llk":3e-8}],"lp":0.000028,"ae":0.00004,"bsat":0.32,"lsat":0.03,"rc":20000,"calc_mode":"unipolar","calc_v":24,"calc_f":100000,"calc_d":0.4,"calc_i":3.4}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[18,24],[15,26],[18,28]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[11,26],[11,30]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D4","type":"diode","pins":[[17,22],[13,22]],"p":{"is":1e-9,"n":1.1,"rs":0.1,"bv":200,"cj0":2e-11,"tt":5e-9}},
+    {"id":"R9","type":"res","pins":[[10,22],[10,18]],"p":{"r":3300}},
+    {"id":"C9","type":"cap","pins":[[13,22],[13,18]],"p":{"c":1e-8}},
+    {"id":"D1","type":"diode","pins":[[32,14],[36,14]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[40,16],[40,20]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"R1","type":"res","pins":[[44,16],[44,20]],"p":{"r":24}},
+    {"id":"D2","type":"diode","pins":[[36,24],[32,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C2","type":"cap","pins":[[40,26],[40,30]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"R2","type":"res","pins":[[44,26],[44,30]],"p":{"r":40}},
+    {"id":"D3","type":"diode","pins":[[32,36],[36,36]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C3","type":"cap","pins":[[40,38],[40,42]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"R3","type":"res","pins":[[44,38],[44,42]],"p":{"r":5}},
+    {"id":"GND1","type":"gnd","pins":[[6,22]]},
+    {"id":"GND2","type":"gnd","pins":[[27,18]]},
+    {"id":"GND3","type":"gnd","pins":[[27,24]]},
+    {"id":"GND4","type":"gnd","pins":[[27,26]]},
+    {"id":"GND5","type":"gnd","pins":[[18,28]]},
+    {"id":"GND6","type":"gnd","pins":[[11,30]]},
+    {"id":"GND7","type":"gnd","pins":[[40,20]]},
+    {"id":"GND8","type":"gnd","pins":[[44,20]]},
+    {"id":"GND9","type":"gnd","pins":[[40,30]]},
+    {"id":"GND10","type":"gnd","pins":[[44,30]]},
+    {"id":"GND11","type":"gnd","pins":[[40,42]]},
+    {"id":"GND12","type":"gnd","pins":[[44,42]]}
+  ],
+  "wires": [
+    [10,22,13,22], [11,26,15,26], [27,22,32,22], [32,22,32,24], [17,20,18,20], [18,20,21,20],
+    [17,20,17,22], [18,20,18,24], [36,14,40,14], [40,14,40,16], [40,16,44,16], [36,24,36,26],
+    [36,26,40,26], [40,26,44,26], [36,36,40,36], [40,36,40,38], [40,38,44,38], [27,20,32,20],
+    [32,14,32,20], [27,28,27,36], [27,36,32,36], [6,18,10,18], [10,18,13,18], [13,18,21,18]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[21,20]},
+    {"name":"N12","at":[36,14]},
+    {"name":"N12_2","at":[36,24]},
+    {"name":"N5","at":[36,36]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[21,20]},
+    {"label":"V +12","kind":"v","at":[36,14]},
+    {"label":"V -12","kind":"v","at":[36,24]},
+    {"label":"V +5","kind":"v","at":[36,36]},
+    {"label":"I primary","kind":"i","part":"T1","pin":0}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6,31.7],"text":"WHAT IT DOES: one flyback transformer makes three separate\nsupplies at once, +12.2 V, -12.3 V and +4.8 V, from a\nsingle 24 V input, with one switch and one core.\n\nHOW IT WORKS: M1 is on for 4 µs of every 10 µs, so the\n24-turn primary builds up current (to 3.4 A) and stores\nenergy in the core as magnetic field. All the secondary\ndiodes are blocked. When M1 opens, the field collapses and\ninduces the same voltage on every turn of every winding,\nabout 1 V per turn (24 V / 24 turns). Each secondary\ndelivers in proportion to its turns: 12 turns give 12 V, 5\nturns give 5 V. Where the dot is (the end of a winding\nthat goes up and down with the primary's dot) decides the\npolarity: the +12 V and +5 V windings have their diodes on\nthe end that goes positive. The -12 V winding is connected\nthe other way round, with its diode on the dot and the\nother end on ground, so its output node goes below ground.\nThe energy of one cycle is shared out between the three\noutputs according to their loads.","explain":true},
+    {"kind":"text","at":[6,8],"text":"WATCH: V drain is 0 V on and about 50 V off (24 V + the reflected output),\nwith a spike to 79 V. I primary ramps to 3.4 A. The three outputs settle in\nabout 1.5 ms: V +12 is 12.2 V, V -12 is -12.3 V and V +5 is 4.8 V, close to\nthe 12 V, 12 V and 5 V that the turns give. With open loop the exact values\ndepend on the loads.\n\nTRY: change R1 from 24 Ω to 12 Ω (1 A instead of 0.5 A on the +12 V rail). The\nother rails sag too, because the three outputs share the same stored energy:\n+12 V falls to 10.4 V, -12 V to -10.7 V and +5 V to 4.1 V (cross-regulation:\nno feedback holds them apart).","explain":true},
+    {"kind":"text","at":[28,28.8],"text":"T1: one core, four\nwindings. The 24-turn\nprimary is on the left,\nthe three secondaries (12,\n12, 5 turns) on the right.\nD1, D2 and D3 conduct only\nwhile M1 is off.","explain":true},
+    {"kind":"text","at":[8,23],"text":"VG gives M1 40 % duty\nat 100 kHz. Each\nprimary turn carries\nabout 1 V.","explain":true},
+    {"kind":"text","at":[8,15.8],"text":"D4, R9 (3.3k) and C9 (10 nF)\ncatch the leakage spike and send\nit back to the 24 V input.","explain":true},
+    {"kind":"text","at":[33,16],"text":"+12 V: 12 turns, D1,\nC1 and R1 (24 Ω): 0.51\nA.","explain":true},
+    {"kind":"text","at":[39,22],"text":"-12 V: 12 turns, but the\ndiode D2 sits on the dot and\nthe other end on ground, so\nN12_2 is negative. R2 is 40\nΩ: 0.31 A.","explain":true},
+    {"kind":"text","at":[30.5,37.5],"text":"+5 V: 5 turns, D3, C3 (100 µF) and\nR3 (5 Ω): 0.95 A. With no\nfeedback, uneven loads move the\nthree rails against each other.","explain":true}
+  ]
+}

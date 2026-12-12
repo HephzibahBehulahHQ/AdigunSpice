@@ -1,0 +1,39 @@
+{
+  "bsc": 1,
+  "name": "555 as a Schmitt trigger",
+  "category": "Oscillators",
+  "description": "Trigger and threshold inputs joined: the output goes high below VCC/3 (1.7 V) and low above 2VCC/3 (3.3 V), so the noisy 4 V p-p input sine (0.5 to 4.5 V) becomes a clean inverted square wave with 1.7 V of hysteresis (the bipolar 555 output is 3.3 V when high, 1.7 V below VCC).",
+  "sim": {"dt":0.000001,"speed":0.0003333333333333333,"vRange":6,"simulate":{"stop":0.004,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,13],[8,17]],"p":{"v":5}},
+    {"id":"V1","type":"vsin","pins":[[8,27],[8,31]],"p":{"amp":1.8,"freq":1000,"offset":2.5}},
+    {"id":"V2","type":"vsin","pins":[[12,27],[12,31]],"p":{"amp":0.2,"freq":23000}},
+    {"id":"U1","type":"timer555","pins":[[15,21],[12,13],[20,15],[15,9],[17,21],[12,15],[12,17],[17,9]]},
+    {"id":"CC","type":"cap","pins":[[16,27],[16,31]],"p":{"c":1e-8}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[15,21]]},
+    {"id":"GND4","type":"gnd","pins":[[16,31]]}
+  ],
+  "wires": [
+    [8,12,8,13], [15,8,15,9], [17,7,17,9], [20,15,21,15], [17,21,17,27], [16,27,17,27],
+    [8,27,10,27], [10,27,10,31], [10,31,12,31], [11,27,12,27], [11,17,11,27], [11,17,12,17],
+    [11,15,11,17], [11,15,12,15], [11,13,11,15], [11,13,12,13]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,12]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VCC","at":[17,7]},
+    {"name":"OUT","at":[21,15]},
+    {"name":"IN","at":[12,27]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[12,27]},
+    {"label":"V out","kind":"v","at":[20,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-20.84,6.27],"text":"WHAT IT DOES: turns a noisy, slowly changing signal into a clean square wave that does not\nflicker when the input is noisy.\n\nHOW IT WORKS: TRIG and THR are joined, so one input reaches both comparators of the 555.\nThe chip's output goes high when the input falls below 1/3 of the 5 V supply (1.67 V) and\ngoes low when it rises above 2/3 (3.33 V). In between it keeps its last state. This gap of\n1.67 V between the two thresholds is hysteresis. A noisy input crossing a single threshold\nwould switch repeatedly, but here, once the output has switched at one threshold, the\ninput has to travel all the way across the gap to switch it back, so small noise cannot do\nit. The output is inverted: high input, low output.\n\nWATCH: V in is a 1 kHz sine from 0.52 V to 4.48 V with 0.2 V of 23 kHz noise on it. V out\nis a clean inverted square wave between 0.1 V and 3.3 V at 1 kHz, with one edge for each\ncrossing and none from the noise.\n\nTRY: set VCC to 9 V. The thresholds move to 3 V and 6 V, the input never climbs above 6 V,\nand V out stays high at 7.3 V without switching.","explain":true},
+    {"kind":"text","at":[19.3,16.24],"text":"The 555 with\nTRIG and THR\ntied together\nswitches at\n1/3 and 2/3 of\nthe supply.","explain":true},
+    {"kind":"text","at":[6.8,32.86],"text":"V1 is the 1 kHz signal. V2\nadds 0.2 V of 23 kHz noise\non top of it.","explain":true}
+  ]
+}

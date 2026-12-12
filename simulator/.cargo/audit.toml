@@ -1,0 +1,6 @@
+# cargo audit settings (audit item 2.6). The same list, with the same reasons, is in
+# deny.toml under [advisories]. Keep the two lists equal. Delete a line when its crate is updated.
+# Empty since item 2.9 (2026-12-08): zip 9.9.0 and curve25519-dalek 5.1.0 (via ed25519-dalek 3.0.0) cleared
+# RUSTSEC-2026-0367, -0368, -0369, -0429, -0545, -0548 and -0620.
+[advisories]
+ignore = []

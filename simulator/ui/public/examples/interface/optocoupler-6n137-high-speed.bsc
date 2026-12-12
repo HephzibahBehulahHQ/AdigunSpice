@@ -1,0 +1,41 @@
+{
+  "bsc": 1,
+  "name": "High-speed logic optocoupler (6N137)",
+  "category": "Interface",
+  "description": "The 6N137 is a logic-output optocoupler built for fast serial links: a 11 mA LED current from the 330 Ω resistor switches its open-collector output, which the 1 kΩ pull-up turns into a logic level. OUT is the inverted, isolated copy of the 200 kHz input, delayed by the optocoupler: with the LED filter at 25 ns and a 48 ns propagation delay, OUT falls 0.74 µs after IN rises and rises 0.38 µs after it falls (the output stage of the model is slower than a real 6N137, whose datasheet gives about 50 ns, the default 4 µs LED filter, made for phototransistors, gave 1.4 µs).",
+  "sim": {"dt":2e-8,"speed":0.000006,"vRange":5,"simulate":{"stop":0.00006,"maxStep":5e-8}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[8,8],[8,12]],"p":{"v":5}},
+    {"id":"VI","type":"vsquare","pins":[[8,17],[8,21]],"p":{"vlo":0,"vhi":5,"freq":200000}},
+    {"id":"R1","type":"res","pins":[[14,14],[20,14]],"p":{"r":330}},
+    {"id":"U1","type":"opto","variant":"logic","pins":[[26,17],[26,19],[30,15],[32,18],[30,21],[28,15]],"p":{"tr":2.5e-8,"tp":4.8e-8}},
+    {"id":"R2","type":"res","pins":[[38,8],[38,12]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"GND3","type":"gnd","pins":[[25,20]]},
+    {"id":"GND4","type":"gnd","pins":[[30,22]]}
+  ],
+  "wires": [
+    [8,12,8,13], [8,21,8,22], [25,19,26,19], [25,19,25,20], [30,21,30,22], [8,6,8,8],
+    [30,13,30,15], [28,13,28,15], [38,6,38,8], [8,14,8,17], [8,14,14,14], [20,14,21,14],
+    [21,14,21,17], [21,17,26,17], [32,18,38,18], [38,12,38,18]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,6]},
+    {"name":"VCC","at":[30,13]},
+    {"name":"VCC","at":[28,13]},
+    {"name":"VCC","at":[38,6]},
+    {"name":"IN","at":[8,17]},
+    {"name":"OUT","at":[32,18]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[8,17]},
+    {"label":"OUT","kind":"v","at":[32,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7,-7.34],"text":"WHAT IT DOES: passes a fast logic signal across an isolation barrier and gives a clean\nlogic level at the output. The output is the inverted copy of the input.\n\nHOW IT WORKS: R1 sets the current through the LED inside the 6N137: (5-1.2)/330 = 11.5\nmA. Unlike a plain phototransistor optocoupler, the 6N137 has a fast light detector with\na logic gate behind it, which is why it can follow hundreds of kilohertz. Once the LED\ncurrent is high enough (this model needs about 8 mA), the output switches on and pulls\nOUT low. Its output is open collector, so it can only pull low, and R2 (1 kΩ) pulls OUT\nup to 5 V when it lets go. So OUT is low while IN is high.\n\nWATCH: IN is a 200 kHz square wave. OUT falls to 0.44 V about 0.76 µs after IN rises and\nreturns to 5 V about 0.40 µs after IN falls. The delay is about a third of the 2.5 µs\nhalf-period, so it shows clearly (a real 6N137 is faster, about 50 ns: this model's\noutput stage sets a floor).\n\nTRY: set R1 to 1k. The LED only gets 3.8 mA, below what this model needs, and OUT never\nleaves 5 V.","explain":true},
+    {"kind":"text","at":[12.5,10.5],"text":"R1 sets the LED current to\n11.5 mA.","explain":true},
+    {"kind":"text","at":[22.5,23.8],"text":"U1's detector is fast and has an\nopen-collector output, so it can only\npull OUT low.","explain":true},
+    {"kind":"text","at":[39.5,9],"text":"R2 pulls OUT up to 5 V\nwhen U1 lets go,\nbecause U1 can only\npull low.","explain":true}
+  ]
+}

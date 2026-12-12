@@ -1,0 +1,38 @@
+{
+  "bsc": 1,
+  "name": "PCB trace into a CMOS input: ringing",
+  "category": "Transmission lines",
+  "description": "A 3.3 V logic output (15 Ω, 0.5 ns edges) drives 15 cm of microstrip: 0.3 mm trace on 0.2 mm FR4 prepreg (Z0 ≈ 55 Ω, 0.9 ns delay from the geometry) into a 4 pF CMOS input with ESD clamp diodes. The far end overshoots and rings at the round-trip frequency until the clamps catch it. Select T1 to see Z0 and the delay, then change the length or width while it runs, or add a 39 Ω series resistor at the driver.",
+  "sim": {"dt":2e-11,"speed":2e-9,"vRange":5,"simulate":{"stop":4e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":5e-10,"fall":5e-10,"width":1.2e-8,"period":2.5e-8}},
+    {"id":"RDRV","type":"res","pins":[[4,4],[8,4]],"p":{"r":15}},
+    {"id":"T1","type":"tline","variant":"microstrip","pins":[[13,4],[13,6],[19,4],[19,6]],"p":{"len":0.15,"w":0.0003,"h":0.0002,"t":0.000035,"er":4.3,"tand":0.02}},
+    {"id":"CIN","type":"cap","pins":[[23,6],[23,10]],"p":{"c":4e-12}},
+    {"id":"D1","type":"diode","pins":[[27,4],[27,0]],"p":{"is":1e-12,"n":1.2,"rs":2}},
+    {"id":"VCC","type":"vdc","pins":[[31,4],[31,8]],"p":{"v":3.3}},
+    {"id":"D2","type":"diode","pins":[[27,12],[27,8]],"p":{"is":1e-12,"n":1.2,"rs":2}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [8,4,10,4], [10,4,13,4], [13,6,13,12],
+    [19,6,19,12], [19,4,23,4], [23,4,27,4], [23,4,23,6], [23,10,23,12], [27,0,31,0],
+    [31,0,31,4], [31,8,31,12], [27,4,27,8], [2,12,6,12], [6,12,13,12], [13,12,19,12],
+    [19,12,23,12], [23,12,27,12], [27,12,31,12], [10,2,10,4], [23,2,23,4]
+  ],
+  "labels": [
+    {"name":"DRV","at":[10,2]},
+    {"name":"CMOS_IN","at":[23,2]}
+  ],
+  "probes": [
+    {"label":"Driver","kind":"v","at":[10,4]},
+    {"label":"CMOS input","kind":"v","at":[23,4]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[35,0],"text":"WHAT IT DOES: shows why a fast logic edge on a PCB trace makes the input of the next\nchip overshoot and ring, and how the chip's own protection diodes limit the damage.\n\nHOW IT WORKS: the 15 cm microstrip trace (a copper strip over a ground plane) behaves\nas a 55 Ω line that takes 0.9 ns to cross, longer than the 0.5 ns edge, so the edge\ntravels along it as a wave. The 15 Ω driver and the line share the 3.3 V, so only 3.3\n× 55/70 = 2.6 V is launched (DRV sits at 2.6 V). The CMOS input (CIN, 4 pF, almost no\ncurrent) cannot take the wave's current, so the wave is reflected with the same sign\nand the voltage there doubles toward 5 V. D1 starts to conduct when the input goes\nabout one diode drop above the 3.3 V rail and passes the excess to VCC, which stops\nthe rise at 4.07 V. When the echo gets back to the driver (lower in impedance than the\nline) it bounces again, so the input ripples above and below 3.3 V for a few round\ntrips before it settles.\n\nWATCH: CMOS_IN rises at about 2.2 ns, peaks at 4.1 V, falls back to 3.46 V at 5 ns and\na low of 3.04 V at 6.2 ns, and is within 0.1 V of 3.3 V after 12 ns. DRV sits at 2.6 V\nuntil the echo arrives at about 3 ns, then steps up to 3.2 V. On the falling edge D2\nholds the undershoot at -0.79 V.\n\nTRY: set RDRV to 50 Ω, as if a 35 Ω series resistor had been added at the driver. The\nlaunched wave is only 1.7 V, CMOS_IN peaks at 3.44 V, and it is flat at 3.30 V from 9\nns on.","explain":true},
+    {"kind":"text","at":[2,15],"text":"RDRV (15 Ω) is the output\nresistance of the logic gate.\nIt is lower than the trace's\n55 Ω, which is why echoes\nbounce again at this end.","explain":true},
+    {"kind":"text","at":[12.5,15],"text":"T1 is the PCB trace: 0.3\nmm wide, over 0.2 mm of\nFR4. Its width and\nheight set the 55 Ω, and\nits length the 0.9 ns\ndelay.","explain":true},
+    {"kind":"text","at":[20.5,15],"text":"CIN is the input of the\nnext chip. A gate input\ndraws no current, so it\nacts as an open end.","explain":true},
+    {"kind":"text","at":[27,15],"text":"D1 and D2 are the chip's\nprotection diodes. They\ncarry current only when\nthe input goes more than\na diode drop above 3.3 V\nor below ground, which\nlimits the overshoot.","explain":true}
+  ]
+}

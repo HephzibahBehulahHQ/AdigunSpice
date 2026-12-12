@@ -1,0 +1,121 @@
+/* The viewer's frame: the app's tokens and parts, a smaller grid (bar, canvas + inspector, scope, status). */
+.app.viewer {
+  grid-template-columns: minmax(0, 1fr) var(--side-w, 320px);
+  grid-template-rows: 50px minmax(0, 1fr) var(--dock-h, 236px) 26px;
+  grid-template-areas: "tool tool" "canvas side" "scope side" "status status";
+}
+.app.viewer.hide-side { --side-w: 0px; }
+.app.viewer.v-none { grid-template-rows: 50px minmax(0, 1fr) 0 26px; }
+.app.viewer.v-none > .scope, .app.viewer.v-none > .side { display: none; }
+.app.viewer.v-none { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "canvas" "scope" "status"; }
+.vbar .vmark { gap: 8px; letter-spacing: .04em; font-size: 13px; white-space: nowrap; }
+.vbar .vmark b { font-weight: 800; color: var(--accent-text); }
+.vbar .vmark span { font-weight: 400; color: var(--muted); }
+.vbar .vname { min-width: 0; flex: 0 1 280px; }
+.vbar .vname span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.vbar .vright { margin-left: auto; gap: 10px; flex: none; }
+.vbar .vnote { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.vbar .tool-row { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.vmsg { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); max-width: min(520px, 86%); background: var(--surface); border: 1px solid var(--rule); border-top: 2px solid var(--accent); padding: 16px 20px; z-index: 5; }
+.vmsg.err { border-top-color: var(--danger); }
+.vmsg > b { font-size: 15px; }
+.vmsg p { margin: 8px 0 0; color: var(--text); line-height: 1.4; }
+.vmsg .vhint { color: var(--muted); font-size: 12px; }
+.vbanner { position: absolute; left: 0; right: 0; top: 0; padding: 7px 14px; background: var(--surface); border-bottom: 1px solid var(--rule); border-left: 3px solid var(--warn); font-size: 12px; line-height: 1.35; z-index: 5; }
+.toasts { position: fixed; right: 14px; bottom: 40px; display: flex; flex-direction: column; gap: 6px; z-index: 60; }
+/* the model library comes with the desktop app: no Assign model section in the Inspector */
+.app.viewer .insp-panel [data-sec="model"] { display: none; }
+/* no AC sweep or activity log in the viewer: their dock tabs stay out */
+.app.viewer .scope-h [role=tab][title="Alt+2"], .app.viewer .scope-h [role=tab][title="Alt+7"] { display: none; }
+@media (max-width: 1100px) {
+  /* a tablet or a narrow window: the bar's right half (Fit, Inspector, Open file, theme) ran off the edge with no scroll bar,
+     so the bar wraps onto a second row before it gets that tight */
+  .app.viewer { grid-template-rows: auto minmax(0, 1fr) var(--dock-h, 236px) 26px; }
+  .app.viewer.v-none { grid-template-rows: auto minmax(0, 1fr) 0 26px; }
+  .vbar .tool-row { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
+}
+@media (max-width: 760px) {
+  /* a phone: the bar wraps onto two rows instead of running off the edge */
+  .app.viewer { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) var(--dock-h, 200px) 26px; grid-template-areas: "tool" "canvas" "scope" "status"; }
+  .app.viewer.v-none { grid-template-rows: auto minmax(0, 1fr) 0 26px; }
+  .app.viewer > .side { display: none; }
+  .vbar { padding: 2px 4px; }
+  .vbar .tool-row { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
+  .vbar .tg { padding: 0 4px; }
+  .vbar .vname, .vbar .vmark span, .vbar .vnote, .vbar .read, .status .hint-keys { display: none; }
+  .vbar .vright { margin-left: auto; }
+  .vbar .speedgrp small, .vbar .speed-unit { display: none; }
+}
+/* the edit group (select, wire, delete, undo, redo) and the keys strip */
+.vbar .vedit .tb:disabled { opacity: .35; cursor: default; }
+.status .hint-keys { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.status .hint-keys kbd { font: 600 10px/1 var(--font, inherit); padding: 2px 4px; border: 1px solid var(--rule); border-radius: 2px; color: var(--text); background: var(--surface); }
+.app.viewer .vside-x { display: none; margin-left: auto; }
+.app.viewer .insp-panel > h2 { display: flex; align-items: center; }
+/* the canvas takes the touches it edits with (src/viewer/touch.ts); a finger on empty sheet scrolls the page, and the
+   browser's own pinch-zoom stays off so two fingers zoom the circuit */
+.app.viewer main.canvas canvas { touch-action: pan-x pan-y; }
+/* in a page of the website */
+.app.viewer.embed .vbar .vright .vnote { display: none; }
+/* small screens: the Inspector comes up over the scope while a part is selected, with a close button */
+@media (max-width: 760px) {
+  .app.viewer.has-sel > .side { display: block; position: absolute; left: 0; right: 0; bottom: 26px; height: min(60%, 340px); z-index: 7; border-top: 2px solid var(--accent); background: var(--ground); }
+  .app.viewer.has-sel > .side > .resizer { display: none; }
+  .app.viewer .vside-x { display: inline-flex; }
+  .status .hint-keys { display: inline; font-size: 11px; }
+  .app.viewer { position: relative; }
+}
+/* in a page of the website: a smaller scope, so the circuit keeps most of the frame */
+.app.viewer.embed { grid-template-rows: 50px minmax(0, 1fr) var(--dock-h, clamp(120px, 30vh, 220px)) 26px; }
+@media (max-width: 1100px) { .app.viewer.embed { grid-template-rows: auto minmax(0, 1fr) var(--dock-h, clamp(120px, 30vh, 220px)) 26px; } }
+@media (max-width: 760px) {
+  .app.viewer.embed { grid-template-rows: auto minmax(0, 1fr) var(--dock-h, clamp(120px, 30vh, 200px)) 26px; }
+  /* the page around the frame has the circuit list; the Inspector comes up by itself when a part is tapped */
+  .app.viewer.embed .vbar .vright, .app.viewer.embed .vbar button[aria-label="Inspector"] { display: none; }
+}
+/* a phone turned sideways (or any short window): the circuit on the left, the scope on the right, one row of buttons that
+   scrolls sideways, and the Inspector over the right side while a part is selected */
+@media (max-height: 520px) and (orientation: landscape) {
+  .app.viewer, .app.viewer.embed { position: relative; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto minmax(0, 1fr) 0;
+    grid-template-areas: "tool tool" "canvas scope" "status status"; }
+  .app.viewer.v-none { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "canvas" "status"; }
+  .app.viewer > .status { display: none; }
+  .app.viewer > .scope { border-left: 1px solid var(--rule); }
+  .app.viewer > .side { display: none; }
+  .app.viewer.has-sel > .side { display: block; position: absolute; right: 0; top: 0; bottom: 0; width: min(320px, 50%); z-index: 7; border-left: 2px solid var(--accent); background: var(--ground); }
+  .app.viewer.has-sel > .side > .resizer { display: none; }
+  .app.viewer .vside-x { display: inline-flex; }
+  .vbar .tool-row { flex-wrap: nowrap; overflow-x: auto; }
+  .vbar .vnote, .vbar .read, .vbar .vright, .vbar button[aria-label="Inspector"] { display: none; }
+}
+/* a phone, in a page of the website: one row of icon buttons (run, select, wire, delete, undo, redo, fit), no timebase,
+   step, restart or Revert (Undo does that), no status line (the page lists the keys), so the circuit gets the room */
+@media (max-width: 760px) and (orientation: portrait) {
+  .app.viewer.embed { grid-template-rows: auto minmax(0, 1fr) var(--dock-h, clamp(120px, 28vh, 180px)) 0; }
+  .app.viewer.embed > .status { display: none; }
+  .app.viewer.embed .vbar .tool-row { flex-wrap: nowrap; overflow-x: auto; }
+  .app.viewer.embed .vbar .vtime, .app.viewer.embed .vbar .vrevert, .app.viewer.embed .vbar .read,
+  .app.viewer.embed .vbar button[aria-label="Step"], .app.viewer.embed .vbar button[aria-label="Restart"] { display: none; }
+  .app.viewer.embed .vbar .run { min-width: 40px; width: 40px; padding: 0; font-size: 0; gap: 0; }
+  .app.viewer.embed .vbar .tg { padding: 0 2px; border: 0; }
+  .app.viewer.embed .vbar .tb { width: 36px; }
+  .app.viewer.embed.has-sel > .side { bottom: 0; }
+}
+
+/* touch in a web page (src/viewer/touch.ts): the hint while one finger scrolls the page over the circuit */
+.vtouch-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 8; max-width: 80%; padding: 12px 16px;
+  background: rgba(13, 13, 13, .88); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 2px;
+  color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; text-align: center; pointer-events: none; opacity: 0; transition: opacity 150ms linear; }
+.vtouch-hint.on { opacity: 1; }
+/* the Inspector over the circuit on small screens: its panel fills the sheet and scrolls inside it (it took part of the
+   height and left the rest blank) */
+@media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
+  .app.viewer.has-sel > .side { display: flex; flex-direction: column; }
+  .app.viewer.has-sel > .side > .insp-panel { flex: 1; min-height: 0; max-height: none; overflow-y: auto; overscroll-behavior: contain; padding-top: 0; }
+  /* the title with its close button stays at the top while the values scroll under it */
+  .app.viewer.has-sel > .side > .insp-panel > h2 { position: sticky; top: 0; z-index: 2; margin: 0; padding-top: 10px; padding-bottom: 10px; background: var(--ground); border-bottom: 1px solid var(--rule); }
+  .app.viewer .vside-x { width: 40px; height: 40px; }
+}
+/* the Inspector is the only panel in the viewer's side column: it takes the whole height and scrolls (the app's 64 %
+   cap, there to leave room for the panels under it, cut it off with blank space below) */
+.app.viewer > .side > .panel.insp-panel { max-height: none; flex: 1 1 auto; min-height: 0; }

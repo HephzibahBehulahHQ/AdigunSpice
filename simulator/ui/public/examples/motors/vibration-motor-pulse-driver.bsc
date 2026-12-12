@@ -1,0 +1,40 @@
+{
+  "bsc": 1,
+  "name": "Vibration motor driven in pulses",
+  "category": "Motors",
+  "description": "A coin vibration motor (an off-centre weight on a small DC motor) is switched by a logic-level NMOS with a flyback diode. The controller pulses it 60 ms on, 140 ms off for a haptic buzz pattern. Each turn-on shows the inrush peak of the motor current before it falls to the running value as the rotor speeds up.",
+  "sim": {"dt":0.00005,"speed":0.04,"vRange":12,"simulate":{"stop":0.4,"maxStep":0.000125}},
+  "parts": [
+    {"id":"V3","type":"vdc","pins":[[18,8],[18,12]],"p":{"v":3.3}},
+    {"id":"VE","type":"vpulse","pins":[[18,17],[18,21]],"p":{"v1":0,"v2":3.3,"delay":0.02,"width":0.06,"period":0.2,"rise":0.000001,"fall":0.000001}},
+    {"id":"M1","type":"dcmotor","variant":"vibration","pins":[[26,8],[26,16]],"p":{"v_rated":3,"rpm_noload":9000,"i_stall":0.25,"tau_mech":0.03}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[33,8],[33,16]]},
+    {"id":"Q1","type":"nmos","pins":[[27,24],[24,26],[27,28]],"p":{"vto":1,"kp":2,"lambda":0.01}},
+    {"id":"GND1","type":"gnd","pins":[[18,13]]},
+    {"id":"GND2","type":"gnd","pins":[[18,22]]},
+    {"id":"GND3","type":"gnd","pins":[[28,29]]}
+  ],
+  "wires": [
+    [18,12,18,13], [18,21,18,22], [27,28,28,28], [28,28,28,29], [18,6,18,8], [26,6,26,8],
+    [33,16,33,18], [18,16,18,17], [18,16,19,16], [19,16,19,26], [19,26,24,26], [26,16,26,17],
+    [26,17,28,17], [28,17,28,24], [27,24,28,24], [28,7,28,17], [28,7,33,7], [33,7,33,8]
+  ],
+  "labels": [
+    {"name":"V3","at":[18,6]},
+    {"name":"V3","at":[26,6]},
+    {"name":"V3","at":[33,18]},
+    {"name":"EN","at":[18,17]},
+    {"name":"DRAIN","at":[26,16]}
+  ],
+  "probes": [
+    {"label":"I motor","kind":"i","part":"M1"},
+    {"label":"EN","kind":"v","at":[18,17]},
+    {"label":"DRAIN","kind":"v","at":[26,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[37,6],"text":"WHAT IT DOES: buzzes a small coin vibration motor for 60 ms every 200 ms\n(a haptic pulse), straight from a 3.3 V logic signal.\n\nHOW IT WORKS: Q1 is a logic-level N-channel MOSFET (it conducts well with\nonly 3.3 V on its gate) in series with the motor to ground. When EN goes\nhigh Q1 turns on and the motor sees 3.3 V. A motor at rest generates no\nback-EMF (the voltage a spinning motor produces, in proportion to its\nspeed), so at first it draws a large inrush current, 0.27 A. As it speeds\nup its back-EMF grows and the current falls to 0.085 A after 60 ms. When\nEN falls Q1 turns off. The winding keeps pushing current and D1 (a\nSchottky diode) carries it back into the supply for about 25 µs instead of\nletting the drain spike. The off-centre weight keeps the rotor turning for\nabout 0.2 s more while its back-EMF fades.\n\nWATCH: I motor jumps to 0.27 A at 20 ms and decays to 0.085 A at 80 ms,\nthen drops to zero. V drain is 0.05 V while Q1 is on, rises to 4.1 V for\n25 µs at turn-off, and then follows the motor's fading back-EMF.\n\nTRY: stretch the pulse to 150 ms (VE width 0.15 with period 0.4): the\ncurrent settles at 56 mA, the motor's no-load current, so the first 60 ms\nare the costly part.","explain":true},
+    {"kind":"text","at":[11,24],"text":"VE pulses Q1's gate to 3.3 V:\n60 ms on, 140 ms off, from 20\nms. Q1 is a logic-level NMOS\n(3.3 V is enough).","explain":true},
+    {"kind":"text","at":[29,19],"text":"M1 is a coin vibration motor\n(3 V, 9000 rpm, 0.25 A stall).\nEach pulse starts with an\ninrush peak that falls as it\nspeeds up.","explain":true},
+    {"kind":"text","at":[29,23.4],"text":"D1 (Schottky), top right,\ncarries the motor current when\nQ1 opens.","explain":true}
+  ]
+}

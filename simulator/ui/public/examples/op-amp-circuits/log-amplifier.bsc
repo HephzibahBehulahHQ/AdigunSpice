@@ -1,0 +1,32 @@
+{
+  "bsc": 1,
+  "name": "Logarithmic amplifier",
+  "category": "Op-amp circuits",
+  "description": "A diode in the feedback path of an inverting amplifier makes the output proportional to −ln(Vin): equal input ratios (a decade) give equal output steps of about 0.1 V. The input ramps from 0.01 V to 10 V.",
+  "sim": {"dt":0.000005,"speed":0.0008333333333333334,"vRange":1.5,"simulate":{"stop":0.01,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[8,16],[8,20]],"p":{"wave":"sawtooth","freq":100,"vpp":9.98,"levels":"custom","offset":5}},
+    {"id":"R1","type":"res","pins":[[12,18],[16,18]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,19],[20,17],[26,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D1","type":"diode","pins":[[21,9],[25,9]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[20,19]]}
+  ],
+  "wires": [
+    [8,16,12,16], [12,16,12,18], [26,18,27,18], [27,9,27,18], [25,9,27,9], [16,17,16,18],
+    [16,17,19,17], [19,17,20,17], [19,9,19,17], [19,9,21,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,16]},
+    {"name":"OUT","at":[26,18]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,16]},
+    {"label":"V out","kind":"v","at":[26,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.5,-2],"text":"WHAT IT DOES: makes an output proportional to the logarithm of\nthe input, so every time the input is multiplied by 10, OUT\ndrops by the same step, about 0.1 V. That squeezes a huge\nrange of input into a small output: a 1000-to-1 range (0.01 V\nto 10 V) spans only about 0.3 V.\n\nHOW IT WORKS: the op-amp holds its - input at 0 V, so R1\ncarries Vin/10 kΩ. That current cannot enter the op-amp and so\nflows through D1 in the feedback path. A diode's voltage is\nthe opposite of its exponential current: each ten times more\ncurrent needs only about 0.1 V more voltage. OUT sits that\ndiode voltage below the 0 V input node, so OUT = -(diode\nvoltage), and it falls by 0.1 V for every tenfold increase in\nthe input.\n\nWATCH: V in ramps from 0.01 to 10 V. OUT moves quickly at\nfirst, then slowly: -0.38 V at 0.1 V in, -0.48 V at 1 V and\n-0.58 V at 10 V.\n\nTRY: change R1 to 100k. The input current is ten times\nsmaller, so each OUT value shifts up by one decade of diode\nvoltage, 0.1 V: at 10 V in OUT is -0.48 V instead of -0.58 V.","explain":true},
+    {"kind":"text","at":[9.5,19.5],"text":"R1 turns the input voltage\ninto a current.","explain":true},
+    {"kind":"text","at":[19,4.5],"text":"D1 turns that current into a\nvoltage by the opposite law, a\nlogarithm.","explain":true}
+  ]
+}

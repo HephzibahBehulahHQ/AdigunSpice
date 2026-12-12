@@ -1,0 +1,40 @@
+{
+  "bsc": 1,
+  "name": "Thevenin (split) termination to 3.3 V and ground",
+  "category": "Transmission lines",
+  "description": "Two 100 Ω resistors from the far end to 3.3 V and to ground present 50 Ω to the line and bias the idle level at 1.65 V. Edges are absorbed (no ringing at the receiver), at the cost of static current from the 3.3 V rail: 30 mA while the 10 Ω driver holds the line low, 2.8 mA while it holds it high (17 mA on average).",
+  "sim": {"dt":2e-11,"speed":1.6666666666666665e-9,"vRange":4,"simulate":{"stop":5e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[10,29],[10,33]],"p":{"v":3.3}},
+    {"id":"V1","type":"vpulse","pins":[[10,19],[10,23]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":1.2e-8,"period":2.4e-8}},
+    {"id":"RS","type":"res","pins":[[8,11],[12,11]],"p":{"r":10}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,20],[14,22],[20,20],[20,22]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"RT1","type":"res","pins":[[17,9],[17,13]],"p":{"r":100}},
+    {"id":"RT2","type":"res","pins":[[17,29],[17,33]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[10,33]]},
+    {"id":"GND2","type":"gnd","pins":[[10,23]]},
+    {"id":"GND3","type":"gnd","pins":[[14,22]]},
+    {"id":"GND4","type":"gnd","pins":[[20,22]]},
+    {"id":"GND5","type":"gnd","pins":[[17,33]]}
+  ],
+  "wires": [
+    [10,28,10,29], [17,8,17,9], [8,19,10,19], [8,11,8,19], [12,11,14,11], [14,11,14,20],
+    [20,13,20,20], [17,13,20,13], [20,20,21,20], [21,20,21,29], [17,29,21,29]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,28]},
+    {"name":"VCC","at":[17,8]},
+    {"name":"NEAR","at":[12,11]},
+    {"name":"FAR","at":[20,20]}
+  ],
+  "probes": [
+    {"label":"V near","kind":"v","at":[12,11]},
+    {"label":"V far","kind":"v","at":[20,20]},
+    {"label":"I rail","kind":"i","part":"RT1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[33,6],"text":"WHAT IT DOES: ends a 50 Ω line with two 100 Ω resistors, one to the 3.3 V rail and one\nto ground. Edges are absorbed without ringing, and the line idles at mid-supply, at\nthe price of a steady current.\n\nHOW IT WORKS: seen from the line, RT1 and RT2 are in parallel, 100 Ω || 100 Ω = 50 Ω,\nequal to the line's impedance, so the wave is taken up and nothing returns. At the\nsame time they form a divider that pulls FAR to 1.65 V, halfway, when nothing drives\nit. The 10 Ω driver pulls against that: when the output is low it holds FAR at 0.275 V\n(the divider 10 Ω to 50 Ω), and when high at 3.025 V. So the signal swings from 0.275\nV to 3.025 V instead of 0 V to 3.3 V, and a current always flows: the rail supplies 30\nmA while the output is low and 2.75 mA while it is high.\n\nWATCH: FAR arrives at 4.3 ns and is flat at 3.025 V, with no overshoot or ringing.\nAfter the fall it is flat at 0.275 V. I rail reads 30.25 mA when the output is low and\n2.75 mA when high, 16.5 mA on average.\n\nTRY: set RT1 and RT2 to 1e6 Ω, which removes the termination. FAR now overshoots to\n5.5 V and rings down to 1.83 V.","explain":true},
+    {"kind":"text","at":[0,3],"text":"V1 and RS (10 Ω) are the\ndriver. VCC is the 3.3 V\nrail that RT1 connects to.","explain":true},
+    {"kind":"text","at":[21.5,8.5],"text":"RT1 and RT2 together are\n50 Ω for the wave and a\ndivider for DC.","explain":true}
+  ]
+}

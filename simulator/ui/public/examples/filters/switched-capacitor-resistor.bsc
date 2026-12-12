@@ -1,0 +1,45 @@
+{
+  "bsc": 1,
+  "name": "Switched-capacitor \"resistor\" low-pass",
+  "category": "Filters",
+  "description": "Two switches (clocked by non-overlapping phases) shuttle C1 = 10 nF between IN and the integrating capacitor, emulating R = 1/(fclk·C1) = 10 kΩ at 10 kHz. With C2 = 100 nF the corner is 1/(2πRC2) ≈ 160 Hz and moves when you change the clock.",
+  "sim": {"dt":0.000001,"speed":0.0016666666666666668,"vRange":1.2,"simulate":{"stop":0.02,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,9],[8,13]],"p":{"vlo":0,"vhi":1,"freq":100}},
+    {"id":"CK1","type":"vpulse","pins":[[8,19],[8,23]],"p":{"v1":0,"v2":5,"width":0.000045,"period":0.0001,"rise":1e-7,"fall":1e-7}},
+    {"id":"CK2","type":"vpulse","pins":[[8,29],[8,33]],"p":{"v1":0,"v2":5,"delay":0.00005,"width":0.000045,"period":0.0001,"rise":1e-7,"fall":1e-7}},
+    {"id":"S1","type":"vswitch","pins":[[12,11],[16,11],[13,13],[15,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000}},
+    {"id":"C1","type":"cap","pins":[[14,19],[14,23]],"p":{"c":1e-8}},
+    {"id":"S2","type":"vswitch","pins":[[20,11],[24,11],[21,13],[23,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000}},
+    {"id":"C2","type":"cap","pins":[[22,19],[22,23]],"p":{"c":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[8,33]]},
+    {"id":"GND4","type":"gnd","pins":[[15,13]]},
+    {"id":"GND5","type":"gnd","pins":[[14,23]]},
+    {"id":"GND6","type":"gnd","pins":[[23,13]]},
+    {"id":"GND7","type":"gnd","pins":[[22,23]]}
+  ],
+  "wires": [
+    [8,9,10,9], [10,9,10,11], [10,11,12,11], [24,11,25,11], [25,11,25,19], [22,19,25,19],
+    [8,19,13,19], [13,13,13,19], [16,11,17,11], [17,11,20,11], [17,11,17,19], [14,19,17,19],
+    [8,29,18,29], [18,19,18,29], [18,19,21,19], [21,13,21,19]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"X","at":[16,11]},
+    {"name":"OUT","at":[24,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V x","kind":"v","at":[16,11]},
+    {"label":"V out","kind":"v","at":[24,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[31,8],"text":"WHAT IT DOES: smooths a slow 100 Hz square wave (V1, 0 to 1 V) with a low-pass filter that\nhas no resistor in it. The \"resistor\" is a capacitor, C1, that two switches carry back and\nforth, and the filter's speed is set by the clock rate instead of by a resistor value.\nThis trick lets chips make filters without large resistors, and move the corner by\nchanging the clock.\n\nHOW IT WORKS: S1 and S2 are switches closed one after the other by CK1 and CK2, two 10 kHz\nclocks that are never on together. While S1 is closed, C1 charges to the input voltage.\nThen S1 opens and S2 closes, which connects C1 across C2, and the two share their charge\nuntil they are at the same voltage. Each clock cycle therefore moves a small packet of\ncharge from IN toward OUT, and the packet is bigger the larger the difference between IN\nand OUT. A flow of charge in proportion to a voltage difference is just what a resistor\ndoes, and the average works out to R=1/(fclk*C1)=1/(10 kHz*10 nF)=10 kΩ. With C2=100 nF\nthat is an RC low-pass with a time constant of R*C2=1 ms, corner 1/(2*pi*R*C2)=160 Hz.\nEach cycle C2 takes C1/(C1+C2)=1/11 of the gap between IN and OUT, about 9 %, so V out\nclimbs toward the top in small steps.","explain":true},
+    {"kind":"text","at":[31,20],"text":"WATCH: V x, the voltage on C1, jumps to 1 V and back down to V out on every cycle, while V\nout climbs smoothly after each rising edge of V in: 0.62 V after 1 ms, 0.94 V after 3 ms,\nand 2.3 ms from 10 % to 90 %, the same as an RC with R=10 kΩ and C=100 nF. The first clock\ncycle moves V out by 0.09 V.\n\nTRY: double the clock rate to 20 kHz (set the period of CK1 and CK2 to 50 µs, widths 22.5\nµs, delay of CK2 25 µs). The charge packets arrive twice as often, so R halves to 5 kΩ and\nthe time constant to 0.5 ms: V out reaches 0.85 V after 1 ms and the 10 % to 90 % rise\ntakes 1.15 ms. Nothing in the circuit but the clock changed.","explain":true},
+    {"kind":"text","at":[3,15],"text":"CK1 and CK2 are 10 kHz\nclocks that take turns: S1\nand S2 are never closed at\nthe same time.","explain":true},
+    {"kind":"text","at":[9,25.3],"text":"C1 is the switched\ncapacitor. S1 charges it\nfrom IN, S2 then shares\nits charge with C2.","explain":true},
+    {"kind":"text","at":[26,17],"text":"C2 is the filter\ncapacitor. V out is\nacross it.","explain":true}
+  ]
+}

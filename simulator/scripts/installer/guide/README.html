@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetterSPICE Installer</title>
+<link rel="icon" href="assets/logo.svg">
+<style>
+:root {
+  --ground: #0D0D0D; --surface: #1A1A1A; --raised: #222222; --rule: #2A2A2A;
+  --text: #FFFFFF; --body: #D6D6D6; --muted: #8E8E8E; --accent: #FF6B00; --accent-hi: #FF8800;
+  --ok: #3FB950; --warn: #E3B341;
+  --font: Barlow, "Segoe UI", system-ui, -apple-system, Ubuntu, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --ground: #F5F5F5; --surface: #FFFFFF; --raised: #FAFAFA; --rule: #E0E0E0; --text: #1A1A1A; --body: #333333; --muted: #666666; --accent: #E05E00; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--body); font: 400 16px/1.55 var(--font); }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+code, kbd, pre { font-family: var(--mono); font-size: 13.5px; }
+code { background: var(--raised); border: 1px solid var(--rule); border-radius: 2px; padding: 1px 5px; color: var(--text); white-space: nowrap; }
+pre { background: var(--surface); border: 1px solid var(--rule); border-left: 2px solid var(--accent); border-radius: 2px; padding: 12px 14px; overflow-x: auto; color: var(--text); margin: 10px 0 16px; }
+pre code { background: none; border: 0; padding: 0; white-space: pre; }
+kbd { border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 2px; padding: 0 5px; background: var(--raised); color: var(--text); }
+header.hero { border-bottom: 1px solid var(--rule); background: var(--ground); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+.hero .wrap { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding-top: 40px; padding-bottom: 34px; }
+.hero img { width: 84px; height: 84px; display: block; }
+.word { font-weight: 700; letter-spacing: .06em; font-size: 34px; color: var(--text); line-height: 1; }
+.word b { color: var(--accent); font-weight: 700; }
+.hero p { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { border: 1px solid var(--rule); border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
+.chip.on { border-color: var(--accent); color: var(--accent); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--ground) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+nav.toc .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; white-space: nowrap; }
+nav.toc a { color: var(--muted); font-weight: 600; font-size: 14px; letter-spacing: .03em; }
+nav.toc a:hover { color: var(--accent); text-decoration: none; }
+section { padding: 34px 0 10px; }
+h2 { color: var(--text); font-size: 26px; font-weight: 700; letter-spacing: .02em; margin: 0 0 6px; display: flex; align-items: center; gap: 12px; }
+h2::before { content: ""; width: 4px; height: 24px; background: var(--accent); display: inline-block; }
+h3 { color: var(--text); font-size: 19px; margin: 26px 0 8px; font-weight: 700; }
+h4 { color: var(--text); margin: 18px 0 6px; font-size: 16px; }
+.lead { color: var(--muted); margin: 0 0 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; padding: 16px 18px; }
+.card h3 { margin-top: 0; }
+.card .tag { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; }
+.card p { margin: 6px 0 0; }
+.card code { white-space: normal; word-break: break-all; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps > li { counter-increment: s; position: relative; padding: 2px 0 18px 48px; border-left: 1px solid var(--rule); margin-left: 15px; }
+.steps > li:last-child { border-left-color: transparent; }
+.steps > li::before { content: counter(s); position: absolute; left: -16px; top: 0; width: 31px; height: 31px; border-radius: 50%; background: var(--ground); border: 2px solid var(--accent); color: var(--accent); font-weight: 700; display: grid; place-items: center; }
+.steps > li > b:first-child { color: var(--text); font-size: 17px; display: block; margin-bottom: 4px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 12px 0 6px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; padding: 8px; }
+figure img { width: 100%; height: auto; display: block; border-radius: 2px; cursor: zoom-in; }
+figcaption { color: var(--muted); font-size: 13px; padding: 6px 2px 0; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
+td:first-child { color: var(--text); }
+.tree { font-family: var(--mono); font-size: 13.5px; line-height: 1.7; background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; padding: 14px 16px; overflow-x: auto; white-space: pre; color: var(--body); }
+.tree b { color: var(--text); font-weight: 600; } .tree i { color: var(--muted); font-style: normal; }
+.note { border: 1px solid var(--rule); border-left: 2px solid var(--accent); background: var(--surface); padding: 10px 14px; border-radius: 2px; margin: 12px 0; }
+.note.warn { border-left-color: var(--warn); }
+.note b { color: var(--text); }
+.ok { color: var(--ok); font-weight: 700; } .no { color: var(--warn); font-weight: 700; }
+footer { border-top: 1px solid var(--rule); margin-top: 40px; padding: 22px 0 40px; color: var(--muted); font-size: 14px; }
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; place-items: center; z-index: 50; cursor: zoom-out; padding: 16px; }
+.lightbox.on { display: grid; } .lightbox img { max-width: 100%; max-height: 100%; }
+@media (max-width: 760px) {
+  .grid3, .grid2 { grid-template-columns: 1fr; }
+  .hero .wrap { grid-template-columns: 1fr; } .hero img { width: 64px; height: 64px; }
+  .word { font-size: 28px; } code { white-space: normal; word-break: break-all; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="assets/logo.svg" alt="BetterSPICE logo">
+    <div>
+      <div class="word">BETTER<b>SPICE</b></div>
+      <p>Installers for BetterSPICE <span data-v>{{V}}</span>, the live circuit simulator. Everything needed to set it up on a fresh computer is in this folder, offline.</p>
+      <div class="chips"><span class="chip on">Windows 10 / 11 x64</span><span class="chip on">Linux x86-64 (.deb, AppImage, Arch, NixOS)</span><span class="chip on">macOS 11+ Apple Silicon</span></div>
+    </div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#start">Start here</a><a href="#new">What's new</a><a href="#updates">Updates</a><a href="#folder">This folder</a><a href="#windows">Windows</a><a href="#linux">Linux</a><a href="#nixos">NixOS</a><a href="#arch">Arch Linux</a><a href="#macos">macOS</a><a href="#optional">Optional parts</a><a href="#check">Check it works</a><a href="#uninstall">Uninstall</a><a href="#trouble">Troubleshooting</a><a href="#tests">How it was tested</a>
+</div></nav>
+
+<main class="wrap">
+<section id="start">
+  <h2>Start here</h2>
+  <div class="note warn"><b>Beta.</b> The setups are not code-signed yet. Windows SmartScreen asks once (More info, then Run anyway), and on a Mac you allow the first start in System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</div>
+  <!--IF-OLDER--><div class="note"><b>The full installers here are {{I}}, the current version is {{V}}.</b> Install one, then <b>Help &gt; Check for updates</b> in the app brings it to {{V}} in one step (see <a href="#updates">Updates</a>). On NixOS the flake and closure are already {{V}}.</div><!--/IF-OLDER-->
+  <p class="lead">Most people: take the <b>Full</b> installer for your system. It holds everything: the app, ngspice, the bspice command line, examples, parts library, user manual and the vendor model library. The App-only installers are smaller, and the model library can be added to them later.</p>
+  <div class="grid3">
+    <div class="card"><span class="tag">Windows 10 / 11</span><h3>Full setup (recommended)</h3><p><code>Windows\BetterSPICE-{{I}}-Windows-Full-Setup.exe</code>. One file, works offline, no administrator rights. <a href="#windows">Steps</a></p></div>
+    <div class="card"><span class="tag">Linux</span><h3>Full .deb or AppImage</h3><p><code>sudo apt install ./BetterSPICE-{{I}}-Linux-Full-amd64.deb</code>, or run the Full AppImage. Native app and ngspice. <a href="#linux">Steps</a>. NixOS: the Nix package in <code>Linux\NixOS</code> (<a href="#nixos">steps</a>). Arch: the pacman packages in <code>Linux\Arch</code> (<a href="#arch">steps</a>).</p></div>
+    <div class="card"><span class="tag">macOS</span><h3>Full installer (.pkg)</h3><p><code>macOS/BetterSPICE-{{I}}-macOS-arm64-Full.pkg</code>: the app and the library in one install. Apple Silicon only. <a href="#macos">Steps</a></p></div>
+  </div>
+  <h3>Which file?</h3>
+  <table>
+    <tr><th>System</th><th>Full (app and model library)</th><th>App only</th></tr>
+    <tr><td><b>Windows</b> 10 and 11</td><td><code>BetterSPICE-{{I}}-Windows-Full-Setup.exe</code></td><td><code>BetterSPICE-{{I}}-Windows-Setup.exe</code>, later <code>BetterSPICE-{{I}}-Model-Library-Setup.exe</code></td></tr>
+    <tr><td><b>macOS</b> 11+, Apple Silicon</td><td><code>BetterSPICE-{{I}}-macOS-arm64-Full.pkg</code></td><td><code>BetterSPICE-{{I}}-macOS-arm64.dmg</code></td></tr>
+    <tr><td><b>Ubuntu</b>, Debian, Mint</td><td><code>BetterSPICE-{{I}}-Linux-Full-amd64.deb</code></td><td><code>BetterSPICE-{{I}}-Linux-amd64.deb</code> + <code>BetterSPICE-{{I}}-Model-Library-all.deb</code></td></tr>
+    <tr><td><b>Arch</b> (Manjaro, EndeavourOS, CachyOS)</td><td><code>Linux\Arch\betterspice-full-{{I}}-1-x86_64.pkg.tar.zst</code> + the two it needs, with <code>pacman -U</code>. <a href="#arch">Steps</a></td><td><code>betterspice-{{I}}-1-x86_64.pkg.tar.zst</code> alone</td></tr>
+    <tr><td><b>NixOS</b> and Nix</td><td>the closure <code>betterspice-full-closure-x86_64-linux.nar.zst</code>, nothing is built. <a href="#nixos">Steps</a></td><td>the flake <code>betterspice-flake-{{V}}.tar.gz</code>, builds on your machine</td></tr>
+    <tr><td><b>Any Linux</b>, x86-64</td><td><code>BetterSPICE-{{I}}-Linux-Full-x86_64.AppImage</code></td><td><code>BetterSPICE-{{I}}-Linux-x86_64.AppImage</code> + <code>install-model-library.sh</code></td></tr>
+  </table>
+</section>
+
+<section id="new">
+  <h2>What's new in {{V}} (beta)</h2>
+  <ul>
+    <li><b>The beta test suite</b>: 438 accuracy circuits (259 new), every example that can be compared with ngspice, about 6,350 checks of the live view against Simulate, a real-app UI suite, edge cases and fuzzers. A part ngspice cannot simulate is checked against a closed form or a datasheet instead.</li>
+    <li><b>Digits</b>: the readouts show 3 to 9 significant digits in the Analysis and every scope, and an axis never repeats one label.</li>
+    <li><b>The voltage divider solves for any value</b>, with current, power, output resistance, the nearest E24 and E96 values and a load.</li>
+    <li><b>Part values that act</b>: capacitor DC bias, inductor saturation, relay operate and release times, CD4000 and 74LS levels, OTA, LDR, CAN, RS-485, power MOSFET Rds(on), IGBT Cres and self-heating with thermal capacitance.</li>
+    <li><b>Vendor models</b>: several vendor libraries in one circuit, the operating point of TI's OPA2990 family, the UC3843 examples live on fitted stand-ins, and a memory warning and limit for big vendor runs.</li>
+    <li><b>Safe for scripts</b>: memory and time budgets on the command line and MCP, and parallel edits of one file keep every edit.</li>
+    <li><b>Fixes</b> from the beta test: KiCad and EasyEDA resistor values in ohms, the live step after an edit, slider ranges that stay with their part, a window minimum of 1024 x 640.</li>
+  </ul>
+  <p>Everything older is in the What's new list of the project README, and in the app after an update.</p>
+  <h3>Known limits of this beta</h3>
+  <ul>
+    <li>The Mac builds are made on Apple Silicon Macs by hand for each release. The Full installer puts the whole library in place, but it is little used on real Macs and the in-app update has not been tried there. Its ngspice runs on one thread.</li>
+    <li>PSpice-encrypted TI models need PSpice for TI, on Windows or under Wine on Linux. Without it they use fitted models, and the run's warnings name them.</li>
+    <li>The Linux packages are built and tested on Ubuntu 24.04 and current Arch, on a virtual display. Other distributions, a real GPU and Wayland are not tested.</li>
+    <li>The Auto maximum step never asks for more than 50,000 steps over the stop time, so a ring too fast for that is left alone, and an oscillator timed by a threshold, such as a neon lamp, reads about 1 % slow: type a smaller step for those.</li>
+    <li>After a patch on Arch, installing a newer package may need <code>--overwrite /usr/lib/BetterSPICE/update.json</code>.</li>
+    <li>No system's setup is code-signed.</li>
+  </ul>
+</section>
+
+<section id="updates">
+  <h2>Updates and patches</h2>
+  <p><b>Help &gt; Check for updates</b> looks for a newer version on the releases page. On Windows, Debian and Arch an update is a signed patch of only the files that changed, about 60 MB, and one patch works from any older version it names (0.2.0 and newer). On a Mac it replaces the whole app (about 70 MB), and an AppImage is replaced by the new file. If anything fails, the old files go back. Circuits, settings, parts and the model library are not touched. After the update, press Restart.</p>
+  <p>The installers in this folder are the starting point: install one, then let the app update itself, or run a patch file by hand.</p>
+  <table>
+    <tr><th>System</th><th>Update</th><th>By hand</th></tr>
+    <tr><td>Windows</td><td>In the app</td><td><code>BetterSPICE-{{V}}-Windows-Patch.exe</code>: double-click it. It finds the installed copy (the one that is open, or the registered one), says what changes and asks. Add <code>--dir &lt;folder&gt; --yes</code> to run it without questions. Or <b>Help &gt; Install patch file</b> in the app.</td></tr>
+    <tr><td>macOS</td><td>In the app (the whole app)</td><td>Replace the app with the one in <code>BetterSPICE-{{V}}-macOS-arm64.app.tar.gz</code>, or install a newer .pkg or .dmg.</td></tr>
+    <tr><td>Ubuntu, Debian</td><td>In the app</td><td><code>sudo ./BetterSPICE-{{V}}-Linux-deb-Patch</code></td></tr>
+    <tr><td>Arch Linux</td><td>In the app</td><td><code>sudo ./BetterSPICE-{{V}}-Arch-Patch</code></td></tr>
+    <tr><td>AppImage</td><td>The app offers the next AppImage</td><td>Replace the file.</td></tr>
+    <tr><td>NixOS</td><td>No in-app update</td><td>Nix's files can't be changed in place: take the new flake or closure, see the NixOS section.</td></tr>
+  </table>
+  <p>A patch changes the app's own files only. The app can stay open while it runs, and it keeps its old code until it starts again. Running a patch twice changes nothing.</p>
+  <p>While the BetterSPICE repository is private, the app needs read access to check by itself: <code>update.json</code> beside the app, with the token from the <code>Update Access</code> folder. A patch file needs no server.</p>
+</section>
+
+<section id="folder">
+  <h2>This folder</h2>
+  <p class="lead">Only installers, the optional Model library packages, prerequisites and the manuals. Everything the app uses (examples, parts, symbols, icons, the manual, ngspice, bspice) is inside every installer. <code>CHECKSUMS.txt</code> has the SHA-256 of every file. <code>VERSION.txt</code> has the version, build date and source commit.</p>
+<div class="tree" id="tree"><!--TREE--></div>
+</section>
+
+<section id="windows">
+  <h2>Windows 10 / 11 (64-bit)</h2>
+  <p class="lead">Per-user install into <code>%LOCALAPPDATA%\BetterSPICE</code>. No administrator rights, no reboot.</p>
+  <ol class="steps">
+    <li><b>Run the Full setup</b>
+      Double-click <code>Windows\BetterSPICE-{{I}}-Windows-Full-Setup.exe</code>. If SmartScreen says "Windows protected your PC" (the setup isn't code-signed), click <b>More info</b>, then <b>Run anyway</b>. Click <b>Next</b>, keep the folder, click <b>Next</b>. Unpacking the model library takes a few minutes.
+      <div class="shots"><!--SHOTS:app--></div>
+      <p>Installed: BetterSPICE, ngspice 47, the <code>bspice</code> command-line tool and AI control server, the examples, parts library and user manual (Help &gt; User manual, <kbd>F1</kbd>), the vendor model library (2.8 GB in <code>&lt;install&gt;\models</code>), a Start menu shortcut and the <code>.bsc</code> / <code>.bspart</code> / <code>.bssym</code> file types with their own icons. It also installs the WebView2 runtime (carried offline) and the Visual C++ runtime when they're missing.</p>
+    </li>
+    <li><b>PSpice for TI (offered at the end, optional)</b>
+      The setup asks <i>"Install PSpice for TI now?"</i> (Yes is the default). It's needed only for TI models encrypted by Cadence (marked <b>Needs PSpice</b> in the library). If TI's install set lies beside the setup (the folder <code>PSpice-for-TI</code>, or <code>BetterSPICE-&lt;version&gt;-PSpice-for-TI-Offline.zip</code>), the setup installs it from there with nothing downloaded. Without it, <b>Yes</b> opens TI's own web installer: you accept TI's licence agreement there, it downloads from TI and asks for a free TI account. Keep its folder <code>C:\Cadence\PSpiceTI</code>. <b>No</b> skips it. Afterwards the setup says whether BetterSPICE will use it.
+      <div class="shots"><!--SHOTS:pspice--></div>
+    </li>
+    <li><b>Finish</b> Tick <b>Create desktop shortcut</b> if you want one, then <b>Finish</b>. See <a href="#check">Check it works</a>.</li>
+  </ol>
+  <h3>App-only setup + Model library</h3>
+  <p><code>BetterSPICE-{{I}}-Windows-Setup.exe</code> installs the same app without the model library (about 90 MB). It downloads WebView2 if it's missing (needs internet). Add the models any time with <code>BetterSPICE-{{I}}-Model-Library-Setup.exe</code>: it finds the BetterSPICE folder by itself and unpacks into its <code>models</code> folder. Restart BetterSPICE afterwards.</p>
+  <div class="shots"><!--SHOTS:models--></div>
+  <h3>Prerequisites (normally nothing to do)</h3>
+  <table>
+    <tr><th>Part</th><th>Needed?</th><th>What happens</th></tr>
+    <tr><td>Microsoft Edge WebView2 runtime</td><td>Built into Windows 11 and current Windows 10.</td><td>Full setup: carried offline and installed if missing. App-only setup: downloaded if missing. Offline App-only install on an old Windows 10: run <code>Prerequisites\MicrosoftEdgeWebView2RuntimeInstallerX64.exe</code> first.</td></tr>
+    <tr><td>Visual C++ 2015-2022 runtime</td><td>No: BetterSPICE, bspice and ngspice link it statically (checked: no <code>VCRUNTIME140.dll</code> import).</td><td>Both setups carry <code>vc_redist.x64.exe</code> and run it silently when it's missing (Windows asks for permission).</td></tr>
+    <tr><td>ngspice 47</td><td>Included.</td><td><code>&lt;install&gt;\vendor\ngspice\bin</code>.</td></tr>
+    <tr><td>PSpice for TI</td><td>Only for Cadence-encrypted TI models.</td><td>Offered at the end of the setup (TI's installer, interactive).</td></tr>
+  </table>
+  <h3>Silent install (IT / scripts)</h3>
+<pre><code>BetterSPICE-{{I}}-Windows-Full-Setup.exe /S                        :: default folder, no PSpice offer
+BetterSPICE-{{I}}-Windows-Full-Setup.exe /S /D=D:\Apps\BetterSPICE :: chosen folder (/D last, no quotes)
+BetterSPICE-{{I}}-Model-Library-Setup.exe /S                       :: models for an App-only install</code></pre>
+</section>
+
+<section id="linux">
+  <h2>Linux (x86-64)</h2>
+  <p class="lead">BetterSPICE runs natively on Linux: the app (WebKitGTK), the Rust / WebAssembly engine, the <code>bspice</code> CLI and ngspice 47 (<code>libngspice.so</code>, bundled) are all Linux builds. Wine is <b>not</b> needed and not used, except optionally to run PSpice for TI for Cadence-encrypted models. Without Wine the packages work fully. PSpice then reports unavailable.</p>
+  <p>Built on Ubuntu 24.04. Runs on distributions with glibc 2.39 or newer and WebKitGTK 4.1: Ubuntu 24.04+, Debian 13, Fedora 40+, Linux Mint 22+. Arch Linux has its own packages (<a href="#arch">Arch</a>), NixOS has the Nix package (<a href="#nixos">NixOS</a>).</p>
+  <ol class="steps">
+    <li><b>Full .deb (Ubuntu, Debian, Mint): everything in one package</b>
+<pre><code>cd "BetterSpice Installer/Linux"
+sudo apt install ./BetterSPICE-{{I}}-Linux-Full-amd64.deb</code></pre>
+      apt pulls in WebKitGTK and the libraries it needs. You get BetterSPICE in the applications menu, the <code>betterspice</code> and <code>bspice</code> commands, the <code>.bsc</code> / <code>.bspart</code> / <code>.bssym</code> file types with icons, ngspice (<code>/usr/lib/BetterSPICE/vendor/ngspice/bin</code>), examples, parts, the manual and the model library (<code>/usr/lib/BetterSPICE/models</code>).
+    </li>
+    <li><b>Or the Full AppImage (any distribution, nothing to install)</b>
+<pre><code>chmod +x BetterSPICE-{{I}}-Linux-Full-x86_64.AppImage
+./BetterSPICE-{{I}}-Linux-Full-x86_64.AppImage</code></pre>
+      Needs FUSE 2 (<code>sudo apt install libfuse2t64</code> on Ubuntu 24.04), or run it with <code>--appimage-extract-and-run</code>. The model library is inside the AppImage. AppImages register no file types.
+    </li>
+    <li><b>App-only packages + Model library</b>
+<pre><code>sudo apt install ./BetterSPICE-{{I}}-Linux-amd64.deb ./BetterSPICE-{{I}}-Model-Library-all.deb
+# App-only AppImage, or no root: unpack the library for your account
+./install-model-library.sh            # ~/.local/share/BetterSPICE/models
+sudo ./install-model-library.sh --system   # /usr/share/betterspice/models</code></pre>
+      <code>install-model-library.sh</code> unpacks <code>Model-Library/BetterSPICE-{{I}}-Model-Library.zip</code> (needs <code>unzip</code>). BetterSPICE finds the library the next time it starts.
+    </li>
+    <li><b>Optional: PSpice for TI under Wine</b> (Cadence-encrypted models only, manual step)
+<pre><code>sudo apt install wine winetricks
+winetricks -q vcrun2022                   # PSpice needs the VC++ / MFC runtime (mfc140.dll) in the prefix
+wine "../Windows/Prerequisites/PSpice for TI/PSpice-For-TI_setup.exe"   # TI's installer: keep C:\Cadence\PSpiceTI, sign in
+# PSpice in another prefix or folder:
+export BSPICE_WINE=/usr/bin/wine BSPICE_PSPICE="$HOME/.wine/drive_c/Cadence/PSpiceTI/tools/bin/pspice.exe"</code></pre>
+      BetterSPICE looks for <code>wine</code> (or <code>BSPICE_WINE</code>) and for <code>pspice.exe</code> in <code>$WINEPREFIX</code> or <code>~/.wine</code>, and runs the same batch mode as on Windows (<code>wine pspice.exe -r</code>). <!--WINE--> Without it, the parts that need PSpice use their fitted behavioural models (approximate), and BetterSPICE names them in the run note, the library badge, Diagnostics and the status bar.
+    </li>
+  </ol>
+</section>
+
+<section id="nixos">
+  <h2>NixOS</h2>
+  <p class="lead">On NixOS, use the <b>Nix package</b> in <code>Linux\NixOS</code>. It builds BetterSPICE from source with nixpkgs, so the app runs on the system's own WebKitGTK, Mesa and GPU drivers (native hardware rendering), with ngspice from nixpkgs and the <code>bspice</code> CLI. The folder also has a prebuilt copy (a Nix closure) that imports without building, and a fallback script for the AppImage. <code>Linux\NixOS\README.md</code> has every step, the NixOS and home-manager configuration and the troubleshooting table.</p>
+  <ol class="steps">
+    <li><b>Flake (builds on the machine, about 15 to 30 minutes)</b>
+<pre><code>tar -xzf betterspice-flake-{{V}}.tar.gz &amp;&amp; cd betterspice-flake-{{V}}
+nix-store --add-fixed sha256 /path/to/Model-Library/BetterSPICE-{{I}}-Model-Library.zip   # once, for -full
+nix run .#betterspice-full                 # try it
+nix profile install .#betterspice-full     # install for your user</code></pre>
+      <code>betterspice-full</code> = app + <code>bspice</code> + model library, <code>betterspice</code> = without the model library, <code>betterspice-models</code> = the library alone. Without flakes: <code>nix-build -A betterspice-full</code>.
+    </li>
+    <li><b>Or import the prebuilt closure (nothing to build)</b>
+<pre><code>zstd -dc betterspice-full-closure-x86_64-linux.nar.zst | sudo nix-store --import
+nix profile install "$(grep betterspice-full STORE-PATHS.txt)"</code></pre>
+      After the import, the unchanged flake (<code>nix run .#betterspice-full</code>) finds everything already built.
+    </li>
+    <li><b>NixOS configuration</b> (system flake input):
+<pre><code>inputs.betterspice.url = "path:/etc/nixos/betterspice";   # the unpacked flake
+# in a module:
+environment.systemPackages = [ inputs.betterspice.packages.${pkgs.system}.betterspice-full ];
+hardware.graphics.enable = true;</code></pre>
+      home-manager: <code>home.packages = [ inputs.betterspice.packages.${pkgs.system}.betterspice-full ];</code>
+    </li>
+    <li><b>Fallback: the Full AppImage</b>
+<pre><code>./run-betterspice-nixos.sh     # appimage-run with WEBKIT_DISABLE_DMABUF_RENDERER=1</code></pre>
+      Needs <code>appimage-run</code> (<code>programs.appimage.enable = true;</code> or <code>environment.systemPackages = [ pkgs.appimage-run ];</code>). Otherwise the script uses <code>nix run nixpkgs#appimage-run</code>.
+    </li>
+  </ol>
+  <p>If the window stays blank or an <b>EGL_NOT_INITIALIZED</b> error appears: BetterSPICE starts with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> unless the variable is set. Try <code>=1</code> and <code>=0</code> in front of the command, and check <code>hardware.graphics.enable = true;</code> (NVIDIA: also <code>hardware.nvidia.modesetting.enable = true;</code>).</p>
+</section>
+
+<section id="arch">
+  <h2>Arch Linux</h2>
+  <p class="lead">On Arch Linux and its derivatives (Manjaro, EndeavourOS, CachyOS, Garuda) use the <b>pacman packages</b> in <code>Linux\Arch</code>. They are built from source on Arch itself, so the app runs on Arch's own WebKitGTK 4.1, GTK 3 and <b>ngspice 47</b> (<code>libngspice.so</code> from the <code>ngspice</code> package). Nothing is bundled that Arch already ships. <code>Linux\Arch\README.md</code> has the details.</p>
+  <ol class="steps">
+    <li><b>Install (everything)</b>
+<pre><code>cd "BetterSpice Installer/Linux/Arch"
+sudo pacman -U ./betterspice-full-{{I}}-1-x86_64.pkg.tar.zst ./betterspice-{{I}}-1-x86_64.pkg.tar.zst ./betterspice-models-{{I}}-1-x86_64.pkg.tar.zst</code></pre>
+      <code>betterspice-full</code> only depends on the other two, and pacman fetches <code>webkit2gtk-4.1</code>, <code>gtk3</code>, <code>libsoup3</code>, <code>ngspice</code> and the rest from the official repositories. App only (no vendor models): install just <code>betterspice-{{I}}-1-x86_64.pkg.tar.zst</code>.
+    </li>
+    <li><b>Or build the packages yourself</b>
+<pre><code>cd Arch
+cp ../../Model-Library/BetterSPICE-{{I}}-Model-Library.zip .
+makepkg -s                 # PKGBUILD + BetterSPICE-{{I}}-src.tar.gz; about 25 minutes, needs internet</code></pre>
+    </li>
+    <li><b>AppImage as a fallback</b>: the Full AppImage runs on Arch too (<code>sudo pacman -S fuse2</code>, or <code>--appimage-extract-and-run</code>). It carries Ubuntu's WebKitGTK, and the native package is better for GPU drivers.</li>
+    <li><b>PSpice for TI</b> (Cadence-encrypted models only): <code>sudo pacman -S wine</code>, then as in the Linux section.</li>
+  </ol>
+  <p>Remove: <code>sudo pacman -Rns betterspice-full betterspice betterspice-models</code>. As on every Linux package, BetterSPICE starts with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> unless the variable is set (blank window or EGL / GBM errors). <code>WEBKIT_DISABLE_DMABUF_RENDERER=0 betterspice</code> tries the DMA-BUF renderer.</p>
+</section>
+
+<section id="macos">
+  <h2>macOS</h2>
+  <p class="lead">macOS 11 or later on Apple Silicon. The builds are made on Apple Silicon Macs and are not signed or notarized.</p>
+  <ol class="steps">
+    <li><b>Full installer (recommended)</b> Double-click <code>macOS/BetterSPICE-{{I}}-macOS-arm64-Full.pkg</code>. It puts the app in Applications and the vendor model library in place in one install.</li>
+    <li><b>Or the app only</b> Open <code>BetterSPICE-{{I}}-macOS-arm64.dmg</code> and drag BetterSPICE to Applications.</li>
+    <li><b>First start</b> macOS blocks an app it does not know. Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to BetterSPICE, once.</li>
+    <li><b>Update</b> <b>Help &gt; Check for updates</b> replaces the whole app. PSpice for TI is not available on macOS: the fitted models are used.</li>
+  </ol>
+</section>
+
+<section id="optional">
+  <h2>What each part adds</h2>
+  <table>
+    <tr><th>Part</th><th>Without it</th><th>With it</th></tr>
+    <tr><td>App-only installer</td><td>-</td><td>Editor, live simulation, Simulate with ngspice, examples, parts library, manual, bspice CLI and AI control (MCP) server.</td></tr>
+    <tr><td>Model library (in Full, separate package for App-only)</td><td>Parts placed from the vendor model catalog can't run in Simulate: BetterSPICE says the Model library isn't installed. Built-in parts work fully.</td><td>Simulate runs the makers' own SPICE models (op-amps, regulators, MOSFETs, diodes, references, timers) from 150+ libraries.</td></tr>
+    <tr><td>PSpice for TI (optional)</td><td>Models encrypted by Cadence (badge <b>Needs PSpice · not found</b>) use their fitted behavioural models: approximate. The run's note and Diagnostics name the parts and give the steps.</td><td>Those models run in PSpice itself (Windows, or Linux under Wine). BetterSPICE never decrypts them.</td></tr>
+  </table>
+</section>
+
+<section id="check">
+  <h2>Check it works</h2>
+  <ol class="steps">
+    <li><b>Open an example</b> Open the <b>Examples</b> menu and pick one (for example <i>Filters &gt; Sallen-Key low-pass</i>). The live simulation starts at once.</li>
+    <li><b>Press Simulate</b> (<kbd>F5</kbd>). The plot shows the transient. The status bar at the bottom says <b>Accurate ngspice 47 ready</b>, and <b>PSpice found</b> or <b>no PSpice</b>.</li>
+    <li><b>Vendor model</b> (Full, or Model library added): open the library, search <i>TLV9062</i>, place it, wire it as a follower and press Simulate. It runs in ngspice on TI's own model.</li>
+    <li><b>Manual</b> Help &gt; User manual (<kbd>F1</kbd>) opens the PDF in your PDF viewer (Linux: the system viewer via <code>xdg-open</code>).</li>
+    <li><b>Command line</b> (optional): <code>bspice --version</code>, and <code>bspice tran &lt;file.bsc&gt; --stop 1m</code> runs a circuit without the window.</li>
+  </ol>
+</section>
+
+<section id="uninstall">
+  <h2>Uninstall</h2>
+  <table>
+    <tr><th>System</th><th>How</th></tr>
+    <tr><td>Windows</td><td>Settings &gt; Apps &gt; Installed apps &gt; <b>BetterSPICE</b> &gt; Uninstall. It removes the model library the Full setup unpacked. If you used the separate setup, uninstall <b>BetterSPICE Model Library</b> too. Tick "Delete the application data" to also remove settings.</td></tr>
+    <tr><td>Linux .deb</td><td><code>sudo apt remove better-spice betterspice-models</code></td></tr>
+    <tr><td>Arch Linux</td><td><code>sudo pacman -Rns betterspice-full betterspice betterspice-models</code></td></tr>
+    <tr><td>macOS</td><td>Drag BetterSPICE from Applications to the Bin.</td></tr>
+    <tr><td>Linux AppImage</td><td>Delete the file. Library unpacked by the script: <code>./install-model-library.sh --uninstall</code> (add <code>--system</code> if you installed it for everyone).</td></tr>
+  </table>
+</section>
+
+<section id="trouble">
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th>What you see</th><th>Why</th><th>What to do</th></tr>
+    <tr><td>"Windows protected your PC"</td><td>The setup isn't code-signed.</td><td><b>More info</b> &gt; <b>Run anyway</b>.</td></tr>
+    <tr><td>Status bar: <b>ngspice not found</b></td><td>ngspice isn't next to the app.</td><td>Reinstall, or set <code>BSPICE_NGSPICE</code> to the folder with <code>ngspice.dll</code> / <code>libngspice.so</code>.</td></tr>
+    <tr><td>"comes from the BetterSPICE Model library, which is not installed"</td><td>A vendor part, and no Model library.</td><td>Run the Model library setup (Windows) or <code>install-model-library.sh</code> (Linux), restart BetterSPICE.</td></tr>
+    <tr><td><b>Needs PSpice · not found</b> badge, or a note that fitted models were used</td><td>The model is encrypted by Cadence and PSpice isn't on this computer.</td><td>Windows: PSpice for TI. Linux: Wine + PSpice for TI. macOS: not available. The fitted model is approximate.</td></tr>
+    <tr><td>Status bar: <b>no PSpice</b></td><td>PSpice (Linux: Wine or PSpice in its prefix) not found.</td><td>Hover it for the steps and restart after installing.</td></tr>
+    <tr><td>Linux: the window stays blank, or "Could not create GBM EGL display: EGL_NOT_INITIALIZED"</td><td>WebKitGTK's DMA-BUF renderer and some GPU drivers (NixOS with the AppImage, NVIDIA, VMs).</td><td>BetterSPICE starts with <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> unless the variable is set. Try <code>WEBKIT_DISABLE_DMABUF_RENDERER=0 betterspice</code> too. NixOS: use the Nix package (<a href="#nixos">NixOS</a>), or <code>run-betterspice-nixos.sh</code> for the AppImage.</td></tr>
+    <tr><td>Linux AppImage: "dlopen(): error loading libfuse.so.2"</td><td>FUSE 2 missing.</td><td><code>sudo apt install libfuse2t64</code>, or <code>--appimage-extract-and-run</code>.</td></tr>
+    <tr><td>Windows 10 offline: setup stops at WebView2</td><td>No WebView2 and no internet.</td><td>Run <code>Prerequisites\MicrosoftEdgeWebView2RuntimeInstallerX64.exe</code>, then the setup again.</td></tr>
+  </table>
+  <p>More in the user manual: <code>Manual\BetterSPICE-User-Manual.pdf</code>, chapter "Fix a problem".</p>
+</section>
+
+<section id="tests">
+  <h2>How it was tested</h2>
+  <!--TESTS-->
+</section>
+</main>
+<footer><div class="wrap">BetterSPICE <span data-v>{{V}}</span> · <!--BUILD--> · Vendor model files belong to their makers and are unchanged. PSpice and PSpice for TI are products of Cadence Design Systems and Texas Instruments, installed by their own installer.</div></footer>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+document.querySelectorAll('figure img').forEach(i => i.addEventListener('click', () => { const lb = document.getElementById('lb'); lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
+document.getElementById('lb').addEventListener('click', e => e.currentTarget.classList.remove('on'));
+</script>
+</body>
+</html>

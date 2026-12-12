@@ -1,0 +1,1468 @@
+{
+ "about": "Entries whose broken verdict is a bench limit, not a settled model fault (agents J and K, follow-up round 2): current-feedback amps, power op-amps, parts the pin-role search cannot judge, regulators and MOSFETs not settled. They stay in their kind and in the catalog (rekind.py and retire.py skip them) until a bench or model fix settles each one; then remove it here. The 31 Oct list was settled by J and K (restore / rekind / retire decisions). Round 3 (agent Q): 96 nmos and 5 regulators removed (pass with the new benches), 5 rekinds removed (see project notes). Round 3 integration (1 Nov, orchestrator): 96 entries that pass after the re-run with Q's benches removed (89 op-amps, 4 pmos, 2 comparators, 1 reference).",
+ "hold": {
+  "008832c82a398bcd": {
+   "mpn": "PB51A_AM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 425 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "00a0685ccd50c4a4": {
+   "mpn": "PB50",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 2381 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "00aee189d3ca13f6": {
+   "mpn": "pfet",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "00c6b85f12c5977d": {
+   "mpn": "VoltageComparators_LM311",
+   "kind": "comparator",
+   "why": "Runs (works), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 816 electrical probes of supply and signal pins; pins gnd _net",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "00d288aebfbcb353": {
+   "mpn": "OPA858",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); ngspice crashed the worker process on this model during the swing bench (raw vendor text) (exit code -1073740940).; converted deck, swing bench: Note: No compatibility mode selected! | Circuit:",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "03746ce817b6c96c": {
+   "mpn": "UA776S",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 292 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 3 2 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "03a8ead882a4b130": {
+   "mpn": "MAX497/MXM",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "0556e09bfce848b7": {
+   "mpn": "AP2127_ADJ",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "05d86fd103ff4de3": {
+   "mpn": "AD816an_AD",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 61 101 102 124 99 50). Other orders failed: ngspice (swing bench, raw text)",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "08e8ae546ec800d6": {
+   "mpn": "EL2019E",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1362 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "09996410b8ac33bc": {
+   "mpn": "NCP511SN15",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "0e798bfa0a8b5370": {
+   "mpn": "7815",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins In Aj Out; measured Vout 10.313 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "1211cf7f0ae6b6d1": {
+   "mpn": "LM7815C",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench lm7815c line | Error in netlist line no. 41, new internal line no. 37: | ; sign expecte",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "12e5e5293918575c": {
+   "mpn": "AD8010/AD",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; ngspice (swing bench, raw text) failed fatally: Reducing trtol to 1 for xspice 'A' devices | Doing analysis at TEMP = 27.000000 and TNOM = 27.000000 | Using SPARSE 1.3 as Direct Linear Solver | Note: ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "12ef1c7bd2d7696b": {
+   "mpn": "LMC6772A_NS",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 442 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 2 6 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "12ef8e4d7489b7a5": {
+   "mpn": "NCP551SN15",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "141ef6f0eb926fb3": {
+   "mpn": "LP2985_N_3P3_TRANS",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.3 V from the part name; pins ON_OFF VIN VOUT BYPASS GND; measured Vout 0.005 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "142ad8e33e463897": {
+   "mpn": "MC7915C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.870 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "15939790bde5dbeb": {
+   "mpn": "OPA547",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 4 orders and 9 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "15ab270f66272dd9": {
+   "mpn": "NJU7009",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 24 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins INPUT+ VSS INPUT- OUTPUT VDD",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "15dd4fff85dddbb9": {
+   "mpn": "UA776L_ST",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 3 2 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "16b9c3244f276d87": {
+   "mpn": "7895_AF",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins P G K; measured Vout 0.368 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "178c848177dda727": {
+   "mpn": "PMOS",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "1b31ec7dc084a2a5": {
+   "mpn": "Vreg",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "1c3c38d90e98124b": {
+   "mpn": "TPS7133Q",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 EN 21 OUT PG SENSE; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "1d10c5b498185d1f": {
+   "mpn": "LT1763_5",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 8; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "1ea2dee46b52803d": {
+   "mpn": "MC7905_Sub",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins net-_j1-pad2_ net-_q27-pad1_ net-_d1-pad1_; measured Vout 1.555 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "1f2830389f8bec30": {
+   "mpn": "LM6172",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 444 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 2 4 5 6).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "1f86dca2ecbbc6dc": {
+   "mpn": "MAX498_MX",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "25e94582dd245784": {
+   "mpn": "OPA561",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 86 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; p",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "278716b365301044": {
+   "mpn": "LT1581-2.5",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, expected about 2.5 V from the part name; pins 1 2 3 4 5 6 (LTspice symbol pins adj gnd sense out POWER CONTROL); measured Vout 8.461 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "27dc568ae5492e46": {
+   "mpn": "OpAmp_140_K140UD5",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 55 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "28039ce9929e77e6": {
+   "mpn": "lmc6772b",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 448 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 2 6 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "289284b805ee2287": {
+   "mpn": "MAX4006",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 6). Other or",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "28a07d76d56c9dd8": {
+   "mpn": "nch",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "generic 4-pin cell card (razavi/Ring_3), no real part: bench does not drive it; keep or retire as generic"
+  },
+  "29313d3d8b54f416": {
+   "mpn": "NCP551SN27",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "293930aa6b33ad69": {
+   "mpn": "NCP511SN25",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "2daf042dc108c5c1": {
+   "mpn": "UA776H_ST",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 292 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 3 2 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "337e7069e32bd77b": {
+   "mpn": "MC7905C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.725 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "384c30d4fa9a3f45": {
+   "mpn": "MC7805C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.997 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "397a62b8718e0ee2": {
+   "mpn": "MAX4361",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 89 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "3a3e4a2bd7c5c72e": {
+   "mpn": "LP5907_1P8",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 1.8 V from the part name; pins VIN VOUT VEN GND; measured Vout 0.001 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "3ad7ae1b594813b1": {
+   "mpn": "LT1963_18",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 5 8; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "3be7d24ccb6718a9": {
+   "mpn": "TPS73101",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins IN GND EN NR_FB OUT; measured Vout 11.970 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "3bf15b91e94b3278": {
+   "mpn": "MC78L05_IC",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins net-_q10-pad3_ net-_d1-pad2_ net-_q1-pad1_; measured Vout 5.593 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "421c9a49aa39c072": {
+   "mpn": "LF351S",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 3 2 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "42774a57cb4cac44": {
+   "mpn": "AD816an",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 61 101 102 124 99 50). Other orders failed: ngspice (swing bench, raw text)",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "430ecc2bc2e671f3": {
+   "mpn": "CLC520",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7 9 10 12). Other orders failed: Runs (works), but no pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "45c57124c3a5c8b3": {
+   "mpn": "LT1763_3",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 8; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "47d48c96aa252019": {
+   "mpn": "NCP511SN28",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "48a216d481555007": {
+   "mpn": "MAX4147_MX",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 635 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "492890d4708def2f": {
+   "mpn": "VoltageRegulators_LM340_05",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins gnd _net0 _net2 _net1; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "492ae9f140bb95f9": {
+   "mpn": "CLC522_CL",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7 9 10 12). Other orders failed: Runs (works), but no pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4aee62f312bdaff6": {
+   "mpn": "MAX4400AMP",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 32 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; p",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4bbdf998b01c7d4b": {
+   "mpn": "CLC522",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7 9 10 12). Other orders failed: Runs (works), but no pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4c04ca52dfe79095": {
+   "mpn": "LT1399_LT",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 710 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4c2b096417ff7a34": {
+   "mpn": "NCS2200",
+   "kind": "comparator",
+   "why": "Runs (works), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 112 electrical probes of supply and signal pins; pins 4 3 11 2",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4d40e044b8d60d94": {
+   "mpn": "PB58",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 656 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4e93acc5f0d1e749": {
+   "mpn": "LMC6953",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 8 5 3 7 1 2 4 6). Other orders failed: ngspice (swing bench, raw text) failed f",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "4ef448a0148d0689": {
+   "mpn": "lm102_sub",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins net-_r3-pad1_ net-_r8-pad1_ net-_d1-pad1_ net-_q1-pad3_ net-_q15-pad3_ net-_q12",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "548a0871fd8ccd1c": {
+   "mpn": "irfs52n15d",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "model fault: RDS 3 1 100 (100 ohm drain-source shunt, 0.1 A at 10 V); IRFS52N15D IDSS 25 uA at 150 V says about 6 MEG. Needs a raw-fix line, then works."
+  },
+  "548bc8b8ce6c6d2d": {
+   "mpn": "NCP511SN30",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "581d650ac196cf36": {
+   "mpn": "TLV2352I_TI_3",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "58319fc76da49a40": {
+   "mpn": "LTC6246",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 616 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "58ef42335324b4e0": {
+   "mpn": "VoltageRegulators_LM7805",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins gnd _net0 _net2 _net1; measured Vout -0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "5ca7b0adabe06698": {
+   "mpn": "VoltageRegulators_LM337",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins gnd _net0 _net1 _net2; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "5dd9bab32f3b1b5b": {
+   "mpn": "VoltageRegulators_LM320_05",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins gnd _net0 _net2 _net1; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "5f52fd8d1a01fd40": {
+   "mpn": "LMC6772A",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 442 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 2 6 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "6016bdffd5ffd607": {
+   "mpn": "LT1001",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5). Other orders failed: swing bench: Note: gnd in a subcircuit is ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "60a5fd94b727625e": {
+   "mpn": "LT1763_18",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 8; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "60ae177e115c7e3d": {
+   "mpn": "LT1398_LT",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 710 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "61120718e6008046": {
+   "mpn": "OpAmp_140_K140ud22",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1375 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "61302eaec1434a07": {
+   "mpn": "EL2019_EL",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 3362 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 2 3 8 4 6 5 7). Oth",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "62794cf4526a39d3": {
+   "mpn": "TL783C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins IN ADJ OUT; measured Vout 1.980 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "67bd2bf7f5a51218": {
+   "mpn": "lm205",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; ngspice crashed the worker process on this model during the swing bench (raw vendor text) (exit code -1073740940).; converted deck, swing bench: Note: No compatibility mode selected! | Circuit: * bspi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "68c4b755045d3f96": {
+   "mpn": "MAX4147",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 635 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "6aa787e48fcc207a": {
+   "mpn": "TPS7333Q",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 EN 21 OUT RESET SENSE; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "6e3029a60747d6bc": {
+   "mpn": "NJU7031",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 10 orders and 42 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN- IN+ IN1 IN2 VDD VSS OUT",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "6e4fb1461f78d9fe": {
+   "mpn": "TLV3604",
+   "kind": "comparator",
+   "why": "Runs (works), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 2 electrical probes of supply and signal pins; pins IN+ IN- VC",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "71ecff51d1c0abcd": {
+   "mpn": "TLV2354I/3_1/TI",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "72469570bf233026": {
+   "mpn": "MAX4338AMP",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 564 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6). Other orders ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "73af66fd245c5ea7": {
+   "mpn": "MAX4004",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 6). Other or",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "75fbba41aa406173": {
+   "mpn": "nju7011",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ VSS IN- OUT VDD).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "76a1e584859fa72e": {
+   "mpn": "NCP551SN30",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "772caf8635c77885": {
+   "mpn": "nju7095",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 48 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins OUT1 IN-1 IN+1 VSS IN+2 IN-2",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7757887d78b9a6ac": {
+   "mpn": "nju7051",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 10 orders and 42 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN- IN+ IN1 IN2 VDD VSS OUT",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7802b58f1052bcf2": {
+   "mpn": "TPS73201",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins OUT GND IN EN NR_FB; measured Vout 11.960 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "786520154012fc93": {
+   "mpn": "LT1584-3.6",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.6 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.191 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "7cbc0967af393cfc": {
+   "mpn": "MAX499",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7d8ba0db1bb9d91a": {
+   "mpn": "LM7812C",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench lm7812c line | Error in netlist line no. 41, new internal line no. 37: | ; sign expecte",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "7e16b0a646114bb8": {
+   "mpn": "LTC2050HV_MDB",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 498 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7e4844868470bc55": {
+   "mpn": "VoltageRegulators_LM7809",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins gnd _net0 _net2 _net1; measured Vout -0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "7e71dca8800f504e": {
+   "mpn": "TS3V904",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 477 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7f628d9a56c983b5": {
+   "mpn": "PA99",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 5772 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7f8b2edd6ead2d0b": {
+   "mpn": "MAX4073T",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 436 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 3 4 5 6).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7fafe8615d267628": {
+   "mpn": "LMC6772B_NS",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 448 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 2 6 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "7ffa9893df5b25f1": {
+   "mpn": "MC7912C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.852 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "80c680055aee7f58": {
+   "mpn": "SPB160N04S2L-03",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "OptiMOS card, ramp did not pass in the run; re-run with the final build (NORAMP rerun)"
+  },
+  "831eec4e77dab95d": {
+   "mpn": "LT1580",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 6; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "83b83ab4cf2cf2ff": {
+   "mpn": "TLV2352I/3_1/TI",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "84cfad31d261d9d3": {
+   "mpn": "MAX4278_MX",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 194 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "853d68e197a42731": {
+   "mpn": "NCP551SN33",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "860320c11dee8bb8": {
+   "mpn": "NCP100",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 6 3 4; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "88ebc6c44c8e286b": {
+   "mpn": "nju7007",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ VSS IN- OUT VDD).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "8932c6328b1b29b2": {
+   "mpn": "TLV2354I_TI_3",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "8a6bc8aeec705a8b": {
+   "mpn": "pmos",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "8de6232ce06d787f": {
+   "mpn": "pch",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "8fe8d747f0a8d5ee": {
+   "mpn": "nju7006",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ VSS IN- OUT VDD).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "8ffb85db87253860": {
+   "mpn": "TLV4H390",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ IN- V+ V- OUT).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "91556e1bf774eeda": {
+   "mpn": "NCP551SN28",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "915bc9c1b9767776": {
+   "mpn": "LT1580-2.5",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, expected about 2.5 V from the part name; pins 1 2 3 4 5 6 (LTspice symbol pins adj gnd sense out POWER CONTROL); measured Vout 8.466 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "92546b58d6d765de": {
+   "mpn": "MC7812C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 10.484 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "92ed1f8f77f08f45": {
+   "mpn": "LT1394",
+   "kind": "comparator",
+   "why": "Runs (converted), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 682 electrical probes of supply and signal pins (stopped a",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "93fe1911b0215cf0": {
+   "mpn": "NCP551SN18",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "944e590c2f58b5b3": {
+   "mpn": "LT1584-3.3",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.3 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.183 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "94ce0278a5df9b29": {
+   "mpn": "UA7812C",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench ua7812c line | Error in netlist line no. 41, new internal line no. 37: | ; sign expecte",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "992d46e7c980810c": {
+   "mpn": "nju7092a",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ VSS IN- OUT VDD).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "994737d64780ee20": {
+   "mpn": "EL2005_EL",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1814 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 5 12 1 10 9 11).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "997ce6c512ed42fa": {
+   "mpn": "MAX4380",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 4 orders and 19 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; p",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "9a38ea1301cf644c": {
+   "mpn": "LM7905-08",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins IN VGND OUT; measured Vout 3.632 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "9ae93b5f7d5979f3": {
+   "mpn": "MAX4008",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 6). Other or",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "9af09946024e953f": {
+   "mpn": "LT1581",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 6; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "9b481a673d6a9151": {
+   "mpn": "pfet",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "9d1d3cf4ef3f00a8": {
+   "mpn": "ADA4860",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 24 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 Vcc Vee Vout PD). Ot",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "9d885cc09a81059e": {
+   "mpn": "TLV4H290",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ IN- V+ V- OUT).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "9ddcf9fefb0972dd": {
+   "mpn": "OpAmp_140_K140UD12",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 24 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "a046842d320a9043": {
+   "mpn": "13600",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 6 orders and 1033 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins Amp Di +IN -IN OUT VSS BUF",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "a1c8487c6d555141": {
+   "mpn": "LT1764",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 4 5 3 1 2 (LTspice symbol pins en in gnd out adj); measured Vout -1.019 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "a317e9e929fbe975": {
+   "mpn": "LT1587-3.6",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.6 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.191 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "a499c603fa302de2": {
+   "mpn": "MAX4361AMP2",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7). Other orders failed: Runs (works), but no pin order tried m",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "a513bd9edc53543d": {
+   "mpn": "PB51_AM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 656 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "a7381a0fded7580c": {
+   "mpn": "LM78L_sub",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench lm78l_sub line | Error in netlist line no. 48, new internal line no. 47: | Undefined pa",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "a90d7882c9f326b3": {
+   "mpn": "LT1584",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 (LTspice symbol pins adj out in); measured Vout 11.222 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "a9723b0acca9a9f3": {
+   "mpn": "MAX9645",
+   "kind": "comparator",
+   "why": "Runs (converted), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies; pins VCC GND GND IN OUT). Other benches failed: Runs (converted",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "ab9a49aaf94f7418": {
+   "mpn": "OPA547/BB",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 4 orders and 9 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "abc03a62b392ae05": {
+   "mpn": "PB58A",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 425 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "ad1ad50fda9f5e6f": {
+   "mpn": "TLV2460",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1724 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 3 4 6 2 1 5). Other orders",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "afdf1283c73d51a2": {
+   "mpn": "LT1963",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 5 8 (LTspice symbol pins en in gnd out adj); measured Vout -1.019 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "b0c3282d30f799e2": {
+   "mpn": "MC7900_Sub",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench mc7900_sub line | Error in netlist line no. 73, new internal line no. 72: | Undefined p",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "b23ec2aa0c5ed1c5": {
+   "mpn": "TLV2352IA",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "b5c535d499bc1a2c": {
+   "mpn": "MAX4007",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 274 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 6). Other or",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "b6818258d0f2657d": {
+   "mpn": "VoltageRegulators_LM7909",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins gnd _net1 _net0 _net2; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "b9a8e0773a19edb9": {
+   "mpn": "nju7014",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 48 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins OUT1 IN-1 IN+1 VSS IN+2 IN-2",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "ba2c7381d2ca3fde": {
+   "mpn": "NCP551SN25",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "bc163210bc0c778b": {
+   "mpn": "TS3V902",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1212 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6). Other orders",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "bd72ea811436f61a": {
+   "mpn": "pmos1",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "be65d77c5185cdb7": {
+   "mpn": "MAX4336",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 564 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6). Other orders ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "be7770dbfcb12374": {
+   "mpn": "NCP511SN33",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "bf1ac9992a142223": {
+   "mpn": "LT1762",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 8; measured Vout 0.350 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "c1b1f210d90dd2c7": {
+   "mpn": "NCP511SN18",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "c1ea41a9398952d3": {
+   "mpn": "TS902",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1119 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "c2c43533ec1b7593": {
+   "mpn": "NCP551SN50",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "c2cc41dba1002a99": {
+   "mpn": "LM7912C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.852 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "c480bdb839422124": {
+   "mpn": "BUZ11AL_2/SIE",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "Siemens card, gate=1 source=2 drain=3, conducts 0.99 A at Vgs=0 in every order tried; model fault unless re-benched with ramp (run before NORAMP fix stopped after 2 variants)"
+  },
+  "c4a8e7d5a7018d49": {
+   "mpn": "pmos1",
+   "kind": "pmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01"
+  },
+  "c4d44cd427cbb933": {
+   "mpn": "MAX4278",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 158 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "c5b6d73529e83387": {
+   "mpn": "MAX4028AMP",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 315 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "c62259248f0eb38c": {
+   "mpn": "DMN2023UCB4",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "Diodes CSP part 20 30 40 50, 1e-9 A at 10 V gate (needs low-voltage drive?); open"
+  },
+  "c77cbdd66cbcc68a": {
+   "mpn": "TLV2354IA",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 256 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "c89c1fbf528eb74a": {
+   "mpn": "nju7091a",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 4 orders and 6 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN+ VSS IN- OUT VDD).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "caac3ebcc06d16a5": {
+   "mpn": "MAX9060",
+   "kind": "comparator",
+   "why": "Runs (converted), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 12 electrical probes of supply and signal pins; pins REF G",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "cd7e9b750a1024bd": {
+   "mpn": "PB58_AM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 656 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "cdfe6f13fc1f0978": {
+   "mpn": "VoltageComparators_AD8561",
+   "kind": "comparator",
+   "why": "Runs (works), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 1388 electrical probes of supply and signal pins (stopped at t",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "ce5149ba6945d15d": {
+   "mpn": "CLC520_CL",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7 9 10 12). Other orders failed: Runs (works), but no pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "cf49a3028c5f23e0": {
+   "mpn": "MC7815C",
+   "kind": "regulator",
+   "why": "ngspice crashed the worker process on this model during the line bench (raw vendor text) (exit code -1073740940).; converted deck, line bench: Note: No compatibility mode selected! | Circuit: * bspice model bench mc7815c line | Error in netlist line no. 41, new internal line no. 37: | ; sign expecte",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "cf9ba846f625990c": {
+   "mpn": "nju7019",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 48 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins OUT1 IN-1 IN+1 VSS IN+2 IN-2",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "cfa7a391ee0b4f73": {
+   "mpn": "MAX497",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d04e894024337f0a": {
+   "mpn": "NCP511SN27",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "d31f416cc4f702ae": {
+   "mpn": "PB50_AM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 2381 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d326eaf430eec1f3": {
+   "mpn": "MAX4029AMP",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 315 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d32f358e4f670e97": {
+   "mpn": "TS904",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1212 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6). Other orders",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d39c8662619bb341": {
+   "mpn": "LM6685",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 5827 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d3a0698675bd670f": {
+   "mpn": "PB58A_AM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 425 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d4298674fbabf231": {
+   "mpn": "LM6685_NS",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 5791 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pin",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d7632ab6392c472f": {
+   "mpn": "MAX4147/MXM",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 635 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d7b2d2f4c40e2712": {
+   "mpn": "EL2018E",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders and 875 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "d9295e8fa017264d": {
+   "mpn": "nju7021",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 10 orders and 42 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN- IN+ IN1 IN2 VDD VSS OUT",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "dd9deee8cc71c517": {
+   "mpn": "LM7915C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.870 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "dffc0496b0c9c65a": {
+   "mpn": "RF1K49092N_HA",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "Harris PSpice macro, conducts at Vgs=0 in the DC bench; not re-benched with ramp-first completion"
+  },
+  "e116adf2d243b9c9": {
+   "mpn": "MAX497_MX",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e1798e7fb1c781c6": {
+   "mpn": "LT1587-3.3",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.3 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.183 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "e192466598d29233": {
+   "mpn": "LP2985_N_5P0_TRANS",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 5 V from the part name; pins ON_OFF VIN VOUT BYPASS GND; measured Vout 0.005 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "e6bca81d554fdaa8": {
+   "mpn": "TLV1H103-SEP",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 5 orders and 1 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e72a8abf3db228c5": {
+   "mpn": "LT1585-3.3",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.3 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.183 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "e7ce57b8500a0f6f": {
+   "mpn": "AD8602/AD",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 99 50 45). Other orders failed: ngspice (swing bench, raw text) failed fata",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e825f39fc62f81de": {
+   "mpn": "PB51",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 656 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e841281ab6a3837b": {
+   "mpn": "EL2005",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 1814 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 5 12 1 10 9 11).",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e935bf3eb8d70cf8": {
+   "mpn": "nju7094",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 48 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins OUT1 IN-1 IN+1 VSS IN+2 IN-2",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e99264592dfb2c0b": {
+   "mpn": "MAX498",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "e9c8111d25613627": {
+   "mpn": "lt1185",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins GND+ FB VIN- VOUT- REF; measured Vout 1.044 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "ea579dde9140e608": {
+   "mpn": "NCP511SN50",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins 1 2 3 5; measured Vout 0.006 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "ec99824229f5ac1e": {
+   "mpn": "LP2985_N_2P5_TRANS",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 2.5 V from the part name; pins ON_OFF VIN VOUT BYPASS GND; measured Vout 0.005 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "ee984346caab59d0": {
+   "mpn": "MP108",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 10104 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pi",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "ef27ba9dfb6b6e7d": {
+   "mpn": "LT1585-3.6",
+   "kind": "regulator",
+   "why": "Runs (converted), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input, expected about 3.6 V from the part name; pins 1 2 3 (LTspice symbol pins gnd out in); measured Vout 11.191 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "f04c18eba46795ae": {
+   "mpn": "nju7032",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 48 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN-1 IN+1 IN-2 IN+2 VDD VSS ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f31d0ab702b23628": {
+   "mpn": "nju7071",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 10 orders and 42 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins IN- IN+ IN1 IN2 VDD VSS OUT",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f35ce07fbad2de00": {
+   "mpn": "PB51A",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 425 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f5c446586222e9ae": {
+   "mpn": "7895_AN",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins A G K; measured Vout 0.318 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "f653534aa5f6f16e": {
+   "mpn": "EL2252E",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 2 3 14 7 4 5 13). Other orders failed: swing bench: Note: gnd in a s",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f80d2729cd5ef15f": {
+   "mpn": "TLV3811",
+   "kind": "comparator",
+   "why": "Runs (works), but no pin order tried switches cleanly at the reference with a 10 kΩ pull-up (5 V, ±5 V, 12 V, 3.3 V, 1.8 V supplies, plus 2 electrical probes of supply and signal pins; pins IN+ IN- VC",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f879cbe67c46288a": {
+   "mpn": "MAX4361AMP1",
+   "kind": "opamp",
+   "why": "real amplifier model: no pin order makes a unity-gain follower on the bench; Runs (converted), but no pin order tried makes a unity-gain buffer (tried 3 orders at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 1 2 3 4 5 6 7). Other orders failed: Runs (works), but no pin order tried m",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "f8a8c61ec1453175": {
+   "mpn": "LM7909-24",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins IN VGND OUT; measured Vout 3.305 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "f9c87945a611a836": {
+   "mpn": "CPM2-1200-0025B",
+   "kind": "nmos",
+   "why": "True",
+   "by": "K",
+   "since": "2026-11-01",
+   "q": "Wolfspeed, timed out in the run; re-run with the final build (Tj hold passes its siblings)"
+  },
+  "f9c8c5343ca97422": {
+   "mpn": "NCV4269",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input, then to Â±40 V where the output followed the input; pins VIN SI D GND SO VOUT A R RADJ ROUT; measured Vout 11.910 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "fadaff13dee35294": {
+   "mpn": "MAX499_MX",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 328 electrical probes of supply and signal pins at ±5/±15/±2.5/±0.9/±40 V and 0-5 V; pins 201 1000 99 50 40). ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "fb72054671d6bf34": {
+   "mpn": "LM7905C",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins Input Output Ground; measured Vout 4.725 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  },
+  "fbbf54d13f5dc843": {
+   "mpn": "MAX4278/MXM",
+   "kind": "opamp",
+   "why": "current-feedback amplifier (needs a feedback resistor; the pin-role search with Rf did not find the pins); Runs (works), but no pin order tried makes a unity-gain buffer (tried 3 orders and 194 electrical probes of supply and signal pins (stopped at the time limit) at ±5/±15/±2.5/±0.9/±40 V and 0-5 ",
+   "by": "J",
+   "since": "2026-11-01"
+  },
+  "fd7572f5af22d9cb": {
+   "mpn": "LT1762_5",
+   "kind": "regulator",
+   "why": "Runs (works), but no pin order tried regulates (500 Î© load, 0 to Â±15 V input; pins 1 2 3 4 5 8; measured Vout 0.000 V).",
+   "by": "K/J",
+   "since": "2026-11-01"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "bsc": 1,
+  "name": "Solar panel I-V and power curve",
+  "category": "Batteries and charging",
+  "description": "A 36-cell panel (Isc 1 A, Voc 21.6 V) loaded by a ramping electronic load: the current is flat (current source region) until the knee near 17 V, then collapses to zero at Voc. Multiplying V by I along the sweep gives the power curve, which peaks at the maximum power point: 16.2 W at 17.9 V and 0.90 A (a fill factor of 0.75 × 21.6 V × 1 A = 16.2 W).",
+  "sim": {"dt":0.0001,"speed":0.02,"vRange":24,"simulate":{"stop":0.2,"maxStep":0.0002}},
+  "parts": [
+    {"id":"PV","type":"solar","pins":[[8,9],[8,13]],"p":{"isc":1,"voc":0.6,"cells":36,"g":1000,"rs":0.3,"rsh":500,"n":1.3}},
+    {"id":"IL","type":"ifunc","pins":[[12,9],[12,13]],"p":{"wave":"sawtooth","freq":5,"ipp":0.99,"levels":"from0"}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[12,9]]}
+  ],
+  "wires": [
+    [8,9,10,9], [10,9,10,13], [10,13,12,13]
+  ],
+  "labels": [
+    {"name":"PANEL","at":[8,9]}
+  ],
+  "probes": [
+    {"label":"V panel","kind":"v","at":[8,9]},
+    {"label":"I panel","kind":"i","part":"PV"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[14,-4.5],"text":"WHAT IT DOES: draws the characteristic curve of a solar panel: how its voltage falls as\nyou take more current, and where the output power is greatest.\n\nHOW IT WORKS: A solar cell is a source of current: light makes a current of about 1 A\n(Isc), and the panel's voltage is whatever its own junction makes of that current. IL is\nan electronic load that draws a ramp of current from 0 to 0.99 A over 0.2 s, so each\ninstant is one point of the curve. With almost no current the voltage is the\nopen-circuit voltage, 21.5 V. As the load takes more current, the voltage falls slowly\nat first (19.2 V at 0.79 A), then quickly near the short-circuit current of 1 A, where\nthe junction can no longer supply more (14.6 V at 0.97 A). Power is V × I, so it rises\nas the current rises, then falls when the voltage collapses: the maximum power point is\nat 17.9 V and 0.90 A, which is 16.2 W.\n\nWATCH: V panel starts at 21.5 V and ends below 15 V. I panel (its sign is flipped by the\nway it is measured) rises linearly to 0.99 A. Multiply V by I along the sweep: the\nproduct peaks at 16.2 W at 0.18 s.\n\nTRY: set PV g (irradiance, W/m2) to 500. Half the light gives half the current: the\nmaximum power is 7.5 W at 17.2 V and 0.44 A, and the open-circuit voltage only falls\nfrom 21.5 V to 20.7 V.","explain":true},
+    {"kind":"text","at":[14,12.5],"text":"PV is the solar panel:\n36 cells, 1 A\nshort-circuit current,\n21.5 V open circuit.","explain":true},
+    {"kind":"text","at":[14,16],"text":"IL is the load that\nsweeps the current from\n0 to 0.99 A in 0.2 s.","explain":true}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "bsc": 1,
+  "name": "Zener shunt regulator",
+  "category": "Diode circuits",
+  "description": "A 12 V supply with 2 Vpp ripple feeds a 5.1 V zener through R1. The zener current swings while VOUT barely moves. Raise the load (smaller RL) until the zener drops out of regulation.",
+  "sim": {"dt":0.00001,"speed":0.02,"vRange":13,"simulate":{"stop":0.1,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[4,4],[4,8]],"p":{"amp":1,"freq":100,"offset":12}},
+    {"id":"R1","type":"res","pins":[[7,2],[11,2]],"p":{"r":220}},
+    {"id":"D1","type":"diode","variant":"zener","pins":[[14,8],[14,4]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":5.1,"ibv":0.005}},
+    {"id":"RL","type":"res","pins":[[20,4],[20,8]],"p":{"r":470}},
+    {"id":"GND1","type":"gnd","pins":[[9,10]]}
+  ],
+  "wires": [
+    [4,10,9,10], [9,10,14,10], [14,10,20,10], [4,2,4,4], [4,8,4,10], [4,2,6,2],
+    [6,2,7,2], [11,2,12,2], [12,2,14,2], [14,2,20,2], [14,2,14,4], [14,8,14,10],
+    [20,2,20,4], [20,8,20,10]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[20,2]},
+    {"name":"IN","at":[4,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,2]},
+    {"label":"V out","kind":"v","at":[20,2]},
+    {"label":"I zener","kind":"i","part":"D1"},
+    {"label":"I load","kind":"i","part":"RL"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-17.14,0.06],"text":"WHAT IT DOES: makes a steady 5.25 V from a 12 V supply that has 2 V\npeak to peak of ripple on it, using one resistor and one Zener diode.\n\nHOW IT WORKS: R1 feeds current from the supply to VOUT. The Zener D1,\nconnected backwards, is in breakdown and holds VOUT near 5.1 V (here\n5.25 V), however much current flows through it. R1's current is the\ndifference between the supply and VOUT, divided by 220 Ω, about 31 mA,\nand it splits between the load RL (11 mA) and the Zener (the other 20\nmA). When the supply rises by a volt, the extra current down R1, 4.5\nmA, goes through the Zener, because the Zener's voltage hardly\nchanges, so VOUT hardly changes, and nor does the load current. In the\nsame way, a fall in the supply takes current away from the Zener and\nnot from the load.\n\nWATCH: V in has a ripple of 2 V peak to peak (11 V to 13 V). V out has\nonly 61 mV of ripple (5.219 V to 5.280 V). I zener swings between 15.2\nmA and 23.9 mA, taking up the ripple, while I load stays at about 11.2\nmA.\n\nTRY: change RL to 100. The load wants more than R1 can supply above\nthe Zener's current (52 mA vs 31 mA), the Zener stops conducting and V\nout collapses to 3.4 V to 4.1 V, following the ripple.","explain":true},
+    {"kind":"text","at":[6.25,-3.32],"text":"R1 carries the current\nfrom the supply. The\nvoltage across it takes\nup the supply's ripple.","explain":true},
+    {"kind":"text","at":[8.5,3.6],"text":"D1 is in\nbreakdown,\nholding VOUT\nsteady and\ntaking the\ncurrent that the\nload does not.","explain":true},
+    {"kind":"text","at":[23.2,5.52],"text":"RL is the\nload. The\nZener takes\nwhatever\ncurrent RL\ndoes not, so\nthe output\nstays at 5.25\nV as the load\nchanges.","explain":true}
+  ]
+}

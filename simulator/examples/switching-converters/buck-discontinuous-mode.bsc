@@ -1,0 +1,40 @@
+{
+  "bsc": 1,
+  "name": "Buck converter in discontinuous conduction mode",
+  "category": "Switching converters",
+  "description": "A small inductor (4.7 µH) and a light 10 Ω load: the inductor current falls to zero before the next cycle, so SW floats and rings at the end of each period and the output (about 7 V) is higher than D·Vin = 3.6 V. With a larger L (47 µH) the same circuit would be in continuous mode.",
+  "sim": {"dt":5e-8,"speed":0.00006,"vRange":14,"simulate":{"stop":0.0006,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":12}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[15,9],[12,11],[15,13]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[14,19],[14,23]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000003,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D1","type":"diode","pins":[[18,19],[18,23]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"L1","type":"ind","pins":[[21,11],[25,11]],"p":{"l":0.0000047,"dcr":0.03}},
+    {"id":"C1","type":"cap","pins":[[23,19],[23,23]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[27,19],[27,23]],"p":{"r":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[18,19]]},
+    {"id":"GND3","type":"gnd","pins":[[23,23]]},
+    {"id":"GND4","type":"gnd","pins":[[27,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [8,8,15,8], [15,8,15,9], [11,11,12,11], [11,11,11,19], [11,19,14,19],
+    [25,11,25,19], [23,19,25,19], [25,19,27,19], [15,13,15,14], [15,14,20,14], [20,14,21,14],
+    [21,11,21,14], [20,14,20,23], [18,23,20,23], [14,23,18,23]
+  ],
+  "labels": [
+    {"name":"SW","at":[15,13]},
+    {"name":"OUT","at":[25,11]}
+  ],
+  "probes": [
+    {"label":"V sw","kind":"v","at":[15,13]},
+    {"label":"V out","kind":"v","at":[25,11]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30,6.5],"text":"WHAT IT DOES: a buck converter (it lowers voltage) with a small inductor and a light 10\nΩ load. The output comes out at 7.3 V, far above the 3.6 V (30 % of 12 V) you would\nexpect from a 30 % duty cycle.\n\nHOW IT WORKS: M1 is on for 3 µs of each 10 µs. While it is on, SW sits at 12 V and L1\nsees the 4.7 V between SW and Vout, so its current ramps up 1 A per us to 3.0 A. When M1\nturns off, L1 keeps its current flowing and pulls SW just under 0 V through D1. Now L1\nhas 7.3 V across it the other way, and its current falls 1.6 A per us and hits zero\nafter 1.9 µs. A larger inductor would still be carrying current, but this one runs dry\nwith 5 µs of the cycle left. With no current, nothing holds SW at ground, and SW floats\nand rings around the output voltage. L1's average voltage must be zero, so the average\nof SW must equal Vout. SW is 12 V for 3 µs, about 0 V for 1.9 µs and about 7.3 V for 5.1\nµs, which average to 7.3 V. The floating part pulls the average up. Vout settles where\nthe energy sent each cycle matches what the 10 Ω load takes.\n\nWATCH: I L1 is a sawtooth 0 to 3.0 A that sits at zero for the last 5 µs. V SW is 12 V,\nthen -0.4 V, then ringing. V out is 7.3 V (7.26 V at the end of the default 0.6 ms run,\n7.28 V after 4 ms) with 0.15 V of ripple.\n\nTRY: set L1 to 47 µH. Its current never reaches zero (0.07 to 0.62 A), SW is only ever\n12 V or about 0 V, and V out settles at 3.43 V, close to 30 % of 12 V.","explain":true},
+    {"kind":"text","at":[8,25.5],"text":"VG turns M1 on for 3 µs in\nevery 10 µs (30 %). Its\nreference is SW rather than\nground, because M1's source\nsits at SW.","explain":true},
+    {"kind":"text","at":[31,27],"text":"L1 is small (4.7 µH), so it can run out\nof current. C1 holds the output between\npulses. RL (10 Ω) draws 7.3 V / 10 =\n0.73 A.","explain":true},
+    {"kind":"text","at":[19.5,26],"text":"While M1 is off, D1 gives L1's\ncurrent a path from ground into\nSW, so the current keeps flowing\nuntil it runs out.","explain":true}
+  ]
+}

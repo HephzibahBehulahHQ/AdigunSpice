@@ -1,0 +1,40 @@
+{
+  "bsc": 1,
+  "name": "CMOS inverter and its transfer curve",
+  "category": "Logic families",
+  "description": "A PMOS pulls the output to VDD and an NMOS pulls it to ground, never both at once, so the inverter only draws current while it switches. A slow triangle on IN sweeps the input from 0 to 5 V and back: the output flips near VDD/2 with a sharp, nearly rectangular transfer curve.",
+  "sim": {"dt":0.00002,"speed":0.001,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.00004}},
+  "parts": [
+    {"id":"VI","type":"vpwl","pins":[[14,14],[14,18]],"p":{"points":[[0,0],[0.005,5],[0.01,0]]}},
+    {"id":"VS","type":"vdc","pins":[[14,23],[14,27]],"p":{"v":5}},
+    {"id":"MP","type":"pmos","pins":[[23,18],[20,16],[23,14]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"MN","type":"nmos","pins":[[23,24],[20,26],[23,28]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"CL","type":"cap","pins":[[29,20],[29,24]],"p":{"c":1e-11}},
+    {"id":"GND1","type":"gnd","pins":[[14,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,28]]},
+    {"id":"GND3","type":"gnd","pins":[[24,29]]},
+    {"id":"GND4","type":"gnd","pins":[[29,25]]}
+  ],
+  "wires": [
+    [14,18,14,19], [14,27,14,28], [23,28,24,28], [24,28,24,29], [29,24,29,25], [14,21,14,23],
+    [23,14,25,14], [23,18,24,18], [24,18,24,19], [24,19,24,24], [23,24,24,24], [24,19,29,19],
+    [29,19,29,20], [14,13,14,14], [14,13,15,13], [15,13,15,16], [15,16,19,16], [19,16,20,16],
+    [19,16,19,26], [19,26,20,26]
+  ],
+  "labels": [
+    {"name":"VCC","at":[14,21]},
+    {"name":"VCC","at":[25,14]},
+    {"name":"OUT","at":[23,18]},
+    {"name":"IN","at":[14,14]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[14,14]},
+    {"label":"OUT","kind":"v","at":[23,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[33,6],"text":"WHAT IT DOES: shows how a CMOS inverter turns a slowly rising input into a\nfalling output. OUT is the opposite of IN, and the change happens quite\nsharply around IN = 2.5 V.\n\nHOW IT WORKS: MP and MN share the same gate (IN) and the same drain (OUT).\nMP is a PMOS: it conducts from VCC to OUT when its gate is more than 1 V\nbelow VCC, so while IN is below 4 V. MN is an NMOS: it conducts from OUT\nto ground when IN is more than 1 V, so while IN is above 1 V. With IN\nunder 1 V only MP is on, so OUT is 5 V, and with IN over 4 V only MN is\non, so OUT is 0 V. In between both are on. As IN rises MN gets stronger\nand MP weaker, and OUT slides down fast around 2.5 V, where the two are\nevenly matched. In both end states one transistor is off, so no current\nflows from VCC to ground except while switching. CL (10 pF) stands for the\nnext gate.\n\nWATCH: at IN = 1.0 V OUT is 5.00 V with no current. At 2.0 V OUT is 4.71 V\nand the supply gives 11 mA. At 2.41 V OUT is 4.10 V and at 2.53 V it has\ndropped to 1.17 V, with 22 mA, the peak, flowing straight through both\ntransistors. At 3.0 V OUT is 0.27 V and the current is down to 10 mA. At\n4.0 V it is zero again. The output falls as IN rises on the way up and\nrises as IN falls on the way down, along the same curve.","explain":true},
+    {"kind":"text","at":[33,22.02],"text":"TRY: set MN's kp to 0.04, twice as strong an NMOS. It wins earlier, so the\nflip moves down to about IN = 2.25 V: OUT is 3.7 V at 2.20 V and 0.85 V at\n2.30 V.","explain":true},
+    {"kind":"text","at":[24,15],"text":"MP pulls OUT up to VCC\nwhen IN is low.","explain":true},
+    {"kind":"text","at":[25.5,27.6],"text":"MN pulls OUT down to\nground when IN is high.","explain":true}
+  ]
+}

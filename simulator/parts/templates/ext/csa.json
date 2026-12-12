@@ -1,0 +1,258 @@
+{
+  "template": 1,
+  "name": "csa",
+  "kind": "analog.csa",
+  "label": "Analog · Current-sense amplifier",
+  "device": "csa",
+  "variants": [
+    "uni",
+    "bidir",
+    "hs"
+  ],
+  "groups": [
+    "Electrical",
+    "Package"
+  ],
+  "pins": [
+    "IN+",
+    "IN−",
+    "OUT",
+    "VS",
+    "GND"
+  ],
+  "pins_by_variant": {
+    "uni": [
+      "IN+",
+      "IN−",
+      "OUT",
+      "VS",
+      "GND"
+    ],
+    "bidir": [
+      "IN+",
+      "IN−",
+      "OUT",
+      "VS",
+      "GND",
+      "REF"
+    ],
+    "hs": [
+      "IN+",
+      "IN−",
+      "OUT",
+      "VS",
+      "GND",
+      "REF1",
+      "REF2"
+    ]
+  },
+  "fields": [
+    {
+      "key": "gain",
+      "label": "Gain",
+      "symbol": "G",
+      "unit": "V/V",
+      "columns": [
+        "typ"
+      ],
+      "required": true,
+      "group": "Electrical",
+      "range": [
+        1,
+        1000
+      ],
+      "datasheet_hint": "Gain option of the part number (INA180A1 = 20, A2 = 50, A3 = 100, A4 = 200).",
+      "param": "gain",
+      "tier": "B"
+    },
+    {
+      "key": "bw",
+      "label": "Bandwidth",
+      "symbol": "BW",
+      "unit": "Hz",
+      "columns": [
+        "typ"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        1000.0,
+        100000000.0
+      ],
+      "datasheet_hint": "\"Bandwidth\" (−3 dB) at your gain.",
+      "param": "bw",
+      "tier": "Q"
+    },
+    {
+      "key": "vos",
+      "label": "Offset voltage",
+      "symbol": "V_OS",
+      "unit": "V",
+      "columns": [
+        "typ",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        0.01
+      ],
+      "datasheet_hint": "\"Offset voltage, RTI\".",
+      "param": "vos",
+      "tier": "Q"
+    },
+    {
+      "key": "vcm",
+      "label": "Common-mode range",
+      "symbol": "V_CM",
+      "unit": "V",
+      "columns": [
+        "min",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        -20,
+        120
+      ],
+      "datasheet_hint": "\"Common-mode input range\".",
+      "param": "vcm_max",
+      "tier": "Q"
+    },
+    {
+      "key": "gain_err",
+      "label": "Gain error",
+      "symbol": "ε_G",
+      "unit": "%",
+      "columns": [
+        "typ",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        20
+      ],
+      "conditions": [
+        "ta"
+      ],
+      "datasheet_hint": "Electrical Characteristics, row \"Gain Error\"."
+    },
+    {
+      "key": "vos_drift",
+      "label": "Offset voltage drift",
+      "symbol": "ΔV_OS/ΔT",
+      "unit": "V/C",
+      "columns": [
+        "typ",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        0.001
+      ],
+      "datasheet_hint": "Electrical Characteristics, row \"Offset Voltage Drift\"."
+    },
+    {
+      "key": "cmrr",
+      "label": "Common-mode rejection ratio",
+      "symbol": "CMRR",
+      "unit": "dB",
+      "columns": [
+        "min",
+        "typ"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        200
+      ],
+      "datasheet_hint": "Electrical Characteristics, row \"CMRR\"."
+    },
+    {
+      "key": "psrr",
+      "label": "Power-supply rejection ratio",
+      "symbol": "PSRR",
+      "unit": "dB",
+      "columns": [
+        "min",
+        "typ"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        200
+      ],
+      "datasheet_hint": "Electrical Characteristics, row \"PSRR\"."
+    },
+    {
+      "key": "iq",
+      "label": "Quiescent current",
+      "symbol": "I_Q",
+      "unit": "A",
+      "columns": [
+        "typ",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        0,
+        0.1
+      ],
+      "datasheet_hint": "Electrical Characteristics, row \"Quiescent Current\"."
+    },
+    {
+      "key": "t_op",
+      "label": "Operating temperature range",
+      "symbol": "T_op",
+      "unit": "C",
+      "columns": [
+        "min",
+        "max"
+      ],
+      "required": false,
+      "group": "Electrical",
+      "range": [
+        -273,
+        400
+      ],
+      "datasheet_hint": "Features or Recommended Operating Conditions, row \"Operating Temperature Range\" (minimum and maximum)."
+    },
+    {
+      "key": "pin_count",
+      "label": "Pin count",
+      "symbol": "N_pins",
+      "unit": "",
+      "columns": [
+        "typ"
+      ],
+      "required": false,
+      "group": "Package",
+      "range": [
+        1,
+        2000
+      ],
+      "datasheet_hint": "Package / Pin Configuration drawing on page 1 or 2; count every terminal including the exposed pad.",
+      "tier": "A"
+    }
+  ],
+  "curves": [
+    {
+      "key": "gain_err_vs_f",
+      "label": "Gain vs frequency",
+      "x": "f",
+      "x_unit": "Hz",
+      "y_unit": "dB",
+      "group": "Electrical",
+      "datasheet_hint": "Typical Characteristics, \"Gain vs Frequency\" (the -3 dB point is the bandwidth)."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "bsc": 1,
+  "name": "Coordinated three-stage surge protection (GDT, inductor, TVS)",
+  "category": "Protection",
+  "description": "A 4 kV, 1.2/50 µs-style surge hits a 24 V line. The gas discharge tube (90 V DC spark-over, on this fast surge the line reaches about 420 V before it conducts, like the impulse spark-over of a real tube) shunts most of the energy, the 10 µH inductor decouples it from the fast clamp, and the 33 V TVS takes the remaining spike. The protected node stays below about 48 V while the unprotected line would see kilovolts.",
+  "sim": {"dt":2e-8,"speed":0.00001,"vRange":60,"simulate":{"stop":0.00012,"maxStep":4e-8}},
+  "parts": [
+    {"id":"V0","type":"vdc","pins":[[10,25],[10,29]],"p":{"v":24}},
+    {"id":"VS","type":"vpwl","pins":[[10,15],[10,19]],"p":{"points":[[0,0],[0.00001,0],[0.000014,4000],[0.000025,2000],[0.00006,300],[0.0001,0],[0.00012,0]]}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":20}},
+    {"id":"G1","type":"gdt","pins":[[15,15],[15,19]]},
+    {"id":"L1","type":"ind","pins":[[16,9],[20,9]],"p":{"l":0.00001,"dcr":0.05}},
+    {"id":"D1","type":"diode","variant":"tvs","pins":[[20,15],[20,19]],"p":{"is":1e-12,"n":1.5,"rs":0.3,"bv":33,"ibv":0.005}},
+    {"id":"RL","type":"res","pins":[[24,15],[24,19]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[10,29]]},
+    {"id":"GND2","type":"gnd","pins":[[15,19]]},
+    {"id":"GND3","type":"gnd","pins":[[20,15]]},
+    {"id":"GND4","type":"gnd","pins":[[24,19]]}
+  ],
+  "wires": [
+    [10,19,10,25], [8,15,10,15], [8,9,8,15], [12,9,15,9], [15,9,16,9], [15,9,15,15],
+    [20,9,22,9], [22,9,22,15], [22,15,22,19], [20,19,22,19], [22,15,24,15]
+  ],
+  "labels": [
+    {"name":"LINE","at":[12,9]},
+    {"name":"PROTECTED","at":[20,9]},
+    {"name":"SOURCE","at":[10,15]}
+  ],
+  "probes": [
+    {"label":"V line","kind":"v","at":[12,9]},
+    {"label":"V protected","kind":"v","at":[20,9]},
+    {"label":"V source","kind":"v","at":[10,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[27,7],"text":"WHAT IT DOES: protects a 24 V line from a 4 kV, 1.2/50 µs surge in three stages, so that\nwhat reaches the protected node stays below 48 V.\n\nHOW IT WORKS: Before the surge the supply gives 24 V and the 100 Ω load draws 0.2 A, so\nthe line sits at 20 V (RS, 20 Ω, drops 4 V). At 10 µs the surge starts to rise. The gas\ndischarge tube (GDT) G1 is the first stage: it is an open circuit until the voltage\nacross it is high enough to ionise the gas in it. It doesn't conduct until the line has\nrisen to 419 V (10.8 µs). Then it becomes a short circuit and takes up to 166 A, and the\nline falls to about 50 to 100 V. The inductor L1 (10 µH) is the second stage: it resists\na fast change of current, so the part of the spike that G1 lets through is delayed and\nweakened before it reaches the third stage. The TVS D1 is the third stage: it clamps the\nprotected node at about 40 to 48 V while it takes up to 50 A. After the surge the GDT\nstops conducting.\n\nWATCH: V line peaks at 419 V and then drops to under 100 V. V protected goes up to 48.3\nV. V source reaches 4 kV. I G1 peaks at 166 A and I D1 at 50 A.\n\nTRY: set L1 to 0.1 µH. Without enough inductance the TVS takes 195 A and the protected\nnode reaches 92 V. With 10 µH, 50 A and 48 V.","explain":true},
+    {"kind":"text","at":[12,3.5],"text":"RS (20 Ω) is the source\nresistance of the line.\nVS is the surge on top\nof the 24 V of V0.","explain":true},
+    {"kind":"text","at":[16.5,20],"text":"G1 (gas tube) is the\ncoarse stage: it shorts\nthe line when the\nvoltage reaches about\n420 V.","explain":true},
+    {"kind":"text","at":[23,21.5],"text":"D1 (33 V TVS) is the\nfine clamp. RL (100\nΩ) is the load.","explain":true}
+  ]
+}

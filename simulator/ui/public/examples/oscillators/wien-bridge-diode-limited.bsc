@@ -1,0 +1,44 @@
+{
+  "bsc": 1,
+  "name": "Wien-bridge oscillator, 1 kHz, soft diode limiting (1.6 V peak)",
+  "category": "Oscillators",
+  "description": "R = 10 kΩ and C = 16 nF set 1 kHz. The gain 1 + Rf/Rg starts above 3 and the diodes across part of Rf shunt more of it as the swing grows, so the amplitude settles at about 1.6 V peak with low distortion instead of clipping at the supply.",
+  "sim": {"dt":0.000005,"speed":0.005,"vRange":4,"simulate":{"stop":0.06,"maxStep":0.00001}},
+  "parts": [
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[15,25],[15,23],[21,24]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[8,15],[12,15]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[16,15],[20,15]],"p":{"c":1.6e-8}},
+    {"id":"R2","type":"res","pins":[[10,33],[10,37]],"p":{"r":10000}},
+    {"id":"C2","type":"cap","pins":[[18,33],[18,37]],"p":{"c":1.6e-8,"ic":0.5}},
+    {"id":"RG","type":"res","pins":[[22,33],[22,37]],"p":{"r":10000}},
+    {"id":"RF1","type":"res","pins":[[20,9],[24,9]],"p":{"r":12000}},
+    {"id":"RF2","type":"res","pins":[[24,15],[28,15]],"p":{"r":10000}},
+    {"id":"D1","type":"diode","pins":[[32,15],[36,15]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[32,24],[36,24]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"GND1","type":"gnd","pins":[[10,37]]},
+    {"id":"GND2","type":"gnd","pins":[[18,37]]},
+    {"id":"GND3","type":"gnd","pins":[[22,37]]}
+  ],
+  "wires": [
+    [12,15,16,15], [24,9,24,13], [24,13,24,15], [24,13,32,13], [32,13,32,15], [32,15,32,17],
+    [32,17,36,17], [36,17,36,24], [14,25,15,25], [14,25,14,33], [14,33,18,33], [10,33,14,33],
+    [13,25,14,25], [13,21,13,25], [13,21,20,21], [20,15,20,21], [21,24,22,24], [22,14,22,24],
+    [20,14,22,14], [20,9,20,13], [20,13,20,14], [8,13,20,13], [8,13,8,15], [8,23,15,23],
+    [8,23,8,40], [8,40,20,40], [20,33,20,40], [20,33,22,33], [22,33,32,33], [32,24,32,26],
+    [32,26,32,33], [28,24,32,24], [28,15,28,24], [32,26,38,26], [38,15,38,26], [36,15,38,15]
+  ],
+  "labels": [
+    {"name":"OUT","at":[21,24]},
+    {"name":"P","at":[15,25]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[21,24]},
+    {"label":"V p","kind":"v","at":[15,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-16.47,7.06],"text":"WHAT IT DOES: makes a clean 1 kHz sine wave whose amplitude is held at about 1.6 V by two\ndiodes, without the op-amp clipping.\n\nHOW IT WORKS: the Wien network, R1 and C1 in series feeding R2 and C2 in parallel, passes\none frequency with no phase shift, f = 1 / (2 pi R C) = 1 kHz, and at that frequency it\npasses only one third of the signal to the op-amp's + input. The op-amp's gain 1 + RF / RG\nwould have to be exactly 3 to put the signal back to its original size. It is slightly\nabove 3 at the start (RF1 + RF2 = 22 k against RG = 10 k gives 3.2), so any tiny signal at\n1 kHz grows. As the swing grows, the diodes D1 and D2, which are across part of RF, begin\nto conduct on the peaks, and they shunt RF2, which lowers the gain. The swing stops\ngrowing at the amplitude where the average gain falls to exactly 3. This is a gentle\nlimit, so the sine stays clean instead of being flattened by clipping.\n\nWATCH: V out is a 990 Hz sine of 1.59 V peak. V p, the signal at the + input, is a third\nof it: 0.54 V peak, in phase.\n\nTRY: change RF1 to 15k. The gain is higher before the diodes start to act, so the signal\nhas to grow bigger for them to bring it back: V out settles at 3.18 V peak.","explain":true},
+    {"kind":"text","at":[11.34,36.46],"text":"The Wien network\npasses only 1 kHz in\nphase, with a loss of\n3.","explain":true},
+    {"kind":"text","at":[24.22,25.11],"text":"RF1 and RF2 set the gain.\nThe diodes across RF2\nconduct on large swings and\nreduce it.","explain":true},
+    {"kind":"text","at":[22.8,28.6],"text":"RG and U1: the\namplifier, gain 1 + RF /\nRG.","explain":true}
+  ]
+}

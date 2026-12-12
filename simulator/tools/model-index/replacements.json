@@ -1,0 +1,252 @@
+{
+"about":"catalog id -> working replacement (tools/model-index/replace.py; baked as replacedBy by bake.py)",
+"counts":{
+"broken":2692,
+"encrypted":682,
+"replaced_broken":33,
+"external bench.json: id not in catalog":435,
+"external bench.json: used (names not comparable)":5,
+"external bench.json: original works now":4,
+"external conv.json: id not in catalog":1273,
+"external conv.json: used (names not comparable)":14,
+"external conv.json: original works now":3,
+"external digital.json: id not in catalog":120,
+"external digital.json: original works now":13,
+"external digital.json: used (pins match by name)":4,
+"external digital.json: pins rejected (pin names differ)":3,
+"external digital.json: used (names not comparable)":2
+},
+"replacements":{
+"00aee189d3ca13f6":{
+"id":"ef7c567cdbb55063",
+"mpn":"pfet",
+"kind":"pmos",
+"origin":"gh-DDD-FIT-CTU-CMOS-SPICE-Model-Collections",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"022a48a7980a06a3":{
+"id":"51a3c5aebaf050d7",
+"mpn":"LM5155-Q1_TRANS",
+"kind":"regulator",
+"origin":"ti-pspice",
+"reason":"fails in ngspice; same part (LM5155-Q1_TRANS = LM5155-Q1), Texas Instruments, runs after conversion"
+},
+"1759000ecb84f071":{
+"id":"5eb7519821119106",
+"mpn":"N",
+"kind":"nmos",
+"origin":"community-reg",
+"reason":"fails in ngspice; listed replacement (bench), 0 pins, names not comparable, runs unmodified"
+},
+"178c848177dda727":{
+"id":"6929b55db31e175f",
+"mpn":"PMOS",
+"kind":"pmos",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"17aedca979350982":{
+"id":"7d7847187d8e546c",
+"mpn":"Dbreak",
+"kind":"zener",
+"origin":"central-semi",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"2b38a468e0b758c0":{
+"id":"255633afce47b1ac",
+"mpn":"NMOS",
+"kind":"nmos",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; listed replacement (bench), 0 pins, names not comparable, runs unmodified"
+},
+"38c9cbd7c990c7d1":{
+"id":"dabcc34f8dc98e98",
+"mpn":"74LS298",
+"kind":"logic",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; same function, other library (digital), pins match by name (14/16), runs unmodified"
+},
+"3a9811b00297d25a":{
+"id":"92aa740635d99cca",
+"mpn":"DN",
+"kind":"diode",
+"origin":"microcap-12",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"4acc09c4710dda39":{
+"id":"822447c69a3679f8",
+"mpn":"7482",
+"kind":"logic",
+"origin":"KiCad library",
+"reason":"fails in ngspice; same function, other library (digital), pins match by name (8/8), runs unmodified"
+},
+"4fac613f8a6c3c1a":{
+"id":"c8d3e227324542d3",
+"mpn":"NE68619/CEL",
+"kind":"npn",
+"origin":"KiCad library",
+"reason":"fails in ngspice; same part (NE68619/CEL = NE68619), NEC, runs unmodified"
+},
+"51f01b197d9ffe23":{
+"id":"255633afce47b1ac",
+"mpn":"NMOS",
+"kind":"nmos",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"5f72bb826d1d4967":{
+"id":"ba81c3e5527d02d9",
+"mpn":"556",
+"kind":"timer",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; same function, other library (digital), 14 pins, names not comparable, runs unmodified"
+},
+"64083f2f3c2a9962":{
+"id":"90c4160575d51e92",
+"mpn":"MPX5100D/MC",
+"kind":"other",
+"origin":"KiCad library",
+"reason":"fails in ngspice; same part (MPX5100D/MC = MPX5100D), second source Motorola, runs after conversion"
+},
+"6764ee477b0288dc":{
+"id":"856abf79d97d93f6",
+"mpn":"813",
+"kind":"diode",
+"origin":"ltspice-yahoo-group",
+"reason":"fails in ngspice; listed replacement (conv), 4 pins, names not comparable, runs unmodified"
+},
+"6891861d95655c0c":{
+"id":"3649995de44b79ba",
+"mpn":"n1",
+"kind":"nmos",
+"origin":"gh-GLuisF-LTspice",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"6b2c99ff4aeef7af":{
+"id":"bd6437b3f0cf4574",
+"mpn":"nfet",
+"kind":"nmos",
+"origin":"gh-DDD-FIT-CTU-CMOS-SPICE-Model-Collections",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"7581d6f4767b6408":{
+"id":"ba81c3e5527d02d9",
+"mpn":"556",
+"kind":"timer",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; same function, other library (digital), 14 pins, names not comparable, runs unmodified"
+},
+"7bed3291ae71b80d":{
+"id":"ba7a5d8e356981e1",
+"mpn":"cd4046b",
+"kind":"logic",
+"origin":"gh-jlsalvat-LTSpice",
+"reason":"fails in ngspice; same function, other library (digital), pins match by name (16/16), runs after conversion"
+},
+"7cf2f71d8de19d4b":{
+"id":"bd6437b3f0cf4574",
+"mpn":"nfet",
+"kind":"nmos",
+"origin":"gh-DDD-FIT-CTU-CMOS-SPICE-Model-Collections",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"8a6bc8aeec705a8b":{
+"id":"6929b55db31e175f",
+"mpn":"PMOS",
+"kind":"pmos",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"8c9e2e82b208a230":{
+"id":"4aae84d486c7b4d6",
+"mpn":"74LS259",
+"kind":"logic",
+"origin":"microcap-12",
+"reason":"fails in ngspice; same function, other library (digital), pins match by name (10/14), runs unmodified"
+},
+"8de6232ce06d787f":{
+"id":"f473a41e8c9ccbc3",
+"mpn":"pch",
+"kind":"pmos",
+"origin":"gh-Torr250-LTspice",
+"reason":"fails in ngspice; listed replacement (bench), 0 pins, names not comparable, runs unmodified"
+},
+"927ab7e884964985":{
+"id":"53a9995ae04116d1",
+"mpn":"ald2706/da/AL",
+"kind":"opamp",
+"origin":"kraus-spice-model-cd",
+"reason":"fails in ngspice; same part (ald2706/da/AL = ald2706/sb/AL), Advanced Linear Devices, runs unmodified"
+},
+"9b481a673d6a9151":{
+"id":"ef7c567cdbb55063",
+"mpn":"pfet",
+"kind":"pmos",
+"origin":"gh-DDD-FIT-CTU-CMOS-SPICE-Model-Collections",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"aadbd8d42ef68d4a":{
+"id":"255633afce47b1ac",
+"mpn":"NMOS",
+"kind":"nmos",
+"origin":"gh-FOSSEE-eSim",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"b387b76431ea5c82":{
+"id":"bd6437b3f0cf4574",
+"mpn":"nfet",
+"kind":"nmos",
+"origin":"gh-DDD-FIT-CTU-CMOS-SPICE-Model-Collections",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"bd72ea811436f61a":{
+"id":"b3b0f8d0e90cfc09",
+"mpn":"pmos.1",
+"kind":"pmos",
+"origin":"gh-gnucap-gnucap-models",
+"reason":"fails in ngspice; listed replacement (bench), 0 pins, names not comparable, runs unmodified"
+},
+"c4a8e7d5a7018d49":{
+"id":"b3b0f8d0e90cfc09",
+"mpn":"pmos.1",
+"kind":"pmos",
+"origin":"gh-gnucap-gnucap-models",
+"reason":"fails in ngspice; listed replacement (bench), 0 pins, names not comparable, runs unmodified"
+},
+"c5c3ea8f398b6074":{
+"id":"3c3d9a16c9a3ec55",
+"mpn":"TPS61220_TRANS",
+"kind":"regulator",
+"origin":"ti-pspice",
+"reason":"fails in ngspice; same part (TPS61220_TRANS = TPS61220), Texas Instruments, runs unmodified"
+},
+"e3f27da7cb26a4f9":{
+"id":"ed1bc6d574951484",
+"mpn":"MPX5100A/MC",
+"kind":"other",
+"origin":"KiCad library",
+"reason":"fails in ngspice; same part (MPX5100A/MC = MPX5100A), second source Motorola, runs after conversion"
+},
+"e7ce57b8500a0f6f":{
+"id":"10925698fcbfa255",
+"mpn":"AD8602",
+"kind":"opamp",
+"origin":"microcap-12",
+"reason":"fails in ngspice; same part (AD8602 = AD8602/AD), Analog Devices, runs unmodified"
+},
+"ed34014934ea0dca":{
+"id":"171c6e8defaad2ba",
+"mpn":"N2",
+"kind":"nmos",
+"origin":"KiCad library",
+"reason":"fails in ngspice; listed replacement (conv), 0 pins, names not comparable, runs unmodified"
+},
+"f46684ddb68a1a8b":{
+"id":"426582bb2927ab8e",
+"mpn":"TPS63000_TRANS",
+"kind":"regulator",
+"origin":"ti-regulators",
+"reason":"fails in ngspice; same part (TPS63000_TRANS = TPS63000), Texas Instruments, runs after conversion"
+}
+}
+}

@@ -1,0 +1,37 @@
+{
+  "bsc": 1,
+  "name": "Precision half-wave rectifier",
+  "category": "Op-amp circuits",
+  "description": "The diodes sit inside the feedback loop, so the 0.6 V diode drop is divided by the loop gain: even a 200 mV input is rectified cleanly. VOUT = −V in for negative half-cycles and 0 for positive ones.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":3,"simulate":{"stop":0.01,"maxStep":0.000001}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,9],[2,13]],"p":{"amp":2,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[5,8],[9,8]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[14,10],[14,8],[20,9]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"D1","type":"diode","variant":"signal","pins":[[14,5],[18,5]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","variant":"signal","pins":[[22,9],[26,9]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RF","type":"res","pins":[[18,2],[22,2]],"p":{"r":10000}},
+    {"id":"RL","type":"res","pins":[[32,10],[32,14]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]}
+  ],
+  "wires": [
+    [2,8,2,9], [2,13,2,14], [2,8,5,8], [9,8,12,8], [12,8,14,8], [12,5,12,8],
+    [12,2,12,5], [12,5,14,5], [18,5,20,5], [20,5,20,9], [20,9,22,9], [26,9,28,9],
+    [12,2,18,2], [22,2,28,2], [28,2,28,9], [28,9,32,9], [32,9,32,10], [14,10,14,14],
+    [2,14,8,14], [8,14,14,14], [14,14,32,14]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[32,9]},
+    {"name":"IN","at":[2,8]},
+    {"name":"OP_AMP_OUT","at":[20,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,8]},
+    {"label":"V out","kind":"v","at":[32,9]},
+    {"label":"V op-amp out","kind":"v","at":[20,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14.1],"text":"WHAT IT DOES: passes only the negative half of the input, flipped upside down, and\noutputs 0 for the positive half. It works for small signals where a plain diode (which\nneeds about 0.6 V to start conducting) would fail.\n\nHOW IT WORKS: U1 with R1 and RF is an inverting amplifier of gain -1, with two diodes\nsteering its output. When IN is positive, U1's output swings negative, so D1 conducts\nand feeds back to the - input: that closes the loop and keeps the - input at 0 V. D2 is\nreversed for this polarity, so no current reaches VOUT and RL holds it at 0. When IN is\nnegative, U1's output swings positive, D1 turns off and D2 conducts, passing the current\nto VOUT and back through RF to the - input. The loop now closes through RF, so VOUT =\n-IN × RF/R1 = -IN, which is positive. In both cases U1 moves its output the extra 0.5 V\nneeded to overcome the diodes, which is why the diode drop does not matter.\n\nWATCH: V in is a 2 V peak sine. V out is zero while V in is positive and a positive hump\nof 2.0 V peak while V in is negative. V op-amp out sits near -0.5 V in the positive half\n(parked a diode drop below) and runs about 0.5 V above V out in the negative half.\n\nTRY: set RF to 20 kΩ. The gain becomes -2, so the humps reach 4.0 V.","explain":true},
+    {"kind":"text","at":[9,15],"text":"D1 and D2 steer U1's output: D1\ncloses the loop for positive\ninputs (so the - input stays at 0\nV and nothing reaches VOUT), D2\ndelivers the current to VOUT for\nnegative inputs. Both are inside\nthe loop, so their drops are\ncorrected by U1.","explain":true}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "bsc": 1,
+  "name": "Bias tee: combining DC and RF",
+  "category": "RF",
+  "description": "An RF choke (100 µH) feeds 5 V DC onto the line while a 1 nF capacitor passes the 10 MHz signal and blocks the DC from the source. The 50 Ω load sees both: 5 V DC with the 1 V RF riding on top, and neither source disturbs the other.",
+  "sim": {"dt":5e-9,"speed":1e-7,"vRange":7,"simulate":{"stop":0.0000012,"maxStep":1e-8},"ac":{"source":"V1","fStart":100000,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,25],[10,29]],"p":{"amp":1,"freq":10000000}},
+    {"id":"RS","type":"res","pins":[[8,19],[12,19]],"p":{"r":50}},
+    {"id":"C1","type":"cap","pins":[[16,19],[20,19]],"p":{"c":1e-9}},
+    {"id":"VDC","type":"vdc","pins":[[18,9],[18,13]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[22,11],[26,11]],"p":{"l":0.0001}},
+    {"id":"RL","type":"res","pins":[[24,25],[24,29]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[10,29]]},
+    {"id":"GND2","type":"gnd","pins":[[18,13]]},
+    {"id":"GND3","type":"gnd","pins":[[24,29]]}
+  ],
+  "wires": [
+    [12,19,16,19], [18,9,22,9], [22,9,22,11], [8,25,10,25], [8,19,8,25], [20,19,24,19],
+    [24,19,24,25], [24,19,26,19], [26,11,26,19]
+  ],
+  "labels": [
+    {"name":"SOURCE","at":[10,25]},
+    {"name":"LINE","at":[20,19]}
+  ],
+  "probes": [
+    {"label":"V source","kind":"v","at":[10,25]},
+    {"label":"V line","kind":"v","at":[20,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30,5],"text":"WHAT IT DOES: puts a DC supply voltage onto the same wire as a radio-frequency (RF)\nsignal without either disturbing the other. Bias tees are used, for example, to power\nan antenna amplifier through its own signal cable.\n\nHOW IT WORKS: the signal from V1 and RS (1 V peak, 10 MHz) goes to the line through\nC1. A capacitor passes fast changes but blocks steady voltage: C1 (1 nF) is only 16 Ω\nat 10 MHz, but nothing at DC, so V1 sees no DC and the supply cannot push current into\nit. VDC (5 V) joins the same wire through L1. An inductor does the opposite: it passes\na steady current but resists fast changes, and L1 (100 µH) is 6.3 kΩ at 10 MHz, so\nalmost none of the RF leaks into the supply. LINE therefore carries both the DC from\nVDC and the RF from V1, and the 50 Ω load RL receives both.\n\nWATCH: LINE sits at 5.0 V with a 0.49 V peak RF wave on top (V1's 1 V peak divided\nbetween RS and RL). SOURCE is the clean 1 V RF centred on 0 V. VDC supplies a steady\n100 mA (5 V/50 Ω) and V1 carries no DC at all (its mean current is about 0).\n\nTRY: set C1 to 10 pF. At 10 MHz it is now 1.6 kΩ, so little of the signal gets\nthrough: the RF on LINE falls from 0.49 V to 0.03 V peak and the DC level stays at 5.0\nV.","explain":true},
+    {"kind":"text","at":[18,4.5],"text":"L1 is the choke that feeds the DC\nin and keeps the RF out of the\nsupply.","explain":true},
+    {"kind":"text","at":[10,31],"text":"C1 passes the RF from V1 and RS onto the\nline and keeps the DC out of them. RL is\nthe receiving end that gets both.","explain":true}
+  ]
+}

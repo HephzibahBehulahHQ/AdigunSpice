@@ -1,0 +1,84 @@
+{
+ "note": "SPDT relay, 5 V coil (70 ohm, 50 mH, 75 mH closed) driven 1 to 21 ms by an ideal source. DEVICES_EXT A1 and the datasheet operate time (rated voltage applied until NO has closed, Omron, Panasonic, TE): NO closes t_op after the step. The coil current rises as R-L and picks at 0.75 vcoil / rcoil, tau ln 4 after the step (tau = L / R), so the armature travel is t_op - tau ln 4 and NC opens 0.4 of it after pick. On release the source keeps the coil shorted, so the current decays with the closed inductance to 0.1 vcoil / rcoil (tau' ln 10), then the armature falls for t_rel: NO opens 0.05 t_rel and NC recloses t_rel after drop (W1-07, F11)",
+ "priority": "P1",
+ "group": "relay",
+ "covers": [
+  {
+   "type": "relay",
+   "variant": [
+    "spdt"
+   ],
+   "keys": [
+    "vcoil",
+    "rcoil",
+    "lcoil",
+    "lcoil_closed",
+    "t_op",
+    "t_rel",
+    "vpick",
+    "vdrop",
+    "ron"
+   ]
+  }
+ ],
+ "analyses": [
+  {
+   "type": "tran",
+   "stop": 0.04,
+   "maxStep": 5e-06
+  }
+ ],
+ "bug": "W1-07",
+ "reference": "expect",
+ "expect": [
+  {
+   "analysis": "tran",
+   "signal": "V(NC)",
+   "measure": "cross",
+   "level": 2.5,
+   "edge": "fall",
+   "value": 0.0035941261547656677,
+   "formula": "NC opens 0.4 (t_op - tau ln 4) after pick",
+   "abs": 3e-05
+  },
+  {
+   "analysis": "tran",
+   "signal": "V(NO)",
+   "measure": "cross",
+   "level": 2.5,
+   "edge": "rise",
+   "value": 0.006,
+   "formula": "NO closes t_op after the step",
+   "abs": 3e-05
+  },
+  {
+   "analysis": "tran",
+   "signal": "V(NO)",
+   "measure": "cross",
+   "level": 2.5,
+   "edge": "fall",
+   "value": 0.023617055456779338,
+   "formula": "NO opens 0.05 t_rel after drop",
+   "abs": 3e-05
+  },
+  {
+   "analysis": "tran",
+   "signal": "V(NC)",
+   "measure": "cross",
+   "level": 2.5,
+   "edge": "rise",
+   "from": 0.015,
+   "value": 0.026467055456779336,
+   "formula": "NC recloses t_rel after drop",
+   "abs": 3e-05
+  },
+  {
+   "analysis": "tran",
+   "signal": "V(NO)",
+   "at": 0.015,
+   "value": 4.9997500124993755,
+   "formula": "closed contact ron 50 mohm",
+   "abs": 1e-05
+  }
+ ]
+}

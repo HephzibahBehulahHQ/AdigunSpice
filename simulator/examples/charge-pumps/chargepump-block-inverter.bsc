@@ -1,0 +1,32 @@
+{
+  "bsc": 1,
+  "name": "Charge-pump IC block: 5 V to −5 V",
+  "category": "Charge pumps",
+  "description": "A behavioural charge-pump inverter (ICL7660 style, R_OUT 50 Ω): the output is −V_IN minus I·R_OUT. Change RL to see the output sag with load.",
+  "sim": {"dt":0.000001,"speed":0.01,"vRange":6},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,4],[2,8]],"p":{"v":5}},
+    {"id":"U1","type":"reg","pins":[[6,2],[14,2],[10,5]],"p":{"kind":"chargepump","mode":-1,"vset":-5,"rout":50,"iq":0.0001,"ilim":0.1,"fsw":10000}},
+    {"id":"CO","type":"cap","pins":[[17,4],[17,8]],"p":{"c":0.00001}},
+    {"id":"RL","type":"res","pins":[[20,4],[20,8]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[6,10]]}
+  ],
+  "wires": [
+    [2,2,2,4], [2,8,2,10], [2,2,6,2], [14,2,17,2], [17,2,20,2], [17,2,17,4],
+    [17,8,17,10], [20,2,20,4], [20,8,20,10], [2,10,6,10], [6,10,10,10], [10,10,17,10],
+    [17,10,20,10], [10,5,10,10]
+  ],
+  "labels": [
+    {"name":"VNEG","at":[20,2]},
+    {"name":"IN","at":[2,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,2]},
+    {"label":"V out","kind":"v","at":[20,2]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[0.39,-13.26],"text":"WHAT IT DOES: turns the +5 V supply into a -5 V supply, so a circuit that needs a negative\nrail can run from one positive source and no inductor.\n\nHOW IT WORKS: U1 stands for a charge-pump inverter chip (ICL7660 style). Inside such a\nchip, switches connect a small capacitor across the 5 V input until it holds 5 V, then\nflip it over so its positive end touches ground and its negative end becomes the output,\nwhich is now 5 V below ground. Repeating this at 10 kHz tops up CO again and again. The\nchip is not a perfect source: it behaves as an ideal -5 V supply with a 50 Ω resistor in\nseries, because the capacitor can only deliver charge in small packets. So V out = -5 V\nminus the load current times 50 Ω.\n\nWATCH: V in stays at 5 V. V out sits at -4.76 V: RL draws 4.76 mA, and 4.76 mA across 50 Ω\ncosts 0.24 V.\n\nTRY: change RL to 100 Ω. The load now forms a divider with the 50 Ω and V out falls to\n-3.33 V.","explain":true},
+    {"kind":"text","at":[5.13,4.26],"text":"U1 is the pump.\nIt is modelled\nas a block that\ngives -Vin\nthrough 50 Ω,\nso it sags as\nthe load takes\nmore current.","explain":true},
+    {"kind":"text","at":[22.8,3.92],"text":"CO holds the output\nsteady between the\ncharge packets. RL is\nthe load: the more\ncurrent it draws, the\nbigger the drop across\nthe 50 Ω inside U1.","explain":true}
+  ]
+}

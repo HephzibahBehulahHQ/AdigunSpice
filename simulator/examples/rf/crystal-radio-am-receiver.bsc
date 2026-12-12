@@ -1,0 +1,51 @@
+{
+  "bsc": 1,
+  "name": "Crystal-radio style AM receiver (tuned LC, diode detector)",
+  "category": "RF",
+  "description": "The \"antenna\" is a 200 kHz carrier with two 5 kHz sidebands (together an AM wave with 50 % modulation, built from three series sources). L1 = 1 mH and C1 = 586 pF (plus the 47 pF antenna capacitor) tune to 200 kHz. D1 and C2 rectify and filter the carrier away, leaving the 5 kHz audio across R2, which a coupling capacitor passes to the earphone resistance.",
+  "sim": {"dt":5e-8,"speed":0.00008,"vRange":1.5,"simulate":{"stop":0.0008,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,29],[8,33]],"p":{"amp":1,"freq":200000}},
+    {"id":"V2","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":0.25,"freq":195000}},
+    {"id":"V3","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.25,"freq":205000}},
+    {"id":"CA","type":"cap","pins":[[12,11],[16,11]],"p":{"c":4.7e-11}},
+    {"id":"L1","type":"ind","pins":[[14,19],[14,23]],"p":{"l":0.001}},
+    {"id":"C1","type":"cap","pins":[[18,19],[18,23]],"p":{"c":5.86e-10}},
+    {"id":"RQ","type":"res","pins":[[22,19],[22,23]],"p":{"r":200000}},
+    {"id":"D1","type":"diode","pins":[[20,11],[24,11]],"p":{"is":2e-7,"n":1.05,"rs":5,"bv":30,"cj0":1e-12}},
+    {"id":"C2","type":"cap","pins":[[30,19],[30,23]],"p":{"c":1e-9}},
+    {"id":"R2","type":"res","pins":[[34,19],[34,23]],"p":{"r":100000}},
+    {"id":"C3","type":"cap","pins":[[28,11],[32,11]],"p":{"c":1e-7}},
+    {"id":"R3","type":"res","pins":[[34,29],[34,33]],"p":{"r":8000}},
+    {"id":"GND1","type":"gnd","pins":[[8,33]]},
+    {"id":"GND2","type":"gnd","pins":[[14,23]]},
+    {"id":"GND3","type":"gnd","pins":[[18,23]]},
+    {"id":"GND4","type":"gnd","pins":[[22,23]]},
+    {"id":"GND5","type":"gnd","pins":[[30,23]]},
+    {"id":"GND6","type":"gnd","pins":[[34,23]]},
+    {"id":"GND7","type":"gnd","pins":[[34,33]]}
+  ],
+  "wires": [
+    [8,23,8,29], [8,13,8,19], [8,9,12,9], [12,9,12,11], [16,11,18,11], [18,11,20,11],
+    [18,11,18,19], [14,19,18,19], [18,19,22,19], [24,11,28,11], [28,11,28,19], [28,19,30,19],
+    [30,19,34,19], [32,11,36,11], [36,11,36,29], [34,29,36,29]
+  ],
+  "labels": [
+    {"name":"ANTENNA","at":[8,9]},
+    {"name":"TUNED","at":[16,11]},
+    {"name":"DETECTED","at":[24,11]},
+    {"name":"AUDIO","at":[32,11]}
+  ],
+  "probes": [
+    {"label":"V antenna","kind":"v","at":[8,9]},
+    {"label":"V tuned","kind":"v","at":[16,11]},
+    {"label":"V detected","kind":"v","at":[24,11]},
+    {"label":"V audio","kind":"v","at":[32,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[40,9],"text":"WHAT IT DOES: picks one AM radio station out of the air and turns it back into sound\nwith no amplifier and no battery. The antenna here is a 200 kHz carrier with two 5 kHz\nsidebands (V1, V2 and V3 in series): a wave whose peaks swell and shrink by 50 % at 5\nkHz. That 5 kHz is the sound.\n\nHOW IT WORKS: CA (the antenna's own capacitance) feeds a tuned circuit: L1 (1 mH) and\nC1 trade energy back and forth and respond strongly at one frequency, 1/(2 x pi x\nsqrt(LC)) = 200 kHz with C1 and CA at 633 pF, so other stations are weakened. RQ (200\nkΩ) keeps the tuning from being so sharp that it cuts off the sidebands. D1 passes\nonly the positive half of each cycle and C2 holds the peaks up between cycles, so\nDETECTED follows the outline of the peaks, which is the sound. R2 × C2 = 100 µs is\nlong next to the 5 µs carrier cycle (so the carrier is smoothed away) and short enough\nto follow the 200 µs sound cycle. C3 blocks the DC level and R3 (8 kΩ) stands in for\nan earphone.\n\nWATCH: ANTENNA swells from 0.5 V to 1.5 V peak every 200 µs. TUNED is the same shape\nat 0.37 V to 0.71 V. DETECTED has no 200 kHz left, only the outline: 0.22 V to 0.54 V.\nAUDIO is that outline without its DC level (C3 needs about 1 ms to settle).\n\nTRY: set C1 to 400 pF. The tuned circuit now resonates near 240 kHz, so the carrier is\npassed poorly: the peak of TUNED falls from 0.74 V to 0.38 V and the peak of DETECTED\nfrom 0.57 V to 0.23 V.","explain":true},
+    {"kind":"text","at":[8,3],"text":"V1, V2 and V3 are the antenna signal. CA (47\npF) is the antenna's own capacitance.","explain":true},
+    {"kind":"text","at":[10,25],"text":"L1 and C1 are the tuning: they\npick the 200 kHz station. RQ loads\nthe tuned circuit so it is not too\nsharp.","explain":true},
+    {"kind":"text","at":[20,25.5],"text":"D1 and C2 pick out the outline of the\ncarrier's peaks. R2 drains C2 and C3\ncouples the sound to R3, the earphone.","explain":true}
+  ]
+}

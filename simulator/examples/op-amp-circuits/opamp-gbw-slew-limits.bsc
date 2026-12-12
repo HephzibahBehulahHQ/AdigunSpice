@@ -1,0 +1,32 @@
+{
+  "bsc": 1,
+  "name": "Op-amp bandwidth and slew-rate limits",
+  "category": "Op-amp circuits",
+  "description": "Inverting amplifier of gain -9 (noise gain 10) built with a 1 MHz gain-bandwidth, 0.5 V/µs part: closed-loop bandwidth is 100 kHz (the gain is down 3 dB there), so a 200 kHz sine has less than half the gain (0.45). A 10 V p-p, 50 kHz sine needs 1.6 V/µs, more than the slew rate, and turns into a triangle.",
+  "sim": {"dt":2e-8,"speed":0.00001,"vRange":12,"simulate":{"stop":0.00006,"maxStep":4e-8},"ac":{"source":"V1","fStart":1000,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,16],[8,20]],"p":{"amp":0.5,"freq":50000}},
+    {"id":"R1","type":"res","pins":[[12,18],[16,18]],"p":{"r":1000}},
+    {"id":"RF","type":"res","pins":[[21,9],[25,9]],"p":{"r":9000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,19],[20,17],[26,18]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[20,19]]}
+  ],
+  "wires": [
+    [8,16,12,16], [12,16,12,18], [25,9,27,9], [27,9,27,18], [26,18,27,18], [16,17,16,18],
+    [16,17,19,17], [19,17,20,17], [19,9,19,17], [19,9,21,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,16]},
+    {"name":"OUT","at":[25,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,16]},
+    {"label":"V out","kind":"v","at":[25,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-9.1],"text":"WHAT IT DOES: an inverting amplifier of gain -9 built on a deliberately slow op-amp, to\nshow the two ways a real op-amp runs out of speed: it cannot change its output faster\nthan a fixed rate (slew rate), and its gain falls as the frequency rises\n(gain-bandwidth).\n\nHOW IT WORKS: R1 and RF make the gain: the op-amp holds its - input at 0 V, so the\ncurrent from IN through R1 has to flow on through RF, and OUT ends up 9 times IN and\nupside down. Only 1/10 of OUT comes back to the - input, so the op-amp needs 10 times\nthe gain it would at unity. An op-amp's gain drops as frequency rises, and this one has\na gain-bandwidth of 1 MHz (gain times frequency stays near 1 MHz), so its gain runs out\nat 1 MHz/10 = 100 kHz: there the closed-loop gain is already 0.71 of its low-frequency\nvalue. Separately, U1's output can only move 0.5 V each microsecond. A 0.5 V peak sine\nat 50 kHz would need OUT to move 1.4 V/us at its steepest, which is too fast, so OUT is\ndragged along at the maximum rate and becomes a triangle.\n\nWATCH: V out ramps at a constant 0.5 V/us and reaches only about 2.3 V peak instead of\nthe 4.5 V the gain asks for. In the Bode plot the gain is 19 dB (9 times) at 10 kHz and\n16 dB at 100 kHz.\n\nTRY: change V1 amplitude to 0.1 V. The steepest slope needed drops to 0.25 V/us, under\nthe limit, so V out is a clean sine of about 0.8 V peak (gain 8 rather than 9, because\n50 kHz is already half way to the 100 kHz corner).","explain":true},
+    {"kind":"text","at":[8.5,10],"text":"R1 and RF set the gain. RF\ncarries OUT back to the - input,\nwhich the op-amp holds at 0 V,\nso whatever current IN pushes\nthrough R1 must also go through\nRF: OUT = -9 × IN.","explain":true},
+    {"kind":"text","at":[27,20],"text":"U1 is slow on purpose:\ngain-bandwidth 1 MHz and slew\nrate 0.5 V/us. Real\ngeneral-purpose op-amps have\nthese two limits, only at\nhigher values.","explain":true}
+  ]
+}

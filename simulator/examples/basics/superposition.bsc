@@ -1,0 +1,32 @@
+{
+  "bsc": 1,
+  "name": "Two sources, superposition",
+  "category": "Basics",
+  "description": "A 10 V source and a 1 mA current source both feed the middle node. V mid is the sum of each source acting alone: 5 V from V1 plus 2.5 V from I1 = 7.5 V.",
+  "sim": {"dt":0.00001,"speed":0.001,"vRange":10},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[4,5],[4,9]],"p":{"v":10}},
+    {"id":"R1","type":"res","pins":[[7,2],[11,2]],"p":{"r":5000}},
+    {"id":"R2","type":"res","pins":[[12,5],[12,9]],"p":{"r":5000}},
+    {"id":"R3","type":"res","pins":[[15,2],[19,2]],"p":{"r":1000}},
+    {"id":"I1","type":"idc","pins":[[20,5],[20,9]],"p":{"i":0.001}},
+    {"id":"GND1","type":"gnd","pins":[[16,12]]}
+  ],
+  "wires": [
+    [4,12,12,12], [12,12,16,12], [16,12,20,12], [4,2,4,5], [4,9,4,12], [4,2,6,2],
+    [6,2,7,2], [11,2,12,2], [12,2,12,5], [12,9,12,12], [12,2,14,2], [14,2,15,2],
+    [19,2,20,2], [20,2,20,5], [20,9,20,12]
+  ],
+  "labels": [
+    {"name":"MID","at":[12,2]}
+  ],
+  "probes": [
+    {"label":"V mid","kind":"v","at":[12,2]},
+    {"label":"I R2","kind":"i","part":"R2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-12.8],"text":"WHAT IT DOES: finds the voltage at MID in a circuit with two sources by asking what each\nsource would do on its own, then adding the two answers.\n\nHOW IT WORKS: in a circuit made only of resistors, the effects of the sources add.\nFirst, use only V1 and ignore I1 (a current source set to zero current is the same as an\nopen gap). R1 and R2 are 5 kΩ each, so they split 10 V in half: MID = 5 V. Next, use\nonly I1 and set V1 to 0 V (a 0 V source is the same as a wire to ground). I1 pushes 1 mA\ninto MID, and from there it can only go to ground through R1 and R2 side by side, which\nis 2.5 kΩ, so MID = 1 mA × 2.5 kΩ = 2.5 V. With both on, MID = 5 V + 2.5 V = 7.5 V. R3\nchanges nothing: it is in series with a current source, which forces 1 mA through it\nwhatever its value.\n\nWATCH: V mid is 7.5 V. I R2 is 1.5 mA: 1.0 mA from V1's divider plus 0.5 mA, half of\nI1's current.\n\nTRY: set I1 to 0. MID falls to 5 V. Set V1 to 0 instead and MID is 2.5 V. In both cases,\nwhat is left is just one source's share.","explain":true},
+    {"kind":"text","at":[23,3],"text":"R1 and R2 form a divider for V1.\nThey also share I1's current\nbetween them.","explain":true},
+    {"kind":"text","at":[23,8],"text":"I1 is a current source: it pushes\nexactly 1 mA into MID whatever is\nconnected. R3 is in series with\nit, so it makes no difference.","explain":true}
+  ]
+}

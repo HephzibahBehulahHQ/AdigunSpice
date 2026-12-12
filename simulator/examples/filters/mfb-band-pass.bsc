@@ -1,0 +1,47 @@
+{
+  "bsc": 1,
+  "name": "Multiple-feedback band-pass, 1 kHz, Q = 5",
+  "category": "Filters",
+  "description": "A 1 kHz square wave goes in and a clean 1 kHz sine comes out: the MFB band-pass (f0 = 1 kHz, Q = 5, gain 2) keeps only the fundamental. R1 39 kΩ, R2 1.65 kΩ, R3 160 kΩ, C1 = C2 = 10 nF.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":2,"simulate":{"stop":0.03,"maxStep":0.000002},"ac":{"source":"V1","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[2,8],[2,12]],"p":{"v1":-0.5,"v2":0.5,"width":0.0005,"period":0.001,"rise":0.000001,"fall":0.000001}},
+    {"id":"R1","type":"res","pins":[[5,8],[9,8]],"p":{"r":39000}},
+    {"id":"C1","type":"cap","pins":[[14,8],[18,8]],"p":{"c":1e-8}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[22,10],[22,8],[28,9],[25,7],[25,11]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"R2","type":"res","pins":[[12,10],[12,14]],"p":{"r":1650}},
+    {"id":"C2","type":"cap","pins":[[12,8],[12,4]],"p":{"c":1e-8}},
+    {"id":"R3","type":"res","pins":[[22,5],[26,5]],"p":{"r":160000}},
+    {"id":"GND1","type":"gnd","pins":[[7,16]]},
+    {"id":"VP","type":"vdc","pins":[[36,6],[36,10]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[36,10],[36,14]],"p":{"v":12}},
+    {"id":"GND2","type":"gnd","pins":[[38,10]]}
+  ],
+  "wires": [
+    [2,8,4,8], [4,8,5,8], [9,8,10,8], [10,8,12,8], [12,8,14,8], [18,8,20,8],
+    [20,8,22,8], [12,8,12,10], [12,14,12,16], [12,2,12,4], [12,2,30,2], [30,2,30,9],
+    [20,5,20,8], [20,5,22,5], [26,5,28,5], [28,5,28,9], [28,9,30,9], [30,9,32,9],
+    [22,10,22,16], [25,6,25,7], [25,11,25,12], [2,12,2,16], [2,16,7,16], [7,16,12,16],
+    [12,16,22,16], [36,10,38,10]
+  ],
+  "labels": [
+    {"name":"VCC","at":[25,6]},
+    {"name":"VEE","at":[25,12]},
+    {"name":"VCC","at":[36,6]},
+    {"name":"VEE","at":[36,14]},
+    {"name":"VOUT","at":[32,9]},
+    {"name":"IN","at":[2,8]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,8]},
+    {"label":"V out","kind":"v","at":[32,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-11.5],"text":"WHAT IT DOES: picks the 1 kHz sine out of a 1 kHz square wave (V1, 1 V peak to peak) and\nthrows the rest away, so a clean sine of 1.30 V peak comes out, upside down. A square wave\nis a 1 kHz sine plus weaker sines at 3, 5, 7 kHz and so on. The filter lets only the 1 kHz\none through.\n\nHOW IT WORKS: the op-amp's + input is grounded, so it pushes OUT up or down until its -\ninput is at 0 V too. That means any current that reaches the - input through C1 must leave\nagain through R3 to OUT, so the stage inverts, and the gain depends on what gets through\nC1 and R1. The capacitors decide that, because a capacitor's resistance to AC\n(1/(2*pi*f*C)) falls as the frequency rises. At low frequency C1 and C2 look like open\ncircuits, nothing reaches the - input, and OUT stays at 0 V. At high frequency they look\nlike wires: C1 ties the node between R1 and C1 to the 0 V input and C2 ties that same node\nto OUT, which forces OUT to 0 V as well. Only around 1 kHz, where each capacitor is 16 kΩ,\ncan signal get through, and the network of R1, R2, C1, C2 and R3 gives a narrow peak\nthere. The gain at the peak is R3/(2*R1)=2 and Q=pi*f0*R3*C=5, which means a bandwidth of\nf0/Q=200 Hz.","explain":true},
+    {"kind":"text","at":[27.62,-5.5],"text":"WATCH: V out is a smooth sine of 1.30 V peak, upside down against V in. The square wave's\n1 kHz part is 0.64 V, doubled by the gain. Its 3 kHz part comes out at only 37 mV. In the\nAC sweep the peak is +6.2 dB (a gain of 2) at 995 Hz, -3 dB points are at 902 Hz and 1099\nHz, and 3 kHz is 16 dB down.\n\nTRY: change R1 to 78 kΩ. The gain falls to R3/(2*R1)=1 and V out drops to 0.65 V, while\nthe centre and width of the peak hardly move (-3 dB at 892 Hz and 1089 Hz). Or set C1 and\nC2 to 20 nF: the peak moves down to 499 Hz and V out at 1 kHz falls to 0.17 V.","explain":true},
+    {"kind":"text","at":[3,12.5],"text":"V1 is a 1 kHz square wave.\nOnly its 1 kHz sine part\ngets through.","explain":true},
+    {"kind":"text","at":[13.5,11.5],"text":"R1, R2, C1 and C2 form the\ninput network. They let\nsignal reach the op-amp only\nnear 1 kHz.","explain":true},
+    {"kind":"text","at":[26,13],"text":"U1 holds its - input at 0 V,\nand R3 returns just enough\nof OUT to do that, so the\nstage inverts. A bigger R3\nmeans more gain and a\nnarrower peak.","explain":true},
+    {"kind":"text","at":[33.5,16.3],"text":"VP and VN give U1 +12 V and\n-12 V, so OUT can swing\nabove and below 0 V.","explain":true}
+  ]
+}
