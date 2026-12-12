@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 // Toolbar: all groups from the approved design. Low-priority groups fold into a "More" menu when the window is narrow,
 // so nothing is ever clipped.
 import { computed } from '@preact/signals';
@@ -30,8 +31,8 @@ const SIMBTN_W = { width: '9.6em', justifyContent: 'center' };
 function TB({ cmd, icon, on }: { cmd: string; icon: string; on?: boolean }) {
   const c = getCommand(cmd);
   const dis = c?.enabled ? !c.enabled() : false;
-  const title = c ? c.label + (c.hotkey ? ` (${c.hotkey.split(' / ')[0]})` : '') : cmd;
-  return <button class={'tb' + (on ? ' on' : '')} title={title} aria-label={c?.label ?? cmd} disabled={dis} onClick={() => runCommand(cmd)}><Icon name={icon} /></button>;
+  const title = c ? t(c.label) + (c.hotkey ? ` (${c.hotkey.split(' / ')[0]})` : '') : cmd;
+  return <button class={'tb' + (on ? ' on' : '')} title={title} aria-label={t(c?.label ?? cmd)} disabled={dis} onClick={() => runCommand(cmd)}><Icon name={icon} /></button>;
 }
 
 /** `compact`: a narrower form the toolbar uses before it folds the group into More (`est`: its width before measured). */

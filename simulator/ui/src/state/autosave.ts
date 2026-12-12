@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 // Hosted Studio uses a memory-only workspace and warns before leaving (owner policy).
 // Desktop/plain builds retain the original autosave and crash recovery below.
 // Every document with unsaved edits is copied to localStorage a moment after each change
@@ -213,7 +214,7 @@ export function installAutosave(opts: { recover?: boolean; desktop?: boolean; se
     const stop = C.docs.subscribe(docs => {
       if (!warned && docs.some(t => t.dirty)) {
         warned = true;
-        showToast('Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.', 9000, { kind: 'warn' });
+        showToast(t('Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.'), 9000, { kind: 'warn' });
       }
     });
     const beforeUnload = (event: BeforeUnloadEvent) => {

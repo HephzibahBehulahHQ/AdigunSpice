@@ -1,4 +1,6 @@
+import { t } from '@/i18n';
 // App frame: menu, toolbar, library, canvas, side, dock, status.
+import { installHostPreferences } from './hostPreferences';
 import { PhoneNotice } from './PhoneNotice';
 import { Popouts } from '@/panels/scope/Dock';
 import { dockOut, analysisOut } from '@/panels/scope/popout';
@@ -76,6 +78,7 @@ import { pushConsole } from '@/state/ui';
 import { viewCss } from './uiZoom';
 
 registerCoreCommands();
+installHostPreferences();
 installGuideKeys();
 // the live view's start-up kick for oscillators that sit balanced (as Simulate's)
 installLiveKick();
@@ -94,7 +97,7 @@ function Side() {
   return (
     <aside class="side" aria-label="Inspector and measurements">
       <Resizer v="--side-w" edge="left" min={260} max={() => viewCss().w * 0.45} label="the inspector" />
-      <section class="panel insp-panel"><h2>Inspector</h2><PanelBoundary name="inspector" label="The Inspector"><Inspector /></PanelBoundary></section>
+      <section class="panel insp-panel"><h2>{t("Inspector")}</h2><PanelBoundary name="inspector" label="The Inspector"><Inspector /></PanelBoundary></section>
       <PanelBoundary name="measurements" label="Measurements"><Measurements /></PanelBoundary>
     </aside>
   );
