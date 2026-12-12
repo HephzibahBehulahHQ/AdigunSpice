@@ -8,6 +8,8 @@ The owner-approved name is AdigunSpice, under HB Elektroniker. The current found
 
 Owner update, 12 December 2026: remove the landing-page author biography, FAQ (including its structured data), Multisim closing strip and the two top notice/announcement banners. Preserve required source attribution in licenses and the native About dialog. These owner-requested landing-page omissions supersede the original public-page parity requirement.
 
+Owner update, 12 December 2026: hosted Studio starts empty after browser refresh or closing/reopening its browser tab. Notify users to save unsaved work before leaving, remove stale automatic recovery copies, and do not reopen earlier projects automatically. Explicitly saved project files remain available for manual reopening. This supersedes hosted reload-recovery requirements; ordinary landing/Studio navigation within the open page retains the mounted draft.
+
 ## Required acceptance
 
 | ID | Requirement | Evidence required |
@@ -15,7 +17,7 @@ Owner update, 12 December 2026: remove the landing-page author biography, FAQ (i
 | HB-01 | Exact approved corporate logo, one main-header logo, AdigunSpice text wordmark, BY HB ELEKTRONIKER, approved cyan/navy/gold/ivory | Original asset byte comparison; visual/contrast inspection |
 | HB-02 | Five functional brand links, in Elektroniker/Trading/AI/Evangelist/Politics order; official company/contact/social footer; year/ownership/division/product | Destination and keyboard/touch tests on every page family |
 | HB-03 | Fixed 100dvh Studio; separate non-overlapping header/content/footer; no document overflow; actual last controls reachable | Native control bounds and pointer hit tests, not iframe bounds alone |
-| HB-04 | Open Studio at /#studio; mounted draft survives root navigation, expiry and authentication transitions | Edit → leave → return; reload recovery and gate tests |
+| HB-04 | Open Studio at /#studio; mounted draft survives root navigation, expiry and authentication transitions; hosted refresh/tab reopen starts empty after an unsaved-work warning | Edit → leave → return; cancel/confirm refresh and tab-close, stale-copy cleanup and gate tests |
 | HB-05 | Preserve native menus, inspector, palette, renderers, device equations, scope, plots, calculators, imports/exports, project formats | Real start-to-result tasks and upstream regression suites |
 | HB-06 | Transient menus float, no underlying canvas reflow; click/tap toggle, outside/Escape close, focus return, pointer-leave behavior | Menu-by-menu interaction checks and measured geometry |
 | HB-07 | Existing canvas behavior and saved geometry preserved; actual topology, readable default scale, stable terminal connections | Place/wire/move/rotate/undo/redo/save/reopen and dense-circuit checks |

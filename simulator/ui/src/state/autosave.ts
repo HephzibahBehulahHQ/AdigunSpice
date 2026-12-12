@@ -1,4 +1,6 @@
-// Autosave and crash recovery. Every document with unsaved edits is copied to localStorage a moment after each change
+// Hosted Studio uses a memory-only workspace and warns before leaving (owner policy).
+// Desktop/plain builds retain the original autosave and crash recovery below.
+// Every document with unsaved edits is copied to localStorage a moment after each change
 // (browser and desktop WebView alike); on the next start, copies left behind (the window was closed, crashed or the
 // tab reloaded without saving) are reopened in their own tabs, marked unsaved, with a toast saying so. A copy is
 // dropped once its document is saved or closed. In a plain browser, leaving the page with unsaved edits asks first
@@ -7,6 +9,8 @@
 // a browser tab's heartbeat left behind) the start asks first: Reopen, or Start fresh, which keeps the copies for
 // KEEP_DAYS for File > Recover unsaved circuits (state/crashCore.ts, shell/CrashPrompt.tsx).
 import * as C from './circuit';
+import { IS_WEB_APP } from '../web/mode';
+import { clearStaleWebWorkspace } from './webWorkspace';
 import { showToast } from './ui';
 import { saveSession, startupDocs, SESSION_KEY, restoreOnStart } from './session';
 import { parseSession } from './sessionCore';
@@ -54,6 +58,7 @@ let warned = false;
 
 /** Write the unsaved documents now (or clear the copy when nothing is unsaved). Returns how many were kept. */
 export function autosaveNow(): number {
+  if (IS_WEB_APP) return C.dirtyDocs().length;
   if (timer) { clearTimeout(timer); timer = null; }
   const docs = C.dirtyDocs();
   try {
@@ -78,6 +83,7 @@ function schedule() {
  *  just reopened, written by browser tab `tab` at `time`: that tab's copy is the session's own unsaved circuits (taken
  *  over, not reopened twice) unless it is newer than the session (the session was not written while another tab was open). */
 export function recoverAutosave(session?: { tab: string; time: number }): number {
+  if (IS_WEB_APP) return 0;
   // this tab's own copy (it was reloaded), the copies of tabs that stopped, and the bare key of older versions; never the
   // copy of a tab that is open right now: that is its live work, not a crash leftover
   let saved: Saved | null = null;
@@ -188,6 +194,7 @@ function keptSets(): ReturnType<typeof parseKept> {
 
 /** File > Recover unsaved circuits: reopen what "Start fresh" kept. Returns how many circuits opened. */
 export function recoverKept(): number {
+  if (IS_WEB_APP) return 0;
   const sets = keptSets();
   if (!sets.length) { showToast(`No unsaved circuits are kept. After Start fresh they are kept for ${KEEP_DAYS} days.`, 6000); return 0; }
   const docs = sets.reduce<CopyDoc[]>((a, s) => mergeDocs(a, s.docs), []);
@@ -200,6 +207,21 @@ export function recoverKept(): number {
 
 /** Start autosaving (and, unless `recover` is false, reopen what an earlier session left unsaved). */
 export function installAutosave(opts: { recover?: boolean; desktop?: boolean; session?: boolean } = {}) {
+  if (IS_WEB_APP) {
+    clearStaleWebWorkspace();
+    let warned = false;
+    const stop = C.docs.subscribe(docs => {
+      if (!warned && docs.some(t => t.dirty)) {
+        warned = true;
+        showToast('Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.', 9000, { kind: 'warn' });
+      }
+    });
+    const beforeUnload = (event: BeforeUnloadEvent) => {
+      if (C.docs.peek().some(t => t.dirty)) { event.preventDefault(); event.returnValue = ''; }
+    };
+    window.addEventListener('beforeunload', beforeUnload);
+    return () => { stop(); window.removeEventListener('beforeunload', beforeUnload); };
+  }
   // desktop: the cutoff of a "Don't save" whose copies are still to be dropped (src-tauri desktop.rs: the start time of the
   // first run after it; what was written before it belongs to the run that discarded), 0 for none
   let discardedAt = 0;

@@ -15,6 +15,7 @@ import { hotkeysEnabled, uiRequest } from '@/editor';
 import { openCats } from '@/panels/library/Library';
 import { registerCoreCommands } from './coreCommands';
 import { installAutosave } from '@/state/autosave';
+import { IS_WEB_APP } from '@/web/mode';
 import { isBrowserMode } from '@/shell/browserMode';
 import { watchModelNotices } from '@/panels/library/modelNotices';
 import { watchEquivs } from '@/panels/library/watchEquivs';
@@ -114,7 +115,8 @@ export function App() {
     // the start-up session (reopen last time's tabs, else one blank sheet) is for real users: automated runs keep the built-in
     // example they were written against unless ?session=1
     const auto = navigator.webdriver || q.has('e2e');
-    if (!auto || q.has('autosave') || q.has('session')) installAutosave({ desktop: isDesktop() && !isBrowserMode(), session: !auto || q.has('session') });
+    const stopAutosave = IS_WEB_APP || !auto || q.has('autosave') || q.has('session')
+      ? installAutosave({ desktop: isDesktop() && !isBrowserMode(), session: !auto || q.has('session') }) : undefined;
     const d = q.get('dialog'); if (d) dialog.value = d as typeof dialog.value;
     const m = q.get('mode'); if (m) viewMode.value = m as typeof viewMode.value;
     const mn = q.get('menu'); if (mn) openMenu.value = mn;
@@ -129,7 +131,7 @@ export function App() {
     // runs skip it (their screenshots stay as they were) unless ?heldkeys
     const heldT = isDesktop() && (!auto || q.has('heldkeys')) ? setTimeout(() => void checkHeldAtStart(), 2000) : undefined;
     const stopKeys = installHotkeys(() => dialog.value !== null || openMenu.value !== null, () => !hotkeysEnabled.peek() && dialog.value === null && openMenu.value === null);
-    return () => { stopNotices(); stopEquivs(); stopKeys?.(); clearTimeout(heldT); };
+    return () => { stopAutosave?.(); stopNotices(); stopEquivs(); stopKeys?.(); clearTimeout(heldT); };
   }, []);
   // requests from the editor: double-click a part -> inspector; place a power block -> library section
   // a file that cannot be opened / reloaded / saved: say so at once (the diagnostic alone was only a badge count)
