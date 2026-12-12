@@ -12,6 +12,8 @@ Owner update, 12 December 2026: hosted Studio starts empty after browser refresh
 
 Owner update, 12 December 2026: retain the landing product-navigation actions shown in the reference, replacing the BetterSPICE wordmark/design with Adigun Spice text and HB Elektroniker styling. Keep the removed release banner absent.
 
+Owner update, 12 December 2026: all product GitHub navigation links must point within HephzibahBehulahHQ/AdigunSpice. Calculators, Tutorials, All features and Manual menu clicks must remain on the owned site, including trailing-slash paths; no upstream-site fallback is allowed. Required source/legal records remain intact.
+
 ## Required acceptance
 
 | ID | Requirement | Evidence required |
