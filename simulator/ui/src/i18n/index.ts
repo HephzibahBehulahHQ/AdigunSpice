@@ -23,7 +23,14 @@ export function message(source: string, values: Record<string,string>): string {
   return t(source).replace(/\{([a-zA-Z]+)\}/g,(token,key:string)=>Object.hasOwn(values,key)?values[key]:token);
 }
 export function commandLabel(source: string): string {
-  return source.startsWith('Recent: ')?message('Recent: {name}',{name:source.slice(8)}):t(source);
+  if(source.startsWith('Recent: '))return message('Recent: {name}',{name:source.slice(8)});
+  for(const [pattern,key] of [
+    [/^Threads: Auto \((\d+)\)$/, 'Threads: Auto ({count})'],
+    [/^Threads: (\d+)$/, 'Threads: {count}'],
+    [/^Auto \((\d+)\)$/, 'Auto ({count})'],
+    [/^(\d+) \(every core\)$/, '{count} (every core)'],
+  ] as const){const match=source.match(pattern);if(match)return message(key,{count:match[1]});}
+  return t(source);
 }
 // Comparison only: retain accents and spelling in the displayed/stored text.
 export function foldSearch(source: string): string {return source.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');}

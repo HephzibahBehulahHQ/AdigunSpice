@@ -28,3 +28,9 @@ test('translated placeholders preserve literal user filenames and replacement me
  for(const language of locales){setLocale(language);assert.ok(commandLabel('Recent: '+name).endsWith(name));assert.ok(message('Nothing matches “{query}”.',{query:name}).includes(name));}
  setLocale('en');
 });
+
+test('thread caption localization preserves exact counts without interpreting filenames as settings',()=>{
+ for(const language of locales){setLocale(language);for(const count of ['1','2','16','128']){assert.ok(commandLabel('Threads: Auto ('+count+')').endsWith('('+count+')'));assert.ok(commandLabel(count+' (every core)').startsWith(count));}
+ assert.ok(commandLabel('Recent: Threads: Auto (2).bsc').endsWith('Threads: Auto (2).bsc'));}
+ setLocale('en');
+});

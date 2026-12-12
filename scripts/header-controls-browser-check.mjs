@@ -83,6 +83,29 @@ try {
   assert.ok(await frame.$$eval('.mbtn',nodes=>nodes.every(node=>{const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;})),'Localized native menus fit at 1280px');
   mkdirSync('.work',{recursive:true});await frame.evaluate(()=>document.fonts.ready);await page.screenshot({path:`.work/native-menu-${language}.png`});
   await frame.evaluate(()=>window.__bs.run('escape'));
+  for(const menu of ['Edit','Simulate','Help']){
+   await frame.click(`[data-menu="${menu}"]`);
+   const commands=await frame.evaluate(group=>window.__bs.commandObjects().filter(command=>command.menuPath?.startsWith(group+'/')).map(command=>({id:command.id,label:command.label,path:command.menuPath})),menu);
+   const rendered=await frame.$$eval('.menu [data-cmd]',nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.cmd,node.querySelector('span:nth-child(2)').textContent])));
+   for(const command of commands.filter(command=>command.path.split('/').length===2)){
+    assert.ok(vocabulary[command.label],`Uncatalogued ${menu} command: ${command.label}`);assert.equal(rendered[command.id],vocabulary[command.label][language]);
+   }
+   if(menu==='Simulate'){
+    assert.equal(await frame.$eval('.menu .msub-btn span:nth-child(2)',node=>node.textContent),vocabulary.Threads[language]);
+    await frame.hover('.menu .msub-btn');await frame.waitForSelector('.menu .msub-drop');
+    for(const command of commands.filter(command=>command.id.startsWith('sim.threads.'))){
+     const raw=command.path.split('/').at(-1);let expected=raw;
+     if(raw.startsWith('Auto ('))expected=vocabulary['Auto ({count})'][language].replace('{count}',raw.match(/\d+/)[0]);
+     else if(raw.endsWith('(every core)'))expected=vocabulary['{count} (every core)'][language].replace('{count}',raw.match(/\d+/)[0]);
+     assert.equal(await frame.$eval(`[data-cmd="${command.id}"] span:nth-child(2)`,node=>node.textContent),expected);
+    }
+   }
+   assert.ok(await frame.$$eval('.menu [data-cmd]:not(:disabled)',nodes=>{
+    const node=nodes.at(-1);node.scrollIntoView({block:'nearest'});const r=node.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&(hit===node||node.contains(hit));
+   }),`Last ${menu} target stays reachable`);
+   await frame.evaluate(()=>window.__bs.run('escape'));
+  }
   await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('.pal input');
   assert.equal(await frame.evaluate(()=>window.__bs.run('file.exportNetlistHier')),false);
   await frame.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['This circuit has no sheets. Add a sheet first.'][language]);
@@ -135,6 +158,6 @@ try {
  await warningPage.waitForFunction(()=>window.__bsState&&window.__bs);
  await warningPage.evaluate(async doc=>{await window.__bs.openDocJson(doc,'localized-warning.bsc');window.__bsState.C.applyOps({op:'set',id:'R2',key:'r',value:2000});},divider);
  await warningPage.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.'].de);
- await warningContext.close();report.checks.push({allRenderedFileLabelsTranslated:true,localizedDisabledCommandHint:true,localizedSaveWarning:true,literalQueryTokens:true});
+ await warningContext.close();report.checks.push({allRenderedFileLabelsTranslated:true,editSimulateHelpLabelsTranslated:true,threadCountsRetained:true,menuLastTargetsReachable:true,localizedDisabledCommandHint:true,localizedSaveWarning:true,literalQueryTokens:true});
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedResources,[]);console.log(JSON.stringify(report,null,2));
 } finally {await browser.close();mkdirSync('.work',{recursive:true});writeFileSync('.work/header-controls-browser.json',JSON.stringify(report,null,2));}

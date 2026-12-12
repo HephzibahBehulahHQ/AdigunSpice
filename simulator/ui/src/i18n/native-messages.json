@@ -568,5 +568,263 @@
     "de": "Speichern Sie Ihr Projekt, bevor Sie diesen Tab neu laden oder schließen. Ungespeicherte Arbeit wird beim Verlassen gelöscht.",
     "yo": "Fi iṣẹ́ rẹ pamọ́ kí o tó tún taabu yìí ṣí tàbí pa á dé. Iṣẹ́ tí o kò fi pamọ́ yóò parẹ́ nígbà tí o bá jáde.",
     "pcm": "Save your project before you refresh or close this tab. Work wey you no save go clear when you leave."
+  },
+  "Bypass part (leave it out of the simulation) or put it back": {
+    "en": "Bypass part (leave it out of the simulation) or put it back",
+    "de": "Bauteil überbrücken (aus der Simulation nehmen) oder wieder einsetzen",
+    "yo": "Yọ èròjà kúrò nínú àfọwọ́ṣe tàbí dá a padà",
+    "pcm": "Bypass part (leave am out of simulation) or put am back"
+  },
+  "Pin live values (a card on the schematic with the part's live values) or unpin them": {
+    "en": "Pin live values (a card on the schematic with the part's live values) or unpin them",
+    "de": "Live-Werte im Schaltplan anheften oder lösen",
+    "yo": "Fi àwọn ìwọ̀n alààyè èròjà hàn lórí àwòrán tàbí yọ wọ́n",
+    "pcm": "Pin live values for the part on the drawing or unpin them"
+  },
+  "Bypass part as a short (a wire between its two pins)": {
+    "en": "Bypass part as a short (a wire between its two pins)",
+    "de": "Bauteil kurzschließen (Draht zwischen den beiden Pins)",
+    "yo": "So okun taara láàárín àwọn pin méjèèjì èròjà",
+    "pcm": "Bypass part with wire between the two pins"
+  },
+  "Put part back in the circuit (end its bypass)": {
+    "en": "Put part back in the circuit (end its bypass)",
+    "de": "Bauteil wieder einsetzen (Überbrückung beenden)",
+    "yo": "Dá èròjà padà sínú àyíká iná",
+    "pcm": "Put the part back inside the circuit"
+  },
+  "Create module from selection…": {
+    "en": "Create module from selection…",
+    "de": "Modul aus Auswahl erstellen…",
+    "yo": "Ṣẹ̀dá módùùlù láti ohun tí a yàn…",
+    "pcm": "Create module from wetin you select…"
+  },
+  "Assign model…": {
+    "en": "Assign model…",
+    "de": "Modell zuweisen…",
+    "yo": "Yan àwòṣe fún èròjà…",
+    "pcm": "Assign model…"
+  },
+  "Move pins (edit symbol)…": {
+    "en": "Move pins (edit symbol)…",
+    "de": "Pins verschieben (Symbol bearbeiten)…",
+    "yo": "Gbé àwọn pin (ṣàtúnṣe àmì)…",
+    "pcm": "Move pins (edit symbol)…"
+  },
+  "Use the built-in symbol": {
+    "en": "Use the built-in symbol",
+    "de": "Eingebautes Symbol verwenden",
+    "yo": "Lo àmì tí ó wà nínú ètò",
+    "pcm": "Use the built-in symbol"
+  },
+  "Quick model from datasheet…": {
+    "en": "Quick model from datasheet…",
+    "de": "Schnellmodell aus Datenblatt…",
+    "yo": "Ṣẹ̀dá àwòṣe kíákíá láti ìwé àlàyé èròjà…",
+    "pcm": "Quick model from datasheet…"
+  },
+  "Rotate counter-clockwise": {
+    "en": "Rotate counter-clockwise",
+    "de": "Gegen den Uhrzeigersinn drehen",
+    "yo": "Yí sí òdìkejì aago",
+    "pcm": "Rotate against clock direction"
+  },
+  "Mirror": {
+    "en": "Mirror",
+    "de": "Spiegeln",
+    "yo": "Ṣe àwòrán dígí",
+    "pcm": "Mirror"
+  },
+  "Simulate with a start-up kick": {
+    "en": "Simulate with a start-up kick",
+    "de": "Mit Startimpuls simulieren",
+    "yo": "Ṣe àfọwọ́ṣe pẹ̀lú ìfúnpá ìbẹ̀rẹ̀",
+    "pcm": "Simulate with start-up kick"
+  },
+  "Always kick oscillators": {
+    "en": "Always kick oscillators",
+    "de": "Oszillatoren immer mit Startimpuls starten",
+    "yo": "Fún àwọn oscillator ní ìfúnpá ìbẹ̀rẹ̀ nígbà gbogbo",
+    "pcm": "Always give oscillators start-up kick"
+  },
+  "Run / pause live simulation": {
+    "en": "Run / pause live simulation",
+    "de": "Live-Simulation starten / pausieren",
+    "yo": "Bẹ̀rẹ̀ / dá àfọwọ́ṣe alààyè dúró díẹ̀",
+    "pcm": "Run / pause live simulation"
+  },
+  "Step one timestep": {
+    "en": "Step one timestep",
+    "de": "Einen Zeitschritt ausführen",
+    "yo": "Ṣe ìgbésẹ̀ àkókò kan",
+    "pcm": "Run one timestep"
+  },
+  "Reset to t = 0": {
+    "en": "Reset to t = 0",
+    "de": "Auf t = 0 zurücksetzen",
+    "yo": "Tún bẹ̀rẹ̀ ní t = 0",
+    "pcm": "Reset to t = 0"
+  },
+  "Start at rest (power-on)": {
+    "en": "Start at rest (power-on)",
+    "de": "Aus Ruhezustand starten (Einschalten)",
+    "yo": "Bẹ̀rẹ̀ láti ìsinmi (títan iná)",
+    "pcm": "Start from rest (power-on)"
+  },
+  "Timebase 1 ms/s": {
+    "en": "Timebase 1 ms/s",
+    "de": "Zeitbasis 1 ms/s",
+    "yo": "Ìpìlẹ̀ àkókò 1 ms/s",
+    "pcm": "Timebase 1 ms/s"
+  },
+  "Timebase 10 ms/s": {
+    "en": "Timebase 10 ms/s",
+    "de": "Zeitbasis 10 ms/s",
+    "yo": "Ìpìlẹ̀ àkókò 10 ms/s",
+    "pcm": "Timebase 10 ms/s"
+  },
+  "Timebase 100 ms/s": {
+    "en": "Timebase 100 ms/s",
+    "de": "Zeitbasis 100 ms/s",
+    "yo": "Ìpìlẹ̀ àkókò 100 ms/s",
+    "pcm": "Timebase 100 ms/s"
+  },
+  "Timebase 1 s/s (real time)": {
+    "en": "Timebase 1 s/s (real time)",
+    "de": "Zeitbasis 1 s/s (Echtzeit)",
+    "yo": "Ìpìlẹ̀ àkókò 1 s/s (àkókò gidi)",
+    "pcm": "Timebase 1 s/s (real time)"
+  },
+  "Simulate (transient, accurate)": {
+    "en": "Simulate (transient, accurate)",
+    "de": "Simulieren (Transientenanalyse, genau)",
+    "yo": "Ṣe àfọwọ́ṣe (ìyípadà àkókò, pípé)",
+    "pcm": "Simulate (transient, accurate)"
+  },
+  "Simulation setup…": {
+    "en": "Simulation setup…",
+    "de": "Simulation einrichten…",
+    "yo": "Ètò àfọwọ́ṣe…",
+    "pcm": "Simulation setup…"
+  },
+  "Newton predictor (faster, not exact)": {
+    "en": "Newton predictor (faster, not exact)",
+    "de": "Newton-Prädiktor (schneller, nicht exakt)",
+    "yo": "Asọtẹ́lẹ̀ Newton (kíákíá síi, kò pé pátápátá)",
+    "pcm": "Newton predictor (faster, no be exact)"
+  },
+  "Threads": {
+    "en": "Threads",
+    "de": "Threads",
+    "yo": "Àwọn okun ìṣirò",
+    "pcm": "Threads"
+  },
+  "Threads: Auto ({count})": {
+    "en": "Threads: Auto ({count})",
+    "de": "Threads: Automatisch ({count})",
+    "yo": "Àwọn okun ìṣirò: Láìfọwọ́yí ({count})",
+    "pcm": "Threads: Auto ({count})"
+  },
+  "Threads: {count}": {
+    "en": "Threads: {count}",
+    "de": "Threads: {count}",
+    "yo": "Àwọn okun ìṣirò: {count}",
+    "pcm": "Threads: {count}"
+  },
+  "Auto ({count})": {
+    "en": "Auto ({count})",
+    "de": "Automatisch ({count})",
+    "yo": "Láìfọwọ́yí ({count})",
+    "pcm": "Auto ({count})"
+  },
+  "{count} (every core)": {
+    "en": "{count} (every core)",
+    "de": "{count} (alle Kerne)",
+    "yo": "{count} (gbogbo core)",
+    "pcm": "{count} (every core)"
+  },
+  "What's new": {
+    "en": "What's new",
+    "de": "Neuigkeiten",
+    "yo": "Àwọn ohun tuntun",
+    "pcm": "Wetin new"
+  },
+  "Adigun Spice project": {
+    "en": "Adigun Spice project",
+    "de": "Adigun Spice-Projekt",
+    "yo": "Iṣẹ́ Adigun Spice",
+    "pcm": "Adigun Spice project"
+  },
+  "Licences and notices": {
+    "en": "Licences and notices",
+    "de": "Lizenzen und Hinweise",
+    "yo": "Àwọn ìwé àṣẹ àti àkíyèsí",
+    "pcm": "Licences and notices"
+  },
+  "Connect Claude…": {
+    "en": "Connect Claude…",
+    "de": "Claude verbinden…",
+    "yo": "So Claude pọ̀…",
+    "pcm": "Connect Claude…"
+  },
+  "Check for updates…": {
+    "en": "Check for updates…",
+    "de": "Nach Updates suchen…",
+    "yo": "Ṣàyẹ̀wò àwọn àfikún tuntun…",
+    "pcm": "Check for updates…"
+  },
+  "Check for updates automatically": {
+    "en": "Check for updates automatically",
+    "de": "Automatisch nach Updates suchen",
+    "yo": "Ṣàyẹ̀wò àwọn àfikún tuntun láìfọwọ́yí",
+    "pcm": "Check for updates automatically"
+  },
+  "Report a problem…": {
+    "en": "Report a problem…",
+    "de": "Problem melden…",
+    "yo": "Rán ìròyìn ìṣòro…",
+    "pcm": "Report problem…"
+  },
+  "Contact…": {
+    "en": "Contact…",
+    "de": "Kontakt…",
+    "yo": "Kàn sí wa…",
+    "pcm": "Contact…"
+  },
+  "Suggest a feature…": {
+    "en": "Suggest a feature…",
+    "de": "Funktion vorschlagen…",
+    "yo": "Dábàá iṣẹ́ tuntun…",
+    "pcm": "Suggest feature…"
+  },
+  "Install patch file…": {
+    "en": "Install patch file…",
+    "de": "Patch-Datei installieren…",
+    "yo": "Fi fáìlì àtúnṣe sí ètò…",
+    "pcm": "Install patch file…"
+  },
+  "Open log folder": {
+    "en": "Open log folder",
+    "de": "Protokollordner öffnen",
+    "yo": "Ṣí àpò àkọsílẹ̀ iṣẹ́",
+    "pcm": "Open log folder"
+  },
+  "User guide": {
+    "en": "User guide",
+    "de": "Benutzeranleitung",
+    "yo": "Ìtọ́sọ́nà olùlò",
+    "pcm": "User guide"
+  },
+  "Quick intro tour (2 minutes)": {
+    "en": "Quick intro tour (2 minutes)",
+    "de": "Kurze Einführung (2 Minuten)",
+    "yo": "Ìrìnàjò ìfihàn kúkúrú (ìṣẹ́jú 2)",
+    "pcm": "Quick intro tour (2 minutes)"
+  },
+  "Full tour": {
+    "en": "Full tour",
+    "de": "Vollständige Einführung",
+    "yo": "Ìrìnàjò ìfihàn kíkún",
+    "pcm": "Full tour"
   }
 }
