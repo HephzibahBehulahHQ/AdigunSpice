@@ -34,3 +34,11 @@ test('thread caption localization preserves exact counts without interpreting fi
  assert.ok(commandLabel('Recent: Threads: Auto (2).bsc').endsWith('Threads: Auto (2).bsc'));}
  setLocale('en');
 });
+
+test('theme captions translate display names and descriptions without modifying canonical IDs',()=>{
+ setLocale('de');
+ assert.equal(commandLabel('Theme: Dark (near-black, the default)'),'Darstellung: Dunkel (fast schwarz, Standard)');
+ assert.equal(commandLabel('Theme: Dark ($& {name})'),'Darstellung: Dunkel ($& {name})');
+ assert.equal(t('view.theme.dark'),'view.theme.dark');
+ setLocale('en');assert.equal(commandLabel('Theme: Dark (near-black, the default)'),'Theme: Dark (near-black, the default)');
+});

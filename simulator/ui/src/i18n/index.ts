@@ -24,6 +24,8 @@ export function message(source: string, values: Record<string,string>): string {
 }
 export function commandLabel(source: string): string {
   if(source.startsWith('Recent: '))return message('Recent: {name}',{name:source.slice(8)});
+  const theme=source.match(/^Theme: (Dark|Graphite|Slate|Gray|Light) \((.*)\)$/);
+  if(theme)return message('Theme: {name} ({note})',{name:t(theme[1]),note:t(theme[2])});
   for(const [pattern,key] of [
     [/^Threads: Auto \((\d+)\)$/, 'Threads: Auto ({count})'],
     [/^Threads: (\d+)$/, 'Threads: {count}'],

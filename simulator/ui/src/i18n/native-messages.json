@@ -826,5 +826,377 @@
     "de": "Vollständige Einführung",
     "yo": "Ìrìnàjò ìfihàn kíkún",
     "pcm": "Full tour"
+  },
+  "Plot drawing: automatic (the graphics card when it is a hardware one, else the processor)": {
+    "en": "Plot drawing: automatic (the graphics card when it is a hardware one, else the processor)",
+    "de": "Plotdarstellung: automatisch (Hardware-Grafikkarte, sonst Prozessor)",
+    "yo": "Yíya àwòrán ìwọ̀n: láìfọwọ́yí (káàdì àwòrán hardware, tàbí processor)",
+    "pcm": "Plot drawing: auto (hardware graphics card, or processor)"
+  },
+  "Plot drawing: graphics card (WebGL2)": {
+    "en": "Plot drawing: graphics card (WebGL2)",
+    "de": "Plotdarstellung: Grafikkarte (WebGL2)",
+    "yo": "Yíya àwòrán ìwọ̀n: káàdì àwòrán (WebGL2)",
+    "pcm": "Plot drawing: graphics card (WebGL2)"
+  },
+  "Plot drawing: processor (compatible, slower with many traces)": {
+    "en": "Plot drawing: processor (compatible, slower with many traces)",
+    "de": "Plotdarstellung: Prozessor (kompatibel, bei vielen Kurven langsamer)",
+    "yo": "Yíya àwòrán ìwọ̀n: processor (báramu, ó lọ́ra pẹ̀lú ọ̀pọ̀ ìlà)",
+    "pcm": "Plot drawing: processor (compatible, slower with plenty traces)"
+  },
+  "Plot drawing": {
+    "en": "Plot drawing",
+    "de": "Plotdarstellung",
+    "yo": "Yíya àwòrán ìwọ̀n",
+    "pcm": "Plot drawing"
+  },
+  "Automatic": {
+    "en": "Automatic",
+    "de": "Automatisch",
+    "yo": "Láìfọwọ́yí",
+    "pcm": "Auto"
+  },
+  "Graphics card": {
+    "en": "Graphics card",
+    "de": "Grafikkarte",
+    "yo": "Káàdì àwòrán",
+    "pcm": "Graphics card"
+  },
+  "Processor": {
+    "en": "Processor",
+    "de": "Prozessor",
+    "yo": "Processor",
+    "pcm": "Processor"
+  },
+  "Suggest probes for circuits without any": {
+    "en": "Suggest probes for circuits without any",
+    "de": "Messsonden für Schaltungen ohne Sonden vorschlagen",
+    "yo": "Dábàá àwọn probe fún àyíká iná tí kò ní wọ́n",
+    "pcm": "Suggest probes for circuits wey no get any"
+  },
+  "Modules": {
+    "en": "Modules",
+    "de": "Module",
+    "yo": "Àwọn módùùlù",
+    "pcm": "Modules"
+  },
+  "Schematic view": {
+    "en": "Schematic view",
+    "de": "Schaltplanansicht",
+    "yo": "Ìwòye àwòrán àyíká iná",
+    "pcm": "Circuit drawing view"
+  },
+  "Analysis view": {
+    "en": "Analysis view",
+    "de": "Analyseansicht",
+    "yo": "Ìwòye ìtúpalẹ̀",
+    "pcm": "Analysis view"
+  },
+  "Split view": {
+    "en": "Split view",
+    "de": "Geteilte Ansicht",
+    "yo": "Ìwòye pípín",
+    "pcm": "Split view"
+  },
+  "Zoom to fit": {
+    "en": "Zoom to fit",
+    "de": "Ansicht einpassen",
+    "yo": "Mú bá ojú ìwòye mu",
+    "pcm": "Zoom to fit"
+  },
+  "Current dots faster": {
+    "en": "Current dots faster",
+    "de": "Strompunkte schneller",
+    "yo": "Mú àwọn àmì ìṣàn iná yára síi",
+    "pcm": "Make current dots faster"
+  },
+  "Current dots slower": {
+    "en": "Current dots slower",
+    "de": "Strompunkte langsamer",
+    "yo": "Mú àwọn àmì ìṣàn iná lọ́ra síi",
+    "pcm": "Make current dots slower"
+  },
+  "Fit current dot speed to selection": {
+    "en": "Fit current dot speed to selection",
+    "de": "Strompunktgeschwindigkeit an Auswahl anpassen",
+    "yo": "Mú iyára àmì ìṣàn iná bá ohun tí a yàn mu",
+    "pcm": "Fit current dot speed to wetin you select"
+  },
+  "Energy view": {
+    "en": "Energy view",
+    "de": "Energieansicht",
+    "yo": "Ìwòye agbára",
+    "pcm": "Energy view"
+  },
+  "Tolerance band in the scope (corner engines beside the live view)": {
+    "en": "Tolerance band in the scope (corner engines beside the live view)",
+    "de": "Toleranzband im Oszilloskop (Eckfall-Engines neben der Live-Ansicht)",
+    "yo": "Ààlà ìyapa nínú scope (àwọn engine igun pẹ̀lú ìwòye alààyè)",
+    "pcm": "Tolerance band for scope (corner engines beside live view)"
+  },
+  "Tolerance band: every corner, on every free engine (off: at most 8 engines)": {
+    "en": "Tolerance band: every corner, on every free engine (off: at most 8 engines)",
+    "de": "Toleranzband: alle Eckfälle auf allen freien Engines (aus: höchstens 8 Engines)",
+    "yo": "Ààlà ìyapa: gbogbo igun lórí gbogbo engine tó ṣí sílẹ̀ (bí ó bá pa: engine 8 pọ̀jù)",
+    "pcm": "Tolerance band: every corner on every free engine (off: maximum 8 engines)"
+  },
+  "Energy figures as a moving average (off: instant values)": {
+    "en": "Energy figures as a moving average (off: instant values)",
+    "de": "Energiewerte als gleitender Mittelwert (aus: Momentanwerte)",
+    "yo": "Àwọn ìwọ̀n agbára bí àpapọ̀ tí ń rìn (bí ó bá pa: ìwọ̀n ìsẹ́jú náà)",
+    "pcm": "Show energy as moving average (off: instant values)"
+  },
+  "Hide library": {
+    "en": "Hide library",
+    "de": "Bibliothek ausblenden",
+    "yo": "Fi àkójọpọ̀ èròjà pamọ́",
+    "pcm": "Hide library"
+  },
+  "Hide inspector and measurements": {
+    "en": "Hide inspector and measurements",
+    "de": "Eigenschaften und Messwerte ausblenden",
+    "yo": "Fi olùṣàyẹ̀wò àti àwọn ìwọ̀n pamọ́",
+    "pcm": "Hide inspector and measurements"
+  },
+  "Hide dock (scope and panels)": {
+    "en": "Hide dock (scope and panels)",
+    "de": "Dock ausblenden (Oszilloskop und Bereiche)",
+    "yo": "Fi dock pamọ́ (scope àti àwọn pánẹ́ẹ̀lì)",
+    "pcm": "Hide dock (scope and panels)"
+  },
+  "Next pane (library, canvas, inspector, dock)": {
+    "en": "Next pane (library, canvas, inspector, dock)",
+    "de": "Nächster Bereich (Bibliothek, Zeichenfläche, Eigenschaften, Dock)",
+    "yo": "Pánẹ́ẹ̀lì tó kàn (àkójọpọ̀, pápá àwòrán, olùṣàyẹ̀wò, dock)",
+    "pcm": "Next pane (library, canvas, inspector, dock)"
+  },
+  "Previous pane": {
+    "en": "Previous pane",
+    "de": "Vorheriger Bereich",
+    "yo": "Pánẹ́ẹ̀lì tó ṣáájú",
+    "pcm": "Previous pane"
+  },
+  "Reset pane sizes": {
+    "en": "Reset pane sizes",
+    "de": "Bereichsgrößen zurücksetzen",
+    "yo": "Tún ìwọ̀n àwọn pánẹ́ẹ̀lì padà sí ìbẹ̀rẹ̀",
+    "pcm": "Reset pane sizes"
+  },
+  "Interface size…": {
+    "en": "Interface size…",
+    "de": "Oberflächengröße…",
+    "yo": "Ìwọ̀n ojú ìṣàkóso…",
+    "pcm": "Interface size…"
+  },
+  "Reset current dot speed": {
+    "en": "Reset current dot speed",
+    "de": "Strompunktgeschwindigkeit zurücksetzen",
+    "yo": "Tún iyára àmì ìṣàn iná padà sí ìbẹ̀rẹ̀",
+    "pcm": "Reset current dot speed"
+  },
+  "Scope": {
+    "en": "Scope",
+    "de": "Oszilloskop",
+    "yo": "Scope",
+    "pcm": "Scope"
+  },
+  "Bode plot": {
+    "en": "Bode plot",
+    "de": "Bode-Diagramm",
+    "yo": "Àwòrán Bode",
+    "pcm": "Bode plot"
+  },
+  "FFT": {
+    "en": "FFT",
+    "de": "FFT",
+    "yo": "FFT",
+    "pcm": "FFT"
+  },
+  "Logic analyzer": {
+    "en": "Logic analyzer",
+    "de": "Logikanalysator",
+    "yo": "Olùtúpalẹ̀ logic",
+    "pcm": "Logic analyzer"
+  },
+  "Console": {
+    "en": "Console",
+    "de": "Konsole",
+    "yo": "Console",
+    "pcm": "Console"
+  },
+  "Diagnostics": {
+    "en": "Diagnostics",
+    "de": "Diagnose",
+    "yo": "Àyẹ̀wò ìṣòro",
+    "pcm": "Diagnostics"
+  },
+  "Activity": {
+    "en": "Activity",
+    "de": "Aktivität",
+    "yo": "Àwọn ìṣe",
+    "pcm": "Activity"
+  },
+  "Next theme (Dark, Graphite, Slate, Gray, Light)": {
+    "en": "Next theme (Dark, Graphite, Slate, Gray, Light)",
+    "de": "Nächste Darstellung (Dunkel, Graphit, Schiefer, Grau, Hell)",
+    "yo": "Àwọ̀ ojú ìwòye tó kàn (Dúdú, Gíráfáìtì, Búlúù àti eérú, Eérú, Ìmọ́lẹ̀)",
+    "pcm": "Next theme (Dark, Graphite, Slate, Gray, Light)"
+  },
+  "Next theme": {
+    "en": "Next theme",
+    "de": "Nächste Darstellung",
+    "yo": "Àwọ̀ ojú ìwòye tó kàn",
+    "pcm": "Next theme"
+  },
+  "Open in browser (the app in a tab of your web browser)": {
+    "en": "Open in browser (the app in a tab of your web browser)",
+    "de": "Im Browser öffnen (App in einem Browser-Tab)",
+    "yo": "Ṣí nínú aṣàwákiri (ètò nínú taabu aṣàwákiri)",
+    "pcm": "Open in browser (the app inside browser tab)"
+  },
+  "Orange and blue voltage colours (off: green and red)": {
+    "en": "Orange and blue voltage colours (off: green and red)",
+    "de": "Orange und blaue Spannungsfarben (aus: grün und rot)",
+    "yo": "Àwọ̀ ọsàn àti búlúù fún fólítéèjì (bí ó bá pa: aláwọ̀ ewé àti pupa)",
+    "pcm": "Orange and blue voltage colours (off: green and red)"
+  },
+  "Live look: Classic (voltage colours scaled to the circuit, even dots)": {
+    "en": "Live look: Classic (voltage colours scaled to the circuit, even dots)",
+    "de": "Live-Darstellung: Klassisch (Spannungsfarben an Schaltung angepasst, gleiche Punkte)",
+    "yo": "Ìrísí alààyè: Àtijọ́ (àwọ̀ fólítéèjì bá àyíká iná mu, àmì ìṣàn tó dọ́gba)",
+    "pcm": "Live look: Classic (voltage colours fit the circuit, equal dots)"
+  },
+  "Live look: New (one voltage scale from 1 mV to 1 kV, dots sized by current)": {
+    "en": "Live look: New (one voltage scale from 1 mV to 1 kV, dots sized by current)",
+    "de": "Live-Darstellung: Neu (eine Spannungsskala von 1 mV bis 1 kV, Punktgröße nach Strom)",
+    "yo": "Ìrísí alààyè: Tuntun (ìwọ̀n fólítéèjì kan láti 1 mV sí 1 kV, ìwọ̀n àmì bá ìṣàn iná mu)",
+    "pcm": "Live look: New (one voltage scale from 1 mV to 1 kV, dot size follow current)"
+  },
+  "Live look": {
+    "en": "Live look",
+    "de": "Live-Darstellung",
+    "yo": "Ìrísí alààyè",
+    "pcm": "Live look"
+  },
+  "Classic": {
+    "en": "Classic",
+    "de": "Klassisch",
+    "yo": "Àtijọ́",
+    "pcm": "Classic"
+  },
+  "New": {
+    "en": "New",
+    "de": "Neu",
+    "yo": "Tuntun",
+    "pcm": "New"
+  },
+  "Voltage legend (the colour scale of the New look, in the canvas corner)": {
+    "en": "Voltage legend (the colour scale of the New look, in the canvas corner)",
+    "de": "Spannungslegende (Farbskala der neuen Darstellung in der Zeichenecke)",
+    "yo": "Àlàyé fólítéèjì (ìwọ̀n àwọ̀ ìrísí tuntun ní igun pápá àwòrán)",
+    "pcm": "Voltage legend (New look colour scale for canvas corner)"
+  },
+  "Operating point on the schematic (net voltages and part currents of the last operating-point run)": {
+    "en": "Operating point on the schematic (net voltages and part currents of the last operating-point run)",
+    "de": "Arbeitspunkt im Schaltplan (Netzspannungen und Bauteilströme des letzten Arbeitspunktlaufs)",
+    "yo": "Ibi iṣẹ́ lórí àwòrán (fólítéèjì àwọn net àti ìṣàn àwọn èròjà láti ìṣirò ibi iṣẹ́ tó kẹ́yìn)",
+    "pcm": "Operating point on drawing (net voltages and part currents from last operating-point run)"
+  },
+  "Open the menu bar": {
+    "en": "Open the menu bar",
+    "de": "Menüleiste öffnen",
+    "yo": "Ṣí ọ̀pá àkójọ",
+    "pcm": "Open menu bar"
+  },
+  "Add the selected parts to the scope": {
+    "en": "Add the selected parts to the scope",
+    "de": "Ausgewählte Bauteile zum Oszilloskop hinzufügen",
+    "yo": "Fi àwọn èròjà tí a yàn kún scope",
+    "pcm": "Add selected parts to scope"
+  },
+  "Scope cursors": {
+    "en": "Scope cursors",
+    "de": "Oszilloskop-Cursor",
+    "yo": "Àwọn cursor scope",
+    "pcm": "Scope cursors"
+  },
+  "Link scope time axes": {
+    "en": "Link scope time axes",
+    "de": "Zeitachsen der Oszilloskope koppeln",
+    "yo": "So àwọn ìlà àkókò scope pọ̀",
+    "pcm": "Link scope time axes"
+  },
+  "Scope: reset zoom": {
+    "en": "Scope: reset zoom",
+    "de": "Oszilloskop: Zoom zurücksetzen",
+    "yo": "Scope: tún ìsunmọ́ padà sí ìbẹ̀rẹ̀",
+    "pcm": "Scope: reset zoom"
+  },
+  "Scope tools": {
+    "en": "Scope tools",
+    "de": "Oszilloskop-Werkzeuge",
+    "yo": "Àwọn irinṣẹ́ scope",
+    "pcm": "Scope tools"
+  },
+  "Add selection to scope": {
+    "en": "Add selection to scope",
+    "de": "Auswahl zum Oszilloskop hinzufügen",
+    "yo": "Fi ohun tí a yàn kún scope",
+    "pcm": "Add selection to scope"
+  },
+  "Cursors": {
+    "en": "Cursors",
+    "de": "Cursor",
+    "yo": "Àwọn cursor",
+    "pcm": "Cursors"
+  },
+  "Link time axes": {
+    "en": "Link time axes",
+    "de": "Zeitachsen koppeln",
+    "yo": "So àwọn ìlà àkókò pọ̀",
+    "pcm": "Link time axes"
+  },
+  "Reset zoom": {
+    "en": "Reset zoom",
+    "de": "Zoom zurücksetzen",
+    "yo": "Tún ìsunmọ́ padà sí ìbẹ̀rẹ̀",
+    "pcm": "Reset zoom"
+  },
+  "Theme: {name} ({note})": {
+    "en": "Theme: {name} ({note})",
+    "de": "Darstellung: {name} ({note})",
+    "yo": "Àwọ̀ ojú ìwòye: {name} ({note})",
+    "pcm": "Theme: {name} ({note})"
+  },
+  "near-black, the default": {
+    "en": "near-black, the default",
+    "de": "fast schwarz, Standard",
+    "yo": "tó fẹ́rẹ̀ẹ́ dúdú, ètò ìbẹ̀rẹ̀",
+    "pcm": "near-black, default"
+  },
+  "dark gray, softer than Dark": {
+    "en": "dark gray, softer than Dark",
+    "de": "dunkelgrau, weicher als Dunkel",
+    "yo": "eérú dúdú, tó fẹ́ẹ́rẹ́ ju Dúdú",
+    "pcm": "dark gray, softer than Dark"
+  },
+  "blue-gray, between Graphite and Gray": {
+    "en": "blue-gray, between Graphite and Gray",
+    "de": "blaugrau, zwischen Graphit und Grau",
+    "yo": "búlúù àti eérú, láàárín Gíráfáìtì àti Eérú",
+    "pcm": "blue-gray, between Graphite and Gray"
+  },
+  "light gray, softer than Light": {
+    "en": "light gray, softer than Light",
+    "de": "hellgrau, weicher als Hell",
+    "yo": "eérú fẹ́ẹ́rẹ́, tó rọrùn ju Ìmọ́lẹ̀",
+    "pcm": "light gray, softer than Light"
+  },
+  "white panels": {
+    "en": "white panels",
+    "de": "weiße Bedienfelder",
+    "yo": "àwọn pánẹ́ẹ̀lì funfun",
+    "pcm": "white panels"
   }
 }
