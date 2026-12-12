@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
+import { productGitHubURL } from './product-github.mjs';
 const origin = 'https://bspicesim.com';
 const root = resolve(import.meta.dirname, '..');
 export function siteInventory() {
@@ -13,11 +14,15 @@ export function siteInventory() {
 export function localizeLinks(html, pathname, inventory) {
   function local(value) {
     if (!value || value.startsWith('#') || /^(?:data:|mailto:|tel:|javascript:)/i.test(value)) return value;
+    const github=productGitHubURL(value);if(github!==value)return github;
     let url;try { url = new URL(value,origin+pathname); } catch { return value; }
     if (url.hostname === 'app.bspicesim.com') return '/#studio';
     if (url.hostname !== 'bspicesim.com') return value;
-    if (inventory.routes.has(url.pathname) || inventory.resources.has(url.pathname) || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/view/') || url.pathname.startsWith('/calc/')) return url.pathname+url.search+url.hash;
-    return url.href;
+    const plain=url.pathname.replace(/\/+$/,'')||'/';
+    if(plain.endsWith('.html')&&inventory.routes.has(plain.slice(0,-5)))return plain.slice(0,-5)+url.search+url.hash;
+    // Same-site paths stay on this product, including directory URLs ending in '/'.
+    // Missing capture must be caught by the local-link audit, never sent to BetterSPICE.
+    return url.pathname+url.search+url.hash;
   }
   html=html.replace(/\b(href|src|poster|data-src|data-poster)=(['"])(.*?)\2/g,(_m,key,q,value)=>`${key}=${q}${local(value)}${q}`);
   return html.replace(/\bsrcset=(['"])(.*?)\1/g,(_m,q,value)=>`srcset=${q}${value.split(',').map(p=>{const [u,...rest]=p.trim().split(/\s+/);return [local(u),...rest].join(' ')}).join(', ')}${q}`);

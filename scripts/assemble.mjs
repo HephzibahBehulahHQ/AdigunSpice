@@ -1,6 +1,7 @@
 import { cpSync,existsSync,mkdirSync,rmSync,readFileSync,writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fingerprintShellAssets } from './fingerprint-shell-assets.mjs';
+import { rewritePublishedGitHubLinks } from './product-github.mjs';
 import { assembleSite } from './site-pages.mjs';
 import { adaptPageRuntimes } from './page-runtime.mjs';
 const root=resolve(import.meta.dirname,'..');
@@ -18,6 +19,7 @@ mkdirSync(resolve(root, 'dist/view'), {recursive:true});
 cpSync(resolve(root, 'simulator/ui/dist-web/viewer/single.html'),resolve(root,'dist/view/index.html'));
 writeFileSync(resolve(root, 'dist/version.json'), JSON.stringify(version));
 writeFileSync(resolve(root, 'dist/native/version.json'), JSON.stringify(version));
+rewritePublishedGitHubLinks(resolve(root,'dist'));
 console.log(`AdigunSpice built with native engine; upstream engine version ${version.version}.`);
 
 }

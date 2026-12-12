@@ -20,7 +20,7 @@ type Step =
   | { s: 'restart'; message: string; canRestart: boolean }
   | { s: 'back'; version: string | null };
 
-const AUTO_KEY = 'bs.update.auto';
+const AUTO_KEY = 'adigunspice.update.auto';
 export const update = signal<UpdateInfo | null>(null);
 const status = signal<Status | null>(null);
 const step = signal<Step>({ s: 'idle' });
@@ -38,7 +38,7 @@ export function sentence(t: string): string {
   return /[.!?…]$/.test(c) ? c : c + '.';
 }
 const lines = (t: string) => t.split('\n').map(l => l.trim().replace(/^[-*]\s*/, '')).filter(Boolean);
-export const autoCheck = signal((() => { try { return localStorage.getItem(AUTO_KEY) !== '0'; } catch { return true; } })());
+export const autoCheck = signal((() => { try { return localStorage.getItem(AUTO_KEY) === '1'; } catch { return false; } })());
 export function setAutoCheck(on: boolean) { autoCheck.value = on; try { localStorage.setItem(AUTO_KEY, on ? '1' : '0'); } catch { /* the choice lasts this run */ } }
 
 async function check(quiet: boolean) {

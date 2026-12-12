@@ -14,7 +14,8 @@
     "test:public": "node scripts/public-browser-check.mjs",
     "release:pages": "node scripts/publish-pages.mjs",
     "test:workspace-reset": "node scripts/workspace-reset-browser-check.mjs",
-    "test:navigation-cache": "node scripts/navigation-cache-browser-check.mjs"
+    "test:navigation-cache": "node scripts/navigation-cache-browser-check.mjs",
+    "check:product-links": "node scripts/audit-product-links.mjs"
   },
   "engines": {
     "node": ">=22"
