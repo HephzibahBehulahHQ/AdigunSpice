@@ -10,7 +10,7 @@ export const SHARE_TITLE = 'A circuit shared in Adigun Spice';
 export const DESCRIPTION = 'Adigun Spice in your browser: a free circuit simulator that runs while you draw. Nothing to install. Here every part runs on its generic model. Vendor SPICE models need the desktop app, the full experience.';
 export const CARD_DESCRIPTION = 'Free. Runs while you draw. Nothing to install.';
 export const IMAGE = ORIGIN + '/native/og-app.png';
-export const IMAGE_ALT = 'Adigun Spice running in a browser: the schematic, scope and measurements';
+export const IMAGE_ALT = 'Adigun Spice browser Studio with a fresh empty schematic';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
