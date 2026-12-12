@@ -88,7 +88,7 @@
     loading = true;
     var s = doc.createElement('script');
     s.src = 'search-index.js';
-    s.onload = function () { loading = false; if (window.BSManualIndex) { prep(window.BSManualIndex); then(); } };
+    s.onload = function () { loading = false; if (window.BSManualIndex) { prep(window.BSManualIndex); then(); run(); } };
     s.onerror = function () { loading = false; box.hidden = false; box.innerHTML = '<div class="msr-none">The search index did not load.</div>'; };
     doc.head.appendChild(s);
   }
