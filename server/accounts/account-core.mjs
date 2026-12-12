@@ -40,7 +40,7 @@ async function handleRequest(request, env, origin) {
       return reply(429, { error: "wait-and-retry" });
     if (body?.step === "guest") return await guestTrial(body, request, env);
     if (body?.step === "sign-out")
-      return reply(200, { step: "signed-out" }, cookie("", 0, sessionCookieName));
+      return await signOut(request, env);
     if (body?.step === "begin") {
       return await begin(body, env, origin);
     }
@@ -64,8 +64,15 @@ function readCookie(request, name) {
 async function guestTrial(body, request, env) {
   const session = await open(env, readCookie(request, sessionCookieName));
   const now = Date.now();
-  if (session?.kind === "session" && session.expiresAt > now)
-    return reply(200, { step: "signed-in", expiresAt: session.expiresAt, serverNow: now, remainingMs: session.expiresAt - now });
+  if (session?.kind === "session") {
+    if (!env.ACCOUNT_SESSIONS) throw Error("Session registry unavailable");
+    const active = await env.ACCOUNT_SESSIONS.read(session.sessionKey);
+    if (active !== null) {
+      if (!validSession(active) || active.ownerId !== session.ownerId || active.expiresAt !== session.expiresAt)
+        throw Error("Invalid session registry reply");
+      return reply(200, {step: "signed-in", ownerId: active.ownerId, expiresAt: active.expiresAt, serverNow: active.serverNow, remainingMs: active.expiresAt - active.serverNow});
+    }
+  }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
   if (!env.GUEST_TRIALS) return reply(503, { error: "account-unavailable" });
@@ -86,6 +93,22 @@ async function guestTrial(body, request, env) {
   const value = await seal(env, {kind: "guest", installationKey, expiresAt: lease.expiresAt});
   return reply(200, {step: "guest", leaseId: installationKey, startedAt: lease.startedAt, expiresAt: lease.expiresAt, serverNow: lease.serverNow,
     remainingMs: Math.max(0, lease.expiresAt - lease.serverNow), trialAvailable: false}, cookie(value, guestCookieAge, guestCookieName));
+}
+// Only a DB-backed record grants access. An encrypted cookie is a lookup credential.
+function validSession(value) {
+  return value && typeof value.ownerId === 'string'
+    && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value.ownerId)
+    && [value.expiresAt, value.serverNow].every(Number.isSafeInteger)
+    && value.serverNow > 0 && value.expiresAt > value.serverNow
+    && value.expiresAt - value.serverNow <= sessionAge * 1000;
+}
+async function signOut(request, env) {
+  const session = await open(env, readCookie(request, sessionCookieName));
+  if (session?.kind === 'session') {
+    if (!env.ACCOUNT_SESSIONS || await env.ACCOUNT_SESSIONS.revoke(session.sessionKey) !== true)
+      throw Error('Session revocation unavailable');
+  }
+  return reply(200, {step: 'signed-out'}, [cookie('', 0, sessionCookieName), cookie('', 0)]);
 }
 function validLease(value) {
   return value && [value.startedAt, value.expiresAt, value.serverNow].every(Number.isSafeInteger)
@@ -218,10 +241,14 @@ async function verify(body, request, env, origin) {
     );
   if (registration) return reply(200, { step: "registered" }, cleared);
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  const serverNow = Date.now();
-  const expiresAt = serverNow + sessionAge * 1000;
-  const sessionValue = await seal(env, {kind: "session", expiresAt});
-  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000}, [
+  if (!env.ACCOUNT_SESSIONS) throw Error("Session registry unavailable");
+  const sessionKey = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const active = await env.ACCOUNT_SESSIONS.issue(sessionKey, session.access_token);
+  if (!validSession(active) || active.ownerId !== session.user.id)
+    throw Error("Invalid session registry reply");
+  const {ownerId, expiresAt, serverNow} = active;
+  const sessionValue = await seal(env, {kind: "session", sessionKey, ownerId, expiresAt});
+  return reply(200, {step: "signed-in", ownerId, expiresAt, serverNow, remainingMs: expiresAt - serverNow}, [
     cleared,
     cookie(sessionValue, sessionAge, sessionCookieName),
   ]);
