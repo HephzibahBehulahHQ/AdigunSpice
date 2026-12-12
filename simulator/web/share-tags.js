@@ -1,16 +1,16 @@
-// Share-preview tags of the web app (https://app.bspicesim.com), one source for two users:
+// Share-preview tags of the web app (https://adigunspice.hephzibahbehulah.com), one source for two users:
 //   ui/vite-web.ts      puts shareTags() into the head of the built index.html (the web build only)
 //   web/worker.js       answers a GET of /s/<id> from a link-preview bot with sharePage() (bots run no JavaScript)
 // The card image is web/og-app.png (1200x630), copied into the web build's root by vite-web.ts: served as /og-app.png.
 // Nothing private goes in here: the page for a /s/ link never reads the stored circuit, only the id from the address.
 
-export const ORIGIN = 'https://app.bspicesim.com';
-export const SITE_TITLE = 'BetterSPICE: the full circuit simulator in your browser';
-export const SHARE_TITLE = 'A circuit shared in BetterSPICE';
-export const DESCRIPTION = 'BetterSPICE in your browser: a free circuit simulator that runs while you draw. Nothing to install. Here every part runs on its generic model. Vendor SPICE models need the desktop app, the full experience.';
+export const ORIGIN = 'https://adigunspice.hephzibahbehulah.com';
+export const SITE_TITLE = 'Adigun Spice: the full circuit simulator in your browser';
+export const SHARE_TITLE = 'A circuit shared in Adigun Spice';
+export const DESCRIPTION = 'Adigun Spice in your browser: a free circuit simulator that runs while you draw. Nothing to install. Here every part runs on its generic model. Vendor SPICE models need the desktop app, the full experience.';
 export const CARD_DESCRIPTION = 'Free. Runs while you draw. Nothing to install.';
-export const IMAGE = ORIGIN + '/og-app.png';
-export const IMAGE_ALT = 'BetterSPICE running in a browser: the schematic, scope and measurements';
+export const IMAGE = ORIGIN + '/native/og-app.png';
+export const IMAGE_ALT = 'Adigun Spice browser Studio with a fresh empty schematic';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -21,7 +21,7 @@ export function shareTags({ title = SITE_TITLE, url = ORIGIN + '/', canonical = 
     `<meta name="theme-color" content="#0D0D0D">`,
     ...(canonical ? [`<link rel="canonical" href="${esc(url)}">`] : []),
     `<meta property="og:type" content="website">`,
-    `<meta property="og:site_name" content="BetterSPICE">`,
+    `<meta property="og:site_name" content="Adigun Spice">`,
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(CARD_DESCRIPTION)}">`,
@@ -49,7 +49,7 @@ export function sharePage(id) {
   <title>${esc(SHARE_TITLE)}</title>
   ${shareTags({ title: SHARE_TITLE, url })}
 </head><body>
-<p><a href="${ORIGIN}/#s=${id}">Open this circuit in BetterSPICE</a></p>
+<p><a href="${ORIGIN}/#s=${id}">Open this circuit in Adigun Spice</a></p>
 </body></html>
 `;
 }

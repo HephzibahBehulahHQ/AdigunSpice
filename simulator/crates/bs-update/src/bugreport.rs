@@ -8,7 +8,7 @@
 use std::time::Duration;
 
 /// The report Worker.
-pub const REPORT_URL: &str = "https://report.bspicesim.com";
+pub const REPORT_URL: &str = "https://adigunspice.hephzibahbehulah.com/api/report-service";
 /// The Worker refuses more (MAX_REPORT_BYTES in web/report/wrangler.jsonc).
 pub const MAX_BODY: usize = 6_000_000;
 /// The Worker's answer is cut to this many bytes (its answers are a few hundred).
