@@ -10,6 +10,8 @@ Owner update, 12 December 2026: remove the landing-page author biography, FAQ (i
 
 Owner update, 12 December 2026: hosted Studio starts empty after browser refresh or closing/reopening its browser tab. Notify users to save unsaved work before leaving, remove stale automatic recovery copies, and do not reopen earlier projects automatically. Explicitly saved project files remain available for manual reopening. This supersedes hosted reload-recovery requirements; ordinary landing/Studio navigation within the open page retains the mounted draft.
 
+Owner update, 12 December 2026: retain the landing product-navigation actions shown in the reference, replacing the BetterSPICE wordmark/design with Adigun Spice text and HB Elektroniker styling. Keep the removed release banner absent.
+
 ## Required acceptance
 
 | ID | Requirement | Evidence required |
