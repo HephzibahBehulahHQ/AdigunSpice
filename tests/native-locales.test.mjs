@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {locale,locales,setLocale,t,foldSearch} from '../simulator/ui/src/i18n/index.ts';
+import {locale,locales,setLocale,t,foldSearch,message,commandLabel} from '../simulator/ui/src/i18n/index.ts';
 test('native locale selection accepts only the four approved identifiers and translates displayed commands',()=>{
  assert.deepEqual(locales,['en','de','yo','pcm']);
  for(const [language,label] of [['en','File'],['de','Datei'],['yo','Fáìlì'],['pcm','File']]){assert.equal(setLocale(language),true);assert.equal(t('File'),label);}
@@ -21,4 +21,10 @@ test('every added native vocabulary row contains all four nonempty string values
 test('native search compares unaccented German/Yoruba input without changing displayed source strings',()=>{
  for(const [input,expected] of [['Fi pamọ́','fi pamo'],['Öffnen…','offnen…'],['Schließen','schliessen'],['Fáìlì','faili']])assert.equal(foldSearch(input),expected);
  setLocale('yo');assert.equal(t('Save'),'Fi pamọ́');setLocale('en');
+});
+
+test('translated placeholders preserve literal user filenames and replacement metacharacters',()=>{
+ const name='$&-$`-$\'-{name}-<img src=x>.bsc';
+ for(const language of locales){setLocale(language);assert.ok(commandLabel('Recent: '+name).endsWith(name));assert.ok(message('Nothing matches “{query}”.',{query:name}).includes(name));}
+ setLocale('en');
 });

@@ -1,7 +1,8 @@
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 const puppeteer=createRequire(new URL('../simulator/ui/package.json',import.meta.url))('puppeteer-core');
+const vocabulary=JSON.parse(readFileSync(new URL('../simulator/ui/src/i18n/native-messages.json',import.meta.url)));
 const base=process.env.ADIGUN_TEST_URL||'http://127.0.0.1:3003';
 const browser=await puppeteer.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader']});
 const divider = { bsc:1, name:'AdigunSpice acceptance divider', sim:{dt:1e-6,speed:1e-3,vRange:10,start:'rest'}, parts:[{id:'V1',type:'vdc',pins:[[0,0],[0,4]],p:{v:5}},{id:'R1',type:'res',pins:[[0,0],[8,0]],p:{r:1000}},{id:'R2',type:'res',pins:[[8,0],[8,4]],p:{r:1000}},{id:'GND1',type:'gnd',pins:[[0,4]]}],wires:[[0,4,8,4]],labels:[{name:'OUT',at:[8,0]}],probes:[{label:'V OUT',kind:'v',at:[8,0]}] };
@@ -76,20 +77,25 @@ try {
   assert.equal(await frame.$eval('html',node=>node.lang),language);
   await page.keyboard.press('Escape');await frame.click('[data-menu=File]');
   assert.equal(await frame.$eval('[data-cmd="file.save"]',node=>node.querySelector('span:nth-child(2)').textContent),save);
+  const fileCommands=await frame.evaluate(()=>window.__bs.commands().filter(command=>command.menu==='File'));
+  const labels=await frame.$$eval('.menu [data-cmd]',nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.cmd,node.querySelector('span:nth-child(2)').textContent])));
+  for(const command of fileCommands){assert.ok(vocabulary[command.label],`Uncatalogued File command: ${command.label}`);assert.equal(labels[command.id],vocabulary[command.label][language]);}
   assert.ok(await frame.$$eval('.mbtn',nodes=>nodes.every(node=>{const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;})),'Localized native menus fit at 1280px');
   mkdirSync('.work',{recursive:true});await frame.evaluate(()=>document.fonts.ready);await page.screenshot({path:`.work/native-menu-${language}.png`});
   await frame.evaluate(()=>window.__bs.run('escape'));
   await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('.pal input');
+  assert.equal(await frame.evaluate(()=>window.__bs.run('file.exportNetlistHier')),false);
+  await frame.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['This circuit has no sheets. Add a sheet first.'][language]);
   await frame.type('.pal input',save.normalize('NFD').replace(/\p{M}/gu,''));
   await frame.waitForFunction(value=>[...document.querySelectorAll('.pal .lab')].some(node=>node.textContent===value),{},save);
   await frame.$eval('.pal input',node=>{node.value='';node.dispatchEvent(new Event('input',{bubbles:true}));});
   await frame.type('.pal input','Save');
   await frame.waitForFunction(value=>[...document.querySelectorAll('.pal .lab')].some(node=>node.textContent===value),{},save);
   if(language==='yo'){
-   await frame.$eval('.pal input',node=>{node.value='<img src=x>';node.dispatchEvent(new Event('input',{bubbles:true}));});
+   await frame.$eval('.pal input',node=>{node.value='<img src=x>$&';node.dispatchEvent(new Event('input',{bubbles:true}));});
    await frame.waitForSelector('.pal .none');
    assert.match(await frame.$eval('.pal .none',node=>node.textContent),/Kò sí èsì/);
-   assert.match(await frame.$eval('.pal .none',node=>node.textContent),/<img src=x>/);
+   assert.match(await frame.$eval('.pal .none',node=>node.textContent),/<img src=x>\$&/);
    assert.equal(await frame.$('.pal .none img'),null);
   }
   await frame.evaluate(()=>window.__bs.run('escape'));
@@ -122,5 +128,13 @@ try {
   return {text:ratio(lede.color,body.backgroundColor),primary:ratio(button.color,button.backgroundColor)};
  });
  assert.ok(contrast.text>=4.5&&contrast.primary>=4.5,JSON.stringify(contrast));report.checks.push({lightThemeContrast:contrast});
+ const warningContext=await browser.createBrowserContext();const warningPage=await warningContext.newPage();
+ warningPage.on('pageerror',error=>report.errors.push(error.message));
+ await warningPage.evaluateOnNewDocument(()=>localStorage.setItem('adigunspice.locale','de'));
+ await warningPage.goto(base+'/native/?e2e=1',{waitUntil:'networkidle2',timeout:60000});
+ await warningPage.waitForFunction(()=>window.__bsState&&window.__bs);
+ await warningPage.evaluate(async doc=>{await window.__bs.openDocJson(doc,'localized-warning.bsc');window.__bsState.C.applyOps({op:'set',id:'R2',key:'r',value:2000});},divider);
+ await warningPage.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.'].de);
+ await warningContext.close();report.checks.push({allRenderedFileLabelsTranslated:true,localizedDisabledCommandHint:true,localizedSaveWarning:true,literalQueryTokens:true});
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedResources,[]);console.log(JSON.stringify(report,null,2));
 } finally {await browser.close();mkdirSync('.work',{recursive:true});writeFileSync('.work/header-controls-browser.json',JSON.stringify(report,null,2));}

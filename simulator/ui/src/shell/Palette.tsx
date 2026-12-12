@@ -1,4 +1,4 @@
-import { t, locale, foldSearch } from '@/i18n';
+import { t, locale, foldSearch, commandLabel, message } from '@/i18n';
 // Command palette (Ctrl+K): fuzzy search over every registered command plus library models.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { closeDialog } from '@/state/ui';
@@ -38,7 +38,7 @@ export function Palette() {
     const mIdx = (c: Command) => { const m = MENUS.indexOf((c.menuPath?.split('/')[0] ?? '') as typeof MENUS[number]); return m < 0 ? MENUS.length : m; };
     const cmds: PaletteItem[] = allCommands().filter(c => c.id !== 'escape' && c.id !== 'palette')
       .map((c, i) => ({ c, i })).sort((a, b) => mIdx(a.c) - mIdx(b.c) || (a.c.group ?? 0) - (b.c.group ?? 0) || a.i - b.i).map(x => x.c)
-      .map(c => ({ id: c.id, label: t(c.label), path: t(c.menuPath?.split('/')[0] ?? ''), hotkey: c.hotkey?.split(' / ')[0], run: () => { if (c.enabled && !c.enabled() && !c.disabledHint) showToast(t(whyNot(c.id)), 3500); else runCommand(c.id); }, disabled: !!c.enabled && !c.enabled() }));
+      .map(c => ({ id: c.id, label: commandLabel(c.label), path: t(c.menuPath?.split('/')[0] ?? ''), hotkey: c.hotkey?.split(' / ')[0], run: () => { if (c.enabled && !c.enabled() && !c.disabledHint) showToast(t(whyNot(c.id)), 3500); else runCommand(c.id); }, disabled: !!c.enabled && !c.enabled() }));
     const all = [...cmds, ...searchPaletteExtras(q)];
     // empty query: the commands last run from here first
     // (commands that cannot run now go after the ones that can: a dimmed "Import report…" headed the list, selected)
@@ -73,7 +73,7 @@ export function Palette() {
               <span class="lab">{it.label}</span><span class="path">{it.path}</span>{it.hotkey ? <kbd>{it.hotkey}</kbd> : <span />}
             </li>
           ))}
-          {items.length === 0 && <li class="none">{t("Nothing matches “{query}”.").replace("{query}", q)}</li>}
+          {items.length === 0 && <li class="none">{message("Nothing matches “{query}”.", {query:q})}</li>}
         </ul>
       </div>
     </div>

@@ -472,5 +472,101 @@
     "de": "Derzeit nicht verfügbar.",
     "yo": "Kò sí lárọ̀ọ́wọ́tó báyìí.",
     "pcm": "E no dey available now."
+  },
+  "Reopen the last session on start": {
+    "en": "Reopen the last session on start",
+    "de": "Letzte Sitzung beim Start wieder öffnen",
+    "yo": "Tún ìgbà iṣẹ́ tó kẹ́yìn ṣí ní ìbẹ̀rẹ̀",
+    "pcm": "Open last session again when app start"
+  },
+  "Close tabs without asking to save": {
+    "en": "Close tabs without asking to save",
+    "de": "Tabs ohne Rückfrage zum Speichern schließen",
+    "yo": "Pa àwọn taabu dé láìbéèrè láti fi pamọ́",
+    "pcm": "Close tabs without asking to save"
+  },
+  "Recover unsaved circuits": {
+    "en": "Recover unsaved circuits",
+    "de": "Ungespeicherte Schaltungen wiederherstellen",
+    "yo": "Gba àwọn àyíká iná tí a kò fi pamọ́ padà",
+    "pcm": "Recover circuits wey you never save"
+  },
+  "Generate report with every section": {
+    "en": "Generate report with every section",
+    "de": "Bericht mit allen Abschnitten erstellen",
+    "yo": "Ṣẹ̀dá ìròyìn pẹ̀lú gbogbo abala",
+    "pcm": "Generate report with every section"
+  },
+  "Export SPICE netlist with sheets as subcircuits…": {
+    "en": "Export SPICE netlist with sheets as subcircuits…",
+    "de": "SPICE-Netzliste mit Blättern als Unterschaltungen exportieren…",
+    "yo": "Gbé àtòjọ ìsopọ̀ SPICE jáde pẹ̀lú àwọn ojú ìwé bí àyíká iná kéékèèké…",
+    "pcm": "Export SPICE netlist with sheets as subcircuits…"
+  },
+  "Export Faust program (.dsp)…": {
+    "en": "Export Faust program (.dsp)…",
+    "de": "Faust-Programm (.dsp) exportieren…",
+    "yo": "Gbé ètò Faust (.dsp) jáde…",
+    "pcm": "Export Faust program (.dsp)…"
+  },
+  "Export interactive HTML…": {
+    "en": "Export interactive HTML…",
+    "de": "Interaktives HTML exportieren…",
+    "yo": "Gbé HTML tí a lè lò jáde…",
+    "pcm": "Export interactive HTML…"
+  },
+  "Export bill of materials…": {
+    "en": "Export bill of materials…",
+    "de": "Stückliste exportieren…",
+    "yo": "Gbé àtòjọ àwọn ohun èlò jáde…",
+    "pcm": "Export list of materials…"
+  },
+  "Import report…": {
+    "en": "Import report…",
+    "de": "Importbericht…",
+    "yo": "Ìròyìn gbígbé wọlé…",
+    "pcm": "Import report…"
+  },
+  "Import model files…": {
+    "en": "Import model files…",
+    "de": "Modelldateien importieren…",
+    "yo": "Gbé àwọn fáìlì àwòṣe wọlé…",
+    "pcm": "Import model files…"
+  },
+  "Open a model folder…": {
+    "en": "Open a model folder…",
+    "de": "Modellordner öffnen…",
+    "yo": "Ṣí àpò àwọn àwòṣe…",
+    "pcm": "Open model folder…"
+  },
+  "Recent: {name}": {
+    "en": "Recent: {name}",
+    "de": "Zuletzt verwendet: {name}",
+    "yo": "Àìpẹ́: {name}",
+    "pcm": "Recent: {name}"
+  },
+  "This circuit was not imported in this session.": {
+    "en": "This circuit was not imported in this session.",
+    "de": "Diese Schaltung wurde in dieser Sitzung nicht importiert.",
+    "yo": "A kò gbé àyíká iná yìí wọlé ní ìgbà iṣẹ́ yìí.",
+    "pcm": "You no import this circuit for this session."
+  },
+  "This circuit has no sheets. Add a sheet first.": {
+    "en": "This circuit has no sheets. Add a sheet first.",
+    "de": "Diese Schaltung hat keine Blätter. Fügen Sie zuerst ein Blatt hinzu.",
+    "yo": "Àyíká iná yìí kò ní ojú ìwé. Fi ojú ìwé kan kún un kọ́kọ́.",
+    "pcm": "This circuit no get sheets. Add one sheet first."
+  },
+  "Close the browser tab to leave Adigun Spice.": {
+    "en": "Close the browser tab to leave Adigun Spice.",
+    "de": "Schließen Sie den Browser-Tab, um Adigun Spice zu verlassen.",
+    "yo": "Pa taabu aṣàwákiri dé láti jáde kúrò ní Adigun Spice.",
+    "pcm": "Close the browser tab to leave Adigun Spice."
+  },
+  "Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.": {
+    "en": "Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.",
+    "de": "Speichern Sie Ihr Projekt, bevor Sie diesen Tab neu laden oder schließen. Ungespeicherte Arbeit wird beim Verlassen gelöscht.",
+    "yo": "Fi iṣẹ́ rẹ pamọ́ kí o tó tún taabu yìí ṣí tàbí pa á dé. Iṣẹ́ tí o kò fi pamọ́ yóò parẹ́ nígbà tí o bá jáde.",
+    "pcm": "Save your project before you refresh or close this tab. Work wey you no save go clear when you leave."
   }
 }

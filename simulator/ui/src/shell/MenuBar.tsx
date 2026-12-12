@@ -1,4 +1,4 @@
-import { t } from '@/i18n';
+import { t, commandLabel } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { openMenu, viewMode, docTitle, docSaved, followAI, agentSeen, type ViewMode } from '@/state/ui';
 import { commandsVersion, menuCommands, type Command } from './commands';
@@ -24,7 +24,7 @@ function SubMenu({ label, kids, item }: { label: string; kids: Command[]; item: 
   return (
     <div ref={ref} class="msub" role="none" onMouseEnter={open} onMouseLeave={() => setPos(null)}>
       <button role="menuitem" aria-haspopup="menu" aria-expanded={!!pos} class={'msub-btn' + (pos ? ' hi' : '')} onClick={() => (pos ? setPos(null) : open())}>
-        <span class="ck" /><span>{t(label)}</span><span class="msub-arrow">▸</span>
+        <span class="ck" /><span>{commandLabel(label)}</span><span class="msub-arrow">▸</span>
       </button>
       {pos && (
         <div class="drop msub-drop" role="menu" aria-label={t(label)} style={{ left: pos.left ? 'auto' : pos.x + 'px', right: pos.left ? (viewCss().w - pos.x) + 'px' : undefined, top: Math.max(8, pos.y) + 'px' }}>
@@ -45,9 +45,9 @@ export function MenuItems({ cmds, onDone }: { cmds: Command[]; onDone: () => voi
   const item = (c: Command, label = c.label) => {
     const dis = c.enabled ? !c.enabled() : false;
     return (
-      <button key={c.id} role="menuitem" disabled={dis} title={dis ? c.disabledTitle?.() : undefined} data-cmd={c.id} onClick={() => { onDone(); c.run(); }}>
+      <button key={c.id} role="menuitem" disabled={dis} title={dis && c.disabledTitle ? t(c.disabledTitle()) : undefined} data-cmd={c.id} onClick={() => { onDone(); c.run(); }}>
         <span class="ck">{c.checked?.() ? '✓' : ''}</span>
-        <span>{t(label)}</span>
+        <span>{commandLabel(label)}</span>
         {c.hotkey ? <kbd>{c.hotkey.split(' / ')[0]}</kbd> : <span />}
       </button>
     );

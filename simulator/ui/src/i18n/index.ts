@@ -18,6 +18,13 @@ export function setLocale(value: unknown): boolean {
 }
 const messages: Record<string, Record<Locale,string>> = {...common,...native};
 export function t(source: string): string {return messages[source]?.[locale.value] ?? source;}
+/** Substitute values literally: replacement tokens such as $& remain user data. */
+export function message(source: string, values: Record<string,string>): string {
+  return t(source).replace(/\{([a-zA-Z]+)\}/g,(token,key:string)=>Object.hasOwn(values,key)?values[key]:token);
+}
+export function commandLabel(source: string): string {
+  return source.startsWith('Recent: ')?message('Recent: {name}',{name:source.slice(8)}):t(source);
+}
 // Comparison only: retain accents and spelling in the displayed/stored text.
 export function foldSearch(source: string): string {return source.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');}
 // DOM state only; no subscription to or mutation of the native project model.
