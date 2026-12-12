@@ -3,8 +3,8 @@
 //   - /version.json is read at the start, every 30 minutes and when the tab comes back into view.
 //   - A different build than this page's own shows one toast with a Reload button and a What's new link.
 //   - A lazy chunk that no longer exists (vite:preloadError, after a deploy) shows the same toast instead of an error.
-// Reloading loses nothing: autosaveNow() writes every unsaved circuit to browser storage first and the start-up recovery
-// (state/autosave.ts, state/session.ts) reopens them.
+// Hosted Studio warns before leaving. Save explicitly before confirming reload: the owner's web policy discards
+// unsaved work and starts empty; autosaveNow() intentionally writes no recovery copy in the hosted build.
 import { showToast } from '@/state/ui';
 import { autosaveNow } from '@/state/autosave';
 import { parseVersionInfo, isOutdated, type VersionInfo } from './versionCheck';

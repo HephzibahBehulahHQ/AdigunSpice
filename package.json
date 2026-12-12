@@ -12,7 +12,8 @@
     "build:site": "node scripts/assemble.mjs",
     "check:site": "node scripts/check-site.mjs",
     "test:public": "node scripts/public-browser-check.mjs",
-    "release:pages": "node scripts/publish-pages.mjs"
+    "release:pages": "node scripts/publish-pages.mjs",
+    "test:workspace-reset": "node scripts/workspace-reset-browser-check.mjs"
   },
   "engines": {
     "node": ">=22"

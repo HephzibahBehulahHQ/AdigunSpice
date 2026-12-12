@@ -1,8 +1,8 @@
 {
   "product": "Adigun Spice",
-  "sourceCommit": "e65857e57c23911c90bf7ea38cfb5c0f764ddc5a",
+  "sourceCommit": "ea04c4f0669643b55d879213d767fe4247362b72",
   "version": "1.1.0",
-  "builtAt": "2026-12-12T18:34:46.314Z",
+  "builtAt": "2026-12-12T18:57:38.207Z",
   "stage": "partial implementation",
   "unconfigured": [
     "accounts",
@@ -11,6 +11,5 @@
     "share",
     "MCP",
     "report"
-  ],
-  "websiteSourceCommit": "d269be094ee8d0302a305891f52ab01365b97b50"
+  ]
 }
