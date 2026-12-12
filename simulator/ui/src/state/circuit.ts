@@ -1,6 +1,8 @@
 // The open circuit (.bsc document), selection, undo, and the ONE edit API shared by the UI, hotkeys and AI agents.
 // Owned by the editor agent (AG4). Every mutation goes through applyOps() and is recorded in the activity log.
 import { signal, computed, batch, effect } from '@preact/signals';
+import { IS_WEB_APP } from '../web/mode';
+import { emptyWorkspaceDoc } from './webWorkspace';
 import type { BscDoc, BscLabel, BscPart, BscWire, Diag, Pt } from '../engine/types';
 import { buildTopology } from '../engine/topology';
 import { joinedNames } from '../editor/wireJoin';
@@ -46,7 +48,7 @@ export interface ChangeEvent {
 }
 
 /* ------------------------------------------------------------ signals */
-export const doc = signal<BscDoc>(bridgeLdoDoc());
+export const doc = signal<BscDoc>(IS_WEB_APP ? emptyWorkspaceDoc() : bridgeLdoDoc());
 /** Root of the hierarchy (what is saved and simulated). Equals `doc` unless a child sheet is open. */
 export const root = signal<BscDoc>(doc.peek());
 /** Open sheet path: [] = root, [{id: 'S1', name: 'Power'}] = inside sheet S1 (breadcrumb). */

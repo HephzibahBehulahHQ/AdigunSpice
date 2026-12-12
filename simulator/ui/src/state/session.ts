@@ -5,6 +5,8 @@
 // File > "Reopen last session on start" turns this off; the app then starts blank every time (a copy of unsaved work
 // left by a crash is still offered, as before).
 import { signal } from '@preact/signals';
+import { IS_WEB_APP } from '../web/mode';
+import { clearStaleWebWorkspace } from './webWorkspace';
 import * as C from './circuit';
 import * as D from '../agent/desktop';
 import { showToast, rememberPref } from './ui';
@@ -16,13 +18,14 @@ import { buildSession, parseSession, planRestore, reopenedNote, skippedNote, typ
 export const SESSION_KEY = 'bspice.session.v1';
 
 /** File > Reopen last session on start (remembered with the other preferences). */
-export const restoreOnStart = signal(true);
-rememberPref('restoreSession', restoreOnStart, v => typeof v === 'boolean');
+export const restoreOnStart = signal(!IS_WEB_APP);
+if (!IS_WEB_APP) rememberPref('restoreSession', restoreOnStart, v => typeof v === 'boolean');
 
 let restoring = false;
 
 /** Keep the open tabs now (or forget the session when restoring is switched off). */
 export function saveSession() {
+  if (IS_WEB_APP) return;
   if (restoring) return; // a half-restored list must not replace the whole one
   if (otherTabAlive()) return; // two browser tabs: the stored list stays the one the first wrote, not whichever wrote last
   try {
@@ -89,6 +92,7 @@ async function reopen(plan: { tabs: SessionTab[]; active: number }, savedAt: num
  * (state/autosave.ts): nothing is reopened, the app starts on one blank sheet.
  */
 export async function startupDocs(discarded: boolean, recover: (session?: { tab: string; time: number }) => number, another = false, fresh = false): Promise<void> {
+  if (IS_WEB_APP) { clearStaleWebWorkspace(); return; }
   restoring = true;
   try {
     let raw: string | null = null;
