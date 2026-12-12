@@ -1,9 +1,9 @@
-import './hb-controls.30d9f423340f.js';
+import './hb-controls.9ca640ca3764.js';
 const pageTitle = document.title;
 const studio = document.querySelector('#studio-content');
 const landing = document.querySelector('#landing-content');
 const frame = document.querySelector('#native-studio');
-const nativeBuild = '3c8f12c25e';
+const nativeBuild = 'dd1ebf32f5';
 function route() {
   closeProductNavigation();
   const active = location.hash === '#studio';

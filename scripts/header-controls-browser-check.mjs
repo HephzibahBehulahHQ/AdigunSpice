@@ -58,6 +58,7 @@ try {
  assert.deepEqual(await page.$$eval('.hb-utility-button',nodes=>nodes.filter(node=>!node.hidden).map(node=>node.dataset.hbControl)),['account','language','theme','search']);
  await page.click(control('theme'));
  for(const theme of ['light','graphite','slate','gray','dark']){
+  if(await page.$eval('#hb-utility-panel',node=>node.hidden))await page.click(control('theme'));
   await page.click(`[data-theme-choice="${theme}"]`);await frame.waitForFunction(value=>document.documentElement.dataset.theme===value,{},theme);
   assert.equal(await frame.evaluate(()=>JSON.stringify(window.__bsState.C.doc.value)),original);
  }
