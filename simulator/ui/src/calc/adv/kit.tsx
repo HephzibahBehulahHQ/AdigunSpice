@@ -1,3 +1,5 @@
+import { cloneElement, isValidElement, toChildArray } from 'preact';
+import { IS_STANDALONE_CALC, STUDIO_ACTION_NOTE } from '../surface';
 // The Advanced views' building blocks (0.8.1), the look of the approved mockups (the design mockup*.html) in the
 // app's tokens: the shell (section tabs with a pass / warn / fail dot in the window, every panel at once in full screen),
 // cards, input groups, number fields with units, pills, result tiles, check rows, a parts list, warnings, tables,
@@ -241,7 +243,7 @@ export function Tag({ src }: { src: SrcTag }) {
 export function Btn(p: { pri?: boolean; onClick?: () => void; disabled?: boolean; small?: boolean; title?: string; children?: ComponentChildren }) {
   return <button class={cx('adv-btn', p.pri && 'pri', p.small && 'sm')} disabled={p.disabled} title={p.title} onClick={p.onClick}>{p.children}</button>;
 }
-export const Acts = ({ children }: { children?: ComponentChildren }) => <div class="adv-acts">{children}</div>;
+export const Acts = ({ children }: { children?: ComponentChildren }) => <div class="adv-acts">{IS_STANDALONE_CALC ? toChildArray(children).map(child=>isValidElement(child) ? cloneElement(child as VNode<any>, {disabled:true,title:STUDIO_ACTION_NOTE}) : child) : children}</div>;
 /** monospaced text block (what a button places) */
 export const Pre = ({ children }: { children?: ComponentChildren }) => <pre class="adv-pre">{children}</pre>;
 

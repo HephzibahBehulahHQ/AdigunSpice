@@ -1,3 +1,4 @@
+import { IS_STANDALONE_CALC, STUDIO_ACTION_NOTE } from './surface';
 // The calculator window (Tools > Calculators): the list on the left grouped
 // Circuit / Parts / PCB / Units with a search, the calculator in the middle (title, blurb, tabs and pill choices,
 // fields with unit menus and SOLVE / SOLVED chips, the formulas with real fractions, the headline results, the visuals,
@@ -283,7 +284,7 @@ function CalcView({ def }: { def: CalcDef }) {
         </div>
       )}
       <div class="calc-actions">
-        {acts.map(a => <button key={a.id} class={'btn2' + (a.primary ? ' pri' : '')} disabled={busy || problems.length > 0} onClick={() => run(a)}>{labelOf(a, s, ctx)}</button>)}
+        {acts.map(a => <button key={a.id} class={'btn2' + (a.primary ? ' pri' : '')} disabled={IS_STANDALONE_CALC || busy || problems.length > 0} title={IS_STANDALONE_CALC ? STUDIO_ACTION_NOTE : undefined} onClick={() => run(a)}>{labelOf(a, s, ctx)}</button>)}
         <button class="btn2" onClick={copy}>Copy values</button>
       </div>
       {acts.length > 0 && <p class="calc-note">The buttons place the circuit at a free spot in view, drawn with library symbols and wires, with a source and probes, as one step you can undo. Apply writes the values into the parts you selected.</p>}
@@ -350,7 +351,7 @@ export function CalcWindow() {
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">{full ? <path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4" /> : <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" />}</svg>
             {full ? 'Window' : 'Full screen'}<kbd>F11</kbd>
           </button>}
-          <button class="btn2 sm" onClick={closeDialog}>Close</button>
+          {!IS_STANDALONE_CALC && <button class="btn2 sm" onClick={closeDialog}>Close</button>}
         </div>
         <div class="calc-body">
           <nav class="calc-side" aria-label="Calculators">

@@ -20,7 +20,7 @@ export async function registerManual() {
     return;
   }
   // the hosted web app: the manual is the HTML manual on the website (the PDF is too big for the host)
-  if (IS_WEB_APP) { add(() => { window.open('https://bspicesim.com/manual/', '_blank', 'noopener'); }); return; }
+  if (IS_WEB_APP) { add(() => { window.open('/manual/', '_blank', 'noopener'); }); return; }
   // browser: only a manual the server really has (a dev server or a static host without it answers with the app page)
   const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   for (const url of [`${base}manual/${FILE}`, `${base}docs/manual/${FILE}`]) {

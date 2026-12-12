@@ -9,7 +9,12 @@ export const server = createServer((req, res) => {
   if (path.startsWith('/api/') || path === '/mcp' || path.startsWith('/oauth/')) {
     res.writeHead(503, { 'content-type':'application/json', 'cache-control':'no-store' }).end(JSON.stringify({ error:{ code:'service_unavailable', message:'AdigunSpice hosting service is not configured. Local editing, simulation and downloads remain available.' } })); return;
   }
-  const file = resolve(root, '.' + path, path.endsWith('/') ? 'index.html' : '');
+  let file = resolve(root, '.' + path);
+  if (file.startsWith(root + sep) && existsSync(file) && statSync(file).isDirectory()) file = resolve(file,'index.html');
+  if (!existsSync(file) && path.endsWith('.html')) {
+    const alias=resolve(root,'.'+path.slice(0,-5),'index.html');
+    if(alias.startsWith(root+sep)&&existsSync(alias))file=alias;
+  }
   if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end('Not found'); return; }
   const size = statSync(file).size;
   const headers = { 'content-type':types[extname(file)] || 'application/octet-stream', 'x-content-type-options':'nosniff', 'referrer-policy':'same-origin', 'cache-control':'no-cache', 'accept-ranges':'bytes' };

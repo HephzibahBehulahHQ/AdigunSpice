@@ -1,3 +1,4 @@
+import { IS_STANDALONE_CALC, STUDIO_ACTION_NOTE } from './surface';
 // The calculators in the app: what the open circuit tells them (selection, a selected wire's or part's measured current,
 // voltage and dissipation over the live view), what the selection suggests, and running a button: one undo step,
 // select what was placed, then the view, the analysis, the measurements, the live view and the note.
@@ -68,6 +69,7 @@ function measured(): Record<string, number> {
 
 /** What the calculators get from the open circuit now. */
 export function currentContext(): CalcContext {
+  if (IS_STANDALONE_CALC) return { selection:[],placeAt:[0,0],measured:{},wires:[] };
   const d = C.doc.peek(), ids = new Set(C.selection.peek());
   return { selection: [...d.parts.filter(p => ids.has(p.id)).map(p => ({ id: p.id, type: p.type, p: p.p ?? {} })), ...d.wires.filter(w => ids.has(wireId(w))).map(w => ({ id: wireId(w), type: 'wire', p: {} }))], placeAt: [0, 0], measured: measured(), wires: d.wires };
 }
@@ -117,6 +119,7 @@ function viewRect(): [number, number, number, number] | null {
 const UNIT: Record<string, string> = { r: 'Ω', c: 'F', l: 'H', v: 'V', i: 'A', freq: 'Hz' };
 
 export async function runAction(def: CalcDef, action: CalcAction, s: CalcState, r: Solved): Promise<boolean> {
+  if (IS_STANDALONE_CALC) { showToast(STUDIO_ACTION_NOTE); return false; }
   const ctx = currentContext();
   const before = C.doc.peek();
   let p;

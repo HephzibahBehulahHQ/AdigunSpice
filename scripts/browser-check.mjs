@@ -12,7 +12,7 @@ page.on('response', r => { if (r.status() >= 400 && new URL(r.url()).origin === 
 try {
  await page.setViewport({width:1440,height:1000});
  await page.goto(base, {waitUntil:'networkidle2',timeout:60000});
- assert.equal(await page.title(), 'Adigun Spice — Live circuit simulation');
+ assert.match(await page.title(), /^Adigun Spice:/);
  assert.equal(await page.$$eval('.foundation-header .brand', nodes => nodes.length), 5);
  await page.click('#studio-link');
  await page.waitForSelector('#native-studio[src]');

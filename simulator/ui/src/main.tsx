@@ -2,6 +2,7 @@
 // first: in browser mode the page reaches the app through the local server (before any module asks isDesktop())
 import './shell/browserMode';
 import { render } from 'preact';
+import { IS_STANDALONE_CALC } from './calc/surface';
 import './styles/tokens.css';
 import { App } from './shell/App';
 import { PanelBoundary } from './shell/ErrorBoundary';
@@ -21,10 +22,11 @@ document.addEventListener('contextmenu', e => {
   e.preventDefault();
 }, true);
 
-startOverstress();
-startInterfaceSize(); // View > Interface size: apply the saved size before the first frame
+if (!IS_STANDALONE_CALC) startOverstress();
+if (!IS_STANDALONE_CALC) startInterfaceSize(); // View > Interface size: apply the saved size before the first frame
 // the whole window in an error boundary too (shell/ErrorBoundary.tsx): a throw outside every panel's own boundary
-render(<PanelBoundary name="window" label="The window" class="panel-error-window"><App /></PanelBoundary>, document.getElementById('app')!);
+if (IS_STANDALONE_CALC) { void import('./calc/standalone').then(m=>m.mountCalculator()); }
+else render(<PanelBoundary name="window" label="The window" class="panel-error-window"><App /></PanelBoundary>, document.getElementById('app')!);
 // the startup splash (index.html) fades once the first frame of the UI is drawn
 requestAnimationFrame(() => requestAnimationFrame(() => {
   const sp = document.getElementById('splash');
@@ -32,9 +34,9 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   sp.style.opacity = '0';
   setTimeout(() => sp.remove(), 320);
 }));
-installTutorial();
+if (!IS_STANDALONE_CALC) installTutorial();
 // the hosted web app only (npm run build:web): opens share links, tells an open tab about a new build. Never imported elsewhere.
-if (IS_WEB_APP) {
+if (IS_WEB_APP && !IS_STANDALONE_CALC) {
   void import('./web/updateNotice').then(m => m.startUpdateWatch());
   void import('./web/openLink').then(m => m.startOpenLinks());
   void import('./web/files').then(m => m.startWebFiles());
