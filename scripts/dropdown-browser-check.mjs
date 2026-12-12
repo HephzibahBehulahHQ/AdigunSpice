@@ -28,7 +28,7 @@ try{
    assert.ok(geometry.left>=0&&geometry.right<=viewport.width&&geometry.panelBottom<=geometry.footer+1);
    assert.deepEqual(await page.$eval('#native-studio',node=>node.getBoundingClientRect().toJSON()),before);
    await page.mouse.move(geometry.x,geometry.bottom+2);await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,60)));await page.mouse.move(geometry.x,geometry.top+10);
-   await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,250)));assert.equal(await page.$eval('#hb-utility-panel',node=>node.hidden),false);
+   await page.evaluate(()=>new Promise(resolve=>setTimeout(resolve,250)));assert.equal(await page.$eval('#hb-utility-panel',node=>node.hidden),false,JSON.stringify({kind,viewport,geometry,hover:await page.evaluate(()=>document.querySelector('.hb-utility-shell:hover')?.dataset.hbShell)}));
    await page.mouse.move(2,viewport.height/2);await page.waitForFunction(()=>document.querySelector('#hb-utility-panel').hidden,{timeout:3000});
    await page.click(button(kind));await page.click(button(kind));assert.equal(await page.$eval('#hb-utility-panel',node=>node.hidden),true);
    await page.focus(button(kind));await page.keyboard.press('Enter');await page.keyboard.press('Escape');assert.equal(await page.$eval(button(kind),node=>node===document.activeElement),true);
