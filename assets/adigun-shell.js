@@ -37,5 +37,5 @@ if(productNav){
   productNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>closeProductNavigation()));
   document.addEventListener('pointerdown',event=>{if(!productNav.contains(event.target))closeProductNavigation();});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&productNav.classList.contains('is-open')){closeProductNavigation(true);event.preventDefault();}});
-  matchMedia('(max-width:1100px)').addEventListener('change',()=>closeProductNavigation());
+  matchMedia('(max-width:1399px)').addEventListener('change',()=>closeProductNavigation());
 }
