@@ -7,7 +7,7 @@ const endpoint='https://example.supabase.co/functions/v1/adigunspice-accounts';
 const ownerId='ccfb3da3-c917-44ed-b284-e7882f7b0b9a';
 const installationId='ffb7a09c-afbe-4c09-9bad-40dc2159e8ee';
 function fixture() {
-  const leases=new Map(),sessions=new Map();let now=Date.now(),claims=0,reads=0;
+  const leases=new Map(),sessions=new Map(),challenges=new Map();let now=Date.now(),claims=0,reads=0;
   const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_PUBLISHABLE_KEY:'test-public',ACCOUNT_SECRET:'test-only-encryption-key',ACCOUNT_RPC_PROOF:'test-only-proof',ACCOUNT_LIMITER:{limit:async()=>({success:true})},GUEST_TRIALS:{
     async claim(key){claims++;if(!leases.has(key))leases.set(key,{startedAt:now,expiresAt:now+240000});return {...leases.get(key),serverNow:now};},
     async read(key){reads++;return leases.has(key)?{...leases.get(key),serverNow:now}:null;}}};
@@ -15,6 +15,15 @@ function fixture() {
     async issue(key){const record={ownerId,expiresAt:now+8*60*60*1000};sessions.set(key,record);return {...record,serverNow:now};},
     async read(key){const record=sessions.get(key);return record&&record.expiresAt>now?{...record,serverNow:now}:null;},
     async revoke(key){sessions.delete(key);return true;}
+  };
+  env.ACCOUNT_CHALLENGES={
+    async begin(key,mode){if(challenges.has(key))return false;challenges.set(key,{mode});return true;},
+    async cancel(key){const record=challenges.get(key);if(record){record.cancelled=true;if(record.sessionKey)sessions.delete(record.sessionKey);}return true;},
+    async finish(key,sessionKey,token){const record=challenges.get(key);if(!record||record.cancelled||record.done)return null;
+      if(record.mode!=='sign-in'){record.done=true;return {step:record.mode==='register'?'registered':'password-reset'};}
+      const active=await env.ACCOUNT_SESSIONS.issue(sessionKey,token);
+      if(!active)throw Error('atomic issuance failed');
+      record.done=true;record.sessionKey=sessionKey;return active;}
   };
   const handler=createEdgeAccountHandler({core,env,productOrigin:PRODUCT_ORIGIN});
   const post=async(body,origin=PRODUCT_ORIGIN)=>{
@@ -70,7 +79,7 @@ test('native product password plus email verification issues a real session; it 
     const verified=await f.post({step:'verify',code:'123456',tickets:{challenge:begin.data.ticketUpdates.challenge}});assert.equal(verified.data.step,'signed-in');assert.equal(verified.data.ticketUpdates.challenge,null);assert.ok(verified.data.ticketUpdates.session);assert.equal(verified.data.expiresAt-verified.data.serverNow,8*60*60*1000);assert.equal(verified.data.remainingMs,8*60*60*1000);
     const tickets={session:verified.data.ticketUpdates.session,trial:first.data.ticketUpdates.trial};const active=await f.post({step:'guest',tickets});assert.equal(active.data.step,'signed-in');assert.ok(active.data.remainingMs>240000);
     const out=await f.post({step:'sign-out',tickets});assert.deepEqual(out.data.ticketUpdates,{session:null,challenge:null});assert.equal(verified.data.ownerId,ownerId);
-    const replay=await f.post({step:'guest',tickets});assert.equal(replay.data.step,'guest');assert.equal(replay.data.remainingMs,0);assert.equal(f.sessions.size,0);assert.equal(sends,1);assert.equal(checks,2);
+    const replay=await f.post({step:'guest',tickets});assert.equal(replay.data.step,'guest');assert.equal(replay.data.remainingMs,0);assert.equal(f.sessions.size,0);assert.equal(sends,1);assert.equal(checks,1);
     // No requests left this process; all provider responses above are explicit fixtures.
   }finally{stub.mock.restore();}
 });
@@ -129,4 +138,34 @@ test('session status returns only public identity and deadline fields from the r
   assert.equal(status.data.step,'signed-in');assert.equal(status.data.ownerId,ownerId);
   assert.equal(status.data.privateProviderToken,undefined);
  });
+});
+
+test('logout cancels pending verification and a completed challenge cannot issue twice',async()=>{
+ const f=fixture();let release,entered;
+ const waiting=new Promise(resolve=>{entered=resolve;});
+ const stub=mock.method(globalThis,'fetch',async(url)=>{
+  if(url.pathname==='/auth/v1/verify'){entered();await new Promise(resolve=>{release=resolve;});return Response.json({access_token:'fixture-access',refresh_token:'fixture-refresh',user:{id:ownerId,email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});}
+  return Response.json(url.pathname==='/auth/v1/otp'?{}:true);
+ });
+ try{
+  const begin=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Only synthetic product password'});
+  const tickets={challenge:begin.data.ticketUpdates.challenge};
+  const pending=f.post({step:'verify',code:'123456',tickets});await waiting;
+  assert.equal((await f.post({step:'sign-out',tickets})).data.step,'signed-out');release();
+  const late=await pending;assert.equal(late.response.status,401);assert.equal(late.data.ticketUpdates.session,undefined);assert.equal(f.sessions.size,0);
+ }finally{release?.();stub.mock.restore();}
+ await withSignedSession(async(f,verify)=>{
+  assert.equal((await verify()).data.step,'signed-in');assert.equal((await verify()).response.status,401);assert.equal(f.sessions.size,1);
+ });
+});
+test('logout with the original challenge revokes a session from a late reply',async()=>{
+ const f=fixture();const stub=mock.method(globalThis,'fetch',async(url)=>url.pathname==='/auth/v1/verify'?Response.json({access_token:'fixture-access',refresh_token:'fixture-refresh',user:{id:ownerId,email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}}):Response.json(url.pathname==='/auth/v1/otp'?{}:true));
+ try{
+  const begin=await f.post({step:'begin',mode:'sign-in',email:'synthetic@example.test',password:'Only synthetic product password'});
+  const tickets={challenge:begin.data.ticketUpdates.challenge};const signed=await f.post({step:'verify',code:'123456',tickets});
+  assert.equal((await f.post({step:'sign-out',tickets})).data.step,'signed-out');
+  const replay=await f.post({step:'guest',tickets:{session:signed.data.ticketUpdates.session}});assert.equal(replay.data.step,'guest');assert.equal(replay.data.remainingMs,0);
+  f.env.ACCOUNT_CHALLENGES.cancel=async()=>false;
+  assert.equal((await f.post({step:'sign-out',tickets})).response.status,503);
+ }finally{stub.mock.restore();}
 });

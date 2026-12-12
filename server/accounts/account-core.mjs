@@ -103,6 +103,11 @@ function validSession(value) {
     && value.expiresAt - value.serverNow <= sessionAge * 1000;
 }
 async function signOut(request, env) {
+  const challenge = await open(env, readCookie(request, cookieName));
+  if (challenge) {
+    if (!env.ACCOUNT_CHALLENGES || await env.ACCOUNT_CHALLENGES.cancel(challenge.challengeKey) !== true)
+      throw Error("Challenge cancellation unavailable");
+  }
   const session = await open(env, readCookie(request, sessionCookieName));
   if (session?.kind === 'session') {
     if (!env.ACCOUNT_SESSIONS || await env.ACCOUNT_SESSIONS.revoke(session.sessionKey) !== true)
@@ -170,7 +175,11 @@ async function begin(body, env, origin) {
     }
   }
 
+  const challengeKey = hex(crypto.getRandomValues(new Uint8Array(32)));
+  if (!env.ACCOUNT_CHALLENGES || await env.ACCOUNT_CHALLENGES.begin(challengeKey, mode, email, passwordProof) !== true)
+    throw Error("Challenge registry unavailable");
   const challenge = await seal(env, {
+    challengeKey,
     mode,
     email,
     passwordProof,
@@ -189,6 +198,7 @@ async function verify(body, request, env, origin) {
   const challenge = await open(env, saved);
   if (
     !challenge ||
+    !/^[a-f0-9]{64}$/.test(challenge.challengeKey ?? "") ||
     challenge.origin !== origin ||
     challenge.expiresAt <= Date.now()
   )
@@ -216,34 +226,16 @@ async function verify(body, request, env, origin) {
     return reply(503, { error: "account-unavailable" });
   }
 
-  const registration = challenge.mode === "register";
-  const recovery = challenge.mode === "reset-password";
-  const operation = registration
-    ? "adigunspice_activate_product_account"
-    : recovery
-      ? "adigunspice_reset_product_password"
-      : "adigunspice_verify_product_session";
-  const accepted = await rpc(
-    env,
-    operation,
-    {
-      email_address: challenge.email,
-      password_proof: challenge.passwordProof,
-    },
-    session.access_token,
-  );
-  const cleared = cookie("", 0);
-  if (!accepted)
-    return reply(
-      registration ? 409 : 401,
-      { error: "product-account-not-authorized" },
-      cleared,
-    );
-  if (registration) return reply(200, { step: "registered" }, cleared);
-  if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  if (!env.ACCOUNT_SESSIONS) throw Error("Session registry unavailable");
+  if (!env.ACCOUNT_CHALLENGES) throw Error("Challenge registry unavailable");
   const sessionKey = hex(crypto.getRandomValues(new Uint8Array(32)));
-  const active = await env.ACCOUNT_SESSIONS.issue(sessionKey, session.access_token);
+  const active = await env.ACCOUNT_CHALLENGES.finish(challenge.challengeKey, sessionKey, session.access_token);
+  const cleared = cookie("", 0);
+  if (!active) return reply(401, {error: "product-account-not-authorized"}, cleared);
+  if (challenge.mode !== "sign-in") {
+    const step = challenge.mode === "register" ? "registered" : "password-reset";
+    if (active.step !== step) throw Error("Invalid challenge registry reply");
+    return reply(200, {step}, cleared);
+  }
   if (!validSession(active) || active.ownerId !== session.user.id)
     throw Error("Invalid session registry reply");
   const {ownerId, expiresAt, serverNow} = active;

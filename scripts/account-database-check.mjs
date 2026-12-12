@@ -18,10 +18,10 @@ try {
  }
  if(!ready)throw Error('Isolated PostgreSQL did not start');
  const bootstrap=readFileSync(new URL('../tests/fixtures/account-provider-bootstrap.sql',import.meta.url),'utf8');
- const migrations=['202612120001_adigunspice_product_accounts.sql','202612120002_adigunspice_ui_sessions.sql']
+ const migrations=['202612120001_adigunspice_product_accounts.sql','202612120002_adigunspice_ui_sessions.sql','202612120003_adigunspice_challenges.sql']
   .map(name=>readFileSync(new URL('../server/accounts/migrations/'+name,import.meta.url),'utf8')).join('\n');
  const checks=readFileSync(new URL('../tests/fixtures/account-session-checks.sql',import.meta.url),'utf8');
- const output=docker(['exec','-i',container,'psql','-U','postgres','--no-psqlrc','--set','ON_ERROR_STOP=1'],bootstrap+'\n'+migrations+'\n'+checks);
+ const output=docker(['exec','-i',container,'psql','-U','postgres','--no-psqlrc','--set','ON_ERROR_STOP=1'],bootstrap+'\n'+migrations+'\n'+checks+'\n'+readFileSync(new URL('../tests/fixtures/account-challenge-checks.sql',import.meta.url),'utf8'));
  console.log(output.split('\n').filter(line=>line.includes('PASS:')).join('\n'));
 }finally{
  spawnSync('docker',['rm','--force',container],{stdio:'ignore'});
