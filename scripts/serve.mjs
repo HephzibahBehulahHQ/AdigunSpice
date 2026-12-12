@@ -7,7 +7,7 @@ export const server = createServer((req, res) => {
   let path;
   try { path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch { res.writeHead(400).end(); return; }
   if (path.startsWith('/api/') || path === '/mcp' || path.startsWith('/oauth/')) {
-    res.writeHead(503, { 'content-type':'application/json', 'cache-control':'no-store' }).end(JSON.stringify({ error:'AdigunSpice hosting service is not configured. Local editing, simulation and downloads remain available.' })); return;
+    res.writeHead(503, { 'content-type':'application/json', 'cache-control':'no-store' }).end(JSON.stringify({ error:{ code:'service_unavailable', message:'AdigunSpice hosting service is not configured. Local editing, simulation and downloads remain available.' } })); return;
   }
   const file = resolve(root, '.' + path, path.endsWith('/') ? 'index.html' : '');
   if (!file.startsWith(root + sep) || !existsSync(file) || !statSync(file).isFile()) { res.writeHead(404).end('Not found'); return; }

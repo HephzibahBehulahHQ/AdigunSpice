@@ -71,9 +71,9 @@ test('a report made by the dialog code reaches the Worker and is stored as sent;
   const D1 = { prepare: sql => stmt(sql), async batch(l) { db.exec('BEGIN'); try { const o = l.map(s => s.exec1()); db.exec('COMMIT'); return o; } catch (e) { db.exec('ROLLBACK'); throw e; } } };
   const env = { DB: D1, IP_SALT: 's', ALLOWED_ORIGINS: 'https://app.bspicesim.com' };
   // the web app's fetch: the browser adds the page's Origin
-  const viaWorker = (url, init) => W.default.fetch(new Request(url, { ...init, headers: { ...init.headers, origin: 'https://app.bspicesim.com' } }), env, { waitUntil() {} });
+  const viaWorker = (url, init) => W.default.fetch(new Request(new URL(url, 'https://adigunspice.test'), { ...init, headers: { ...init.headers, origin: 'https://app.bspicesim.com' } }), env, { waitUntil() {} });
   const body = R.reportBody({ ...input, contact: 'me@example.com', circuit: { name: 'rc.bsc', text: '{"bsc":1,"name":"rc","parts":[]}' }, screenshot: { type: 'image/png', data: PNG, width: 1, height: 1 } });
-  const r = await R.sendWithFetch(R.REPORT_URL, body, viaWorker);
+  const r = await R.sendWithFetch('https://adigunspice.test', body, viaWorker);
   assert.equal(r.ok, true, JSON.stringify(r));
   const row = db.prepare('SELECT * FROM reports WHERE id = ?').get(r.id);
   assert.equal(row.description, body.description);

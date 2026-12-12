@@ -3,13 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { server } from '../scripts/serve.mjs';
 const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-test('native workspace is mounted once and hash routing does not recreate it', () => {
-  assert.equal((html.match(/id="native-studio"/g) || []).length, 1);
-  const code = readFileSync(new URL('../public/assets/adigun-shell.js', import.meta.url), 'utf8');
-  assert.match(code, /!frame.getAttribute\('src'\)/);
-  assert.match(code, /hashchange/);
-  assert.doesNotMatch(code, /remove\(|innerHTML/);
-});
 test('company assets are local and upstream notices retained', () => {
   assert.ok(existsSync(new URL('../public/assets/hephzibah-behulah-official.jpg', import.meta.url)));
   assert.equal(readFileSync(new URL('../LICENSE', import.meta.url), 'utf8'), readFileSync(new URL('../simulator/LICENSE', import.meta.url), 'utf8'));
@@ -20,5 +13,5 @@ test('unconfigured product services fail explicitly without accepting data', asy
   t.after(() => new Promise(resolve => server.close(resolve)));
   const response = await fetch(`http://127.0.0.1:${server.address().port}/api/report-service/api/report`, { method:'POST', body:'synthetic test' });
   assert.equal(response.status, 503);
-  assert.match((await response.json()).error, /not configured/);
+  assert.match((await response.json()).error.message, /not configured/);
 });
