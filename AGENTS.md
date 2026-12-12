@@ -9,3 +9,5 @@ Retain upstream attribution, license, third-party notices and vendor-model terms
 Work on a dedicated branch and PR. Do not merge or deploy without authorization. Keep PROJECT_STATUS.md as the one current status. Checkpoint useful changes to the work branch and verify the remote SHA before handoff. Report actual tests and limitations.
 
 The full owner-approved acceptance contract is docs/HB_ACCEPTANCE.md. Use it before extending integration. Preserve all original public site details; do not reduce acceptance to the landing/Studio shell. Four-language UI, real account/trial enforcement and Adigun BOT integration are required final acceptance, not optional features. Keep unavailable services disabled until real authorization exists.
+
+Owner clarification: other HB product repositories are references only. Copy applicable implementation locally; never connect Spice to their runtime modules, accounts, databases, secrets, endpoints or deployments. Spice must require independently configured product-owned services, with no inherited provider address. Reference/provenance and approved corporate navigation links are not runtime integrations.

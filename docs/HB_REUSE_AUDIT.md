@@ -27,6 +27,8 @@ The owner supplied the product repositories on 12 December 2026 and directed reu
 
 ## Required integration boundary
 
-These products supply useful code, not shared user databases or deployment secrets. Adigun Spice retains independent product membership, proofs, session authority and project access. Reusing the existing provider infrastructure does not permit reading another product's accounts or treating its session as Adigun Spice authorization.
+These products supply useful code, not shared user databases or deployment secrets. Adigun Spice retains independent product membership, proofs, session authority and project access. No existing product provider, account store or endpoint is connected. Spice requires its own independently configured provider and must never treat another product's session as authorization.
 
 The account backend remains a prepared candidate until its product-scoped schema/configuration and real provider/hosted tests are complete. The current development Studio is not represented as a deployed trial-gated service. The BOT helpers are not represented as a working connected AI service before its native adapter/provider are integrated and verified.
+
+Owner clarification: all other products are references only. Their service addresses/configuration are not defaults for Spice. No other product connection is enabled or required.
