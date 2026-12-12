@@ -27,7 +27,7 @@ export const WHATS_NEW: Release[] = [
       { title: "Duty cycle in %", text: "Pulse sources have a Duty cycle field and slider under the pulse width, and their labels show the duty. Gate drivers, PWM controllers, LED drivers and H-bridges show the duty and the period they switch at." },
       { title: "More vendor models in the live view", text: "Nearly 2,000 dual diodes, bridge rectifiers and diode arrays now conduct in the live view as the vendor's own network, and behavioural sources (SPICE B, E and G VALUE) run there too. Op-amp and comparator stand-ins follow their vendor models more closely." },
       { title: "Nothing to run on an empty schematic", text: "Run and Simulate stay off until you place a part. In the live view an oscillator that sits exactly balanced gets the same 5 µV start-up kick as in Simulate." },
-      { title: "Back after a crash or an update", text: "After BetterSPICE ended without closing, the next start asks whether to reopen your circuits or start fresh, and File > Recover unsaved circuits keeps the copies for 7 days. After an update the Updates dialog shows how to go back to the version before." },
+      { title: "Back after a crash or an update", text: "After Adigun Spice ended without closing, the next start asks whether to reopen your circuits or start fresh, and File > Recover unsaved circuits keeps the copies for 7 days. After an update the Updates dialog shows how to go back to the version before." },
       { title: "Datasheet checked marks", text: "Models compared with their maker's datasheet carry a mark in the library and the Inspector, with a Datasheet checked filter. Helper models and process cards that are not parts left the library, which holds 160,784 models." },
       { title: "More than 80 fixes", text: "A bug hunt and a code review fixed more than 80 problems, among them values like 4k7 read as 4.7 kΩ, pulse sources written with ngspice's names, the gain margin of a conditionally stable loop and freezes in the via and LED calculators." },
     ],
@@ -48,7 +48,7 @@ export const WHATS_NEW: Release[] = [
     version: '0.8.3',
     items: [
       { title: "Slate theme", text: "View > Theme has a fifth theme between Graphite and Gray: Slate, a cool blue-gray. Ctrl+Shift+L steps through all five: Dark, Graphite, Slate, Gray, Light." },
-      { title: "Your unsaved edits stay", text: "When another program touches the open file, BetterSPICE no longer reloads it over edits you have not saved." },
+      { title: "Your unsaved edits stay", text: "When another program touches the open file, Adigun Spice no longer reloads it over edits you have not saved." },
       { title: "No more freezes", text: "A very big drawn circle or diagonal wire, long wrapped lines in the Console, a huge pasted search text and circuits with huge coordinates no longer freeze the window." },
       { title: "Quit and the log folder", text: "File > Quit closes the app (unsaved tabs still ask first), and Help > Open log folder shows where the log is kept." },
       { title: "Clearer messages", text: "A loop with no resistance, a mistyped part setting, a bad circuit file, a paste that is not a circuit, an export with no ground and a negative value in a calculator field are now named in plain words, with what to do." },
@@ -60,12 +60,12 @@ export const WHATS_NEW: Release[] = [
     version: '0.8.2',
     items: [
       { title: "Graphite and Gray themes", text: "View > Theme has two new themes between Dark and Light: Graphite, a softer dark gray, and Gray, a light gray with no white. Ctrl+Shift+L steps through all four." },
-      { title: "BetterSPICE in your web browser", text: "View > Open in browser opens the installed app in a tab of your web browser, with ngspice, the model library, Open and Save. It stays on this computer (127.0.0.1 only, with a key in the address)." },
+      { title: "Adigun Spice in your web browser", text: "View > Open in browser opens the installed app in a tab of your web browser, with ngspice, the model library, Open and Save. It stays on this computer (127.0.0.1 only, with a key in the address)." },
       { title: "Share links that work", text: "File > Share link gives a link that opens on bspicesim.com/view/ and copies it at once. Anyone can open it in a browser, with nothing to install." },
       { title: "Edit in the viewer", text: "Share links, Interactive HTML and the website demo can draw wires (W), delete (Del), undo and redo (Ctrl+Z, Ctrl+Y), with Select, Wire, Delete, Undo and Redo buttons." },
       { title: "The viewer on phones and tablets", text: "Two fingers move and zoom the circuit and a tap clicks. In a web page one finger scrolls the page, in its own tab one finger moves parts and draws wires. The Inspector fills its column, and a phone on its side gets a side-by-side layout." },
       { title: "Calculators in a small window", text: "In a window narrower than 820 px the calculators no longer go full screen, and their sections fit the width." },
-      { title: "The BetterSPICE website", text: "https://bspicesim.com has a simplified live demo to try in the browser, the online manual and the calculators. Help > BetterSPICE website opens it." },
+      { title: "The Adigun Spice website", text: "https://bspicesim.com has a simplified live demo to try in the browser, the online manual and the calculators. Help > Adigun Spice website opens it." },
     ],
   },
   {

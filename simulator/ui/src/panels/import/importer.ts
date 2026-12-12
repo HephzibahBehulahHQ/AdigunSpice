@@ -60,7 +60,7 @@ export function finishImport(file: string, r: any, how = '', note?: string) {
     const w0 = Array.isArray(r?.report?.warnings) ? r.report.warnings[0] : undefined;
     // a warning is a diagnostic ({ message, fix, ... }) from the importers, a bare string from older ones
     const why = w0 ? ` ${typeof w0 === 'string' ? w0 : String(w0.message ?? '')}`.trimEnd() : '';
-    throw new Error(`${file} gave nothing to import: no parts or wires that BetterSPICE could read. Is it a schematic file of that type?${why}`);
+    throw new Error(`${file} gave nothing to import: no parts or wires that Adigun Spice could read. Is it a schematic file of that type?${why}`);
   }
   // no path: the circuit is not on disk yet (Save asks where; the tab is named after the document)
   if (!openDoc(d, undefined, { newTab: true })) throw new Error('the converted circuit did not open. See Diagnostics');
@@ -91,7 +91,7 @@ export async function runImport() {
     if (hint !== undefined) dismissToast(hint);
     if (!picked.length) return;
     const set = chooseRoot(picked);
-    if (!set) { showToast(`${picked[0].name} is not a schematic BetterSPICE imports. Pick the schematic together with its .asy and .lib files, or a .zip of the folder.`, 6000, { kind: 'warn' }); return; }
+    if (!set) { showToast(`${picked[0].name} is not a schematic Adigun Spice imports. Pick the schematic together with its .asy and .lib files, or a .zip of the folder.`, 6000, { kind: 'warn' }); return; }
     f = set.root; extra = set.extra; note = set.note;
   }
   if (importing.peek()) { showToast(`Still importing ${importing.peek()}…`); return; }

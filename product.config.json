@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "brandKey": "elektroniker",
   "product": {
-    "name": "AdigunSpice",
+    "name": "Adigun Spice",
     "description": "Native schematic editor and live Rust/WebAssembly SPICE circuit simulator, derived from BetterSPICE.",
     "repository": "https://github.com/HephzibahBehulahHQ/AdigunSpice",
     "legacyRepository": null

@@ -282,7 +282,7 @@ export const COMPLETIONS: Completion[] = [
 /** One-line help for the words of the language (shown when the pointer rests on one). */
 export const WORD_HELP: Record<string, string> = Object.fromEntries(COMPLETIONS.map(c => [c.label, c.detail]));
 
-/** The cheat sheet: the same task in Arduino, MicroPython and BetterSPICE. */
+/** The cheat sheet: the same task in Arduino, MicroPython and Adigun Spice. */
 export const CHEAT: [string, string, string][] = [
   ['pinMode(13, OUTPUT)', 'Pin("PA5", Pin.OUT)', 'pinMode(LED, OUTPUT)  or  pin LED out'],
   ['digitalWrite(13, HIGH)', 'p.value(1)', 'digitalWrite(LED, HIGH)  or  LED = HIGH'],

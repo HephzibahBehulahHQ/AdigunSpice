@@ -1,4 +1,4 @@
-# AdigunSpice
+# Adigun Spice
 
 HB Elektroniker's independent, branded derivative of [BetterSPICE](https://github.com/arwidcool/BetterSPICE). The real native editor and Rust/WebAssembly simulator are preserved in `simulator/`. The public landing preserves the upstream page's content and interactions, with locally copied Hephzibah Behulah corporate navigation and identity. Enter the mounted native editor at `/#studio`.
 

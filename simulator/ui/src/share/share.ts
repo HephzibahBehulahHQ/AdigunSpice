@@ -60,7 +60,7 @@ export async function buildInteractiveHtml(doc: BscDoc, template?: string): Prom
   const payload = await encodeDoc(doc);
   const name = doc.name || 'circuit';
   return t.replace('<!--BS_CIRCUIT-->', () => `<script type="application/octet-stream" id="bs-circuit">${payload}</script>`)
-    .replace('<title>BetterSPICE viewer</title>', () => `<title>${esc(name)} - BetterSPICE</title>`);
+    .replace('<title>Adigun Spice viewer</title>', () => `<title>${esc(name)} - Adigun Spice</title>`);
 }
 
 export const htmlName = (d: BscDoc) => (d.name || 'circuit').replace(/[^\w.-]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase().slice(0, 60) || 'circuit';

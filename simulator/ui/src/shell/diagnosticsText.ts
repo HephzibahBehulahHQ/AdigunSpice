@@ -1,5 +1,5 @@
 // The text of Help > Report a problem, with no imports so it can be tested alone (diagnostics.ts collects the facts).
-export const ISSUES_URL = 'https://github.com/arwidcool/BetterSPICE/issues/new';
+export const ISSUES_URL = 'https://github.com/HephzibahBehulahHQ/AdigunSpice/issues/new';
 /** Longest query string the issue page is sent: GitHub refuses addresses past about 8 kB. */
 export const MAX_URL = 7000;
 export const LOG_LINES = 200;
@@ -20,7 +20,7 @@ export function partList(doc: { parts: { id?: string; type?: string; variant?: s
 export function buildDiagnostics(f: DiagFacts, o: { withParts: boolean; partsText?: string; withLog?: boolean }): string {
   const withLog = o.withLog !== false;
   const L = [
-    '### BetterSPICE diagnostics',
+    '### Adigun Spice diagnostics',
     `- Version: ${f.version}${f.commit ? ` (commit ${f.commit})` : ''}`,
     `- Build: ${f.build}`,
     `- System: ${f.os}`,

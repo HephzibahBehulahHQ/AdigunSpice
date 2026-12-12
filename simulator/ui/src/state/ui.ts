@@ -165,7 +165,7 @@ export function plainToastText(text: string): string {
 /** What went wrong with a file, in words a person can act on: the engine's raw parser text ("Unexpected token '<', ...") says nothing. */
 export function plainFileError(e: unknown): string {
   const m = e instanceof Error ? e.message : String(e);
-  if (e instanceof SyntaxError || /^(Unexpected (token|end of|non-whitespace)|Expected |JSON\.parse|.* is not valid JSON)/i.test(m)) return 'it is not a BetterSPICE file (the text inside is not valid JSON)';
+  if (e instanceof SyntaxError || /^(Unexpected (token|end of|non-whitespace)|Expected |JSON\.parse|.* is not valid JSON)/i.test(m)) return 'it is not a Adigun Spice file (the text inside is not valid JSON)';
   return m;
 }
 let toastSeq = 1;

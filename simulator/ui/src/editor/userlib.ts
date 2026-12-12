@@ -1,5 +1,5 @@
 // User parts library: .bspart parts and .bssym symbols the user (Part Wizard, Symbol editor) or an AI agent
-// (create_part / create_symbol) made, plus the repo parts in parts/library. Desktop: %APPDATA%/BetterSPICE/parts
+// (create_part / create_symbol) made, plus the repo parts in parts/library. Desktop: %APPDATA%/Adigun Spice/parts
 // (needs the desktop commands user_parts_dir / list_dir; until they exist, IndexedDB is used there too).
 // Browser: IndexedDB "betterspice-parts". AG3's library tree shows `userParts` as the "My parts" family and
 // calls placeUserPart(id) to start placing one.
@@ -71,7 +71,7 @@ async function desktopStore(): Promise<Store | null> {
   if (!isDesktop()) return null;
   try {
     const { invoke } = await import('@tauri-apps/api/core');
-    const dir = await invoke<string>('user_parts_dir'); // creates %APPDATA%/BetterSPICE/parts
+    const dir = await invoke<string>('user_parts_dir'); // creates %APPDATA%/Adigun Spice/parts
     const sep = dir.includes('\\') ? '\\' : '/';
     return {
       where: dir,

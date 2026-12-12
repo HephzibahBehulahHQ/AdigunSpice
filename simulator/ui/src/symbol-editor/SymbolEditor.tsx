@@ -394,7 +394,7 @@ export function SymbolEditor({ target, onClose }: { target: SymbolEditorTarget; 
     try {
       if (mode === 'download') {
         const text = JSON.stringify(out, null, 2) + '\n';
-        const p = await saveUserFile(`${out.id}.bssym`, text, { name: 'BetterSPICE symbol', extensions: ['bssym'] });
+        const p = await saveUserFile(`${out.id}.bssym`, text, { name: 'Adigun Spice symbol', extensions: ['bssym'] });
         if (p) { saved.current = sym; setStatus(`Saved ${p}`); }
         return;
       }

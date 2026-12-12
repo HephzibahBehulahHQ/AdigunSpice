@@ -37,11 +37,11 @@ export function KeyFiguresBody({ d, auto = true, hover = false, limit }: { d: De
   const set = st.set;
   return (
     <div class="kf" data-kf data-kf-kind={d.kind} data-kf-id={d.id}>
-      {st.encrypted && <div class="insp-note kf-enc" data-kf-enc>This model is encrypted. It runs only in the vendor’s simulator (PSpice for TI), so BetterSPICE cannot measure it. {set?.figures.length ? 'The figures below are from the maker’s datasheet.' : 'No datasheet figures are stored for this part.'}</div>}
+      {st.encrypted && <div class="insp-note kf-enc" data-kf-enc>This model is encrypted. It runs only in the vendor’s simulator (PSpice for TI), so Adigun Spice cannot measure it. {set?.figures.length ? 'The figures below are from the maker’s datasheet.' : 'No datasheet figures are stored for this part.'}</div>}
       {st.measuring && <div class="insp-note kf-meas" data-kf-state="measuring" role="status">Measuring on the vendor model… this runs once and is kept.</div>}
       {st.failure && <div class="insp-note bad kf-fail" data-kf-state="failed">{st.failure}</div>}
       {!hover && !st.measuring && !st.failure && !st.encrypted && st.canMeasure && !auto && d.id && <button class="linkbtn" data-kf-measure onClick={() => void measureNow(d)}>Measure this model now</button>}
-      {!st.stored && !st.canMeasure && !st.encrypted && !st.measuring && !isDesktop() && (!set || set.noModelFigures) && <div class="insp-note kf-web" data-kf-state="web">No stored result for this model. Measuring it needs the BetterSPICE desktop app.</div>}
+      {!st.stored && !st.canMeasure && !st.encrypted && !st.measuring && !isDesktop() && (!set || set.noModelFigures) && <div class="insp-note kf-web" data-kf-state="web">No stored result for this model. Measuring it needs the Adigun Spice desktop app.</div>}
       {set && set.figures.length > 0 && (
         <>
           <div class="kf-rows">{(hover ? set.figures.slice(0, 9) : limit && !more ? set.figures.slice(0, limit) : set.figures).map(f => <Row key={f.id} f={f} />)}</div>

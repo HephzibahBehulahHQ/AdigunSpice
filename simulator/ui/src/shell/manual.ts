@@ -1,4 +1,4 @@
-// Help > User manual (QL-10): the PDF manual (docs/manual/BetterSPICE-User-Manual.pdf). The desktop app opens it in the
+// Help > User manual (QL-10): the PDF manual (docs/manual/Adigun Spice-User-Manual.pdf). The desktop app opens it in the
 // system's PDF viewer (installed next to the app, or found in the repository); a browser opens it when the server
 // serves it. Where there is no manual the item is not offered.
 import { register } from './commands';
@@ -6,7 +6,7 @@ import { showToast } from '@/state/ui';
 import * as D from '@/agent/desktop';
 import { IS_WEB_APP } from '@/web/mode';
 
-const FILE = 'BetterSPICE-User-Manual.pdf';
+const FILE = 'Adigun Spice-User-Manual.pdf';
 
 function add(run: () => void) {
   register('help.manual', IS_WEB_APP ? 'User manual' : 'User manual (PDF)', undefined, run, 'Help/User manual', { group: 0 });

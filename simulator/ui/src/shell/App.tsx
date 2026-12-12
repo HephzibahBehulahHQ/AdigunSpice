@@ -81,13 +81,13 @@ installLiveKick();
 // theme attributes change synchronously, before any canvas redraws
 effect(() => { const el = document.documentElement; el.dataset.ground = theme.value; el.dataset.theme = themeId.value; el.dataset.vcolor = voltageColours.value; });
 // window / taskbar title: the open file and an unsaved-changes dot (the desktop window follows document.title)
-effect(() => { document.title = `${docTitle.value}${docSaved.value ? '' : ' •'} - AdigunSpice`; });
+effect(() => { document.title = `${docTitle.value}${docSaved.value ? '' : ' •'} - Adigun Spice`; });
 installTestHooks();
 registerTaxonomyHotkeys();
 registerManual().catch(e => console.warn('Help > User manual not offered', e));
 loadStressDoc().catch(e => console.error('stress doc failed', e));
 // a panel that threw (shell/ErrorBoundary.tsx): its error in the Console panel too
-setPanelErrorSink((panel, msg) => pushConsole('BetterSPICE', `The ${panel} panel stopped after an error: ${msg}`, 'error'));
+setPanelErrorSink((panel, msg) => pushConsole('Adigun Spice', `The ${panel} panel stopped after an error: ${msg}`, 'error'));
 
 function Side() {
   return (

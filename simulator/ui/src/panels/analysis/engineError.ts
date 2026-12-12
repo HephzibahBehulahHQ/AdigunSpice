@@ -108,7 +108,7 @@ export const NGSPICE_FAILURES: Rule[] = [
   {
     test: /(Error on line [^|]*|unknown parameter[^|]*|syntax error[^|]*)/i,
     make: m => ({ summary: `ngspice rejected the netlist: ${m[1].trim().slice(0, 120)}`, parts: [] }),
-    cause: 'A vendor model uses syntax ngspice does not read, even after the BetterSPICE conversion.',
+    cause: 'A vendor model uses syntax ngspice does not read, even after the Adigun Spice conversion.',
     tryThis: 'Pick another model of the same part (the library often has a PSpice and an LTspice version), or report the model file.',
   },
 ];
@@ -131,7 +131,7 @@ export function summarizeEngineError(message: string, partIds: string[], diags: 
   const head = (lines[0] ?? message).replace(/^ngspice \(accurate mode\) failed:\s*/i, '');
   return {
     summary: ng ? `ngspice failed: ${head.slice(0, 160)}${head.length > 160 ? '…' : ''}` : head.slice(0, 200) + (head.length > 200 ? '…' : ''),
-    cause: ng ? 'ngspice stopped with a message BetterSPICE does not recognise. The full log says what it was doing.' : '',
+    cause: ng ? 'ngspice stopped with a message Adigun Spice does not recognise. The full log says what it was doing.' : '',
     tryThis: ng ? 'Check the parts the log names. Setup (F6) has the maximum step, integration method and start-from-initial-conditions settings.' : '',
     parts: first?.parts ?? [],
     log: lines.length > 1 || message.length > 300 ? lines : null,

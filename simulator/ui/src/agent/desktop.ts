@@ -12,7 +12,7 @@ export function isDesktop(): boolean {
 }
 
 async function call<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
-  if (!isDesktop()) throw new Error(`"${cmd}" needs the BetterSPICE desktop app. This page runs in a plain browser.`);
+  if (!isDesktop()) throw new Error(`"${cmd}" needs the Adigun Spice desktop app. This page runs in a plain browser.`);
   const { invoke } = await import('@tauri-apps/api/core');
   return invoke<T>(cmd, args);
 }
@@ -217,7 +217,7 @@ export function normalizeDiags(e: unknown): Diag[] {
 }
 
 /* ------------------------------------------------------------ user parts library (files) */
-/** %APPDATA%/BetterSPICE/parts (created on first call). Desktop only. */
+/** %APPDATA%/Adigun Spice/parts (created on first call). Desktop only. */
 export const userPartsDir = () => call<string>('user_parts_dir');
 /** File names in a folder (sorted, folders skipped). */
 export const listDir = (path: string) => call<string[]>('list_dir', { path });
@@ -226,7 +226,7 @@ export const removeFile = (path: string) => call<void>('remove_file', { path });
 
 /**
  * File-backed store for the user parts library (editor/userlib.ts uses the same commands): .bspart / .bssym
- * files in %APPDATA%/BetterSPICE/parts. Resolves null in the browser (IndexedDB is used there).
+ * files in %APPDATA%/Adigun Spice/parts. Resolves null in the browser (IndexedDB is used there).
  */
 export async function desktopUserLib(): Promise<{ where: string; list(): Promise<{ file: string; text: string }[]>; write(file: string, text: string): Promise<void>; remove(file: string): Promise<void> } | null> {
   if (!isDesktop()) return null;

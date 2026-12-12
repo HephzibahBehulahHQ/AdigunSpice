@@ -64,7 +64,7 @@ export function startPairing() {
     else if (m.t === 'call' && link.peek().phase === 'live') {
       const id = m.id, tool = String(m.tool), my = gen;
       // only the tools the server offers, and a short queue: the tab never works through a backlog
-      if (!ALLOWED.has(tool)) { reply({ t: 'result', id, error: `The tool ${tool.slice(0, 40)} is not one of the BetterSPICE web tools.` }); return; }
+      if (!ALLOWED.has(tool)) { reply({ t: 'result', id, error: `The tool ${tool.slice(0, 40)} is not one of the Adigun Spice web tools.` }); return; }
       if (queued >= MAX_QUEUED) { reply({ t: 'result', id, error: 'The tab is still busy with earlier calls. Wait a moment and try again.' }); return; }
       reply({ t: 'ack', id }); // at once, before the call may wait for earlier ones: the server ends a pairing whose tab does not answer
       queued++;

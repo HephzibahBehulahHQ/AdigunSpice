@@ -398,7 +398,7 @@ export function redo(author: Author = 'user'): boolean {
 }
 
 /* ------------------------------------------------------------ documents */
-/** JSON.parse for a circuit file with a message a person can use: "not a valid BetterSPICE circuit", the line and column when
+/** JSON.parse for a circuit file with a message a person can use: "not a valid Adigun Spice circuit", the line and column when
  *  the parser gave a position, a web page and an empty file named as such. The parser's own text (it reads "Unexpected token
  *  '<', ..." or "Expected ',' or '}' after property value in JSON at position 28") goes to the console for the log. */
 export function parseDocJson(text: string): any {
@@ -406,12 +406,12 @@ export function parseDocJson(text: string): any {
     const raw = e instanceof Error ? e.message : String(e);
     console.warn(`circuit file is not valid JSON: ${raw}`);
     const t = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text; // a byte order mark
-    if (!t.trim()) throw new Error('The file is empty, so it is not a BetterSPICE circuit.');
-    if (/^\s*<(!doctype|html|\?xml|head|body)/i.test(t)) throw new Error('This is a web page, not a BetterSPICE circuit (a saved or downloaded page instead of the .bsc file).');
+    if (!t.trim()) throw new Error('The file is empty, so it is not a Adigun Spice circuit.');
+    if (/^\s*<(!doctype|html|\?xml|head|body)/i.test(t)) throw new Error('This is a web page, not a Adigun Spice circuit (a saved or downloaded page instead of the .bsc file).');
     const m = /position (\d+)/.exec(raw);
     let where = '';
     if (m) { const head = t.slice(0, +m[1]).split('\n'); where = ` Reading stopped at line ${head.length}, column ${head[head.length - 1].length + 1}.`; }
-    throw new Error(`This is not a valid BetterSPICE circuit: the file is not readable JSON.${where}`);
+    throw new Error(`This is not a valid Adigun Spice circuit: the file is not readable JSON.${where}`);
   }
 }
 function parse(json: string | object): BscDoc {
@@ -463,7 +463,7 @@ function warnUnknownTypes(d: BscDoc) {
   walk(d, 0);
   if (!bad.length) return;
   const names = bad.slice(0, 3).map(p => `${p.id} (type "${p.type}")`).join(', ') + (bad.length > 3 ? ` and ${bad.length - 3} more` : '');
-  pushDocDiag({ severity: 'warning', code: 'W_UNKNOWN_TYPE', message: `${bad.length === 1 ? 'A part has' : `${bad.length} parts have`} a type this version does not know: ${names}. ${bad.length === 1 ? 'It' : 'They'} cannot be simulated.`, fix: 'Check the type name, or open the file in the version of BetterSPICE that made it.', parts: bad.slice(0, 20).map(p => p.id), at: [], time: null, source: 'editor' });
+  pushDocDiag({ severity: 'warning', code: 'W_UNKNOWN_TYPE', message: `${bad.length === 1 ? 'A part has' : `${bad.length} parts have`} a type this version does not know: ${names}. ${bad.length === 1 ? 'It' : 'They'} cannot be simulated.`, fix: 'Check the type name, or open the file in the version of Adigun Spice that made it.', parts: bad.slice(0, 20).map(p => p.id), at: [], time: null, source: 'editor' });
   showToast(`${bad.length === 1 ? 'One part has' : `${bad.length} parts have`} a type this version does not know (${bad[0].id}). See Diagnostics.`, 5000, { kind: 'warn' });
 }
 
@@ -576,7 +576,7 @@ export function diskLookedAt(text: string, path: string | null = filePath.peek()
     if (!baseNoted.has(activeDoc.peek())) {
       baseNoted.add(activeDoc.peek());
       const name = (path || 'The open file').split(/[\\/]/).pop();
-      showToast(`${name} came back with unsaved edits from an older copy: BetterSPICE cannot tell whether the file changed on disk meanwhile. Saving replaces the file.`, 12000, { kind: 'info' });
+      showToast(`${name} came back with unsaved edits from an older copy: Adigun Spice cannot tell whether the file changed on disk meanwhile. Saving replaces the file.`, 12000, { kind: 'info' });
     }
     return 'unknown';
   }
@@ -824,11 +824,11 @@ function copyTries(): Pt[] {
 export async function pasteFromSystem(at?: Pt, author: Author = 'user'): Promise<string[]> {
   let text = '';
   // each way of finding nothing to paste says so: Ctrl+V of ordinary text did nothing at all (BRK-12)
-  try { text = await navigator.clipboard.readText(); } catch { showToast('Could not read the clipboard. Allow clipboard access for BetterSPICE, or copy the parts again.', 5000, { kind: 'warn' }); return []; }
+  try { text = await navigator.clipboard.readText(); } catch { showToast('Could not read the clipboard. Allow clipboard access for Adigun Spice, or copy the parts again.', 5000, { kind: 'warn' }); return []; }
   if (!text.trim()) { showToast('Nothing to paste: the clipboard is empty.', 3500, { kind: 'info' }); return []; }
   let o: any;
   try { o = JSON.parse(text); } catch { o = null; }
-  if (!o || typeof o !== 'object' || (!o.bscClip && o.bsc !== 1)) { showToast('Nothing to paste: the clipboard text is not a BetterSPICE circuit or parts. Copy parts in BetterSPICE first (Ctrl+C).', 5000, { kind: 'info' }); return []; }
+  if (!o || typeof o !== 'object' || (!o.bscClip && o.bsc !== 1)) { showToast('Nothing to paste: the clipboard text is not a Adigun Spice circuit or parts. Copy parts in Adigun Spice first (Ctrl+C).', 5000, { kind: 'info' }); return []; }
   // checked like a file: a hand-made clipboard text stayed in the clipboard and threw on every Ctrl+V after it
   let d: BscDoc;
   try { d = normalizeDoc({ name: 'clipboard', sim: {}, ...o, bsc: 1 }); } catch (e) {

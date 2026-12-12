@@ -163,7 +163,7 @@ export function normalizeDoc(raw: any, depth = 0): BscDoc {
     if (ids.has(p.id)) throw new Error(`Part id ${p.id} is used twice.`);
     ids.add(p.id);
   });
-  // ngspice's source parameter names (pw, per, td, vo, ...) read as BetterSPICE's, as the engine does (HX4-14)
+  // ngspice's source parameter names (pw, per, td, vo, ...) read as Adigun Spice's, as the engine does (HX4-14)
   d.parts = d.parts.map(p => { const q = withSpiceNames(p.type, p.p); return q === p.p ? p : { ...p, p: q }; });
   registerDocSymbols(d);
   d.wires.forEach((w, i) => {

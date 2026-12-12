@@ -12,13 +12,22 @@ page.on('response', r => { if (r.status() >= 400 && new URL(r.url()).origin === 
 try {
  await page.setViewport({width:1440,height:1000});
  await page.goto(base, {waitUntil:'networkidle2',timeout:60000});
- assert.equal(await page.title(), 'AdigunSpice — Live circuit simulation');
+ assert.equal(await page.title(), 'Adigun Spice — Live circuit simulation');
  assert.equal(await page.$$eval('.foundation-header .brand', nodes => nodes.length), 5);
  await page.click('#studio-link');
  await page.waitForSelector('#native-studio[src]');
  let frame = await (await page.$('#native-studio')).contentFrame();
  await frame.goto(base + '/native/?e2e=1', {waitUntil:'networkidle2',timeout:60000});
  await frame.waitForFunction(() => window.__bs && window.__bsState, {timeout:30000});
+ const identity = await frame.$eval('.menu .mark', el => ({text:el.textContent.trim(), label:el.querySelector('[aria-label]')?.getAttribute('aria-label')}));
+ assert.equal(identity.text,'Adigun Spice');
+ assert.equal(identity.label,'Adigun Spice');
+ assert.ok(!await frame.evaluate(() => document.body.innerText.includes('BetterSPICE')),'Studio product branding contains no upstream product name');
+ await frame.evaluate(() => window.__bs.run('help.about'));
+ await frame.waitForSelector('[aria-label="About Adigun Spice"]');
+ assert.match(await frame.$eval('[data-upstream-credit]',el=>el.textContent),/Derived from BetterSPICE/);
+ await frame.evaluate(() => window.__bs.run('escape'));
+ results.checks.push({name:'Adigun Spice text wordmark and About identity; original license credit retained',passed:true});
  await frame.evaluate(async doc => { window.__bs.run('escape'); await window.__bs.openDocJson(doc,'acceptance.bsc'); }, divider);
  await frame.waitForFunction(() => window.__bsState.S.engineName.value === 'wasm', {timeout:30000});
  await frame.evaluate(() => window.__bs.runAnalysis('op'));

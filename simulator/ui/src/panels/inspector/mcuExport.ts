@@ -276,7 +276,7 @@ export function exportFirmware(code: string, kind: ExportKind, opts: { variant?:
   const everys = blocks.filter(b => b.head[0]?.s === 'every'), ons = blocks.filter(b => b.head[0]?.s === 'on');
   const L: string[] = [];
   const cw = kind === 'arduino' ? '//' : '//';
-  L.push(`${cw} ${opts.title ?? 'Program'}: exported from BetterSPICE. The pin names are the ones in the schematic.`);
+  L.push(`${cw} ${opts.title ?? 'Program'}: exported from Adigun Spice. The pin names are the ones in the schematic.`);
   if (kind === 'stm32') L.push('#include "main.h"', '#include <math.h>', '#include <stdio.h>', '#include <stdint.h>', '', '#define HIGH 1', '#define LOW 0');
   L.push('');
   // pins

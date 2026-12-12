@@ -1,4 +1,3 @@
-import { WORDMARK } from './wordmark';
 // Toolbar / UI icons, 20x20 line drawings.
 const ICONS: Record<string, string> = {
   popout: 'M11 3 L17 3 L17 9 M17 3 L9 11 M14 12 L14 17 L3 17 L3 6 L8 6',
@@ -66,16 +65,12 @@ export function Icon({ name, size = 19 }: { name: string; size?: number }) {
   );
 }
 
-/** The BetterSPICE wordmark (the GitHub banner's lockup, Barlow outlines): BETTER in the text colour, SPICE and the
- *  trace in the accent, so it follows the theme. `height` in px; the width follows. The plain Logo stays for small spots. */
-export function Wordmark({ height = 20, title = 'BetterSPICE' }: { height?: number; title?: string }) {
-  const w = (WORDMARK.w / WORDMARK.h) * height;
+/** Product text wordmark. The approved corporate artwork belongs in the company header. */
+export function Wordmark({ height = 20, title = 'Adigun Spice' }: { height?: number; title?: string }) {
   return (
-    <svg class="wordmark" width={w.toFixed(1)} height={height} viewBox={`0 0 ${WORDMARK.w} ${WORDMARK.h}`} role="img" aria-label={title}>
-      <path d={WORDMARK.trace} stroke="var(--accent)" stroke-width={WORDMARK.rule} fill="none" stroke-linejoin="round" />
-      <path d={WORDMARK.better} fill="currentColor" />
-      <path d={WORDMARK.spice} fill="var(--accent-text, var(--accent))" />
-    </svg>
+    <span class="wordmark adigun-wordmark" role="img" aria-label={title} style={{ fontSize: `${height * 0.8}px`, fontWeight: 700, whiteSpace: 'nowrap', lineHeight: 1 }}>
+      <span>Adigun </span><span style={{ color: 'var(--accent-text)' }}>Spice</span>
+    </span>
   );
 }
 

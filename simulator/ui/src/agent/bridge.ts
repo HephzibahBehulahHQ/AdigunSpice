@@ -1049,7 +1049,7 @@ async function startTauri() {
       D.readText(path).then(text => { if (mine === watchSeq && C.filePath.peek() === path) C.diskLookedAt(text, path); }).catch(() => { /* gone: Save says so */ });
     }).catch(e => {
       console.warn(`File watch for ${path} not started: ${e}`);
-      try { U.showToast(`Changes made to ${path} outside BetterSPICE will not reload automatically: ${e}`); } catch { /* ui.ts not loaded */ }
+      try { U.showToast(`Changes made to ${path} outside Adigun Spice will not reload automatically: ${e}`); } catch { /* ui.ts not loaded */ }
     });
   });
   window.addEventListener('beforeunload', () => emitFn('bridge.closed', {}));

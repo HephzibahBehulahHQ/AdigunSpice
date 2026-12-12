@@ -12,3 +12,5 @@
 
 - Template review: current root/global contracts, design/naming/assets/tokens, native canvas/menu rules, accounts/trials, media, BOT focused standards and applicable Elektroniker/engineering policy reviewed. Historical other-product prompts do not override preserved native geometry.
 - Full public page capture: site/coverage.json records 12,148 expected/saved and zero failures; individual source hashes and paths are in site/pages.jsonl. Additional pages/resources are not yet integrated into the built site.
+
+- Branding correction requested by owner: display name is Adigun Spice. The original SVG wordmark has been replaced with a native product text wordmark; UI wording/window/viewer/About/contact identity adapted, approved cyan applied to UI accents, source attribution retained in About/license. Native equations/model data unchanged. 48 focused native tests passed after wording changes; final rendered branding verification is pending the current build.

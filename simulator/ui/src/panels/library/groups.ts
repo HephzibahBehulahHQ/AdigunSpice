@@ -15,7 +15,7 @@ export const groupKey = (f: Family, s: Subcategory): GroupKey => `${f.id}/${s.id
 const EXTRA: Record<string, string[]> = {
   'logic/buffers': ['logic'], 'logic/flipflops': ['logic'], 'logic/counters': ['logic'], 'logic/shift': ['logic'], 'logic/mux': ['logic'],
   'logic/monostable': ['logic'], 'logic/single': ['logic'],
-  // BetterSPICE parts of a passive or TVS kind (no catalog shard of their own) under their groups too
+  // Adigun Spice parts of a passive or TVS kind (no catalog shard of their own) under their groups too
   'passives/resistor': ['other', 'resistor'], 'passives/capacitor': ['other', 'capacitor'], 'passives/inductor': ['other', 'inductor'], 'protection/tvs': ['tvs', 'zener'],
   // TVS and ESD protection diodes are filed under the zener kind (avalanche diodes with BV / IBV): split by family below
   'protection/esd': ['zener'],
@@ -147,7 +147,7 @@ const byGroup = computed(() => {
   return out;
 });
 
-/** How a model ranks in its group: BetterSPICE parts, then models that run here (vendor named first), then the ones
+/** How a model ranks in its group: Adigun Spice parts, then models that run here (vendor named first), then the ones
  *  that need PSpice, then encrypted, then failing or broken entries. */
 export function tierOf(m: Model): number {
   if (m.dialect === 'BSPART') return 0;
@@ -225,7 +225,7 @@ export function familyCount(f: Family): number {
     if (index) { n += idx.kinds[k] ?? 0; if (idx.kinds[k]) catalogCounted = true; } else if (kindLoaded(k)) catalogCounted = true;
     for (const g of mine) for (const m of bg.get(g) ?? []) if (m.kind === k && (!index || m.dialect === 'BSPART')) n++;
   }
-  // only a few BetterSPICE parts known while the family's catalog kind is not loaded ("Passives 3"): no count yet
+  // only a few Adigun Spice parts known while the family's catalog kind is not loaded ("Passives 3"): no count yet
   return catalogCounted ? n : 0;
 }
 

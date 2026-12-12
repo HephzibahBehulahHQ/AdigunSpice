@@ -211,7 +211,7 @@ export const CMD_EXACT: Record<string, string> = {
   'tools.wizard': 'wizard', 'tools.calc': 'calculators', 'tools.calcWindow': 'calculators', 'tools.symbolEditor': 'symbols', 'tools.myParts': 'symbols#My parts', 'tools.search': 'library#Searching', 'tools.aiDemo': 'agents#What you see while an agent works', 'tools.clearActivity': 'scope#Activity', 'tools.clearConsole': 'scope#Console',
   'scope.addSelection': 'scope#Adding probes', 'scope.cursors': 'scope#Cursors', 'scope.link': 'scope#Several panes', 'scope.fit': 'scope#The scope',
   'examples.open': 'examples#The example browser', 'help.shortcuts': 'shortcuts', 'help.about': 'menus#About', 'help.manual': 'menus#The user guide', 'help.guide': 'menus#The user guide',
-  'help.tutorial': 'menus#Help', 'help.website': 'menus#The BetterSPICE website',
+  'help.tutorial': 'menus#Help', 'help.website': 'menus#The Adigun Spice website',
 };
 export const CMD_PREFIX: [string, string][] = [
   ['view.theme.', 'window#Themes and colours'],

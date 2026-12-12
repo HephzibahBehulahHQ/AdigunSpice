@@ -13,7 +13,7 @@ export const W_LIVE_GENERIC = 'W_LIVE_GENERIC';
 export function retiredSentence(r: Retired): string {
   const who = [r.kind, r.maker].filter(Boolean).join(', ');
   const why = r.reason.trim().replace(/\.$/, '');
-  return `${r.mpn}${who ? ` (${who})` : ''} was retired from the model catalog: ${why || 'it does not run in BetterSPICE'}.`;
+  return `${r.mpn}${who ? ` (${who})` : ''} was retired from the model catalog: ${why || 'it does not run in Adigun Spice'}.`;
 }
 
 export interface NoticePart { id: string; type: string; variant?: string; p?: Record<string, unknown> }

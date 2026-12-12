@@ -10,7 +10,7 @@ import { HandleStore, idbKV, shouldPoll, fileMoved, staleError, type Rec } from 
 import { bindTab, unbindTab, handleOfTab, boundTabs, type TabHandle } from './tabHandles';
 import { fsaAvailable, setLastSave } from './support';
 
-const TYPES = [{ description: 'BetterSPICE circuit', accept: { 'application/json': ['.bsc', '.json'] } }];
+const TYPES = [{ description: 'Adigun Spice circuit', accept: { 'application/json': ['.bsc', '.json'] } }];
 const win = () => window as any;
 const aborted = (e: unknown) => (e as { name?: string })?.name === 'AbortError';
 

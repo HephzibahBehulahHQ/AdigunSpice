@@ -463,7 +463,7 @@ export function CodeTab({ part }: { part: Part }) {
         <details class="code-ref">
           <summary>Reference</summary>
           <table class="cheat">
-            <thead><tr><th>Arduino</th><th>MicroPython</th><th>BetterSPICE</th></tr></thead>
+            <thead><tr><th>Arduino</th><th>MicroPython</th><th>Adigun Spice</th></tr></thead>
             <tbody>
               {CHEAT.map(([a, m, b]) => <tr key={a}><td><code>{a}</code></td><td><code>{m}</code></td><td><code>{b}</code></td></tr>)}
             </tbody>

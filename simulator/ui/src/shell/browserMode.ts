@@ -63,7 +63,7 @@ function install(): void {
   };
 
   const lost = (cmd: string, e: unknown) =>
-    `"${cmd}" did not reach BetterSPICE (${e instanceof Error ? e.message : String(e)}). The app that serves this page has stopped: start BetterSPICE in browser mode again (View > Open in browser, or betterspice --browser), then reload this page.`;
+    `"${cmd}" did not reach Adigun Spice (${e instanceof Error ? e.message : String(e)}). The app that serves this page has stopped: start Adigun Spice in browser mode again (View > Open in browser, or betterspice --browser), then reload this page.`;
 
   (window as any).__TAURI_INTERNALS__ = {
     metadata: { currentWindow: { label: 'main' }, currentWebview: { windowLabel: 'main', label: 'main' } },
@@ -98,7 +98,7 @@ function install(): void {
       // the command's own rejection comes as 200 with X-BS-Error (src-tauri/src/browser.rs)
       if (r.ok && r.headers.has('x-bs-error')) throw await r.json();
       if (r.ok) return type.includes('octet-stream') ? r.arrayBuffer() : r.json();
-      if (r.status === 403) throw `BetterSPICE refused "${cmd}": this page's key is not the app's. Open the page again from the app (View > Open in browser).`;
+      if (r.status === 403) throw `Adigun Spice refused "${cmd}": this page's key is not the app's. Open the page again from the app (View > Open in browser).`;
       let err: unknown;
       try { err = type.includes('json') ? await r.json() : await r.text(); } catch { err = `"${cmd}" failed (${r.status})`; }
       throw err;

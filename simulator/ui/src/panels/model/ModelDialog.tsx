@@ -384,11 +384,11 @@ function QuickTab({ part, kind }: { part: Part; kind: QuickKind }) {
     const mpn = ((typeof part.p?.model === 'string' && part.p.model.replace(/ \(fitted\)$/, '')) || part.id) + '-quick';
     const j = { bspart: '1.0', kind: bspartKind(kind, part), identity: { mpn, description: `Quick model from datasheet basics (${kind})` }, electrical: bspartElectrical(kind, nums),
       model: { live: { device: part.type, ...(part.variant ? { variant: part.variant } : {}), p: fit?.params ?? {} } },
-      provenance: { author: 'BetterSPICE quick model', created: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), tool: fit?.source === 'wasm' ? 'bs-parts quick_model' : 'ui local fit' } };
+      provenance: { author: 'Adigun Spice quick model', created: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), tool: fit?.source === 'wasm' ? 'bs-parts quick_model' : 'ui local fit' } };
     const name = mpn.toLowerCase().replace(/[^a-z0-9.+-]+/g, '-') + '.bspart';
     const text = JSON.stringify(j, null, 2) + '\n';
     try {
-      if (D.isDesktop()) { const pth = await D.saveFile(text, null, name, [{ name: 'BetterSPICE part', extensions: ['bspart'] }]); if (pth) showToast(`Saved ${name}`); }
+      if (D.isDesktop()) { const pth = await D.saveFile(text, null, name, [{ name: 'Adigun Spice part', extensions: ['bspart'] }]); if (pth) showToast(`Saved ${name}`); }
       else { downloadText(name, text); showToast(`Saved ${name}`); }
       logActivity('user', `Saved quick model ${name}`, [part.id]);
     } catch (e) { showToast(`Could not save: ${e instanceof Error ? e.message : String(e)}`); }

@@ -1,4 +1,4 @@
-// The BetterSPICE viewer: the canvas, the live scope, play / pause / speed and the Inspector. No file system, no library,
+// The Adigun Spice viewer: the canvas, the live scope, play / pause / speed and the Inspector. No file system, no library,
 // no agent hub, no updates. Edits (a slider, a value, a moved part) stay in this window and are never saved back.
 import { useEffect } from 'preact/hooks';
 import { effect } from '@preact/signals';
@@ -33,7 +33,7 @@ const isTouch = () => navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
 const Inspector = lazyComponent(() => import('@/panels/inspector/Inspector').then(m => m.Inspector));
 
 effect(() => { const el = document.documentElement; el.dataset.ground = theme.value; el.dataset.theme = themeId.value; el.dataset.vcolor = voltageColours.value; });
-effect(() => { const l = loaded.value; document.title = l.state === 'ready' ? `${docTitle.value.replace(/\.bsc$/, '')} - BetterSPICE viewer` : 'BetterSPICE viewer'; });
+effect(() => { const l = loaded.value; document.title = l.state === 'ready' ? `${docTitle.value.replace(/\.bsc$/, '')} - Adigun Spice viewer` : 'Adigun Spice viewer'; });
 
 const simTimeText = () => eng(simTime.value, 's', 4);
 
@@ -90,7 +90,7 @@ function Notice() {
     <div class="vmsg" role="note"><b>Open a circuit</b>
       <p>Open a share link, or a .bsc file from this computer. Drop a file anywhere on this page.</p>
       <p><button class="btn2 pri sm" onClick={async () => { const f = await pickFile('.bsc,.json,application/json'); if (f) void loadFile(f); }}>Open file</button></p>
-      <p class="vhint">A share link is made in BetterSPICE with File &gt; Share link. Nothing you open here is sent to a server.</p></div>
+      <p class="vhint">A share link is made in Adigun Spice with File &gt; Share link. Nothing you open here is sent to a server.</p></div>
   );
   if (v && v.names.length) return (
     <div class="vbanner warn" role="note">

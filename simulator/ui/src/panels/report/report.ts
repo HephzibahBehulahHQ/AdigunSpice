@@ -105,7 +105,7 @@ async function makeReport(choice: ReportChoice) {
     return `<h3>${esc(shownName(s.name, C.root.peek().probes))}</h3>${plotSvg(wave!.t, s, traceColour(s, i))}<table class="m"><tr>${cells}</tr></table>`;
   }).join('') || '<p class="muted">No probes in this circuit: place probes (P) to include their waveforms.</p>' : '<p>No transient result.</p>';
   const dg = diags.peek();
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.name)} · BetterSPICE report</title>
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(d.name)} · Adigun Spice report</title>
 <style>body{font-family:Barlow,Arial,sans-serif;margin:32px auto;max-width:900px;color:#1a1a1a}h1{margin:0}h2{border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:28px}
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #e5e5e5;padding:5px 6px;text-align:left;vertical-align:top}
 table.m td{font-size:12px;color:#555}table.m b{color:#111;font-variant-numeric:tabular-nums}svg text{font:10px Barlow,Arial,sans-serif;fill:#666}

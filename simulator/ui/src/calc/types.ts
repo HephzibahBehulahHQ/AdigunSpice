@@ -68,7 +68,7 @@ export interface Solved {
  *  `<sub>`, `<sup>` and `<i>` markup (f<sub>c</sub>). */
 export type Formula = { lhs: string; num: string; den?: string } | { text: string };
 
-/** What to draw. The window renders each kind; 'svg' is free drawing (viewBox 0 0 w h, BetterSPICE colours). In the
+/** What to draw. The window renders each kind; 'svg' is free drawing (viewBox 0 0 w h, Adigun Spice colours). In the
  *  SVG kinds colours may be `var(--token)` (tokens.css) or the dark-theme hex colours of the mockup (#FF6B00, #888,
  *  #6E6E6E, #D0D0D0, #FFE14D, #22C55E, #3B82F6, #fff, #2A2A2A ...): the window maps those to the tokens, so a drawing
  *  follows the light theme. Text is drawn in Barlow whatever font-family it names. */

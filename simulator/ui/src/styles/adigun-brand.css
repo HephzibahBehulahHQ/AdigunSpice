@@ -1,0 +1,4 @@
+/* Owner-approved HB Elektroniker identity. Simulation signal colors retain their native meanings. */
+:root { --accent:#22D3EE; --accent-hi:#67E8F9; --accent-text:#22D3EE; --on-accent:#0B1220; --sel:#22D3EE; }
+:root[data-ground="light"], :root[data-ground="light"][data-theme] { --accent:#075B74; --accent-hi:#0E7490; --accent-text:#075B74; --on-accent:#FFFFFF; --sel:#075B74; }
+.adigun-wordmark { display:inline-flex; align-items:center; font-family:var(--font-sans); letter-spacing:.015em; }

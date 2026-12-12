@@ -7,7 +7,7 @@ function route() {
   studio.hidden = !active;
   document.querySelector('#studio-link').hidden = active;
   document.querySelector('#home-link').hidden = !active;
-  document.title = active ? 'AdigunSpice — Studio' : 'AdigunSpice — Live circuit simulation';
+  document.title = active ? 'Adigun Spice — Studio' : 'Adigun Spice — Live circuit simulation';
   if (active && !frame.getAttribute('src')) frame.src = 'native/';
 }
 window.addEventListener('hashchange', route);

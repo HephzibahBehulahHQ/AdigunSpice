@@ -95,9 +95,9 @@ export async function startUpdates() {
     const r = st.recovered;
     if (r?.finished) showToast(`Updated to ${r.finished.version} (from ${r.finished.from})`, 8000);
     // start_again: the running app was the new exe itself, put back on disk while it runs (V5)
-    if (r?.rolled_back) showToast(r.start_again ? `An update to ${r.rolled_back} was cut off: the earlier version was put back. Close BetterSPICE and start it again to run it.` : `An update to ${r.rolled_back} was cut off: the earlier version was put back`, r.start_again ? 15000 : undefined);
+    if (r?.rolled_back) showToast(r.start_again ? `An update to ${r.rolled_back} was cut off: the earlier version was put back. Close Adigun Spice and start it again to run it.` : `An update to ${r.rolled_back} was cut off: the earlier version was put back`, r.start_again ? 15000 : undefined);
     // some files could not be put back yet (V5): the old ones are kept and the next start tries again
-    if (r?.not_put_back) showToast(`An update to ${r.not_put_back.version} was cut off, and ${r.not_put_back.files.length === 1 ? 'one file' : `${r.not_put_back.files.length} files`} could not be put back yet (${r.not_put_back.files.map(f => f.split(':')[0]).join(', ')}). Close BetterSPICE and start it again to finish. If this note comes back, install the full setup of ${r.not_put_back.from}.`, 15000, { kind: 'warn' });
+    if (r?.not_put_back) showToast(`An update to ${r.not_put_back.version} was cut off, and ${r.not_put_back.files.length === 1 ? 'one file' : `${r.not_put_back.files.length} files`} could not be put back yet (${r.not_put_back.files.map(f => f.split(':')[0]).join(', ')}). Close Adigun Spice and start it again to finish. If this note comes back, install the full setup of ${r.not_put_back.from}.`, 15000, { kind: 'warn' });
     if (autoCheck.peek()) setTimeout(() => { void check(true); }, 2000);
   } catch (e) { console.warn('update status', e); }
 }
@@ -106,7 +106,7 @@ export async function startUpdates() {
 export function UpdatePill() {
   const u = update.value;
   if (!u) return null;
-  return <button class="update-pill" data-testid="update-pill" title={`BetterSPICE ${u.version} is ready to install`} onClick={openFound}>Update {u.version}</button>;
+  return <button class="update-pill" data-testid="update-pill" title={`Adigun Spice ${u.version} is ready to install`} onClick={openFound}>Update {u.version}</button>;
 }
 
 /** How to go back to `v` (the version before the last update), or to any earlier version (null). What the app can do and what
@@ -131,20 +131,20 @@ export function goBackSteps(v: string | null, current: string, platform: string)
   const direct = mac || (v !== null && atOrBefore(v, LAST_FULL_SETUP));
   if (direct) {
     return {
-      lead: `An update cannot be undone from inside BetterSPICE: a patch only goes forward. To go back to ${which}, install its full setup over this copy.`,
+      lead: `An update cannot be undone from inside Adigun Spice: a patch only goes forward. To go back to ${which}, install its full setup over this copy.`,
       steps: [
-        `Close BetterSPICE. Download ${pkg}${v ? ` of ${v}` : ''} from the release page below.`,
+        `Close Adigun Spice. Download ${pkg}${v ? ` of ${v}` : ''} from the release page below.`,
         win ? `Run it. ${uninstall}` : 'Install it the way you installed this copy.',
         `Turn off Check for updates automatically (below, or in the Help menu), or the next daily check offers ${current} again.`,
       ],
       after: `Your circuits are your own files and are not touched. Circuits saved with ${current} open in ${which}: anything it does not know is ignored there and kept in the file.`,
     };
   }
-  const patch = win ? `BetterSPICE-${v ?? '<version>'}-Windows-Patch.exe` : `BetterSPICE-${v ?? '<version>'}-Linux-deb-Patch (or -Arch-Patch on Arch)`;
+  const patch = win ? `AdigunSpice-${v ?? '<version>'}-Windows-Patch.exe` : `AdigunSpice-${v ?? '<version>'}-Linux-deb-Patch (or -Arch-Patch on Arch)`;
   return {
-    lead: `An update cannot be undone from inside BetterSPICE: a patch only goes forward. To go back to ${which}, install the ${LAST_FULL_SETUP} full setup first, then the patch of ${which}.`,
+    lead: `An update cannot be undone from inside Adigun Spice: a patch only goes forward. To go back to ${which}, install the ${LAST_FULL_SETUP} full setup first, then the patch of ${which}.`,
     steps: [
-      `Close BetterSPICE. Download ${pkg} of ${LAST_FULL_SETUP} from the ${LAST_FULL_SETUP} release page on GitHub. Releases since 0.6.0 hold patches only.`,
+      `Close Adigun Spice. Download ${pkg} of ${LAST_FULL_SETUP} from the ${LAST_FULL_SETUP} release page on GitHub. Releases since 0.6.0 hold patches only.`,
       `Run the ${LAST_FULL_SETUP} setup. ${uninstall}`,
       `Then install the patch of ${which}: ${patch}, from its release page below.`,
       `Turn off Check for updates automatically (below, or in the Help menu), or the next daily check offers ${current} again.`,
@@ -183,7 +183,7 @@ export function UpdateDialog() {
     const pkg = u.package;
     const nix = cur?.how === 'nix';
     body = <>
-      <p>BetterSPICE <b>{u.version}</b> is ready{u.date ? ` (${u.date})` : ''}. You have {cur?.version}.{u.prerelease ? ' This is a test build.' : ''}</p>
+      <p>Adigun Spice <b>{u.version}</b> is ready{u.date ? ` (${u.date})` : ''}. You have {cur?.version}.{u.prerelease ? ' This is a test build.' : ''}</p>
       <Notes text={u.notes} />
       {pkg ? <p class="muted">{pkg.kind === 'patch' ? `A patch of ${mb(pkg.size)}: only what changed. Your circuits, settings and the model library stay.` : pkg.kind === 'setup' ? `This copy is too old for a patch: the full setup, ${mb(pkg.size)}, opens on screen.` : `${mb(pkg.size)} to download.`}</p>
         : nix ? <p class="muted">This copy is installed through Nix, whose files can't be changed from here. The release's flake or closure updates it: see the NixOS README in the release.</p>
@@ -219,12 +219,12 @@ export function UpdateDialog() {
     </>;
     foot = <>{closeBtn()}<button class="btn2 pri" data-testid="update-back-open" onClick={() => { void invoke<string>('open_release_page', { version: st.version }).then(u => showToast(`Opened ${u} in your web browser.`, 6000)).catch(e => showToast(`The release page did not open (${e}).`, 8000, { kind: 'error' })); }}>{st.version ? `Open the ${st.version} release page` : 'Open the releases page'}</button></>;
   } else if (st.s === 'restart') {
-    body = <p role="status">{st.message}. {st.canRestart ? 'Start BetterSPICE again to use it. If you have unsaved work, it asks first.' : ''}</p>;
+    body = <p role="status">{st.message}. {st.canRestart ? 'Start Adigun Spice again to use it. If you have unsaved work, it asks first.' : ''}</p>;
     foot = st.canRestart ? <>{closeBtn()}<button class="btn2 pri" data-testid="update-restart" onClick={() => { void invoke('update_restart'); }}>Restart now</button></> : closeBtn(true);
   } else { foot = closeBtn(true); }
   return (
     <div class="backdrop" onMouseDown={e => { if (e.target === e.currentTarget && !busy) close(); }}>
-      <div class="dlg update" role="dialog" aria-label="BetterSPICE updates">
+      <div class="dlg update" role="dialog" aria-label="Adigun Spice updates">
         <div class="dlg-h"><h2>Updates</h2>{!busy && <span class="x">Esc to close</span>}</div>
         <div class="about-b">
           {body}

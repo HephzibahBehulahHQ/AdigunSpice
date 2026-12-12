@@ -28,7 +28,7 @@ const accurate = computed(() => {
     ? ` PSpice found (${ps.path ?? 'pspice.exe'}${ps.via === 'wine' ? `, run under Wine ${ps.wine ?? ''}`.trimEnd() : ''}): parts with Cadence-encrypted vendor models run in PSpice.`
     : ` PSpice not found: parts with Cadence-encrypted vendor models (badge "Needs PSpice") use their fitted behavioural models (approximate). ${ps.steps ?? ''}`.trimEnd();
   if (i.mode !== 'desktop') return { text: 'checking…', ok: true, tip: 'Asking the desktop app whether ngspice is installed' };
-  if (i.ngspiceFound === false) return { text: 'ngspice not found', ok: false, tip: `${i.ngspice ?? 'ngspice not found'}. Circuits with vendor subcircuit models cannot run in Simulate without it. ${i.ngspiceFix ?? 'Reinstall BetterSPICE, or set BSPICE_NGSPICE to the ngspice library or its folder.'}` };
+  if (i.ngspiceFound === false) return { text: 'ngspice not found', ok: false, tip: `${i.ngspice ?? 'ngspice not found'}. Circuits with vendor subcircuit models cannot run in Simulate without it. ${i.ngspiceFix ?? 'Reinstall Adigun Spice, or set BSPICE_NGSPICE to the ngspice library or its folder.'}` };
   return { text: `${i.ngspice?.replace(/^ngspice-?/i, 'ngspice ') ?? 'ngspice'} ready${psText}`, ok: true, tip: `Simulate${hotkeyParen('sim.simulate')} runs ngspice for circuits with vendor models.${psTip}` };
 });
 

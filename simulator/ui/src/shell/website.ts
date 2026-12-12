@@ -1,13 +1,13 @@
-// Help > BetterSPICE website and the link in About: https://bspicesim.com (the live demo, the online manual and the
+// Help > Adigun Spice website and the link in About: https://bspicesim.com (the live demo, the online manual and the
 // calculators).
 import { isDesktop } from '@/agent/desktop';
 import { isBrowserMode } from '@/shell/browserMode';
 import { showToast } from '@/state/ui';
 
-/** The BetterSPICE website. */
-export const WEBSITE_URL = 'https://bspicesim.com';
+/** The Adigun Spice website. */
+export const WEBSITE_URL = 'https://github.com/HephzibahBehulahHQ/AdigunSpice';
 /** The address as it is written for people. */
-export const WEBSITE_NAME = 'bspicesim.com';
+export const WEBSITE_NAME = 'Adigun Spice project';
 
 /** Opens the website. The window asks the app to open it in the default browser (browser.rs `open_website`, that one
  *  address only); the app in a browser tab, or any other browser, opens it in a new tab. */

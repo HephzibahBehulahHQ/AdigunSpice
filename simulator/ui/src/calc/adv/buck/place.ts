@@ -66,7 +66,7 @@ export function placeSpec(d: Design, r: Result, corner: 0 | 1 | 2, opt: StageOpt
   if (q) {
     const v = vendorInd(q); spec.lPart = { type: v.type, p: v.p }; spec.lw = v.lw;
     // with a vendor model in the circuit, bspice 0.8.0 crashes (access violation) when a capacitor has a cbias curve
-    // (D:/BetterSPICE-temp/agents/A/repro/vendor-cbias-crash.bsc): the bank goes in as its effective C at Vout
+    // (D:/Adigun Spice-temp/agents/A/repro/vendor-cbias-crash.bsc): the bank goes in as its effective C at Vout
     spec.cap = { c: pl.pred.ceff, esr: pl.cap.esr, ic: pl.cap.ic };
   }
   const T = 1 / pl.fs, stop = Math.min(Math.max(12 * pl.rload * pl.cap.c, 100 * T), 3000 * T), from = stop - 20 * T;

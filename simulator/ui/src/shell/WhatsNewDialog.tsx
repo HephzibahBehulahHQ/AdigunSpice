@@ -71,7 +71,7 @@ export function WhatsNew() {
   if (!r) return null;
   return (
     <div class="backdrop" onMouseDown={e => { if (e.target === e.currentTarget) closeDialog(); }}>
-      <div class="dlg whatsnew" role="dialog" aria-label={`What's new in BetterSPICE ${r.version}`} data-testid="whatsnew">
+      <div class="dlg whatsnew" role="dialog" aria-label={`What's new in Adigun Spice ${r.version}`} data-testid="whatsnew">
         <div class="wn-h">
           <Wordmark height={18} />
           <span class="wn-ver">{r.version}</span>

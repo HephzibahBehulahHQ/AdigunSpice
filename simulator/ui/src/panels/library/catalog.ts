@@ -85,7 +85,7 @@ export function normalise(r: Raw): Model {
 export const models = signal<Model[]>((sample as Raw[]).map(normalise));
 export const catalogSource = signal<'sample' | 'catalog'>('sample');
 
-/** BetterSPICE parts from parts/library/*.bspart (AG5) appear as verified models with dialect "BSPART". */
+/** Adigun Spice parts from parts/library/*.bspart (AG5) appear as verified models with dialect "BSPART". */
 const partFiles = import.meta.glob('../../../../parts/library/*.bspart', { query: '?raw', import: 'default' });
 const KIND_MAP: Record<string, [string, string, string?]> = {
   'analog.comparator': ['comparator', 'comparator'], 'analog.opamp': ['opamp', 'opamp', '5pin'], 'analog.reference': ['reference', 'vref'],
@@ -254,12 +254,12 @@ export function pspiceBadge(): string { return pspiceAvailable() === true ? 'Nee
 /** What a status means, for row tooltips and the model dialog. */
 export function statusText(m: Pick<Model, 'status' | 'issue' | 'dialect'> & Partial<Pick<Model, 'replacedBy' | 'pspice'>>): string {
   const rep = replacedText(m);
-  if (m.pspice && !m.issue) return `Needs PSpice: encrypted by Cadence, so only PSpice can run the vendor model (BetterSPICE never decrypts it). Verified in PSpice. ${pspiceStatusLine()}`;
+  if (m.pspice && !m.issue) return `Needs PSpice: encrypted by Cadence, so only PSpice can run the vendor model (Adigun Spice never decrypts it). Verified in PSpice. ${pspiceStatusLine()}`;
   if (rep) return `${m.issue ? `Cannot be used as listed (${m.issue})` : m.status === 'enc' ? 'Encrypted vendor model' : 'Failed validation in ngspice'}: ${rep}${m.replacedBy?.reason ? ` (${m.replacedBy.reason})` : ''}, which is placed instead`;
   if (m.issue) return `Cannot be used as listed: ${m.issue}`;
-  if (m.dialect === 'BSPART') return 'BetterSPICE part, verified';
+  if (m.dialect === 'BSPART') return 'Adigun Spice part, verified';
   return m.status === 'ok' ? 'Verified: runs in ngspice unmodified' : m.status === 'cv' ? 'Verified after conversion to ngspice syntax'
-    : m.status === 'enc' ? 'Encrypted vendor model: runs only in the vendor\'s simulator (PSpice / LTspice), not in BetterSPICE' : 'Failed validation in ngspice: Simulate will probably fail on it (bspice models show <name> gives the reason)';
+    : m.status === 'enc' ? 'Encrypted vendor model: runs only in the vendor\'s simulator (PSpice / LTspice), not in Adigun Spice' : 'Failed validation in ngspice: Simulate will probably fail on it (bspice models show <name> gives the reason)';
 }
 
 /** Load the shard files of these catalog kinds (no-op when already loaded or no catalog), and start loading their
@@ -362,7 +362,7 @@ let catalogPromise: Promise<void> | null = null;
 export function loadCatalog(): Promise<void> { return (catalogPromise ??= loadCatalogOnce()); }
 async function loadCatalogOnce() {
   // .bspart parts load next to the index; loadCatalog() resolves when both are in, so a caller (placing, Assign model,
-  // the palette) never sees the catalog without its BetterSPICE parts
+  // the palette) never sees the catalog without its Adigun Spice parts
   const parts = loadParts().then(ps => { if (ps.length) models.value = [...ps, ...models.value.filter(m => m.dialect !== 'BSPART')]; });
   try { await loadIndex(); } finally { await parts; }
 }
@@ -483,7 +483,7 @@ export function editWithin(a: string, b: string, k: number): number {
 }
 
 /** Rank of a match: exact part number, part-number prefix, part number contains the query, then other fields. Within
- *  a rank, models that run come before encrypted or broken ones, and BetterSPICE parts first. */
+ *  a rank, models that run come before encrypted or broken ones, and Adigun Spice parts first. */
 function rank(m: Model, q: string, cq: string): number {
   const nm = nmOf(m), ml = m.mpn.toLowerCase();
   let r = ml === q || nm === cq ? 0 : nm.startsWith(cq) ? 1 : nm.includes(cq) ? 2 : 3;

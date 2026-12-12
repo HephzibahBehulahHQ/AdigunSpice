@@ -1,4 +1,4 @@
-// Pin roles of vendor subcircuits: map a catalog entry's pin names onto a BetterSPICE device's pins (pinmap[k] =
+// Pin roles of vendor subcircuits: map a catalog entry's pin names onto a Adigun Spice device's pins (pinmap[k] =
 // subcircuit pin index for our pin k, the model-params convention), and lay out a generic IC box (`subckt`,
 // p.pinout) for parts no device fits. Used when placing a library model that has no fitted record (model-params),
 // so Simulate wires the vendor subcircuit pin for pin instead of guessing an order.

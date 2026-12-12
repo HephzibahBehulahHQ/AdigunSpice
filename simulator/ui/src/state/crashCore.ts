@@ -52,8 +52,8 @@ export function crashQuestion(titles: string[], when: string): { title: string; 
   const n = titles.length;
   const names = n <= 4 ? titles.join(', ') : `${titles.slice(0, 4).join(', ')} and ${n - 4} more`;
   return {
-    title: 'BetterSPICE did not close properly',
-    what: `Last time BetterSPICE ended without closing (a crash, the app was stopped, or the computer lost power). ${n === 1 ? 'One circuit had' : `${n} circuits had`} unsaved edits: ${names}. The copies are from ${when}.`,
+    title: 'Adigun Spice did not close properly',
+    what: `Last time Adigun Spice ended without closing (a crash, the app was stopped, or the computer lost power). ${n === 1 ? 'One circuit had' : `${n} circuits had`} unsaved edits: ${names}. The copies are from ${when}.`,
     choice: `Reopen brings back the circuits that were open, with their unsaved edits. Start fresh opens a blank sheet and keeps the copies for ${KEEP_DAYS} days: File > Recover unsaved circuits reopens them.`,
   };
 }

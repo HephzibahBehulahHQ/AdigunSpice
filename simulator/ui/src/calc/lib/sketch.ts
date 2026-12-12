@@ -1,4 +1,4 @@
-// The circuit card of a calculator: a ladder of series and shunt parts drawn as an SVG in the BetterSPICE colours
+// The circuit card of a calculator: a ladder of series and shunt parts drawn as an SVG in the Adigun Spice colours
 // (tokens, so the light theme follows), the way the mockup draws it: IN on the left, OUT on the right, ground below.
 import { eng } from '../../shell/format';
 import { unitOf, type El } from './num';

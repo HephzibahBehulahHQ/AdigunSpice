@@ -7,7 +7,7 @@ import { inlineAsk } from './inline';
 import { showToast, whileBusy } from '../state/ui';
 import { fsaAvailable, setLastSave } from '../web/support';
 
-const FILTERS = [{ name: 'BetterSPICE circuit', extensions: ['bsc', 'json'] }];
+const FILTERS = [{ name: 'Adigun Spice circuit', extensions: ['bsc', 'json'] }];
 
 export const isDesktop = D.isDesktop;
 

@@ -21,7 +21,7 @@ export function toB64Url(b: Uint8Array): string {
   return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 export function fromB64Url(t: string): Uint8Array {
-  if (!/^[A-Za-z0-9_-]*$/.test(t)) throw new ShareError('The link has characters that are not part of a BetterSPICE share link. It was probably changed or cut when it was copied.');
+  if (!/^[A-Za-z0-9_-]*$/.test(t)) throw new ShareError('The link has characters that are not part of a Adigun Spice share link. It was probably changed or cut when it was copied.');
   const pad = t.length % 4 === 0 ? '' : '='.repeat(4 - (t.length % 4));
   if (t.length % 4 === 1) throw new ShareError('The link ends in the middle of a character. It was probably cut when it was copied.');
   const s = atob(t.replace(/-/g, '+').replace(/_/g, '/') + pad);
@@ -44,7 +44,7 @@ export function crc32(b: Uint8Array): number {
 // ---------- deflate-raw ----------
 /** The most a link may unpack to. A real circuit is under a few MB; a link made to swell (a "zip bomb") stops here. */
 export const MAX_UNPACKED = 32 * 1024 * 1024;
-const TOO_BIG = 'The link unpacks to more than 32 MB, which is too much for a circuit. It was probably not made by BetterSPICE.';
+const TOO_BIG = 'The link unpacks to more than 32 MB, which is too much for a circuit. It was probably not made by Adigun Spice.';
 
 async function pump(stream: { writable: WritableStream<Uint8Array>; readable: ReadableStream<Uint8Array> }, data: Uint8Array, limit = Infinity): Promise<Uint8Array> {
   const w = stream.writable.getWriter();
@@ -225,7 +225,7 @@ export async function decodeDoc(text: string): Promise<unknown> {
 export function checkDoc(d: unknown): unknown {
   const o = d as { bsc?: unknown; parts?: unknown; wires?: unknown } | null;
   if (!o || typeof o !== 'object' || Array.isArray(o) || o.bsc !== 1 || !Array.isArray(o.parts) || !Array.isArray(o.wires))
-    throw new ShareError('The link does not hold a BetterSPICE circuit (a .bsc file has "bsc": 1, parts and wires).');
+    throw new ShareError('The link does not hold a Adigun Spice circuit (a .bsc file has "bsc": 1, parts and wires).');
   return o;
 }
 

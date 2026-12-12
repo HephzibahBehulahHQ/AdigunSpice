@@ -190,6 +190,6 @@ const def: CalcDef = {
     choiceLinks: [{ simple: 'color', adv: 'color' }, { simple: 'series', adv: 'series' }],
   },
   related: ['timer555', 'opamp', 'thermal'],
-  source: 'Ohm\'s law across the series resistor. LED forward voltage by the Shockley equation fitted to the datasheet Vf at the test current, as the BetterSPICE LED part does (docs/DEVICES.md). Standard values from IEC 60063.',
+  source: 'Ohm\'s law across the series resistor. LED forward voltage by the Shockley equation fitted to the datasheet Vf at the test current, as the Adigun Spice LED part does (docs/DEVICES.md). Standard values from IEC 60063.',
 };
 register(def);

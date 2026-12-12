@@ -1,4 +1,4 @@
-// BetterSPICE UI entry. The shell (ui/src/shell) owns layout; the editor (ui/src/editor) owns the canvas.
+// Adigun Spice UI entry. The shell (ui/src/shell) owns layout; the editor (ui/src/editor) owns the canvas.
 // first: in browser mode the page reaches the app through the local server (before any module asks isDesktop())
 import './shell/browserMode';
 import { render } from 'preact';
@@ -40,3 +40,6 @@ if (IS_WEB_APP) {
   void import('./web/files').then(m => m.startWebFiles());
   void import('./web/userModelsStart').then(m => m.startUserModels());
 }
+
+// Corporate identity adapts presentation only; native device and signal semantics are preserved.
+import './styles/adigun-brand.css';

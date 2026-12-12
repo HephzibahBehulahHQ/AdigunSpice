@@ -422,7 +422,7 @@ export function buildBspart(st: WizState, t: Template | undefined): Record<strin
   if (Object.keys(model).length) out.model = model;
   const prev = o.provenance && typeof o.provenance === 'object' ? o.provenance : {};
   const now = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
-  const prov: Record<string, unknown> = { ...prev, author: prev.author || 'BetterSPICE Part Wizard', created: prev.created || now, tool: 'BetterSPICE Part Wizard' };
+  const prov: Record<string, unknown> = { ...prev, author: prev.author || 'Adigun Spice Part Wizard', created: prev.created || now, tool: 'Adigun Spice Part Wizard' };
   if (prev.created) prov.modified = now;
   const ds = { ...(prev.datasheet && typeof prev.datasheet === 'object' ? prev.datasheet : {}) } as Record<string, unknown>;
   if (I.datasheetUrl.trim()) ds.url = I.datasheetUrl.trim(); else delete ds.url;

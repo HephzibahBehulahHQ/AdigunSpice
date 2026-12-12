@@ -27,7 +27,7 @@ export const recentFiles = signal<RecentFile[]>([]);
  *  built from (__BS_VERSION__, vite.config.ts); the desktop app replaces this from app_info at start. A fixed "0.2.1"
  *  stood here, so a build without either said 0.2.1 in About and Report a problem. */
 export const builtVersion = (): string => String(import.meta.env?.VITE_BS_VERSION || (typeof __BS_VERSION__ === 'string' ? __BS_VERSION__ : '') || 'unknown');
-export const appInfo = signal<AppInfo>({ app: 'BetterSPICE', version: builtVersion(), engine: 'bs-engine (WebAssembly)', ngspice: 'not available in the browser (desktop app only)', mode: 'browser' });
+export const appInfo = signal<AppInfo>({ app: 'Adigun Spice', version: builtVersion(), engine: 'bs-engine (WebAssembly)', ngspice: 'not available in the browser (desktop app only)', mode: 'browser' });
 
 async function invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
   const { invoke } = await import('@tauri-apps/api/core');
@@ -128,7 +128,7 @@ export async function startDesktopShell() {
   // files from Explorer / the command line
   await listen<{ paths: string[] }>('app://open-files', async ev => { for (const p of ev.payload.paths) await openPath(p); });
   // a file double-clicked in Explorer must never vanish silently: say so when the hand-over fails
-  const requested = await invoke<string[]>('take_open_requests').catch(e => { toast(`Files passed to BetterSPICE could not be collected: ${e}. Open them with File > Open.`); return [] as string[]; });
+  const requested = await invoke<string[]>('take_open_requests').catch(e => { toast(`Files passed to Adigun Spice could not be collected: ${e}. Open them with File > Open.`); return [] as string[]; });
   for (const p of requested) await openPath(p);
 
   // unsaved changes: the Rust close handler asks, then tells us to save

@@ -44,7 +44,7 @@ async function check() {
   const id = info.version + '/' + info.commit;
   if (shown === id) return;
   shown = id;
-  notice(`BetterSPICE ${info.version} is available.`, info);
+  notice(`Adigun Spice ${info.version} is available.`, info);
 }
 
 export function startUpdateWatch() {
@@ -56,6 +56,6 @@ export function startUpdateWatch() {
   // a deploy replaced the files this tab still points at: say so instead of failing
   window.addEventListener('vite:preloadError', e => {
     e.preventDefault();
-    if (shown !== 'preload') { shown = 'preload'; notice('A part of BetterSPICE could not be loaded: a new version may have been published. Reload to continue.'); }
+    if (shown !== 'preload') { shown = 'preload'; notice('A part of Adigun Spice could not be loaded: a new version may have been published. Reload to continue.'); }
   });
 }

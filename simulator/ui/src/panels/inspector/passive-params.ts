@@ -1,4 +1,4 @@
-// The datasheet parameters of resistors, capacitors and inductors beyond the plain value (BetterSPICE 0.6.1): what each key
+// The datasheet parameters of resistors, capacitors and inductors beyond the plain value (Adigun Spice 0.6.1): what each key
 // does is in docs/DEVICES.md (passives), the engine reads them in crates/bs-engine/src/devices/passive_x.rs and exports
 // them to ngspice in export.rs. A part that sets none of them is the plain part it always was.
 import type { ParamDef } from './params';

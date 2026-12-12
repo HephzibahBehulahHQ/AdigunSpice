@@ -238,7 +238,7 @@ function Toc({ lib, unit, go }: { lib: GuideLib; unit: GuideUnit | null; go: (id
 function Contents({ lib, go }: { lib: GuideLib; go: (id: string) => void }) {
   return (
     <div class="gd-contents">
-      <h1>BetterSPICE user guide</h1>
+      <h1>Adigun Spice user guide</h1>
       <p class="gd-lead">The user manual, in the app. Version {lib.version}, {lib.date}. Press <kbd>F1</kbd> with the pointer over anything to open the section that explains it.</p>
       <ul class="gd-front">{lib.units.filter(u => u.front).map(u => <li key={u.key}><button onClick={() => go(u.key)}>{u.title}</button></li>)}</ul>
       {lib.parts.map(p => (

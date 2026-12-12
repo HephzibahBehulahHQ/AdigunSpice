@@ -11,7 +11,7 @@ export function HeldKeysNotice() {
   if (!uses || dialog.value !== null || openMenu.value !== null || pos.value || chooser.value) return null;
   return (
     <div class="held-note" role="status" aria-live="polite" data-testid="held-keys-notice">
-      <div class="held-note-h"><b>{uses.length === 1 ? 'A key does not reach BetterSPICE' : 'Some keys do not reach BetterSPICE'}</b>
+      <div class="held-note-h"><b>{uses.length === 1 ? 'A key does not reach Adigun Spice' : 'Some keys do not reach Adigun Spice'}</b>
         <button class="mini-btn" aria-label="Close the notice" title="Close" onClick={() => dismissHeldNotice(false)}>×</button></div>
       <span>{heldNoticeText(uses)}</span>
       <div class="held-note-a">

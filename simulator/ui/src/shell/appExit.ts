@@ -10,7 +10,7 @@ import { unsavedMessage } from './unsaved';
 const core = () => import('@tauri-apps/api/core');
 
 export async function quitApp(): Promise<void> {
-  if (!isDesktop()) { showToast('This is BetterSPICE in a browser tab: close the tab to leave.'); return; }
+  if (!isDesktop()) { showToast('This is Adigun Spice in a browser tab: close the tab to leave.'); return; }
   const { invoke } = await core();
   // The backend closes the window the normal way, so unsaved tabs get the window's own (tested) Save / Don't save /
   // Cancel prompt and save path. The prompt below is only for an older backend without quit_app.
@@ -36,7 +36,7 @@ export async function quitApp(): Promise<void> {
     } else return; // Cancel, or the dialog closed
   }
   try { (await import('../state/autosave')).autosaveNow(); } catch { /* storage unavailable */ }
-  await invoke('close_now').catch(e => showToast(`BetterSPICE could not close itself (${e}). Close the window.`, 8000, { kind: 'error' }));
+  await invoke('close_now').catch(e => showToast(`Adigun Spice could not close itself (${e}). Close the window.`, 8000, { kind: 'error' }));
 }
 
 /** Where the log is: the desktop app asks its backend to open the folder; without that command (older backend) the path is

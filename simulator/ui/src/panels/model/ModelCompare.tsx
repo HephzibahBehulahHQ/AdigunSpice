@@ -18,7 +18,7 @@ async function loadOne(m: Model): Promise<Loaded> {
   const [fit, stored] = await Promise.all([m.id ? loadFit(m) : undefined, loadStored(m.kind)]);
   const d = descOfModel(m);
   const st = d ? await figuresFor(d) : undefined;
-  // a BetterSPICE part (.bspart) carries its live-view values itself
+  // a Adigun Spice part (.bspart) carries its live-view values itself
   const own = m.dialect === 'BSPART' ? partDocs.get(m.mpn)?.model?.live?.p : undefined;
   const params = (fit?.params ?? (own && typeof own === 'object' ? own : undefined)) as Record<string, number> | undefined;
   return { m, params, bench: m.id ? stored?.[m.id] : undefined, set: st?.set };
