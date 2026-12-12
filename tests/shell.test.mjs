@@ -15,3 +15,14 @@ test('unconfigured product services fail explicitly without accepting data', asy
   assert.equal(response.status, 503);
   assert.match((await response.json()).error.message, /not configured/);
 });
+
+test('built home, clean content route and compatibility alias are served as HTML', {skip:!existsSync(new URL('../dist/index.html',import.meta.url))}, async t=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const base=`http://127.0.0.1:${server.address().port}`;
+ for(const path of ['/','/features','/features.html']){
+  const response=await fetch(base+path);assert.equal(response.status,200,path);
+  assert.match(response.headers.get('content-type'),/text\/html/);
+  assert.match(await response.text(),/foundation-header/);
+ }
+});

@@ -21,3 +21,11 @@ See [source provenance](docs/UPSTREAM.md), [LICENSE](LICENSE), [third-party noti
 Local circuit editing, built-in simulation, examples, calculators, browser file open/save and model import use the native application. The hosted web build filters the model catalog by the original license ledger. The full vendor library remains a separate upstream download, with its own terms. Upstream verification figures/screenshots/downloads on the landing are reference material, not claims about a verified AdigunSpice release.
 
 Share-link storage, remote MCP/OAuth, report collection, accounts, trials and cloud persistence are not deployed or configured. The local server returns explicit unavailable errors for those APIs. No upstream telemetry/signup is installed, and report submissions are redirected away from the original developer's service. No deployment or production account is created by this import. Company standards are copied locally; no dependency on the foundations repository is required.
+
+## Public site and educational calculators
+
+The build assembles all 12,148 captured public sitemap routes locally. Static source integrity is checked against the capture hashes; `npm run check:site` audits local resource/page targets. Manuals/search, calculator articles, catalog details and source worked examples use local resources. `npm run test:public` exercises actual browser workflows.
+
+The educational `/calc/?c=divider` surface renders the same native calculator components and definitions as Studio. Schematic placement/simulation controls are unavailable there, matching the original educational surface; Open Studio provides those native workspace actions.
+
+After a successful native build, `npm run build:site` reassembles only public pages/assets while retaining the recorded native build identity. Source capture tools are explicit authoring tools and are never runtime or build prerequisites.

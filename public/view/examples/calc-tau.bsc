@@ -1,0 +1,214 @@
+{
+ "bsc": 1,
+ "name": "RC time constant: 5 V step, R 10 k, C 10 uF, tau 0.1 s",
+ "category": "Basics",
+ "description": "A 5 V step charges C1 through R1 = 10 k. tau = R C = 0.1 s: 3.16 V after one tau, 90 % at 0.230 s, 99.3 % (4.97 V) at 0.5 s. The source repeats every 2 s so the curve shows again.",
+ "sim": {
+  "dt": 0.001,
+  "speed": 0.2,
+  "vRange": 5,
+  "simulate": {
+   "stop": 1,
+   "maxStep": 0.001
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vpulse",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "v1": 0,
+    "v2": 5,
+    "delay": 0.1,
+    "width": 1.9,
+    "period": 4,
+    "rise": 0.000001,
+    "fall": 0.000001
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     8,
+     2
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "p": {
+    "r": 10000
+   }
+  },
+  {
+   "id": "C1",
+   "type": "cap",
+   "pins": [
+    [
+     16,
+     4
+    ],
+    [
+     16,
+     8
+    ]
+   ],
+   "p": {
+    "c": 0.00001
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     10,
+     10
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   10,
+   10,
+   10
+  ],
+  [
+   10,
+   10,
+   16,
+   10
+  ],
+  [
+   4,
+   2,
+   4,
+   4
+  ],
+  [
+   4,
+   8,
+   4,
+   10
+  ],
+  [
+   4,
+   2,
+   6,
+   2
+  ],
+  [
+   6,
+   2,
+   8,
+   2
+  ],
+  [
+   12,
+   2,
+   14,
+   2
+  ],
+  [
+   14,
+   2,
+   16,
+   2
+  ],
+  [
+   16,
+   2,
+   16,
+   4
+  ],
+  [
+   16,
+   8,
+   16,
+   10
+  ]
+ ],
+ "labels": [
+  {
+   "name": "IN",
+   "at": [
+    4,
+    2
+   ]
+  },
+  {
+   "name": "C1",
+   "at": [
+    16,
+    2
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V in",
+   "kind": "v",
+   "at": [
+    4,
+    2
+   ]
+  },
+  {
+   "label": "V C1",
+   "kind": "v",
+   "at": [
+    16,
+    2
+   ]
+  },
+  {
+   "label": "I C1",
+   "kind": "i",
+   "part": "C1"
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -3
+   ],
+   "text": "tau = R C = 10 k x 10 uF = 0.1 s. The step arrives at 0.1 s.\n63.2 % (3.16 V) one tau later, 99.3 % (4.97 V) after 5 tau.",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    19,
+    4
+   ],
+   "text": "R1 limits the charging current.",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    19,
+    7.5
+   ],
+   "text": "C1 charges toward 5 V.",
+   "explain": true
+  }
+ ]
+}

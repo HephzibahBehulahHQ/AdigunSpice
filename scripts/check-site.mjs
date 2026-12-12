@@ -2,7 +2,7 @@ import { readFileSync,existsSync,statSync,writeFileSync,mkdirSync } from 'node:f
 import { resolve,dirname } from 'node:path';
 import { siteInventory } from './site-pages.mjs';
 const root=resolve(import.meta.dirname,'../dist'),inventory=siteInventory(),missing=new Map();let links=0;
-function present(path) { const f=resolve(root,'.'+decodeURIComponent(path));return f.startsWith(root+'/')&&existsSync(f)&&(statSync(f).isFile()||existsSync(resolve(f,'index.html'))); }
+function present(path) { const f=resolve(root,'.'+decodeURIComponent(path));return (f===root||f.startsWith(root+'/'))&&existsSync(f)&&(statSync(f).isFile()||existsSync(resolve(f,'index.html'))); }
 for(const path of inventory.routes) {
  const file=path==='/'?resolve(root,'index.html'):resolve(root,'.'+path,'index.html');
  if(!existsSync(file)){missing.set(path,{path,from:path});continue;}

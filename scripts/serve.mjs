@@ -10,7 +10,7 @@ export const server = createServer((req, res) => {
     res.writeHead(503, { 'content-type':'application/json', 'cache-control':'no-store' }).end(JSON.stringify({ error:{ code:'service_unavailable', message:'AdigunSpice hosting service is not configured. Local editing, simulation and downloads remain available.' } })); return;
   }
   let file = resolve(root, '.' + path);
-  if (file.startsWith(root + sep) && existsSync(file) && statSync(file).isDirectory()) file = resolve(file,'index.html');
+  if ((file === root || file.startsWith(root + sep)) && existsSync(file) && statSync(file).isDirectory()) file = resolve(file,'index.html');
   if (!existsSync(file) && path.endsWith('.html')) {
     const alias=resolve(root,'.'+path.slice(0,-5),'index.html');
     if(alias.startsWith(root+sep)&&existsSync(alias))file=alias;

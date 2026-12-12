@@ -1,0 +1,283 @@
+{
+ "bsc": 1,
+ "name": "Non-inverting amplifier: Rf 10 k, R1 1 k, gain 11, GBW 1 MHz",
+ "category": "Op-amp circuits",
+ "description": "Gain = 1 + Rf / R1 = 11 (20.8 dB). The op-amp has GBW = 1 MHz and open-loop gain 100,000, so the -3 dB point is near 90.9 kHz. A 0.5 V input gives 5.5 V out.",
+ "sim": {
+  "dt": 0.000001,
+  "speed": 0.002,
+  "vRange": 6,
+  "simulate": {
+   "stop": 0.005,
+   "maxStep": 0.000001
+  },
+  "ac": {
+   "source": "V1",
+   "fStart": 10,
+   "fStop": 10000000,
+   "ppd": 20
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vsin",
+   "pins": [
+    [
+     2,
+     9
+    ],
+    [
+     2,
+     13
+    ]
+   ],
+   "p": {
+    "amp": 0.5,
+    "freq": 1000
+   }
+  },
+  {
+   "id": "U1",
+   "type": "opamp",
+   "variant": "3pin",
+   "pins": [
+    [
+     14,
+     6
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     20,
+     7
+    ]
+   ],
+   "p": {
+    "gain": 100000,
+    "gbw": 1000000,
+    "slew": 1000000,
+    "rail": 1.5,
+    "rout": 1
+   }
+  },
+  {
+   "id": "RF",
+   "type": "res",
+   "pins": [
+    [
+     15,
+     10
+    ],
+    [
+     19,
+     10
+    ]
+   ],
+   "p": {
+    "r": 10000
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     14,
+     11
+    ],
+    [
+     14,
+     15
+    ]
+   ],
+   "p": {
+    "r": 1000
+   }
+  },
+  {
+   "id": "RL",
+   "type": "res",
+   "pins": [
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     14
+    ]
+   ],
+   "p": {
+    "r": 10000
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     8,
+     16
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   2,
+   6,
+   2,
+   9
+  ],
+  [
+   2,
+   13,
+   2,
+   16
+  ],
+  [
+   2,
+   6,
+   14,
+   6
+  ],
+  [
+   14,
+   8,
+   14,
+   10
+  ],
+  [
+   14,
+   10,
+   15,
+   10
+  ],
+  [
+   19,
+   10,
+   20,
+   10
+  ],
+  [
+   20,
+   7,
+   20,
+   10
+  ],
+  [
+   20,
+   7,
+   24,
+   7
+  ],
+  [
+   14,
+   10,
+   14,
+   11
+  ],
+  [
+   14,
+   15,
+   14,
+   16
+  ],
+  [
+   24,
+   7,
+   24,
+   10
+  ],
+  [
+   24,
+   14,
+   24,
+   16
+  ],
+  [
+   2,
+   16,
+   8,
+   16
+  ],
+  [
+   8,
+   16,
+   14,
+   16
+  ],
+  [
+   14,
+   16,
+   24,
+   16
+  ]
+ ],
+ "labels": [
+  {
+   "name": "VOUT",
+   "at": [
+    24,
+    7
+   ]
+  },
+  {
+   "name": "IN",
+   "at": [
+    2,
+    6
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V in",
+   "kind": "v",
+   "at": [
+    2,
+    6
+   ]
+  },
+  {
+   "label": "V out",
+   "kind": "v",
+   "at": [
+    24,
+    7
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    2,
+    -3
+   ],
+   "text": "G = 1 + Rf / R1 = 1 + 10 k / 1 k = 11 (20.8 dB).\nfc = GBW / 11 = 90.9 kHz. 0.5 V in gives 5.5 V out.",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    16,
+    12
+   ],
+   "text": "Rf and R1 set the gain.",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    26,
+    10
+   ],
+   "text": "RL is the load.",
+   "explain": true
+  }
+ ]
+}

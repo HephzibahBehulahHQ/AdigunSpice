@@ -1,0 +1,194 @@
+{
+ "bsc": 1,
+ "name": "Reactance of 10 uH and 100 nF at 100 kHz (calculator example)",
+ "category": "Calculators",
+ "description": "L = 10 uH and C = 100 nF. At 1 kHz XL = 0.0628 ohm and XC = 1591.5 ohm. At 100 kHz XL = 6.283 ohm and XC = 15.92 ohm. They are equal at 159.15 kHz.",
+ "sim": {
+  "dt": 2e-08,
+  "speed": 4e-05,
+  "vRange": 8,
+  "simulate": {
+   "stop": 0.0001,
+   "maxStep": 4e-08
+  },
+  "ac": {
+   "source": "I1",
+   "fStart": 100,
+   "fStop": 1000000,
+   "ppd": 50
+  }
+ },
+ "parts": [
+  {
+   "id": "I1",
+   "type": "isin",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "amp": 1,
+    "freq": 100000
+   }
+  },
+  {
+   "id": "L1",
+   "type": "ind",
+   "pins": [
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "p": {
+    "l": 1e-05
+   }
+  },
+  {
+   "id": "V1",
+   "type": "vsin",
+   "pins": [
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "p": {
+    "amp": 1,
+    "freq": 100000
+   }
+  },
+  {
+   "id": "C1",
+   "type": "cap",
+   "pins": [
+    [
+     32,
+     4
+    ],
+    [
+     32,
+     8
+    ]
+   ],
+   "p": {
+    "c": 1e-07
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     12,
+     12
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   4,
+   12,
+   4
+  ],
+  [
+   4,
+   8,
+   4,
+   12
+  ],
+  [
+   4,
+   12,
+   12,
+   12
+  ],
+  [
+   12,
+   12,
+   24,
+   12
+  ],
+  [
+   24,
+   12,
+   32,
+   12
+  ],
+  [
+   12,
+   8,
+   12,
+   12
+  ],
+  [
+   24,
+   4,
+   32,
+   4
+  ],
+  [
+   24,
+   8,
+   24,
+   12
+  ],
+  [
+   32,
+   8,
+   32,
+   12
+  ]
+ ],
+ "labels": [
+  {
+   "name": "XL",
+   "at": [
+    12,
+    4
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V XL (1 A x XL)",
+   "kind": "v",
+   "at": [
+    12,
+    4
+   ]
+  },
+  {
+   "label": "I C1",
+   "kind": "i",
+   "part": "C1"
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -12
+   ],
+   "text": "WHAT IT DOES: the calculator's L = 10 uH and C = 100 nF at 100 kHz.\nI1 pushes 1 A through L1, so the voltage across it in volts is XL in ohms.\nV1 puts 1 V across C1, so XC in ohms is 1 divided by the current in amps.\n\nWATCH: XL peaks at 6.283 V. The current in C1 peaks at 62.8 mA, which is\nXC = 15.92 ohm. The AC sweep of I1 shows XL rising 20 dB per decade.\n\nTRY: set both sources to 1 kHz. XL is 0.0628 ohm and XC is 1591.5 ohm.",
+   "explain": true
+  }
+ ]
+}

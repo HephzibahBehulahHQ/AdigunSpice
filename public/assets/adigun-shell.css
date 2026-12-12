@@ -18,3 +18,6 @@ html,body{height:100%;margin:0;overflow:hidden}body{background:var(--bg)}
 .foundation-header,.foundation-footer{font-family:system-ui,sans-serif}
 .foundation-header .product-name{display:flex;flex-direction:column;line-height:1.25;gap:2px}.foundation-header .product-name small{font-size:8px;letter-spacing:.1em;color:#cbd5e1}
 .foundation-footer>span{display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.4;margin:0;padding:0}.foundation-footer>span a{display:inline;margin:0;padding:0}.foundation-footer :is(span,a,details,summary){max-width:100%}.foundation-footer details>nav a{display:inline-flex}
+
+/* The marketing footer spacing must not reserve an empty row in the native Studio. */
+.product-shell>.foundation-footer{margin:0}

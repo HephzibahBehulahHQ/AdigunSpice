@@ -1,6 +1,7 @@
 // Entry of the viewer build (npm run build:viewer): the live circuit without the desktop parts.
 import { render } from 'preact';
 import '@/styles/tokens.css';
+import '@/styles/adigun-brand.css';
 import '@fonts';
 import { ViewerApp } from './ViewerApp';
 import { loaded } from './load';

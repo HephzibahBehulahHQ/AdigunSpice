@@ -56,7 +56,7 @@ try {
     return {header:b('.foundation-header'),studio:b('#studio-content'),footer:b('.foundation-footer'),scrollWidth:document.documentElement.scrollWidth,width:innerWidth,height:innerHeight};
    });
    assert.ok(bounds.studio.y >= bounds.header.bottom-1,JSON.stringify(bounds));
-   assert.ok(bounds.studio.bottom <= bounds.footer.y+1,JSON.stringify(bounds));
+   assert.ok(Math.abs(bounds.studio.bottom-bounds.footer.y)<=1,JSON.stringify(bounds));
    assert.ok(bounds.footer.bottom <= bounds.height+1,JSON.stringify(bounds));
    assert.ok(bounds.scrollWidth <= bounds.width+1,JSON.stringify(bounds));
    assert.ok(bounds.studio.height > 100,JSON.stringify(bounds));
