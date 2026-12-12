@@ -17,7 +17,8 @@
     "test:workspace-reset": "node scripts/workspace-reset-browser-check.mjs",
     "test:navigation-cache": "node scripts/navigation-cache-browser-check.mjs",
     "check:product-links": "node scripts/audit-product-links.mjs",
-    "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs"
+    "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs",
+    "test:studio-loading": "node scripts/studio-loading-browser-check.mjs"
   },
   "engines": {
     "node": ">=22"

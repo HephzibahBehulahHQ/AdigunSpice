@@ -2,6 +2,7 @@ const pageTitle = document.title;
 const studio = document.querySelector('#studio-content');
 const landing = document.querySelector('#landing-content');
 const frame = document.querySelector('#native-studio');
+const nativeBuild = '__ADIGUN_NATIVE_BUILD__';
 function route() {
   closeProductNavigation();
   const active = location.hash === '#studio';
@@ -10,7 +11,7 @@ function route() {
   document.querySelector('#studio-link').hidden = active;
   document.querySelector('#home-link').hidden = !active;
   document.title = active ? 'Adigun Spice — Studio' : pageTitle;
-  if (active && !frame.getAttribute('src')) frame.src = '/native/';
+  if (active && !frame.getAttribute('src')) frame.src = '/native/' + (nativeBuild.startsWith('__') ? '' : '?v=' + encodeURIComponent(nativeBuild));
 }
 window.addEventListener('hashchange', route);
 route();

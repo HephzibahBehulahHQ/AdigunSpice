@@ -27,7 +27,7 @@ if (!IS_STANDALONE_CALC) startInterfaceSize(); // View > Interface size: apply t
 // the whole window in an error boundary too (shell/ErrorBoundary.tsx): a throw outside every panel's own boundary
 if (IS_STANDALONE_CALC) { void import('./calc/standalone').then(m=>m.mountCalculator()); }
 else render(<PanelBoundary name="window" label="The window" class="panel-error-window"><App /></PanelBoundary>, document.getElementById('app')!);
-// the startup splash (index.html) fades once the first frame of the UI is drawn
+// Keep the original brief handoff: remove the wordmark after the first real UI frame, with no added delay.
 requestAnimationFrame(() => requestAnimationFrame(() => {
   const sp = document.getElementById('splash');
   if (!sp) return;
