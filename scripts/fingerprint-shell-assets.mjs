@@ -1,0 +1,26 @@
+import {readFileSync,writeFileSync,copyFileSync,readdirSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {createHash} from 'node:crypto';
+/** New filenames survive both browser caches and CDNs that ignore query strings. */
+export function fingerprintShellAssets(root) {
+  const names=['assets/adigun-shell.css','assets/adigun-shell.js','assets/company-chrome.css','assets/hephzibah-behulah-official.jpg'];
+  const paths=new Map(names.map(name=>{
+    const hash=createHash('sha256').update(readFileSync(resolve(root,name))).digest('hex').slice(0,12);
+    const extension=extname(name),hashed=name.slice(0,-extension.length)+'.'+hash+extension;
+    copyFileSync(resolve(root,name),resolve(root,hashed));return [name,hashed];
+  }));
+  function visit(directory) {
+    for(const entry of readdirSync(directory,{withFileTypes:true})) {
+      const path=resolve(directory,entry.name);
+      if(entry.isDirectory())visit(path);
+      else if(entry.name.endsWith('.html')) {
+        const html=readFileSync(path,'utf8');
+        const next=html.replace(/(\b(?:src|href)=)(["'])(\/?assets\/(?:adigun-shell\.(?:css|js)|company-chrome\.css|hephzibah-behulah-official\.jpg))(?:\?[^"']*)?\2/g,
+          (_match,attribute,quote,name)=>`${attribute}${quote}${name.startsWith('/')?'/':''}${paths.get(name.replace(/^\//,''))}${quote}`);
+        if(next!==html)writeFileSync(path,next);
+      }
+    }
+  }
+  visit(root);
+  return Object.fromEntries(paths);
+}
