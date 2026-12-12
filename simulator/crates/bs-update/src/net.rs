@@ -21,7 +21,7 @@ use std::time::Duration;
 
 use crate::{patch, sign, version, APP};
 
-pub const REPO: &str = "arwidcool/BetterSPICE";
+pub const REPO: &str = "HephzibahBehulahHQ/AdigunSpice";
 const API: &str = "https://api.github.com";
 
 /// The API address. BS_UPDATE_API replaces it for the update tests (a mock server on this PC), and only for a local
@@ -63,7 +63,7 @@ fn api_base() -> String {
     }
 }
 /// Where the signed latest.json lives. BS_UPDATE_SITE replaces it for the update tests, for a local address only.
-const SITE: &str = "https://bspicesim.com/update";
+const SITE: &str = "https://adigunspice.hephzibahbehulah.com/update";
 const LATEST: &str = "latest.json";
 const LATEST_SIGNATURE: &str = "latest.json.sig";
 
@@ -95,7 +95,10 @@ pub struct Access {
 pub fn access(dirs: &[PathBuf]) -> Access {
     if let Ok(t) = std::env::var("BS_UPDATE_TOKEN") {
         if !t.trim().is_empty() {
-            return Access { repo: std::env::var("BS_UPDATE_REPO").unwrap_or_else(|_| REPO.into()), token: t.trim().into(), source: "environment".into() };
+            if std::env::var("BS_UPDATE_REPO").is_ok_and(|repo| repo != REPO) {
+                return Access { repo: REPO.into(), token: String::new(), source: String::new() };
+            }
+            return Access { repo: REPO.into(), token: t.trim().into(), source: "environment".into() };
         }
     }
     for d in dirs {
@@ -103,6 +106,7 @@ pub fn access(dirs: &[PathBuf]) -> Access {
         let Some(v) = std::fs::read(&p).ok().and_then(|b| serde_json::from_slice::<serde_json::Value>(&b).ok()) else { continue };
         if let Some(t) = v.get("token").and_then(|t| t.as_str()).filter(|t| !t.trim().is_empty()) {
             let repo = v.get("repo").and_then(|r| r.as_str()).unwrap_or(REPO).to_string();
+            if repo != REPO { continue; }
             return Access { repo, token: t.trim().into(), source: p.display().to_string() };
         }
     }
@@ -645,10 +649,14 @@ mod tests {
     fn token_order() {
         let d = std::env::temp_dir().join(format!("bs-update-access-{}", std::process::id()));
         std::fs::create_dir_all(&d).unwrap();
-        std::fs::write(d.join(CONFIG_NAME), r#"{"repo":"a/b","token":" t1 "}"#).unwrap();
+        std::fs::write(d.join(CONFIG_NAME), r#"{"repo":"HephzibahBehulahHQ/AdigunSpice","token":" t1 "}"#).unwrap();
         let a = access(&[PathBuf::from("/none"), d.clone()]);
-        assert_eq!((a.repo.as_str(), a.token.as_str()), ("a/b", "t1"));
+        assert_eq!((a.repo.as_str(), a.token.as_str()), (REPO, "t1"));
         assert!(access(&[PathBuf::from("/none")]).token.is_empty());
+        std::fs::write(d.join(CONFIG_NAME), r#"{"repo":"another/product","token":"foreign-token"}"#).unwrap();
+        let foreign = access(&[d.clone()]);
+        assert_eq!(foreign.repo, REPO);
+        assert!(foreign.token.is_empty());
         std::fs::remove_dir_all(&d).unwrap();
     }
     #[test]

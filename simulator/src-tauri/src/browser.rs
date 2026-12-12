@@ -199,7 +199,7 @@ pub fn browser_open() -> Result<(), String> {
 }
 
 /// The BetterSPICE website (Help > BetterSPICE website).
-pub const WEBSITE: &str = "https://bspicesim.com";
+pub const WEBSITE: &str = "https://github.com/HephzibahBehulahHQ/AdigunSpice";
 
 /// Help > BetterSPICE website: the website in the default browser. Only that address: the window cannot ask to open
 /// anything else through it. `BSPICE_BROWSER_NO_OPEN` keeps the browser closed for checks, as for browser mode.
@@ -211,7 +211,7 @@ pub fn open_website() -> Result<String, String> {
 
 /// Help > Report a problem: the project's new-issue page. Only that address: the window gives the query (`title=..&body=..`,
 /// already percent-encoded) and nothing else, and a query with any other character is refused.
-pub const ISSUES: &str = "https://github.com/arwidcool/BetterSPICE/issues/new";
+pub const ISSUES: &str = "https://github.com/HephzibahBehulahHQ/AdigunSpice/issues/new";
 
 fn issue_url(query: &str) -> Result<String, String> {
     let q = query.trim_start_matches('?');

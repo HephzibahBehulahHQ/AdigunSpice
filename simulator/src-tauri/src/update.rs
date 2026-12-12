@@ -535,9 +535,9 @@ mod tests {
 
     #[test]
     fn the_release_page_takes_only_a_version() {
-        assert_eq!(release_page(None).unwrap(), "https://github.com/arwidcool/BetterSPICE/releases");
-        assert_eq!(release_page(Some("0.9.0")).unwrap(), "https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v0.9.0");
-        assert_eq!(release_page(Some("1.0.0-rc.1")).unwrap(), "https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.0.0-rc.1");
+        assert_eq!(release_page(None).unwrap(), "https://github.com/HephzibahBehulahHQ/AdigunSpice/releases");
+        assert_eq!(release_page(Some("0.9.0")).unwrap(), "https://github.com/HephzibahBehulahHQ/AdigunSpice/releases/tag/betterspice-v0.9.0");
+        assert_eq!(release_page(Some("1.0.0-rc.1")).unwrap(), "https://github.com/HephzibahBehulahHQ/AdigunSpice/releases/tag/betterspice-v1.0.0-rc.1");
         for bad in ["0.9", "0.9.0/../../x", "0.9.0?x=1", "0.9.0#x", "a.b.c", "0.9.0-", "1.2.3 4"] {
             assert!(release_page(Some(bad)).is_err(), "{bad}");
         }

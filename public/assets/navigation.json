@@ -6,27 +6,27 @@
   },
   "brands": [
     {
-      "icon": "⚡",
+      "icon": "\u26a1",
       "name": "Elektroniker",
       "url": "https://hephzibahbehulah.com/products?brand=Elektroniker"
     },
     {
-      "icon": "📈",
+      "icon": "\ud83d\udcc8",
       "name": "Trading",
       "url": "https://hephzibahbehulah.com/products?brand=Trading"
     },
     {
-      "icon": "🤖",
+      "icon": "\ud83e\udd16",
       "name": "AI",
       "url": "https://hephzibahbehulah.com/products?brand=AI"
     },
     {
-      "icon": "✝️",
+      "icon": "\u271d\ufe0f",
       "name": "Evangelist",
       "url": "https://hephzibahbehulah.com/products?brand=Evangelist"
     },
     {
-      "icon": "🏛️",
+      "icon": "\ud83c\udfdb\ufe0f",
       "name": "Politics",
       "url": "https://hephzibahbehulah.com/products?brand=Politics"
     }
@@ -46,7 +46,7 @@
     },
     {
       "name": "GitHub",
-      "url": "https://github.com/HephzibahBehulah"
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunSpice"
     },
     {
       "name": "Facebook",
