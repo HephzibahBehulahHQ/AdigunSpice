@@ -1,0 +1,68 @@
+{
+  "adaptations": [
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "supabase/functions/adigunoscilloscope-accounts/account-core.mjs",
+      "target": "server/accounts/account-core.mjs",
+      "sourceSha256": "c745232a47b0750fe118c372b1a4bf676d549a76cf8dd53204042b3e801f8bf8"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "supabase/functions/adigunoscilloscope-accounts/provider-adapter.mjs",
+      "target": "server/accounts/provider-adapter.mjs",
+      "sourceSha256": "698fda6253a07948ff787e28d8a2a5784070e89e36db2d28479ab8761f5d8fb5"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "supabase/functions/adigunoscilloscope-accounts/edge-transport.mjs",
+      "target": "server/accounts/edge-transport.mjs",
+      "sourceSha256": "2c164b5042b0860a0ccbb661858783ddd78d84ebb967db055e9c6ae0210dd230"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "supabase/migrations/20261207000100_adigunoscilloscope_product_accounts.sql",
+      "target": "server/accounts/migrations/202612120001_adigunspice_product_accounts.sql",
+      "sourceSha256": "6c863141501c058011fe27245e71e43337a1a0dadc7b18bdf6855bcea7993f2c"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "tests/product-account-edge.test.mjs",
+      "target": "tests/product-account-edge.test.mjs",
+      "sourceSha256": "e8b1b5398b5518d6bf24007f7d70f33845c8a2ba7bcbd6a5d39114c529976505"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunOscilloscope",
+      "revision": "a8f36308ed43eced9ccef5d2105c4339929110d7",
+      "source": "tests/product-account-provider.test.mjs",
+      "target": "tests/product-account-provider.test.mjs",
+      "sourceSha256": "4686bbbd174cf47c3bb5a8d427c37cd06e05f6d82b8d9538d3b4108c7628f0b7"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+      "revision": "70f5124748330b124efb39ac14798e45d865f007",
+      "source": "src/bot/windowState.ts",
+      "target": "simulator/ui/src/bot/windowState.ts",
+      "sourceSha256": "9670b3ffb2bba39c289233b11a7984dc731e89e843c7ab8e7670b409f83c0b51"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+      "revision": "70f5124748330b124efb39ac14798e45d865f007",
+      "source": "src/bot/sessionState.ts",
+      "target": "simulator/ui/src/bot/sessionState.ts",
+      "sourceSha256": "f25a9aed21f4fb69239b02db1e3a16f05c510cb482c1920920797b51abe09cb6"
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+      "revision": "70f5124748330b124efb39ac14798e45d865f007",
+      "source": "src/i18n/index.tsx",
+      "target": "simulator/ui/src/i18n/shared-messages.json",
+      "sourceSha256": "2d4ff0b7a5c762090d281196066b852473630438047bfa5d576554dda013d28d",
+      "adaptation": "Literal four-language entries whose English text occurs in the native UI source; no product-domain model or user data copied."
+    }
+  ]
+}

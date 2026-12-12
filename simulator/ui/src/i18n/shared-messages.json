@@ -1,0 +1,638 @@
+{
+  "Measurements": {
+    "en": "Measurements",
+    "de": "Messdaten",
+    "yo": "Àwọn ìwọ̀n",
+    "pcm": "Measured data"
+  },
+  "Overview": {
+    "en": "Overview",
+    "de": "Übersicht",
+    "yo": "Àkótán",
+    "pcm": "Overview"
+  },
+  "Settings": {
+    "en": "Settings",
+    "de": "Einstellungen",
+    "yo": "Ètò",
+    "pcm": "Settings"
+  },
+  "Workspace": {
+    "en": "Workspace",
+    "de": "Arbeitsbereich",
+    "yo": "Ibùdó iṣẹ́",
+    "pcm": "Workspace"
+  },
+  "Engineering": {
+    "en": "Engineering",
+    "de": "Elektrotechnik",
+    "yo": "Ìmọ̀ ẹ̀rọ",
+    "pcm": "Engineering"
+  },
+  "Saving": {
+    "en": "Saving",
+    "de": "Wird gespeichert",
+    "yo": "Ń fipamọ́",
+    "pcm": "Saving"
+  },
+  "Unsaved changes": {
+    "en": "Unsaved changes",
+    "de": "Nicht gespeicherte Änderungen",
+    "yo": "Àtúnṣe tí a kò fipamọ́",
+    "pcm": "Changes never save"
+  },
+  "Save failed": {
+    "en": "Save failed",
+    "de": "Speichern fehlgeschlagen",
+    "yo": "Ìfipamọ́ kùnà",
+    "pcm": "Save no work"
+  },
+  "Save": {
+    "en": "Save",
+    "de": "Speichern",
+    "yo": "Fipamọ́",
+    "pcm": "Save"
+  },
+  "Undo": {
+    "en": "Undo",
+    "de": "Rückgängig",
+    "yo": "Dápadà",
+    "pcm": "Undo"
+  },
+  "Redo": {
+    "en": "Redo",
+    "de": "Wiederholen",
+    "yo": "Ṣe lẹ́ẹ̀kan sí i",
+    "pcm": "Redo"
+  },
+  "Search": {
+    "en": "Search",
+    "de": "Suchen",
+    "yo": "Wá",
+    "pcm": "Search"
+  },
+  "Calculate": {
+    "en": "Calculate",
+    "de": "Berechnen",
+    "yo": "Ṣe ìṣírò",
+    "pcm": "Calculate"
+  },
+  "Import": {
+    "en": "Import",
+    "de": "Importieren",
+    "yo": "Gbé wọlé",
+    "pcm": "Import"
+  },
+  "Export": {
+    "en": "Export",
+    "de": "Exportieren",
+    "yo": "Gbé jáde",
+    "pcm": "Export"
+  },
+  "Name": {
+    "en": "Name",
+    "de": "Name",
+    "yo": "Orúkọ",
+    "pcm": "Name"
+  },
+  "Category": {
+    "en": "Category",
+    "de": "Kategorie",
+    "yo": "Ẹ̀ka",
+    "pcm": "Category"
+  },
+  "Quantity": {
+    "en": "Quantity",
+    "de": "Anzahl",
+    "yo": "Iye",
+    "pcm": "Quantity"
+  },
+  "Rating": {
+    "en": "Rating",
+    "de": "Nennwert",
+    "yo": "Ìwọ̀n",
+    "pcm": "Rating"
+  },
+  "Voltage": {
+    "en": "Voltage",
+    "de": "Spannung",
+    "yo": "Fọ́ltèjì",
+    "pcm": "Voltage"
+  },
+  "Current": {
+    "en": "Current",
+    "de": "Strom",
+    "yo": "Ìṣàn iná",
+    "pcm": "Current"
+  },
+  "Power": {
+    "en": "Power",
+    "de": "Leistung",
+    "yo": "Agbára",
+    "pcm": "Power"
+  },
+  "Energy": {
+    "en": "Energy",
+    "de": "Energie",
+    "yo": "Agbára lílò",
+    "pcm": "Energy"
+  },
+  "Cost": {
+    "en": "Cost",
+    "de": "Kosten",
+    "yo": "Owó",
+    "pcm": "Cost"
+  },
+  "Phase": {
+    "en": "Phase",
+    "de": "Phase",
+    "yo": "Fásì",
+    "pcm": "Phase"
+  },
+  "Connection": {
+    "en": "Connection",
+    "de": "Anschluss",
+    "yo": "Ìsopọ̀",
+    "pcm": "Connection"
+  },
+  "DC": {
+    "en": "DC",
+    "de": "Gleichstrom",
+    "yo": "Ìṣàn tààrà",
+    "pcm": "DC"
+  },
+  "Efficiency": {
+    "en": "Efficiency",
+    "de": "Wirkungsgrad",
+    "yo": "Ìmúṣẹ",
+    "pcm": "Efficiency"
+  },
+  "Leading": {
+    "en": "Leading",
+    "de": "Kapazitiv",
+    "yo": "Ìṣáájú",
+    "pcm": "Leading"
+  },
+  "Measured": {
+    "en": "Measured",
+    "de": "Gemessen",
+    "yo": "A wọ̀n án",
+    "pcm": "Measured"
+  },
+  "Datasheet": {
+    "en": "Datasheet",
+    "de": "Datenblatt",
+    "yo": "Ìwé àlàyé",
+    "pcm": "Datasheet"
+  },
+  "Notes": {
+    "en": "Notes",
+    "de": "Notizen",
+    "yo": "Àkọsílẹ̀",
+    "pcm": "Notes"
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "de": "Abbrechen",
+    "yo": "Fagilé",
+    "pcm": "Cancel"
+  },
+  "Close": {
+    "en": "Close",
+    "de": "Schließen",
+    "yo": "Pa dé",
+    "pcm": "Close"
+  },
+  "Delete": {
+    "en": "Delete",
+    "de": "Löschen",
+    "yo": "Parẹ́",
+    "pcm": "Delete"
+  },
+  "Duplicate": {
+    "en": "Duplicate",
+    "de": "Duplizieren",
+    "yo": "Ṣe ẹ̀dà",
+    "pcm": "Duplicate"
+  },
+  "Edit": {
+    "en": "Edit",
+    "de": "Bearbeiten",
+    "yo": "Ṣàtúnṣe",
+    "pcm": "Edit"
+  },
+  "Actions": {
+    "en": "Actions",
+    "de": "Aktionen",
+    "yo": "Ìṣe",
+    "pcm": "Actions"
+  },
+  "Origin": {
+    "en": "Origin",
+    "de": "Herkunft",
+    "yo": "Orísun",
+    "pcm": "Origin"
+  },
+  "Calculated": {
+    "en": "Calculated",
+    "de": "Berechnet",
+    "yo": "A ṣírò rẹ̀",
+    "pcm": "Calculated"
+  },
+  "Issues": {
+    "en": "Issues",
+    "de": "Hinweise",
+    "yo": "Ìṣòro",
+    "pcm": "Issues"
+  },
+  "Board": {
+    "en": "Board",
+    "de": "Verteiler",
+    "yo": "Pánẹ́lì",
+    "pcm": "Board"
+  },
+  "Circuit": {
+    "en": "Circuit",
+    "de": "Stromkreis",
+    "yo": "Àyíká iná",
+    "pcm": "Circuit"
+  },
+  "Unassigned": {
+    "en": "Unassigned",
+    "de": "Nicht zugewiesen",
+    "yo": "A kò yàn",
+    "pcm": "Not assigned"
+  },
+  "Apply changes": {
+    "en": "Apply changes",
+    "de": "Änderungen anwenden",
+    "yo": "Lo àtúnṣe",
+    "pcm": "Apply changes"
+  },
+  "Before": {
+    "en": "Before",
+    "de": "Vorher",
+    "yo": "Ṣáájú",
+    "pcm": "Before"
+  },
+  "After": {
+    "en": "After",
+    "de": "Nachher",
+    "yo": "Lẹ́yìn",
+    "pcm": "After"
+  },
+  "Fit view": {
+    "en": "Fit view",
+    "de": "Ansicht einpassen",
+    "yo": "Ṣe àwòrán bá iboju",
+    "pcm": "Fit view"
+  },
+  "Interval": {
+    "en": "Interval",
+    "de": "Intervall",
+    "yo": "Àárín àkókò",
+    "pcm": "Interval"
+  },
+  "Play": {
+    "en": "Play",
+    "de": "Abspielen",
+    "yo": "Ṣeré",
+    "pcm": "Play"
+  },
+  "Pause": {
+    "en": "Pause",
+    "de": "Pause",
+    "yo": "Dúró",
+    "pcm": "Pause"
+  },
+  "Reset": {
+    "en": "Reset",
+    "de": "Zurücksetzen",
+    "yo": "Tún bẹ̀rẹ̀",
+    "pcm": "Reset"
+  },
+  "Method": {
+    "en": "Method",
+    "de": "Methode",
+    "yo": "Ọ̀nà",
+    "pcm": "Method"
+  },
+  "Result": {
+    "en": "Result",
+    "de": "Ergebnis",
+    "yo": "Èsì",
+    "pcm": "Result"
+  },
+  "Sources": {
+    "en": "Sources",
+    "de": "Quellen",
+    "yo": "Àwọn orísun",
+    "pcm": "Sources"
+  },
+  "Baseline": {
+    "en": "Baseline",
+    "de": "Referenz",
+    "yo": "Ìpìlẹ̀",
+    "pcm": "Baseline"
+  },
+  "Compare": {
+    "en": "Compare",
+    "de": "Vergleichen",
+    "yo": "Fi wé",
+    "pcm": "Compare"
+  },
+  "Open": {
+    "en": "Open",
+    "de": "Öffnen",
+    "yo": "Ṣí",
+    "pcm": "Open"
+  },
+  "Tax": {
+    "en": "Tax",
+    "de": "Steuer",
+    "yo": "Owó orí",
+    "pcm": "Tax"
+  },
+  "Restore": {
+    "en": "Restore",
+    "de": "Wiederherstellen",
+    "yo": "Dápadà",
+    "pcm": "Restore"
+  },
+  "Language": {
+    "en": "Language",
+    "de": "Sprache",
+    "yo": "Èdè",
+    "pcm": "Language"
+  },
+  "Theme": {
+    "en": "Theme",
+    "de": "Darstellung",
+    "yo": "Àwọ̀ iboju",
+    "pcm": "Theme"
+  },
+  "Dark": {
+    "en": "Dark",
+    "de": "Dunkel",
+    "yo": "Dúdú",
+    "pcm": "Dark"
+  },
+  "Light": {
+    "en": "Light",
+    "de": "Hell",
+    "yo": "Fúnfun",
+    "pcm": "Light"
+  },
+  "System": {
+    "en": "System",
+    "de": "System",
+    "yo": "Ètò ẹ̀rọ",
+    "pcm": "System"
+  },
+  "Motion": {
+    "en": "Motion",
+    "de": "Animation",
+    "yo": "Ìṣeré",
+    "pcm": "Motion"
+  },
+  "Reduced": {
+    "en": "Reduced",
+    "de": "Reduziert",
+    "yo": "Dín kù",
+    "pcm": "Reduced"
+  },
+  "Full": {
+    "en": "Full",
+    "de": "Vollständig",
+    "yo": "Kíkún",
+    "pcm": "Full"
+  },
+  "Frequency": {
+    "en": "Frequency",
+    "de": "Frequenz",
+    "yo": "Ìgbà ìṣàn",
+    "pcm": "Frequency"
+  },
+  "Context": {
+    "en": "Context",
+    "de": "Anwendungsbereich",
+    "yo": "Irú iṣẹ́",
+    "pcm": "Context"
+  },
+  "Send": {
+    "en": "Send",
+    "de": "Senden",
+    "yo": "Ránṣẹ́",
+    "pcm": "Send"
+  },
+  "Clear history": {
+    "en": "Clear history",
+    "de": "Verlauf löschen",
+    "yo": "Pa ìtàn rẹ́",
+    "pcm": "Clear history"
+  },
+  "Help": {
+    "en": "Help",
+    "de": "Hilfe",
+    "yo": "Ìrànlọ́wọ́",
+    "pcm": "Help"
+  },
+  "Errors": {
+    "en": "Errors",
+    "de": "Fehler",
+    "yo": "Àṣìṣe",
+    "pcm": "Errors"
+  },
+  "None": {
+    "en": "None",
+    "de": "Keine",
+    "yo": "Kò sí",
+    "pcm": "None"
+  },
+  "Back": {
+    "en": "Back",
+    "de": "Zurück",
+    "yo": "Padà",
+    "pcm": "Back"
+  },
+  "Continue": {
+    "en": "Continue",
+    "de": "Weiter",
+    "yo": "Tẹ̀ síwájú",
+    "pcm": "Continue"
+  },
+  "Create": {
+    "en": "Create",
+    "de": "Erstellen",
+    "yo": "Ṣẹ̀dá",
+    "pcm": "Create"
+  },
+  "Hide details": {
+    "en": "Hide details",
+    "de": "Details ausblenden",
+    "yo": "Fi àlàyé pamọ́",
+    "pcm": "Hide details"
+  },
+  "History": {
+    "en": "History",
+    "de": "Verlauf",
+    "yo": "Ìtàn",
+    "pcm": "History"
+  },
+  "Resistance": {
+    "en": "Resistance",
+    "de": "Widerstand",
+    "yo": "Ìdènà",
+    "pcm": "Resistance"
+  },
+  "Total power": {
+    "en": "Total power",
+    "de": "Gesamtleistung",
+    "yo": "Àpapọ̀ agbára",
+    "pcm": "Total power"
+  },
+  "Topology": {
+    "en": "Topology",
+    "de": "Topologie",
+    "yo": "Ìṣètò ìsopọ̀",
+    "pcm": "Connection layout"
+  },
+  "Inductance": {
+    "en": "Inductance",
+    "de": "Induktivität",
+    "yo": "Ìwọ̀n inductance",
+    "pcm": "Inductance"
+  },
+  "Inductive reactance": {
+    "en": "Inductive reactance",
+    "de": "Induktiver Blindwiderstand",
+    "yo": "Ìdènà inductive",
+    "pcm": "Inductive reactance"
+  },
+  "Capacitive reactance": {
+    "en": "Capacitive reactance",
+    "de": "Kapazitiver Blindwiderstand",
+    "yo": "Ìdènà capacitive",
+    "pcm": "Capacitive reactance"
+  },
+  "RMS current": {
+    "en": "RMS current",
+    "de": "Effektivstrom",
+    "yo": "Ìṣàn RMS",
+    "pcm": "RMS current"
+  },
+  "Conversion": {
+    "en": "Conversion",
+    "de": "Umrechnung",
+    "yo": "Ìyípadà ẹyọ",
+    "pcm": "Conversion"
+  },
+  "Value": {
+    "en": "Value",
+    "de": "Wert",
+    "yo": "Iye",
+    "pcm": "Value"
+  },
+  "Supply voltage": {
+    "en": "Supply voltage",
+    "de": "Versorgungsspannung",
+    "yo": "Fọ́ltèjì ìpèsè",
+    "pcm": "Supply voltage"
+  },
+  "Reference temperature": {
+    "en": "Reference temperature",
+    "de": "Bezugstemperatur",
+    "yo": "Ooru ìtọ́kasí",
+    "pcm": "Reference temperature"
+  },
+  "Motor": {
+    "en": "Motor",
+    "de": "Motor",
+    "yo": "Mọ́tò",
+    "pcm": "Motor"
+  },
+  "EV": {
+    "en": "EV",
+    "de": "Elektrofahrzeug",
+    "yo": "Ọkọ̀ iná",
+    "pcm": "Electric vehicle"
+  },
+  "Hour": {
+    "en": "Hour",
+    "de": "Stunde",
+    "yo": "Wákàtí",
+    "pcm": "Hour"
+  },
+  "Zoom in": {
+    "en": "Zoom in",
+    "de": "Vergrößern",
+    "yo": "Fẹ̀ sí i",
+    "pcm": "Zoom in"
+  },
+  "Zoom out": {
+    "en": "Zoom out",
+    "de": "Verkleinern",
+    "yo": "Dín kù",
+    "pcm": "Zoom out"
+  },
+  "Keyboard": {
+    "en": "Keyboard",
+    "de": "Tastatur",
+    "yo": "Bọ́tìnì ẹ̀rọ",
+    "pcm": "Keyboard"
+  },
+  "Engine": {
+    "en": "Engine",
+    "de": "Berechnungskern",
+    "yo": "Ẹ̀rọ ìṣírò",
+    "pcm": "Calculation engine"
+  },
+  "calculated": {
+    "en": "calculated",
+    "de": "berechnet",
+    "yo": "a ṣírò rẹ̀",
+    "pcm": "calculated"
+  },
+  "incomplete": {
+    "en": "incomplete",
+    "de": "unvollständig",
+    "yo": "kò tíì pé",
+    "pcm": "never complete"
+  },
+  "unsupported": {
+    "en": "unsupported",
+    "de": "nicht unterstützt",
+    "yo": "àwòṣe kò gbà á",
+    "pcm": "model no support am"
+  },
+  "passed": {
+    "en": "passed",
+    "de": "Prüfung bestanden",
+    "yo": "àyẹ̀wò kọjá",
+    "pcm": "check pass"
+  },
+  "failed": {
+    "en": "failed",
+    "de": "Prüfung fehlgeschlagen",
+    "yo": "àyẹ̀wò kùnà",
+    "pcm": "check fail"
+  },
+  "warning": {
+    "en": "warning",
+    "de": "Warnung",
+    "yo": "ìkìlọ̀",
+    "pcm": "warning"
+  },
+  "error": {
+    "en": "error",
+    "de": "Fehler",
+    "yo": "àṣìṣe",
+    "pcm": "error"
+  },
+  "info": {
+    "en": "info",
+    "de": "Information",
+    "yo": "àlàyé",
+    "pcm": "information"
+  }
+}
