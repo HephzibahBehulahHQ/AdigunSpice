@@ -2818,8 +2818,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 156474,
-      "sha256": "3cdb840c7c78e19a62c403fca34224f688ce2d3fcd6c063fe90f7eb3f55e6f7b"
+      "bytes": 147044,
+      "sha256": "805a0b3802b4a8d27264aa8d46a4811fc22fbeca31d1bb3cc51d5c2cf5510aac"
     },
     {
       "path": "kicad-simulation/index.html",
@@ -78191,5 +78191,6 @@
       "bytes": 26566,
       "sha256": "50d416ad6cdc7889460228d7c87f9eb45cb54bdfc5005367f0d5cc411e60b50f"
     }
-  ]
+  ],
+  "websiteSourceCommit": "d269be094ee8d0302a305891f52ab01365b97b50"
 }
