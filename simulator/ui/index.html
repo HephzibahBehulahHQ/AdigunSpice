@@ -6,9 +6,15 @@
   <title>Adigun Spice</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link href="/fonts/fonts.css" rel="stylesheet">
-  <style>html,body{margin:0;background:#0B1220}</style>
 </head>
 <body>
+  <!-- The existing brief startup display uses the same circuit wordmark as the landing page. -->
+  <div id="splash" aria-label="Adigun Spice" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0D0D0D;transition:opacity 300ms ease-out">
+    <div class="startup-wordmark" style="position:relative;width:240px;height:48px;color:#22D3EE;font-family:Barlow,system-ui,sans-serif">
+      <svg viewBox="0 0 240 48" width="240" height="48" aria-hidden="true" style="display:block;fill:#0D0D0D;stroke:currentColor;stroke-width:1.5"><path d="M4 33H25l5-9 7 19 9-33 10 34 8-20 5 9h166"/><circle cx="3" cy="33" r="2"/><circle cx="237" cy="33" r="2"/></svg>
+      <span class="startup-wordmark-text" style="position:absolute;left:65px;top:3px;display:flex;align-items:baseline;color:#F5F5F0;font-size:23px;font-weight:400;letter-spacing:1px;line-height:28px"><span>ADIGUN</span><strong style="color:#22D3EE;font-weight:700;letter-spacing:.3px">SPICE</strong></span>
+    </div>
+  </div>
   <div id="app"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

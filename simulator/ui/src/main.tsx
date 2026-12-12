@@ -27,6 +27,13 @@ if (!IS_STANDALONE_CALC) startInterfaceSize(); // View > Interface size: apply t
 // the whole window in an error boundary too (shell/ErrorBoundary.tsx): a throw outside every panel's own boundary
 if (IS_STANDALONE_CALC) { void import('./calc/standalone').then(m=>m.mountCalculator()); }
 else render(<PanelBoundary name="window" label="The window" class="panel-error-window"><App /></PanelBoundary>, document.getElementById('app')!);
+// Keep the original brief handoff: remove the wordmark after the first real UI frame, with no added delay.
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const sp = document.getElementById('splash');
+  if (!sp) return;
+  sp.style.opacity = '0';
+  setTimeout(() => sp.remove(), 320);
+}));
 if (!IS_STANDALONE_CALC) installTutorial();
 // the hosted web app only (npm run build:web): opens share links, tells an open tab about a new build. Never imported elsewhere.
 if (IS_WEB_APP && !IS_STANDALONE_CALC) {
