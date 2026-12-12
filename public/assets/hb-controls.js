@@ -8,7 +8,7 @@ const words={
  'Dark':['Dunkel','Dúdú','Dark'], 'Light':['Hell','Ìmọ́lẹ̀','Light'],
  'Graphite':['Graphit','Gíráfáìtì','Graphite'], 'Slate':['Schiefer','Búlúù àti eérú','Slate'], 'Gray':['Grau','Eérú','Gray'],
  'Choose language':['Sprache wählen','Yan èdè','Choose language'],
- 'Header and control menus use your selected language. Studio tools and documentation are currently in English.':['Kopfzeile und Bedienmenüs verwenden die gewählte Sprache. Studio-Werkzeuge und Dokumentation sind derzeit auf Englisch.','Àkọlé àti àwọn àkójọ ìṣàkóso lo èdè tí o yàn. Àwọn irinṣẹ́ Studio àti ìwé ìtọ́sọ́nà ṣì wà ní Gẹ̀ẹ́sì.','Header and control menus go use the language wey you choose. Studio tools and manual still dey English for now.'],
+ 'Header and main Studio menus use your selected language. Some Studio tools and the manual remain in English.':['Kopfzeile und Studio-Hauptmenüs verwenden die gewählte Sprache. Einige Studio-Werkzeuge und das Handbuch sind noch auf Englisch.','Àkọlé àti àkójọ àkọ́kọ́ Studio lo èdè tí o yàn. Àwọn irinṣẹ́ Studio kan àti ìwé ìtọ́sọ́nà ṣì wà ní Gẹ̀ẹ́sì.','Header and main Studio menus go use the language wey you choose. Some Studio tools and manual still dey English for now.'],
  'Not signed in':['Nicht angemeldet','O kò tíì wọlé','You never sign in'],
  'Sign-in is currently unavailable. Your open project stays in Studio. Use File > Save to keep a copy.':['Die Anmeldung ist derzeit nicht verfügbar. Ihr offenes Projekt bleibt im Studio. Speichern Sie eine Kopie über File > Save.','Wíwọlé kò sí lárọ̀ọ́wọ́tó báyìí. Iṣẹ́ rẹ ṣì wà ní Studio. Lo File > Save láti fi ẹ̀dà pamọ́.','Sign-in no dey available now. Your project still dey Studio. Use File > Save to keep one copy.'],
  'Search manual and calculators':['Handbuch und Rechner durchsuchen','Wá nínú ìwé ìtọ́sọ́nà àti àwọn ẹ̀rọ ìṣírò','Search manual and calculators'],
@@ -73,7 +73,7 @@ function translatedShell(){
  for(const [kind,button] of triggers){const label=kind[0].toUpperCase()+kind.slice(1);button.title=t(label);button.setAttribute('aria-label',t(label));}
 }
 const original=new WeakMap();
-function setLocale(value){if(!Object.hasOwn(LANGUAGES,value))return;locale=value;persist('locale',value);translatedShell();if(active)render(active);}
+function setLocale(value){if(!Object.hasOwn(LANGUAGES,value))return;locale=value;persist('locale',value);native('locale',value);translatedShell();if(active)render(active);}
 const openLinks=[['User manual','/manual/'],['Quick start','/manual/quick'],['Tutorials','/tutorials/'],['Calculators','/calculators/']];
 function link(label,url,parent=body){const a=el('a',label,parent);a.href=url;a.target='_blank';a.rel='noopener';return a;}
 let indexPromise;
@@ -91,7 +91,7 @@ function render(kind){
  if(kind==='language'){
   el('p','Choose language');const choices=el('div');choices.className='hb-language-choices';
   for(const [value,name] of Object.entries(LANGUAGES)){const b=el('button',null,choices);b.type='button';b.textContent=name;b.lang=value;b.setAttribute('aria-pressed',String(locale===value));b.addEventListener('click',()=>{setLocale(value);body.querySelector(`[lang="${value}"]`)?.focus();});}
-  el('p','Header and control menus use your selected language. Studio tools and documentation are currently in English.').className='hb-panel-note';
+  el('p','Header and main Studio menus use your selected language. Some Studio tools and the manual remain in English.').className='hb-panel-note';
  }else if(kind==='theme'){
   el('h3','Theme');const choices=el('div');choices.className='hb-theme-choices';
   const studio=location.hash==='#studio',offered=studio?themeNames:['dark','light'];
@@ -141,7 +141,7 @@ window.addEventListener('resize',position);window.addEventListener('hashchange',
 frame?.addEventListener('load',()=>{try{frame.contentDocument.addEventListener('pointerdown',()=>hide());}catch{}});
 window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==frame?.contentWindow)return;
- if(event.data?.type==='adigunspice:studio-ready'&&preferredTheme)native('theme',preferredTheme);
+ if(event.data?.type==='adigunspice:studio-ready'){native('locale',locale);if(preferredTheme)native('theme',preferredTheme);}
  if(event.data?.type==='adigunspice:studio-theme'&&themeNames.includes(event.data.value)){
   if(requestedTheme&&event.data.value!==requestedTheme)return;
   requestedTheme=null;applyTheme(event.data.value,false);

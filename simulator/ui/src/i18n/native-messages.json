@@ -1,0 +1,422 @@
+{
+  "File": {
+    "en": "File",
+    "de": "Datei",
+    "yo": "Fáìlì",
+    "pcm": "File"
+  },
+  "Edit": {
+    "en": "Edit",
+    "de": "Bearbeiten",
+    "yo": "Ṣàtúnṣe",
+    "pcm": "Edit"
+  },
+  "View": {
+    "en": "View",
+    "de": "Ansicht",
+    "yo": "Ìwòye",
+    "pcm": "View"
+  },
+  "Place": {
+    "en": "Place",
+    "de": "Platzieren",
+    "yo": "Gbé sílẹ̀",
+    "pcm": "Place"
+  },
+  "Simulate": {
+    "en": "Simulate",
+    "de": "Simulieren",
+    "yo": "Ṣe àfọwọ́ṣe",
+    "pcm": "Simulate"
+  },
+  "Analysis": {
+    "en": "Analysis",
+    "de": "Analyse",
+    "yo": "Ìtúpalẹ̀",
+    "pcm": "Analysis"
+  },
+  "Tools": {
+    "en": "Tools",
+    "de": "Werkzeuge",
+    "yo": "Àwọn irinṣẹ́",
+    "pcm": "Tools"
+  },
+  "Examples": {
+    "en": "Examples",
+    "de": "Beispiele",
+    "yo": "Àwọn àpẹẹrẹ",
+    "pcm": "Examples"
+  },
+  "Help": {
+    "en": "Help",
+    "de": "Hilfe",
+    "yo": "Ìrànlọ́wọ́",
+    "pcm": "Help"
+  },
+  "Main menu": {
+    "en": "Main menu",
+    "de": "Hauptmenü",
+    "yo": "Àkójọ àkọ́kọ́",
+    "pcm": "Main menu"
+  },
+  "View mode": {
+    "en": "View mode",
+    "de": "Ansichtsmodus",
+    "yo": "Ọ̀nà ìwòye",
+    "pcm": "View mode"
+  },
+  "Schematic": {
+    "en": "Schematic",
+    "de": "Schaltplan",
+    "yo": "Àwòrán àyíká iná",
+    "pcm": "Circuit drawing"
+  },
+  "Split": {
+    "en": "Split",
+    "de": "Geteilt",
+    "yo": "Ìwòye pípín",
+    "pcm": "Split view"
+  },
+  "New circuit": {
+    "en": "New circuit",
+    "de": "Neue Schaltung",
+    "yo": "Àyíká iná tuntun",
+    "pcm": "New circuit"
+  },
+  "Open…": {
+    "en": "Open…",
+    "de": "Öffnen…",
+    "yo": "Ṣí…",
+    "pcm": "Open…"
+  },
+  "Save": {
+    "en": "Save",
+    "de": "Speichern",
+    "yo": "Fi pamọ́",
+    "pcm": "Save"
+  },
+  "Save as…": {
+    "en": "Save as…",
+    "de": "Speichern unter…",
+    "yo": "Fi pamọ́ bí…",
+    "pcm": "Save as…"
+  },
+  "Close tab": {
+    "en": "Close tab",
+    "de": "Tab schließen",
+    "yo": "Pa taabu dé",
+    "pcm": "Close tab"
+  },
+  "Next tab": {
+    "en": "Next tab",
+    "de": "Nächster Tab",
+    "yo": "Taabu tó kàn",
+    "pcm": "Next tab"
+  },
+  "Previous tab": {
+    "en": "Previous tab",
+    "de": "Vorheriger Tab",
+    "yo": "Taabu tó ṣáájú",
+    "pcm": "Previous tab"
+  },
+  "not saved": {
+    "en": "not saved",
+    "de": "nicht gespeichert",
+    "yo": "a kò fi pamọ́",
+    "pcm": "never save"
+  },
+  "saved": {
+    "en": "saved",
+    "de": "gespeichert",
+    "yo": "a ti fi pamọ́",
+    "pcm": "saved"
+  },
+  "edited": {
+    "en": "edited",
+    "de": "bearbeitet",
+    "yo": "a ti ṣàtúnṣe",
+    "pcm": "edited"
+  },
+  "example (Save as to keep a copy)": {
+    "en": "example (Save as to keep a copy)",
+    "de": "Beispiel (Save as zum Speichern einer Kopie)",
+    "yo": "àpẹẹrẹ (lo Save as láti fi ẹ̀dà pamọ́)",
+    "pcm": "example (use Save as to keep copy)"
+  },
+  "Follow AI": {
+    "en": "Follow AI",
+    "de": "KI folgen",
+    "yo": "Tẹ̀lé AI",
+    "pcm": "Follow AI"
+  },
+  "Undo": {
+    "en": "Undo",
+    "de": "Rückgängig",
+    "yo": "Dápadà",
+    "pcm": "Undo"
+  },
+  "Redo": {
+    "en": "Redo",
+    "de": "Wiederholen",
+    "yo": "Tún ṣe",
+    "pcm": "Redo"
+  },
+  "Cut": {
+    "en": "Cut",
+    "de": "Ausschneiden",
+    "yo": "Gé",
+    "pcm": "Cut"
+  },
+  "Copy": {
+    "en": "Copy",
+    "de": "Kopieren",
+    "yo": "Ṣe ẹ̀dà",
+    "pcm": "Copy"
+  },
+  "Paste": {
+    "en": "Paste",
+    "de": "Einfügen",
+    "yo": "Lẹ ẹ̀dà",
+    "pcm": "Paste"
+  },
+  "Select all": {
+    "en": "Select all",
+    "de": "Alles auswählen",
+    "yo": "Yan gbogbo rẹ̀",
+    "pcm": "Select all"
+  },
+  "Delete": {
+    "en": "Delete",
+    "de": "Löschen",
+    "yo": "Pa rẹ́",
+    "pcm": "Delete"
+  },
+  "Duplicate": {
+    "en": "Duplicate",
+    "de": "Duplizieren",
+    "yo": "Ṣe ẹ̀dà kejì",
+    "pcm": "Duplicate"
+  },
+  "Rotate": {
+    "en": "Rotate",
+    "de": "Drehen",
+    "yo": "Yí ká",
+    "pcm": "Rotate"
+  },
+  "Flip": {
+    "en": "Flip",
+    "de": "Spiegeln",
+    "yo": "Yí padà",
+    "pcm": "Flip"
+  },
+  "Run": {
+    "en": "Run",
+    "de": "Starten",
+    "yo": "Bẹ̀rẹ̀",
+    "pcm": "Run"
+  },
+  "Pause": {
+    "en": "Pause",
+    "de": "Pausieren",
+    "yo": "Dúró díẹ̀",
+    "pcm": "Pause"
+  },
+  "Stop": {
+    "en": "Stop",
+    "de": "Stoppen",
+    "yo": "Dá dúró",
+    "pcm": "Stop"
+  },
+  "Reset": {
+    "en": "Reset",
+    "de": "Zurücksetzen",
+    "yo": "Tún bẹ̀rẹ̀",
+    "pcm": "Reset"
+  },
+  "Fit": {
+    "en": "Fit",
+    "de": "Einpassen",
+    "yo": "Mú bá ojú ìwòye mu",
+    "pcm": "Fit"
+  },
+  "Zoom in": {
+    "en": "Zoom in",
+    "de": "Vergrößern",
+    "yo": "Sun súnmọ́",
+    "pcm": "Zoom in"
+  },
+  "Zoom out": {
+    "en": "Zoom out",
+    "de": "Verkleinern",
+    "yo": "Sun jìnnà",
+    "pcm": "Zoom out"
+  },
+  "Command palette": {
+    "en": "Command palette",
+    "de": "Befehlssuche",
+    "yo": "Àkójọ àṣẹ",
+    "pcm": "Command search"
+  },
+  "Search models and parts": {
+    "en": "Search models and parts",
+    "de": "Modelle und Bauteile suchen",
+    "yo": "Wá àwọn àwòṣe àti èròjà",
+    "pcm": "Search models and parts"
+  },
+  "Generate report…": {
+    "en": "Generate report…",
+    "de": "Bericht erstellen…",
+    "yo": "Ṣẹ̀dá ìròyìn…",
+    "pcm": "Generate report…"
+  },
+  "Export SPICE netlist…": {
+    "en": "Export SPICE netlist…",
+    "de": "SPICE-Netzliste exportieren…",
+    "yo": "Gbé àtòjọ ìsopọ̀ SPICE jáde…",
+    "pcm": "Export SPICE netlist…"
+  },
+  "Share link…": {
+    "en": "Share link…",
+    "de": "Link teilen…",
+    "yo": "Pín ìjápọ̀…",
+    "pcm": "Share link…"
+  },
+  "Export image (SVG / PNG)…": {
+    "en": "Export image (SVG / PNG)…",
+    "de": "Bild exportieren (SVG / PNG)…",
+    "yo": "Gbé àwòrán jáde (SVG / PNG)…",
+    "pcm": "Export image (SVG / PNG)…"
+  },
+  "Import KiCad / EasyEDA / LTspice / Altium / Multisim / SPICE…": {
+    "en": "Import KiCad / EasyEDA / LTspice / Altium / Multisim / SPICE…",
+    "de": "KiCad / EasyEDA / LTspice / Altium / Multisim / SPICE importieren…",
+    "yo": "Gbé KiCad / EasyEDA / LTspice / Altium / Multisim / SPICE wọlé…",
+    "pcm": "Import KiCad / EasyEDA / LTspice / Altium / Multisim / SPICE…"
+  },
+  "Library": {
+    "en": "Library",
+    "de": "Bibliothek",
+    "yo": "Àkójọpọ̀ èròjà",
+    "pcm": "Library"
+  },
+  "Inspector": {
+    "en": "Inspector",
+    "de": "Eigenschaften",
+    "yo": "Olùṣàyẹ̀wò",
+    "pcm": "Inspector"
+  },
+  "Measurements": {
+    "en": "Measurements",
+    "de": "Messwerte",
+    "yo": "Àwọn ìwọ̀n",
+    "pcm": "Measurements"
+  },
+  "Theme": {
+    "en": "Theme",
+    "de": "Darstellung",
+    "yo": "Àwọ̀ ojú ìwòye",
+    "pcm": "Theme"
+  },
+  "Dark": {
+    "en": "Dark",
+    "de": "Dunkel",
+    "yo": "Dúdú",
+    "pcm": "Dark"
+  },
+  "Light": {
+    "en": "Light",
+    "de": "Hell",
+    "yo": "Ìmọ́lẹ̀",
+    "pcm": "Light"
+  },
+  "Graphite": {
+    "en": "Graphite",
+    "de": "Graphit",
+    "yo": "Gíráfáìtì",
+    "pcm": "Graphite"
+  },
+  "Slate": {
+    "en": "Slate",
+    "de": "Schiefer",
+    "yo": "Búlúù àti eérú",
+    "pcm": "Slate"
+  },
+  "Gray": {
+    "en": "Gray",
+    "de": "Grau",
+    "yo": "Eérú",
+    "pcm": "Gray"
+  },
+  "Simulation": {
+    "en": "Simulation",
+    "de": "Simulation",
+    "yo": "Àfọwọ́ṣe",
+    "pcm": "Simulation"
+  },
+  "Transient": {
+    "en": "Transient",
+    "de": "Transientenanalyse",
+    "yo": "Ìtúpalẹ̀ ìyípadà àkókò",
+    "pcm": "Transient"
+  },
+  "Operating point": {
+    "en": "Operating point",
+    "de": "Arbeitspunkt",
+    "yo": "Ibi iṣẹ́",
+    "pcm": "Operating point"
+  },
+  "AC analysis": {
+    "en": "AC analysis",
+    "de": "AC-Analyse",
+    "yo": "Ìtúpalẹ̀ AC",
+    "pcm": "AC analysis"
+  },
+  "Export": {
+    "en": "Export",
+    "de": "Exportieren",
+    "yo": "Gbé jáde",
+    "pcm": "Export"
+  },
+  "Import": {
+    "en": "Import",
+    "de": "Importieren",
+    "yo": "Gbé wọlé",
+    "pcm": "Import"
+  },
+  "Keyboard shortcuts": {
+    "en": "Keyboard shortcuts",
+    "de": "Tastenkürzel",
+    "yo": "Àwọn ọ̀nà abuja bọ́tìnì",
+    "pcm": "Keyboard shortcuts"
+  },
+  "User manual": {
+    "en": "User manual",
+    "de": "Benutzerhandbuch",
+    "yo": "Ìwé ìtọ́sọ́nà olùlò",
+    "pcm": "User manual"
+  },
+  "About Adigun Spice": {
+    "en": "About Adigun Spice",
+    "de": "Über Adigun Spice",
+    "yo": "Nípa Adigun Spice",
+    "pcm": "About Adigun Spice"
+  },
+  "Quit Adigun Spice": {
+    "en": "Quit Adigun Spice",
+    "de": "Adigun Spice beenden",
+    "yo": "Jáde kúrò ní Adigun Spice",
+    "pcm": "Quit Adigun Spice"
+  },
+  "Cancel": {
+    "en": "Cancel",
+    "de": "Abbrechen",
+    "yo": "Fagilé",
+    "pcm": "Cancel"
+  },
+  "Close": {
+    "en": "Close",
+    "de": "Schließen",
+    "yo": "Pa dé",
+    "pcm": "Close"
+  }
+}

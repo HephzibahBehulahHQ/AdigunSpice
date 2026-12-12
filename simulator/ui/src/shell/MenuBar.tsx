@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { openMenu, viewMode, docTitle, docSaved, followAI, agentSeen, type ViewMode } from '@/state/ui';
 import { commandsVersion, menuCommands, type Command } from './commands';
@@ -23,10 +24,10 @@ function SubMenu({ label, kids, item }: { label: string; kids: Command[]; item: 
   return (
     <div ref={ref} class="msub" role="none" onMouseEnter={open} onMouseLeave={() => setPos(null)}>
       <button role="menuitem" aria-haspopup="menu" aria-expanded={!!pos} class={'msub-btn' + (pos ? ' hi' : '')} onClick={() => (pos ? setPos(null) : open())}>
-        <span class="ck" /><span>{label}</span><span class="msub-arrow">▸</span>
+        <span class="ck" /><span>{t(label)}</span><span class="msub-arrow">▸</span>
       </button>
       {pos && (
-        <div class="drop msub-drop" role="menu" aria-label={label} style={{ left: pos.left ? 'auto' : pos.x + 'px', right: pos.left ? (viewCss().w - pos.x) + 'px' : undefined, top: Math.max(8, pos.y) + 'px' }}>
+        <div class="drop msub-drop" role="menu" aria-label={t(label)} style={{ left: pos.left ? 'auto' : pos.x + 'px', right: pos.left ? (viewCss().w - pos.x) + 'px' : undefined, top: Math.max(8, pos.y) + 'px' }}>
           {kids.map((k, i) => {
             const q = k.menuPath!.split('/');
             const prev = i > 0 ? kids[i - 1].menuPath!.split('/') : null;
@@ -46,7 +47,7 @@ export function MenuItems({ cmds, onDone }: { cmds: Command[]; onDone: () => voi
     return (
       <button key={c.id} role="menuitem" disabled={dis} title={dis ? c.disabledTitle?.() : undefined} data-cmd={c.id} onClick={() => { onDone(); c.run(); }}>
         <span class="ck">{c.checked?.() ? '✓' : ''}</span>
-        <span>{label}</span>
+        <span>{t(label)}</span>
         {c.hotkey ? <kbd>{c.hotkey.split(' / ')[0]}</kbd> : <span />}
       </button>
     );
@@ -89,10 +90,10 @@ function Menu({ name }: { name: string }) {
       <button class={'mbtn' + (open ? ' open' : '')} aria-haspopup="menu" aria-expanded={open} data-menu={name}
         onClick={() => { openMenu.value = open ? null : name; }}
         onMouseEnter={() => { if (openMenu.value && openMenu.value !== name) openMenu.value = name; }}>
-        {name}
+        {t(name)}
       </button>
       {open && (
-        <div ref={dropRef} class={'drop' + (cmds.length + extras.length > 36 ? ' cols3' : cmds.length + extras.length > 18 ? ' cols2' : '')} role="menu" aria-label={name}>
+        <div ref={dropRef} class={'drop' + (cmds.length + extras.length > 36 ? ' cols3' : cmds.length + extras.length > 18 ? ' cols2' : '')} role="menu" aria-label={t(name)}>
           <MenuItems cmds={[...cmds, ...extras]} onDone={() => { openMenu.value = null; }} />
         </div>
       )}
@@ -149,17 +150,17 @@ export function MenuBar() {
     return () => { window.removeEventListener('mousedown', onDown); window.removeEventListener('keydown', onKey, true); };
   }, []);
   return (
-    <nav class="menu" ref={ref} aria-label="Main menu">
+    <nav class="menu" ref={ref} aria-label={t("Main menu")}>
       <div class="mark"><Wordmark height={20} /></div>
       {MENUS.map(m => <Menu key={m} name={m} />)}
       <div class="right">
         <UpdatePill />
         {agentSeen.value && <button class={'follow-ai' + (followAI.value ? ' on' : '')} aria-pressed={followAI.value} title="Follow AI: your view follows an AI agent while it works (Ctrl+Shift+F)"
-          onClick={() => { followAI.value = !followAI.value; }}><i />Follow AI</button>}
-        <span class="docname" title={docTitle.value}>{docTitle.value} · {tabs.value.find(t => t.id === activeDoc.value)?.example ? 'example (Save as to keep a copy)' : !filePath.value ? 'not saved' : docSaved.value ? 'saved' : 'edited'}</span>
-        <div class="viewsw" role="tablist" aria-label="View mode">
+          onClick={() => { followAI.value = !followAI.value; }}><i />{t("Follow AI")}</button>}
+        <span class="docname" title={docTitle.value}>{docTitle.value} · {tabs.value.find(t => t.id === activeDoc.value)?.example ? t('example (Save as to keep a copy)') : !filePath.value ? t('not saved') : docSaved.value ? t('saved') : t('edited')}</span>
+        <div class="viewsw" role="tablist" aria-label={t("View mode")}>
           {MODES.map(([m, l]) => (
-            <button key={m} role="tab" aria-selected={viewMode.value === m} class={viewMode.value === m ? 'on' : ''} onClick={() => { viewMode.value = m; }}>{l}</button>
+            <button key={m} role="tab" aria-selected={viewMode.value === m} class={viewMode.value === m ? 'on' : ''} onClick={() => { viewMode.value = m; }}>{t(l)}</button>
           ))}
         </div>
       </div>

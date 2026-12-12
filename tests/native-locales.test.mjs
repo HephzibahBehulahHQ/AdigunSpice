@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {locale,locales,setLocale,t} from '../simulator/ui/src/i18n/index.ts';
+test('native locale selection accepts only the four approved identifiers and translates displayed commands',()=>{
+ assert.deepEqual(locales,['en','de','yo','pcm']);
+ for(const [language,label] of [['en','File'],['de','Datei'],['yo','Fáìlì'],['pcm','File']]){assert.equal(setLocale(language),true);assert.equal(t('File'),label);}
+ for(const invalid of ['fr','__proto__',null,{},'DE']){assert.equal(setLocale(invalid),false);assert.equal(locale.peek(),'pcm');}
+ setLocale('en');
+});
+test('translation leaves engineering data and unknown text literal, including markup and project names',()=>{
+ const literal=['R1','V(OUT)','1e-6','My personal project','<img src=x onerror=alert(1)>'];
+ for(const language of locales){setLocale(language);for(const value of literal)assert.equal(t(value),value);}
+ setLocale('en');
+});
+test('every added native vocabulary row contains all four nonempty string values',()=>{
+ const rows=JSON.parse(readFileSync(new URL('../simulator/ui/src/i18n/native-messages.json',import.meta.url)));
+ for(const [source,row] of Object.entries(rows)){assert.equal(row.en,source);assert.deepEqual(Object.keys(row),locales);for(const language of locales)assert.ok(typeof row[language]==='string'&&row[language].trim());}
+});

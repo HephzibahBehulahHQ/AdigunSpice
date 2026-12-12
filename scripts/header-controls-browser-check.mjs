@@ -65,6 +65,23 @@ try {
  assert.equal(await frame.$eval('html',node=>node.dataset.theme),'dark');
  await frame.evaluate(()=>window.__bs.run('view.theme.light'));
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
+ await frame.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{origin:'https://foreign.example',source:parent,data:{type:'adigunspice:host-control',action:'locale',value:'de'}})));
+ assert.equal(await frame.$eval('html',node=>node.lang),'en');
+ await page.evaluate(()=>document.querySelector('#native-studio').contentWindow.postMessage({type:'adigunspice:host-control',action:'locale',value:'fr'},location.origin));
+ await frame.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));assert.equal(await frame.$eval('html',node=>node.lang),'en');
+ await page.setViewport({width:1280,height:720});
+ for(const [language,file,save] of [['de','Datei','Speichern'],['yo','Fáìlì','Fi pamọ́'],['pcm','File','Save'],['en','File','Save']]){
+  await page.click(control('language'));await page.click(`.hb-language-choices [lang="${language}"]`);
+  await frame.waitForFunction(value=>document.querySelector('[data-menu=File]').textContent.trim()===value,{},file);
+  assert.equal(await frame.$eval('html',node=>node.lang),language);
+  await page.keyboard.press('Escape');await frame.click('[data-menu=File]');
+  assert.equal(await frame.$eval('[data-cmd="file.save"]',node=>node.querySelector('span:nth-child(2)').textContent),save);
+  assert.ok(await frame.$$eval('.mbtn',nodes=>nodes.every(node=>{const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;})),'Localized native menus fit at 1280px');
+  mkdirSync('.work',{recursive:true});await frame.evaluate(()=>document.fonts.ready);await page.screenshot({path:`.work/native-menu-${language}.png`});
+  await frame.evaluate(()=>window.__bs.run('escape'));
+  assert.equal(await frame.evaluate(()=>JSON.stringify(window.__bsState.C.doc.value)),original);
+ }
+ report.checks.push({nativeMenusFourLanguages:true,canonicalCommandsAndEditedDraftRetained:true});
  await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('[role="dialog"]');
  await frame.evaluate(()=>window.__bs.run('escape'));report.checks.push({fiveNativeThemes:true,draftUnchanged:true,rejectedForeignOrigin:true,nativeThemeSync:true,realStudioSearch:true});
  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:2048,height:1000}]){

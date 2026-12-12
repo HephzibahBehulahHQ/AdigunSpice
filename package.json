@@ -20,7 +20,8 @@
     "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs",
     "test:studio-loading": "node scripts/studio-loading-browser-check.mjs",
     "test:header-controls": "node scripts/header-controls-browser-check.mjs",
-    "test:accounts:database": "node scripts/account-database-check.mjs"
+    "test:accounts:database": "node scripts/account-database-check.mjs",
+    "check:native-locales": "node scripts/native-locale-inventory.mjs"
   },
   "engines": {
     "node": ">=22"

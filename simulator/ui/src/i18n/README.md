@@ -1,0 +1,9 @@
+# Native display translation
+
+The four approved locale IDs are `en`, `de`, `yo` and `pcm`. `setLocale` validates them and persists only a product-local preference. `t` reads a Preact signal so displayed strings update without replacing the mounted document. Uncatalogued strings remain literal; never translate model identifiers, command IDs/menu paths, engineering values, saved data or user text by search-and-replace.
+
+The locally reviewed common vocabulary is supplemented by native command/menu vocabulary. Native menu labels, selected toolbar tooltips, view labels, document save status and Inspector heading currently use the translator. This is partial coverage. Command search metadata, other panels/dialogs, errors, calculators, manual content and captions still need explicit integration, reviewed translations and functional verification. The header language panel states this limit.
+
+`npm run check:native-locales` parses TS/TSX using the installed UI Babel parser and writes `.work/native-locale-inventory.json`. It records JSX text, accessible attributes, label candidates and translation calls with source locations. Engineering labels and JSX fragments require review; dictionary presence alone does not establish that a component uses `t`. The report always identifies itself as incomplete and is not an acceptance certificate.
+
+The host bridge accepts locale choices only from its same-origin parent. It does not expose a project mutation API. English remains the default. Tests cover allowed IDs, translated native menus, unknown text preservation, command identity and an edited circuit surviving language/theme changes. Full four-language acceptance requires the remaining source coverage, terminology review, viewport/keyboard checks, help/media translations and runtime error paths.
