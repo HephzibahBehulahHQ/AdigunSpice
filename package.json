@@ -18,7 +18,9 @@
     "test:navigation-cache": "node scripts/navigation-cache-browser-check.mjs",
     "check:product-links": "node scripts/audit-product-links.mjs",
     "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs",
-    "test:studio-loading": "node scripts/studio-loading-browser-check.mjs"
+    "test:studio-loading": "node scripts/studio-loading-browser-check.mjs",
+    "test:header-controls": "node scripts/header-controls-browser-check.mjs",
+    "test:accounts:database": "node scripts/account-database-check.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -1,4 +1,5 @@
 // App frame: menu, toolbar, library, canvas, side, dock, status.
+import { installHostPreferences } from './hostPreferences';
 import { PhoneNotice } from './PhoneNotice';
 import { Popouts } from '@/panels/scope/Dock';
 import { dockOut, analysisOut } from '@/panels/scope/popout';
@@ -76,6 +77,7 @@ import { pushConsole } from '@/state/ui';
 import { viewCss } from './uiZoom';
 
 registerCoreCommands();
+installHostPreferences();
 installGuideKeys();
 // the live view's start-up kick for oscillators that sit balanced (as Simulate's)
 installLiveKick();
