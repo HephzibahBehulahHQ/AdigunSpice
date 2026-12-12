@@ -9,6 +9,9 @@ export function assembleProduct(version) {
 rmSync(resolve(root, 'dist'), { recursive: true, force: true });
 mkdirSync(resolve(root, 'dist'), { recursive: true });
 cpSync(resolve(root, 'public'), resolve(root, 'dist'), { recursive: true });
+if(!/^[a-f0-9]{7,40}$/.test(version.commit))throw Error('Native build identity is required.');
+const shellPath=resolve(root,'dist/assets/adigun-shell.js');
+writeFileSync(shellPath,readFileSync(shellPath,'utf8').replace('__ADIGUN_NATIVE_BUILD__',version.commit));
 assembleSite(resolve(root, 'dist'));
 adaptPageRuntimes(resolve(root,'dist'));
 fingerprintShellAssets(resolve(root,'dist'));
