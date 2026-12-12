@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "Delta modulator",
+  "category": "Data converters",
+  "description": "A comparator checks whether the input is above the staircase approximation, a flip-flop samples that bit at 50 kHz and an op-amp integrator steps the approximation up or down by a fixed amount: the 1-bit stream D is the whole digital output. The approximation follows the sine as long as its slope stays below the step size over the sample time (slope overload otherwise).",
+  "sim": {"dt":4e-7,"speed":0.0004,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.000001}},
+  "parts": [
+    {"id":"VI","type":"vsin","pins":[[5,6],[5,10]],"p":{"amp":1,"freq":1000,"offset":2.5}},
+    {"id":"VM","type":"vdc","pins":[[5,13],[5,17]],"p":{"v":2.5}},
+    {"id":"VS","type":"vdc","pins":[[5,28],[5,32]],"p":{"v":5}},
+    {"id":"VC","type":"vsquare","pins":[[4,20],[4,24]],"p":{"vlo":0,"vhi":5,"freq":50000}},
+    {"id":"U1","type":"comparator","pins":[[13,11],[13,9],[19,10],[16,8],[16,12]]},
+    {"id":"FF","type":"dff","pins":[[26,9],[26,11],[32,9],[32,11]],"p":{"tpd":2e-8}},
+    {"id":"R1","type":"res","pins":[[39,10],[45,10]],"p":{"r":25000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[52,15],[52,13],[58,14]]},
+    {"id":"C1","type":"cap","pins":[[52,8],[66,8]],"p":{"c":1e-8,"ic":0}},
+    {"id":"GND1","type":"gnd","pins":[[5,10]]},
+    {"id":"GND2","type":"gnd","pins":[[5,17]]},
+    {"id":"GND3","type":"gnd","pins":[[5,32]]},
+    {"id":"GND4","type":"gnd","pins":[[4,24]]},
+    {"id":"GND5","type":"gnd","pins":[[16,12]]}
+  ],
+  "wires": [
+    [21,11,21,20], [21,11,26,11], [21,20,4,20], [5,6,13,6], [13,6,13,9], [8,15,8,13], [8,15,52,15],
+    [5,13,8,13], [19,10,26,10], [26,10,26,9], [32,9,39,9], [39,9,39,10], [11,5,58,5], [11,5,11,11],
+    [66,8,66,5], [58,5,58,14], [58,5,66,5], [11,11,13,11], [45,8,45,10], [45,8,50,8], [52,8,50,8],
+    [50,8,50,13], [50,13,52,13]
+  ],
+  "labels": [
+    {"name":"VCC","at":[5,28]},
+    {"name":"VCC","at":[16,8]},
+    {"name":"NC_FF_qn","at":[32,11]},
+    {"name":"D","at":[32,9]},
+    {"name":"VIN","at":[5,6]},
+    {"name":"APPROX","at":[13,11]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[5,6]},
+    {"label":"D","kind":"v","at":[32,9]},
+    {"label":"APPROX","kind":"v","at":[13,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,38.36],"text":"WHAT IT DOES: turns the sine VIN into a stream of single bits, D, and\\nnothing else. Each bit says only whether the signal went up or down since\\nthe last sample: this is delta modulation.\\n\\nHOW IT WORKS: the circuit keeps its own guess of the input, APPROX, a\\nstaircase. Comparator U1 checks whether APPROX is above VIN. Flip-flop FF\\n(it copies its input at each clock edge and holds it) samples that answer\\n50,000 times a second as the bit D. D drives R1, C1 and U2, an integrator\\n(an op-amp that adds up current as a ramp): D high (5 V) makes APPROX fall\\n0.2 V per sample and D low makes it rise 0.2 V per sample. So the guess\\nalways steps toward the input, and the bits are the instructions that\\nrebuild it.\\n\\nWATCH: APPROX zigzags around VIN, never more than 0.28 V away. D alternates\\nfast, high while APPROX is above VIN.\\n\\nTRY: set VI freq to 2000. VIN now changes by up to 12.6 V/ms, faster than\\nthe 10 V/ms the staircase can climb (0.2 V per 20 µs), so APPROX falls\\nbehind: the error grows from 0.28 V to 0.58 V. This is slope overload.","explain":true},
+    {"kind":"text","at":[31.75,38.36],"text":"U1 asks one yes-or-no\\nquestion: is the approximation\\nAPPROX above the input VIN?\\nIts answer is the only\\ninformation the loop gets.","explain":true},
+    {"kind":"text","at":[44.65,38.36],"text":"FF samples U1's answer on every\\nclock pulse (50 kHz) and holds it.\\nThe held bit D is the whole\\ndigital output.","explain":true},
+    {"kind":"text","at":[58.87,38.36],"text":"R1 turns D into a fixed current\\n(100 µA) that U2 and C1 integrate:\\nD high lowers APPROX at 10 V/ms, D\\nlow raises it at 10 V/ms, 0.2 V\\nper clock step. APPROX follows VIN\\nwhile VIN moves less than that per\\nstep.","explain":true}
+  ]
+}
+`;export{e as default};

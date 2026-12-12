@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Double-tuned band-pass, 1 MHz",
+  "category": "Filters",
+  "description": "Two parallel LC tanks (10 µH / 2.53 nF, f0 = 1 MHz) coupled by a 100 pF capacitor, as in an IF stage. The coupling sets the bandwidth. The 1 MHz carrier passes while 300 kHz and 3 MHz are rejected.",
+  "sim": {"dt":2e-9,"speed":0.0000025,"vRange":1,"simulate":{"stop":0.00003,"maxStep":4e-9},"ac":{"source":"V1","fStart":100000,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":1000000}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":1,"freq":300000}},
+    {"id":"RS","type":"res","pins":[[12,21],[16,21]],"p":{"r":5000}},
+    {"id":"L1","type":"ind","pins":[[14,27],[14,31]],"p":{"l":0.00001}},
+    {"id":"C1","type":"cap","pins":[[18,27],[18,31]],"p":{"c":2.533e-9}},
+    {"id":"CC","type":"cap","pins":[[20,21],[24,21]],"p":{"c":1e-10}},
+    {"id":"L2","type":"ind","pins":[[22,27],[22,31]],"p":{"l":0.00001}},
+    {"id":"C2","type":"cap","pins":[[26,27],[26,31]],"p":{"c":2.533e-9}},
+    {"id":"RL","type":"res","pins":[[30,27],[30,31]],"p":{"r":5000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[14,31]]},
+    {"id":"GND3","type":"gnd","pins":[[18,31]]},
+    {"id":"GND4","type":"gnd","pins":[[22,31]]},
+    {"id":"GND5","type":"gnd","pins":[[26,31]]},
+    {"id":"GND6","type":"gnd","pins":[[30,31]]}
+  ],
+  "wires": [
+    [8,13,8,19], [16,21,18,21], [18,21,20,21], [18,21,18,27], [14,27,18,27], [24,21,24,27],
+    [22,27,24,27], [24,27,26,27], [26,27,30,27], [8,9,12,9], [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[16,21]},
+    {"name":"OUT","at":[24,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[16,21]},
+    {"label":"V out","kind":"v","at":[24,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[33,8],"text":"WHAT IT DOES: lets a narrow slice of frequencies around 1 MHz\\nthrough and rejects everything else. V1 (1 MHz) stands for the\\nwanted radio signal and V2 (300 kHz) for an unwanted one, both 1\\nV and in series. This is what the intermediate-frequency stage\\nof a radio does so that only one station gets through.\\n\\nHOW IT WORKS: a coil in parallel with a capacitor is a tuned\\ntank. The coil's resistance to AC rises with frequency\\n(2*pi*f*L) and the capacitor's falls (1/(2*pi*f*C)). Below 1 MHz\\nthe coil is the easy path and it shorts the signal to ground.\\nAbove 1 MHz the capacitor does. Only at the resonant frequency\\n1/(2*pi*sqrt(L*C))=1 MHz do they pass the same current back and\\nforth between each other and take almost none from the source,\\nso the signal stays up. L1 and C1 are one tank, L2 and C2\\nanother. One tank passes a wide band. Two filter twice and their\\nrejections multiply. CC is a small capacitor that hands the\\nsignal from the first tank to the second, and its size sets how\\ntightly they are coupled, and so how wide the passband is. With\\n100 pF the pair resonates at two nearby frequencies, 999 kHz and\\n964 kHz, so the passband has two humps with a shallow 4.6 dB dip\\nbetween them, about 45 kHz wide in all.","explain":true},
+    {"kind":"text","at":[33,24],"text":"WATCH: V out is the 1 MHz signal at 0.49 V (RS and RL, 5 kΩ\\neach, halve it, which is the -6 dB at the top of the sweep) and\\nthe 300 kHz signal only 29 µV, 96 dB down. At 3 MHz the sweep\\nreads -74 dB.\\n\\nTRY: change CC to 20 pF. With looser coupling the two humps\\nmerge into one narrow peak at 996 kHz that is only 11 kHz wide\\nat -3 dB instead of 45 kHz, and the 1 MHz tone drops to 0.39 V.\\nA bigger CC (1 nF) pulls the humps apart to 748 kHz and 1.00\\nMHz.","explain":true},
+    {"kind":"text","at":[13.5,11],"text":"V1 and V2 in series are the input. RS\\nand RL, 5 kΩ each, are the source and\\nthe load. They halve the signal.","explain":true},
+    {"kind":"text","at":[19.5,15.5],"text":"CC couples the two tanks: it\\npasses signal from the first\\nto the second. A small CC\\nmeans loose coupling and a\\nnarrow band.","explain":true},
+    {"kind":"text","at":[8,33.5],"text":"L1 with C1, and L2 with C2, are the two tuned tanks. Each coil and\\ncapacitor pair is the easy path to ground at every frequency except 1\\nMHz, where they cancel each other and stop draining the signal.","explain":true}
+  ]
+}
+`;export{e as default};

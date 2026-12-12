@@ -1,0 +1,68 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete boost regulator: response to a load step",
+  "category": "Discrete switching regulators",
+  "description": "The 5 V to 12 V voltage-mode boost with a 24 Ω load (0.5 A) gets a second 24 Ω load at 8 ms (1 A in total). The boost converter's right-half-plane zero makes its reply to a load step slower than a buck's: the output dips by 0.72 V (11.92 V to 11.20 V within 0.2 ms), overshoots to 12.39 V at +0.8 ms and the slow integrator brings it within 50 mV of 12.0 V in about 4 ms (it is still settling at 11.92 V just before the step).",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":16,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,24],[8,28]],"p":{"v":5}},
+    {"id":"V5","type":"vdc","pins":[[8,34],[8,38]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[12,22],[16,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[22,24],[19,26],[22,28]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"D1","type":"diode","pins":[[23,22],[27,22]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[31,24],[31,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[35,24],[35,28]],"p":{"r":24}},
+    {"id":"SL","type":"vswitch","pins":[[39,26],[43,26],[40,28],[42,28]],"p":{"von":2.5,"voff":2,"ron":0.01,"roff":1000000000000}},
+    {"id":"RL2","type":"res","pins":[[46,27],[46,31]],"p":{"r":24}},
+    {"id":"VL","type":"vpwl","pins":[[40,30],[40,34]],"p":{"points":[[0,0],[0.008,0],[0.0080001,5],[1,5]]}},
+    {"id":"VREF","type":"vpwl","pins":[[54,32],[54,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[51,22],[51,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[51,28],[51,32]],"p":{"r":2631.5789473684213}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[56,29],[56,27],[62,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[57,23],[61,23]],"p":{"c":6.8e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[64,32],[64,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[66,29],[66,27],[72,28],[69,26],[69,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,28]]},
+    {"id":"GND2","type":"gnd","pins":[[8,38]]},
+    {"id":"GND3","type":"gnd","pins":[[22,28]]},
+    {"id":"GND4","type":"gnd","pins":[[31,28]]},
+    {"id":"GND5","type":"gnd","pins":[[35,28]]},
+    {"id":"GND6","type":"gnd","pins":[[42,28]]},
+    {"id":"GND7","type":"gnd","pins":[[46,31]]},
+    {"id":"GND8","type":"gnd","pins":[[40,34]]},
+    {"id":"GND9","type":"gnd","pins":[[54,36]]},
+    {"id":"GND10","type":"gnd","pins":[[51,32]]},
+    {"id":"GND11","type":"gnd","pins":[[64,36]]},
+    {"id":"GND12","type":"gnd","pins":[[69,30]]}
+  ],
+  "wires": [
+    [8,33,8,34], [69,25,69,26], [18,26,19,26], [72,28,73,28], [40,28,40,30], [43,26,46,26],
+    [46,26,46,27], [54,29,54,32], [54,29,56,29], [8,24,12,24], [12,22,12,24], [64,27,64,32],
+    [64,27,66,27], [16,22,22,22], [22,22,23,22], [22,22,22,24], [51,26,51,27], [51,27,51,28],
+    [51,27,55,27], [55,27,56,27], [55,23,55,27], [55,23,57,23], [62,28,63,28], [63,28,63,29],
+    [63,29,66,29], [63,23,63,28], [61,23,63,23], [27,22,31,22], [31,22,31,24], [31,24,35,24],
+    [35,24,37,24], [37,24,37,26], [37,26,39,26], [37,22,37,24], [37,22,51,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,33]},
+    {"name":"VCC","at":[69,25]},
+    {"name":"GATE","at":[18,26]},
+    {"name":"GATE","at":[73,28]},
+    {"name":"OUT","at":[27,22]},
+    {"name":"LOAD","at":[40,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[27,22]},
+    {"label":"V load","kind":"v","at":[40,28]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,2.9],"text":"WHAT IT DOES: the same 5 V to 12 V\\nboost regulator as the voltage-mode\\nexample, with an extra 24 Ω load\\nswitched on at 8 ms so the load\\ndoubles from 0.5 A to 1 A. It shows\\nhow the loop copes with a sudden\\ndemand for more current.","explain":true},
+    {"kind":"text","at":[17.6,2.9],"text":"HOW IT WORKS: M1 on puts 5 V across L1 and its current ramps up. M1 off sends that current\\nthrough D1 into C1 and the load, so OUT sits above the 5 V input. A boost can only raise\\nthe current in L1 while M1 is on, and during that time D1 passes nothing to the output.\\nThe loop is slow on purpose: RFB1 and RFB2 scale OUT down to 2.5 V when it is 12 V, UEA\\n(an op-amp with a capacitor, CC, from its output back to its input, so its output keeps\\nmoving while the inputs differ) compares that with VREF, and UPWM turns M1 on for as long\\nas COMP is above a 0 to 5 V sawtooth. When RL2 joins, the load takes 1 A and L1 is still\\ndelivering only about 0.5 A to the output, so C1 alone makes up the gap and OUT falls. The\\nloop sees OUT low, COMP rises, M1 stays on a little longer and L1's current climbs. The\\nintegrator keeps pushing until OUT is back, by which time L1's current has gone past what\\nthe new load needs, so OUT overshoots before settling.\\n\\nWATCH: just before the step V out is 11.92 V and I L1 averages 1.25 A. After the step V\\nout drops to 11.20 V within 0.2 ms, while I L1 climbs to a peak of 3.35 A at 8.5 ms, well\\nabove the 2.58 A the new load needs. That current pushes V out up to 12.39 V at 8.8 ms,\\nand it is back within 50 mV of its final 11.97 V about 4 ms after the step. V comp only\\nmoves from 2.98 V to 3.03 V: a boost's duty depends on the voltage ratio, and it is the\\ncurrent that must double.\\n\\nTRY: set CC to 340 nF, half its value, so the integrator reacts twice as fast. The dip is\\nabout the same (11.17 V) but the overshoot grows from 12.39 V to 12.77 V, because a faster\\nintegrator pushes harder past the right value.","explain":true},
+    {"kind":"text","at":[11,30],"text":"M1 on: L1 charges from 5 V and D1\\nblocks, so C1 feeds the load alone.\\nM1 off: L1's current goes through D1\\ninto C1 and the load.","explain":true},
+    {"kind":"text","at":[27,32],"text":"At 8 ms VL steps to 5 V and closes\\nthe switch SL, which puts RL2 (24 Ω)\\nin parallel with RL: the load\\ndoubles from 0.5 A to 1 A.","explain":true},
+    {"kind":"text","at":[44,34.5],"text":"RFB1 and RFB2 scale 12 V down to\\n2.5 V. UEA and CC integrate the\\ndifference from VREF, so COMP\\nkeeps rising while OUT is low.","explain":true},
+    {"kind":"text","at":[62,38.5],"text":"UPWM turns M1 on while COMP is above the 0 to 5 V\\nsawtooth, so on-time is COMP/5 V of each 10 µs.","explain":true}
+  ]
+}
+`;export{e as default};

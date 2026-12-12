@@ -1,0 +1,64 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete inverting buck-boost regulator, 12 V to -5 V",
+  "category": "Discrete switching regulators",
+  "description": "A P-channel switch connects 12 V to the inductor, a diode steers its current into the negative output when the switch opens. The output is -5 V from a positive supply. The error amplifier compares the output (through a divider tied to the +2.5 V reference) with ground. The op-amp, sawtooth and comparator close the loop. -5.00 V into 10 Ω.",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":14,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,20],[8,24]],"p":{"v":12}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[16,22],[13,20],[16,18]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"L1","type":"ind","pins":[[20,24],[20,28]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","pins":[[27,22],[23,22]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[31,24],[31,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[35,24],[35,28]],"p":{"r":10}},
+    {"id":"VREF","type":"vpwl","pins":[[37,12],[37,16]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[41,12],[41,16]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[41,18],[41,22]],"p":{"r":20000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[46,19],[46,17],[52,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[47,13],[51,13]],"p":{"c":3.3e-7,"ic":-5}},
+    {"id":"VRAMP","type":"vfunc","pins":[[54,22],[54,26]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[56,19],[56,17],[62,18],[59,16],[59,20]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[20,28]]},
+    {"id":"GND3","type":"gnd","pins":[[31,28]]},
+    {"id":"GND4","type":"gnd","pins":[[35,28]]},
+    {"id":"GND5","type":"gnd","pins":[[37,16]]},
+    {"id":"GND6","type":"gnd","pins":[[46,19]]},
+    {"id":"GND7","type":"gnd","pins":[[54,26]]},
+    {"id":"GND8","type":"gnd","pins":[[59,20]]}
+  ],
+  "wires": [
+    [8,19,8,20], [16,17,16,18], [59,15,59,16], [12,20,13,20], [62,18,63,18], [37,12,41,12],
+    [54,17,54,22], [54,17,56,17], [16,22,16,24], [16,24,20,24], [20,22,20,24], [20,22,23,22],
+    [41,16,41,17], [41,17,41,18], [41,17,45,17], [45,17,46,17], [45,13,45,17], [45,13,47,13],
+    [52,18,53,18], [53,18,53,19], [53,19,56,19], [53,13,53,18], [51,13,53,13], [27,22,31,22],
+    [31,22,31,24], [31,24,35,24], [31,22,41,22]
+  ],
+  "labels": [
+    {"name":"VIN","at":[8,19]},
+    {"name":"VIN","at":[16,17]},
+    {"name":"VIN","at":[59,15]},
+    {"name":"GATE","at":[12,20]},
+    {"name":"GATE","at":[63,18]},
+    {"name":"OUT","at":[27,22]},
+    {"name":"SW","at":[16,22]},
+    {"name":"COMP","at":[52,18]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[27,22]},
+    {"label":"V sw","kind":"v","at":[16,22]},
+    {"label":"V comp","kind":"v","at":[52,18]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,-0.5],"text":"WHAT IT DOES: makes -5 V (5 V below\\nground) from a +12 V supply. The\\noutput polarity is reversed, and the\\nvoltage can be higher or lower than\\nthe input depending on how long the\\nswitch stays on.","explain":true},
+    {"kind":"text","at":[17.8,-0.5],"text":"HOW IT WORKS: L1 is connected between SW and ground. When the P-channel switch M1 turns\\non, SW goes to 12 V, so 12 V sits across L1 and its current ramps up (0.32 A to 1.13 A),\\nstoring energy. D1 is reversed and C1 alone feeds the load. When M1 turns off, L1 will not\\nlet its current stop. It flows on down through L1 into ground, and the only place it can\\ncome from is OUT: SW swings to about -5.3 V, D1 conducts, and the current is pulled out of\\nC1's top plate through D1, which makes OUT more negative. RL pulls current back up from\\nground and the output settles where the two balance. So the energy goes in at +12 V and\\ncomes out as a negative voltage, and the stored energy depends on how long M1 is on:\\n|Vout| is about Vin × D/(1-D) with D the on-time fraction, which is 12 V × 0.304/0.696 =\\n5.2 V before losses. The loop finds D itself. RFB1 brings in VREF (+2.5 V) and RFB2 brings\\nin OUT (-5 V). Their currents cancel exactly only when OUT is -5 V, and UEA, an integrator\\n(an op-amp with a capacitor, CC, from its output back to its input), changes COMP until\\nthe junction between them is at 0 V. UPWM turns M1 on while the sawtooth is above COMP, so\\nM1 is on for 1 - COMP/5 V of each period.","explain":true},
+    {"kind":"text","at":[43.2,-0.5],"text":"WATCH: V gate is low (M1 on) for 3.0\\nµs of every 10 µs and V comp rests\\nat 3.48 V. V sw jumps between 12 V\\nand -5.3 V. I L1 ramps up from 0.32\\nA to 1.13 A while M1 is on and falls\\nback while it is off. V out sits at\\n-4.99 V with about 55 mV of ripple.\\n\\nTRY: set V1 to 18 V. With more input\\nvoltage the same output needs a\\nshorter on-time, and the loop finds\\nit: V comp rises from 3.48 V to 3.88\\nV, M1's on-time falls from 3.0 µs to\\n2.2 µs, and V out stays at -4.99 V.","explain":true},
+    {"kind":"text","at":[10.5,26.5],"text":"M1 on: SW is at 12 V and L1\\ncharges. M1 off: L1's current\\nhas to keep flowing, so SW\\nswings negative until D1\\nconducts.","explain":true},
+    {"kind":"text","at":[22.5,30.2],"text":"D1 lets L1's current out of OUT only when M1 is off.\\nC1 smooths the negative output, and RL (10 Ω) takes\\n0.5 A from it.","explain":true},
+    {"kind":"text","at":[24.5,13.3],"text":"RFB1 brings in VREF (+2.5 V) and RFB2\\nbrings in OUT (-5 V). Their currents\\ncancel at exactly -5 V, so UEA holds\\ntheir junction at 0 V.","explain":true},
+    {"kind":"text","at":[43,23.5],"text":"UEA and CC integrate the error into\\nCOMP, which keeps moving until the\\njunction is at 0 V. VREF ramps up\\nover 3 ms.","explain":true},
+    {"kind":"text","at":[55,28.5],"text":"UPWM turns M1 on (gate low) while the 0\\nto 5 V sawtooth is above COMP.","explain":true}
+  ]
+}
+`;export{e as default};

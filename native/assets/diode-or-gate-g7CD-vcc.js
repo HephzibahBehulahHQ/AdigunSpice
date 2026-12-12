@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "Diode OR gate",
+  "category": "Diode circuits",
+  "description": "Two diodes into a pull-down resistor: the output is the higher of the two 0/5 V inputs minus one diode drop (about 4.4 V). Inputs run at 1 kHz and 2 kHz so all four input combinations appear.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":6,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,9],[8,13]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[8,19],[8,23]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"D1","type":"diode","pins":[[12,11],[16,11]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[12,27],[16,27]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RL","type":"res","pins":[[14,17],[14,21]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[14,21]]}
+  ],
+  "wires": [
+    [8,9,12,9], [12,9,12,11], [8,19,12,19], [12,19,12,27], [16,11,16,17], [14,17,16,17],
+    [16,17,16,27]
+  ],
+  "labels": [
+    {"name":"A","at":[8,9]},
+    {"name":"B","at":[8,19]},
+    {"name":"Y","at":[16,11]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,9]},
+    {"label":"B","kind":"v","at":[8,19]},
+    {"label":"Y","kind":"v","at":[16,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-14.59,8.91],"text":"WHAT IT DOES: makes a logic OR with two diodes and a\\nresistor: the output Y is high when A or B (or both) is\\nhigh.\\n\\nHOW IT WORKS: each input goes to Y through a diode that\\npoints toward Y, and RL pulls Y down to 0 V. If an input is\\nhigh (5 V), its diode conducts and pushes Y up to 5 V less a\\ndiode drop. The other diode, whose input is lower than Y, is\\nreverse-biased and does nothing, so the two inputs do not\\naffect each other. If both inputs are low, nothing pushes Y\\nup and RL holds it at 0 V. Y is therefore equal to the\\nhigher of the two inputs, less one diode drop. That is OR.\\n\\nWATCH: A is a 1 kHz square wave and B a 2 kHz one, so all\\nfour combinations appear. Y is 4.45 V whenever either input\\nis 5 V (the diode drop is about 0.55 V), and 0 V only when\\nboth are low: high 75 % of the time.\\n\\nTRY: change RL to 1k. The diode then carries ten times the\\ncurrent, so it drops a little more and the high level falls\\nfrom 4.45 V to 4.35 V.","explain":true},
+    {"kind":"text","at":[10.26,28.11],"text":"D1 and D2 each connect one\\ninput to Y and stop the\\nother input from pulling\\nit down.","explain":true},
+    {"kind":"text","at":[16.4,18.08],"text":"RL pulls Y to\\n0 V when both\\ninputs are\\nlow.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Ćuk converter, 12 V to −12 V",
+  "category": "Switching converters",
+  "description": "Energy moves through C1: both inductors carry smooth, continuous currents, so input and output ripple are low. 50 % duty inverts 12 V to about −12 V.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":26,"simulate":{"stop":0.01,"maxStep":5e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,6],[2,10]],"p":{"v":12}},
+    {"id":"L1","type":"ind","pins":[[5,2],[9,2]],"p":{"l":0.0001,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[12,4],[9,6],[12,8]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[6,6],[6,10]],"p":{"v1":0,"v2":10,"delay":0,"width":0.0000052,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"C1","type":"cap","pins":[[13,2],[17,2]],"p":{"c":0.00001}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[18,6],[18,10]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"L2","type":"ind","pins":[[19,2],[23,2]],"p":{"l":0.0001,"dcr":0.03}},
+    {"id":"C2","type":"cap","pins":[[24,6],[24,10]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[28,6],[28,10]],"p":{"r":24}},
+    {"id":"GND1","type":"gnd","pins":[[16,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,5,2], [9,2,12,2], [12,2,12,4], [12,8,12,14],
+    [6,6,9,6], [6,10,6,14], [12,2,13,2], [17,2,18,2], [18,2,18,6], [18,10,18,14],
+    [18,2,19,2], [23,2,24,2], [24,2,24,6], [24,10,24,14], [24,2,28,2], [28,2,28,6],
+    [28,10,28,14], [2,14,6,14], [6,14,12,14], [12,14,16,14], [16,14,18,14], [18,14,24,14],
+    [24,14,28,14]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[28,2]},
+    {"name":"X","at":[12,2]},
+    {"name":"Y","at":[18,2]}
+  ],
+  "probes": [
+    {"label":"V X","kind":"v","at":[12,2]},
+    {"label":"V Y","kind":"v","at":[18,2]},
+    {"label":"V out","kind":"v","at":[28,2]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I L2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-16],"text":"WHAT IT DOES: turns +12 V into a negative output of about -12.8 V. Both the input and\\nthe output current are smooth, because each goes through its own inductor.\\n\\nHOW IT WORKS: C1 is the key. It carries energy from the input side to the output side,\\nand averages about 25 V (12 V plus the 12.8 V output). When M1 is on, it pulls X to\\nground, so Y drops to -25 V. L1 now sits across the 12 V input and its current ramps up,\\n0.24 A to 0.84 A. L2 sits between Y at -25 V and the output at -12.8 V, so it has 12 V\\nacross it and its current ramps up too, as C1 discharges into it. D1 is blocked. When M1\\nturns off, the two inductor currents have to go somewhere. L1 pushes X up to 25 V and\\nits current flows through C1, recharging it, then through D1 to ground. L2's current\\nalso goes through D1, and its voltage reverses, so both currents ramp back down. C1 must\\ngive away in the on-time what it gets in the off-time, so the output is Vin × D / (1 -\\nD), 12 V × 0.52 / 0.48 = 13 V ideal (12.8 V measured), negative because L2 reverses the\\ndirection.\\n\\nWATCH: V X switches between 0 V and 25 V, V Y between -25 V and +0.35 V. I L1 is a\\ntriangle between 0.24 A and 0.84 A, and I L2 a triangle from -0.26 A to -0.86 A\\n(negative: it flows from the output back toward D1). V out is -12.8 V with 0.04 V of\\nripple by 10 ms. On the way it overshoots to -22 V at 0.45 ms.\\n\\nTRY: set VG1 width to 3.5 µs (35 % duty). The output drops to -6.34 V, close to 12 V ×\\n0.35 / 0.65 = 6.5 V.","explain":true},
+    {"kind":"text","at":[2,15.5],"text":"M1 is the switch, driven by VG1\\nwith 52 % duty. When M1 is on,\\nL1 (100 µH) is across the 12 V\\ninput, so its input current\\nbuilds up and stays smooth.","explain":true},
+    {"kind":"text","at":[18,15.5],"text":"C1 (10 µF) passes energy from L1 to\\nL2. D1 gives both inductor currents a\\npath to ground while M1 is off, and is\\nblocked (reverse biased) while it is\\non.","explain":true},
+    {"kind":"text","at":[32,3.5],"text":"L2 (100 µH) feeds the output\\nwith a smooth current. C2\\nholds the output steady. RL\\n(24 Ω) draws 12.8 V / 24 =\\n0.53 A.","explain":true}
+  ]
+}
+`;export{e as default};

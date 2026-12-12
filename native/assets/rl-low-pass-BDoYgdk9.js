@@ -1,0 +1,31 @@
+var e=`{
+  "bsc": 1,
+  "name": "RL low-pass, 10 kHz",
+  "category": "Filters",
+  "description": "L1 in series, R1 across the output: fc = R/(2πL) = 10 kHz. The 100 kHz hash on the 1 kHz signal drops to a tenth while the signal passes. The inductor current stays smooth.",
+  "sim": {"dt":1e-7,"speed":0.00020833333333333335,"vRange":2,"simulate":{"stop":0.0025,"maxStep":2e-7},"ac":{"source":"V1","fStart":100,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":1000}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.5,"freq":100000}},
+    {"id":"L1","type":"ind","pins":[[12,21],[16,21]],"p":{"l":0.015915494309189534}},
+    {"id":"R1","type":"res","pins":[[20,19],[20,23]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[20,23]]}
+  ],
+  "wires": [
+    [8,13,8,19], [16,19,16,21], [16,19,20,19], [8,9,12,9], [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[16,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[16,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-5],"text":"WHAT IT DOES: passes a 1 kHz signal and removes the 100 kHz hash riding on it. V1 (1 kHz,\\n1 V) and V2 (100 kHz, 0.5 V) are in series, so IN carries the sum.\\n\\nHOW IT WORKS: an inductor fights any change in its current by building a voltage across\\nitself, and the faster the current tries to change the harder it fights. To an alternating\\nsignal it acts like a resistor that grows with frequency (reactance 2*pi*f*L). L1 sits in\\nseries and R1 is the load. At 1 kHz L1 is only 100 Ω, small next to R1 (1 kΩ), so nearly\\nthe whole input reaches OUT. At 100 kHz L1 is 10 kΩ, ten times R1, so L1 takes nearly all\\nthe voltage and only about a tenth is left over R1. The corner fc=R1/(2*pi*L1)=10 kHz is\\nwhere L1 and R1 are equal: there OUT is 70 % of IN (-3 dB).\\n\\nWATCH: V out is a 1 kHz sine of 1.0 V peak with only a 50 mV ripple at 100 kHz (the 0.5 V\\nhash cut to a tenth). In the AC sweep the gain is -3 dB at 10 kHz and -20 dB at 100 kHz.\\n\\nTRY: change R1 to 300 Ω. The corner moves down to R1/(2*pi*L1)=3 kHz and the 100 kHz hash\\ndrops to 15 mV, but the 1 kHz signal falls to 0.95 V because L1 now takes a bigger share\\nof the divider.","explain":true},
+    {"kind":"text","at":[11.5,23.5],"text":"L1 is the filter: it\\npasses slow signals with\\nlittle loss but resists\\nfast ones.","explain":true}
+  ]
+}
+`;export{e as default};

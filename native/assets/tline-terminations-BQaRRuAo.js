@@ -1,0 +1,53 @@
+var e=`{
+  "bsc": 1,
+  "name": "Series and parallel termination",
+  "category": "Transmission lines",
+  "description": "A 10 Ω driver sends a 3.3 V, 0.5 ns edge down a 50 Ω, 3 ns line into a 5 pF input. Unterminated (top) the input overshoots to about 5.7 V (2 × 3.3 × 50 / 60 = 5.5 V plus the 5 pF) and rings. Series-terminated (middle: RS1 = 49 Ω is the 10 Ω driver plus a 39 Ω resistor) the half-amplitude wave doubles at the open end to a clean 3.3 V. Parallel-terminated (50 Ω at the load, bottom) the edge arrives clean at once but the driver supplies DC current and the level is only 2.75 V.",
+  "sim": {"dt":2e-11,"speed":2e-9,"vRange":5,"simulate":{"stop":4e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V0","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":5e-10,"fall":5e-10,"width":1.5e-8,"period":3e-8}},
+    {"id":"RS0","type":"res","pins":[[4,4],[8,4]],"p":{"r":10}},
+    {"id":"T0","type":"tline","variant":"ideal","pins":[[13,4],[13,6],[19,4],[19,6]],"p":{"z0":50,"td":3e-9,"len":0.5}},
+    {"id":"CIN0","type":"cap","pins":[[23,6],[23,10]],"p":{"c":5e-12}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]},
+    {"id":"V1","type":"vpulse","pins":[[2,18],[2,22]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":5e-10,"fall":5e-10,"width":1.5e-8,"period":3e-8}},
+    {"id":"RS1","type":"res","pins":[[4,16],[8,16]],"p":{"r":49}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[13,16],[13,18],[19,16],[19,18]],"p":{"z0":50,"td":3e-9,"len":0.5}},
+    {"id":"CIN1","type":"cap","pins":[[23,18],[23,22]],"p":{"c":5e-12}},
+    {"id":"GND2","type":"gnd","pins":[[6,24]]},
+    {"id":"V2","type":"vpulse","pins":[[2,30],[2,34]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":5e-10,"fall":5e-10,"width":1.5e-8,"period":3e-8}},
+    {"id":"RS2","type":"res","pins":[[4,28],[8,28]],"p":{"r":10}},
+    {"id":"T2","type":"tline","variant":"ideal","pins":[[13,28],[13,30],[19,28],[19,30]],"p":{"z0":50,"td":3e-9,"len":0.5}},
+    {"id":"CIN2","type":"cap","pins":[[23,30],[23,34]],"p":{"c":5e-12}},
+    {"id":"RT2","type":"res","pins":[[27,30],[27,34]],"p":{"r":50}},
+    {"id":"GND3","type":"gnd","pins":[[6,36]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [8,4,10,4], [10,4,13,4], [13,6,13,12],
+    [19,6,19,12], [19,4,23,4], [23,4,23,6], [23,10,23,12], [2,12,6,12], [6,12,13,12],
+    [13,12,19,12], [19,12,23,12], [23,2,23,4], [2,16,2,18], [2,22,2,24], [2,16,4,16],
+    [8,16,10,16], [10,16,13,16], [13,18,13,24], [19,18,19,24], [19,16,23,16], [23,16,23,18],
+    [23,22,23,24], [2,24,6,24], [6,24,13,24], [13,24,19,24], [19,24,23,24], [23,14,23,16],
+    [2,28,2,30], [2,34,2,36], [2,28,4,28], [8,28,10,28], [10,28,13,28], [13,30,13,36],
+    [19,30,19,36], [19,28,23,28], [23,28,23,30], [23,34,23,36], [23,28,27,28], [27,28,27,30],
+    [27,34,27,36], [2,36,6,36], [6,36,13,36], [13,36,19,36], [19,36,23,36], [23,36,27,36],
+    [23,26,23,28]
+  ],
+  "labels": [
+    {"name":"IN_NONE","at":[23,2]},
+    {"name":"IN_SERIES","at":[23,14]},
+    {"name":"IN_PARALLEL","at":[23,26]}
+  ],
+  "probes": [
+    {"label":"Input none","kind":"v","at":[23,4]},
+    {"label":"Input series","kind":"v","at":[23,16]},
+    {"label":"Input parallel","kind":"v","at":[23,28]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[32,2],"text":"WHAT IT DOES: compares three ways of sending the same 3.3 V edge from a 10 Ω driver\\ndown a 50 Ω, 3 ns line to a 5 pF input: no termination (top), a series resistor at the\\ndriver (middle) and a resistor to ground at the load (bottom).\\n\\nHOW IT WORKS: the 10 Ω driver and the line launch 2.75 V. Top: the open end doubles\\nthat to 5.5 V. The echo reaches the 10 Ω driver, which is lower than the line and so\\nreflects it upside down, and IN_NONE steps down to 1.83 V at about 11 ns, then up\\nagain, and rings. Middle: RS1 is 49 Ω (10 Ω and a 39 Ω resistor), equal to the line,\\nso only 1.65 V is launched, the open end doubles it to exactly 3.3 V, and the echo is\\nabsorbed at the driver. Bottom: RT2 (50 Ω) at the load equals the line and takes the\\nwave, so IN_PARALLEL gets the edge at once and without echo. But RT2 stays connected\\nto ground, so 55 mA flows for as long as the output is high, and the 10 Ω and 50 Ω\\ndivide the level down to 2.75 V.\\n\\nWATCH: IN_NONE peaks at 5.8 V, drops to 1.83 V at about 11 ns and keeps ringing.\\nIN_SERIES goes to 3.3 V with a peak of 3.34 V and stays. IN_PARALLEL is flat at 2.75\\nV, and V2 supplies 55 mA while V1 supplies almost none.\\n\\nTRY: set RS1 to 30 Ω. It no longer matches the line, so a small version of the ringing\\nreturns: IN_SERIES peaks at 4.2 V and steps down to 3.1 V at about 12 ns.","explain":true},
+    {"kind":"text","at":[-7,6],"text":"RS0 is the driver's 10 Ω only:\\nwith an open end the wave\\ndoubles and rings.","explain":true},
+    {"kind":"text","at":[-7,18],"text":"RS1 is the driver plus 39 Ω:\\nthe source is matched to the\\nline, so it absorbs the echo.","explain":true},
+    {"kind":"text","at":[-7,30],"text":"RT2 is a 50 Ω resistor to\\nground at the load: it absorbs\\nthe wave but keeps loading the\\ndriver.","explain":true}
+  ]
+}
+`;export{e as default};

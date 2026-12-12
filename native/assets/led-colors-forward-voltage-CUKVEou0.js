@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "LED colours: forward voltage and current",
+  "category": "Diode circuits",
+  "description": "Red, green and blue LEDs from the same 5 V rail with 220 Ω resistors. Higher-energy colours drop more voltage (roughly 1.9, 2.3 and 3.0 V), so the blue one gets the least current for the same resistor.",
+  "sim": {"dt":0.0001,"speed":0.001,"vRange":5,"simulate":{"stop":0.005,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":5}},
+    {"id":"RR","type":"res","pins":[[12,11],[16,11]],"p":{"r":220}},
+    {"id":"LEDR","type":"led","pins":[[14,17],[14,21]],"p":{"color":"red"}},
+    {"id":"RG","type":"res","pins":[[20,11],[24,11]],"p":{"r":220}},
+    {"id":"LEDG","type":"led","pins":[[22,17],[22,21]],"p":{"color":"green"}},
+    {"id":"RB","type":"res","pins":[[28,11],[32,11]],"p":{"r":220}},
+    {"id":"LEDB","type":"led","pins":[[30,17],[30,21]],"p":{"color":"blue"}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[14,21]]},
+    {"id":"GND3","type":"gnd","pins":[[22,21]]},
+    {"id":"GND4","type":"gnd","pins":[[30,21]]}
+  ],
+  "wires": [
+    [8,8,8,9], [11,11,12,11], [19,11,20,11], [27,11,28,11], [16,11,16,17], [14,17,16,17],
+    [24,11,24,17], [22,17,24,17], [32,11,32,17], [30,17,32,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[11,11]},
+    {"name":"VCC","at":[19,11]},
+    {"name":"VCC","at":[27,11]},
+    {"name":"RED","at":[16,11]},
+    {"name":"GREEN","at":[24,11]},
+    {"name":"BLUE","at":[32,11]}
+  ],
+  "probes": [
+    {"label":"V red","kind":"v","at":[16,11]},
+    {"label":"V green","kind":"v","at":[24,11]},
+    {"label":"V blue","kind":"v","at":[32,11]},
+    {"label":"I red","kind":"i","part":"LEDR"},
+    {"label":"I green","kind":"i","part":"LEDG"},
+    {"label":"I blue","kind":"i","part":"LEDB"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.05,-4.11],"text":"WHAT IT DOES: shows how much voltage three LEDs of different colours need, and how that\\nchanges the current in them from the same supply and the same resistors.\\n\\nHOW IT WORKS: every LED conducts only when the voltage across it reaches its forward\\nvoltage, and then its voltage hardly changes whatever the current. This voltage depends on\\nthe colour: a red LED drops about 1.9 V, a green about 2.2 V and a blue about 3.1 V,\\nbecause higher-energy light needs a bigger jump for the charge. The resistor in series\\ntakes the rest of the 5 V supply, so its current is (5 V - V LED) / 220 Ω. The red LED\\nleaves the biggest voltage for the resistor and so gets the most current, and blue the\\nleast.\\n\\nWATCH: V red is 1.86 V, V green is 2.18 V and V blue is 3.10 V. The currents are 14.3 mA,\\n12.8 mA and 8.6 mA. The blue LED has the lowest current because it takes more of the 5 V.\\n\\nTRY: change RB to 100. The blue LED now carries 18.3 mA, more than the red one at 14.3 mA,\\nand its voltage rises only a little, to 3.17 V.","explain":true},
+    {"kind":"text","at":[16.2,13.88],"text":"Red LED: the smallest\\ndrop (1.86 V), so the\\nmost current (14.3\\nmA).","explain":true},
+    {"kind":"text","at":[24.2,14.82],"text":"Green LED: 2.18 V and\\n12.8 mA.","explain":true},
+    {"kind":"text","at":[32.2,12.94],"text":"Blue LED: the\\nlargest drop\\n(3.10 V) and\\nthe smallest\\ncurrent (8.6\\nmA).","explain":true}
+  ]
+}
+`;export{e as default};

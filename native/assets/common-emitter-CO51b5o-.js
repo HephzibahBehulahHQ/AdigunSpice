@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Common-emitter amplifier (2N3904)",
+  "category": "Transistor amplifiers",
+  "description": "R1/R2 bias the base at 2.1 V, RE sets about 1.4 mA, and CE bypasses RE for AC, so the gain is about −RC‖RL / r_e: r_e = 26 mV / 1.4 mA ≈ 19 Ω gives −168 for 3.2 kΩ, and the transistor's output resistance (Early voltage 74 V) takes it to about −158 as simulated. A 10 mV input comes out inverted at about 1.6 V. Remove CE and the gain drops to −RC‖RL / (RE + r_e) ≈ −3.1 (the 10 kΩ load is in parallel with RC, so not RC/RE = 4.7).",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":12,"simulate":{"stop":0.01,"maxStep":0.000001},"ac":{"source":"V1","fStart":10,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,8],[2,12]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[6,12],[6,16]],"p":{"amp":0.01,"freq":1000}},
+    {"id":"CIN","type":"cap","pins":[[7,10],[11,10]],"p":{"c":0.00001}},
+    {"id":"R1","type":"res","pins":[[12,2],[12,10]],"p":{"r":47000}},
+    {"id":"R2","type":"res","pins":[[12,10],[12,18]],"p":{"r":10000}},
+    {"id":"Q1","type":"npn","pins":[[18,8],[15,10],[18,12]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RC","type":"res","pins":[[18,3],[18,7]],"p":{"r":4700}},
+    {"id":"RE","type":"res","pins":[[18,13],[18,18]],"p":{"r":1000}},
+    {"id":"CE","type":"cap","pins":[[22,13],[22,18]],"p":{"c":0.0001}},
+    {"id":"COUT","type":"cap","pins":[[21,8],[25,8]],"p":{"c":0.00001}},
+    {"id":"RL","type":"res","pins":[[26,8],[26,18]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[9,18]]}
+  ],
+  "wires": [
+    [2,2,12,2], [12,2,18,2], [2,18,6,18], [6,18,9,18], [9,18,12,18], [12,18,18,18],
+    [18,18,22,18], [22,18,26,18], [2,2,2,8], [2,12,2,18], [6,10,6,12], [6,16,6,18],
+    [6,10,7,10], [11,10,12,10], [12,10,15,10], [18,2,18,3], [18,7,18,8], [18,12,18,13],
+    [18,13,22,13], [18,8,20,8], [20,8,21,8], [25,8,26,8]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[26,8]},
+    {"name":"IN","at":[6,10]},
+    {"name":"COLLECTOR","at":[18,8]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[6,10]},
+    {"label":"V collector","kind":"v","at":[18,8]},
+    {"label":"V out","kind":"v","at":[26,8]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-20.62,2.36],"text":"WHAT IT DOES: amplifies a small signal about 150 times, and turns it upside\\ndown. This is the basic transistor voltage amplifier.\\n\\nHOW IT WORKS: R1 and R2 bias the base at about 2.05 V, and Q1's emitter sits one\\nV_BE lower, at 1.4 V, so RE sets a collector current of about 1.4 mA. RC drops\\n6.5 V of that, leaving the collector at 5.5 V, in the middle of its range, so\\nthat it can swing up and down. The input is added to the base through CIN. A\\nsmall increase in the base voltage makes a much bigger increase in the collector\\ncurrent: a change of 1 mV gives 1 mV / 19 Ω = 53 µA, where 19 Ω (26 mV / 1.4 mA)\\nis the transistor's own emitter resistance r_e at this current. That current\\nflows through RC and the load RL in parallel (3.2 k), so the gain is about -3.2\\nk / 19 Ω = -170 in theory, a bit less in practice, and the collector voltage\\nfalls when the base rises. CE bypasses RE at signal frequencies, so RE does not\\nreduce the gain. COUT passes the output and blocks the DC.\\n\\nWATCH: V in is 10 mV peak. V collector swings from 3.8 V to 7.0 V around 5.5 V.\\nV out is 1.6 V peak, inverted: the gain is about -158, and the swing is not\\nquite symmetrical since the stage is slightly non-linear.\\n\\nTRY: set CE to 1p, to remove its effect. RE now reduces the gain, and V out is\\nonly 31 mV peak: the gain falls to about -3.","explain":true},
+    {"kind":"text","at":[5.81,6.02],"text":"R1 and R2 bias the\\nbase at about 2.05 V.","explain":true},
+    {"kind":"text","at":[16.86,18.56],"text":"RE sets the DC current.\\nCE removes it from the\\nAC path, so the gain\\nstays high.","explain":true},
+    {"kind":"text","at":[26.8,2.14],"text":"RC turns the\\ncurrent change\\ninto a voltage\\nchange. COUT\\nand RL take\\nthe output.","explain":true}
+  ]
+}
+`;export{e as default};

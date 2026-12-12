@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "SR latch from two NOR gates",
+  "category": "Latches and flip-flops",
+  "description": "Two cross-coupled NOR gates remember one bit. A pulse on S sets Q high, a pulse on R resets it, and with both inputs low the latch holds its state. S = R = 1 is the forbidden input (both outputs low), left out of this run.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VR","type":"vpwl","pins":[[11,12],[11,16]],"p":{"points":[[0,5],[0.0004,5],[0.000401,0],[0.005,0],[0.00501,5],[0.006,5],[0.00601,0],[0.008,0]]}},
+    {"id":"VS","type":"vpwl","pins":[[11,21],[11,25]],"p":{"points":[[0,0],[0.001,0],[0.00101,5],[0.002,5],[0.00201,0],[0.008,0]]}},
+    {"id":"U1","type":"gate","variant":"nor2","pins":[[17,13],[17,15],[23,14]]},
+    {"id":"U2","type":"gate","variant":"nor2","pins":[[17,19],[17,21],[23,20]]},
+    {"id":"RD1","type":"res","pins":[[26,14],[29,14]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[29,14],[33,14]],"p":{"color":"green"}},
+    {"id":"RD2","type":"res","pins":[[26,20],[29,20]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[29,20],[33,20]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[11,17]]},
+    {"id":"GND2","type":"gnd","pins":[[11,26]]},
+    {"id":"GND3","type":"gnd","pins":[[34,15]]},
+    {"id":"GND4","type":"gnd","pins":[[34,21]]}
+  ],
+  "wires": [
+    [11,16,11,17], [11,25,11,26], [33,14,34,14], [34,14,34,15], [33,20,34,20], [34,20,34,21],
+    [11,11,11,12], [11,11,12,11], [12,11,12,13], [12,13,17,13], [11,19,11,21], [11,19,17,19],
+    [16,15,17,15], [16,15,16,17], [16,17,24,17], [24,17,24,20], [23,20,24,20], [24,20,26,20],
+    [23,14,24,14], [24,14,26,14], [24,11,24,14], [15,11,24,11], [15,11,15,21], [15,21,17,21]
+  ],
+  "labels": [
+    {"name":"R","at":[11,12]},
+    {"name":"S","at":[11,21]},
+    {"name":"QN","at":[17,15]},
+    {"name":"Q","at":[23,14]}
+  ],
+  "probes": [
+    {"label":"S","kind":"v","at":[11,21]},
+    {"label":"R","kind":"v","at":[11,12]},
+    {"label":"Q","kind":"v","at":[23,14]},
+    {"label":"QN","kind":"v","at":[17,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,4],"text":"WHAT IT DOES: remembers one bit. A pulse on S (set) makes Q high, a pulse on R\\n(reset) makes Q low, and between pulses Q keeps its last value. QN is always the\\nopposite of Q.\\n\\nHOW IT WORKS: a NOR gate outputs 1 only when both inputs are 0. The two gates\\nfeed each other: Q is NOR(R, QN) and QN is NOR(S, Q). If Q is high it holds QN\\nlow, and QN being low is what lets Q stay high, so the loop locks itself in. The\\nother state works the same way, so the pair can rest in two states and stays in\\nwhichever it is in. A high on S forces QN low, which lets Q go high. A high on R\\nforces Q low, which lets QN go high.\\nExample: at 1 ms S goes high. U2 now has an input at 1, so QN falls to 0. With\\nR=0 and QN=0, U1 sees two 0s, so Q rises to 4.6 V. When S falls at 2 ms nothing\\nchanges, because Q=1 holds QN low. At 5 ms R goes high, U1's output Q falls to\\n0, U2 sees S=0 and Q=0, so QN rises: reset.\\n\\nWATCH: R starts high, so Q begins at 0. Q goes high at 1.0 ms and stays there\\nafter S falls at 2.0 ms, until R pulses at 5.0 to 6.0 ms. During the hold (2 to\\n5 ms) both inputs are low. S=R=1 is not used: it would drive both outputs low.","explain":true},
+    {"kind":"text","at":[38,17.86],"text":"TRY: edit VR so its pulse runs from 1.5 to 2.5 ms, overlapping the S pulse (1 to\\n2 ms). While both are high Q and QN are both 0 V (1.8 ms). S falls first, so the\\nlatch ends up reset: at 2.2 ms Q is 0 V and QN 4.6 V. That is why S=R=1 is\\navoided: the result depends on which input lets go last.","explain":true},
+    {"kind":"text","at":[24,8.5],"text":"U1: NOR(R, QN) gives Q. R\\nhigh forces Q low.","explain":true},
+    {"kind":"text","at":[24,23.5],"text":"U2: NOR(S, Q) gives QN. S high\\nforces QN low, which lets Q\\nrise.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,56 @@
+var e=`{
+  "bsc": 1,
+  "name": "Stepper driver module (A4988 style) with STEP and DIR",
+  "category": "Motors",
+  "description": "A step/direction driver turns each rising edge on STEP into one step of the motor and regulates the winding current itself with a chopper, so the controller only needs two pins. DIR is high for the first 12 steps (60 ms) and then reverses. The coil currents (chopped at 0.707 A: in full-step mode each winding holds 70.7 % of the 1 A limit, as in the A4988 datasheet) show the rotation direction as the phase order of the two windings.",
+  "sim": {"dt":0.00001,"speed":0.012,"vRange":12,"simulate":{"stop":0.12,"maxStep":0.000025}},
+  "parts": [
+    {"id":"V12","type":"vdc","pins":[[9,17],[9,21]],"p":{"v":12}},
+    {"id":"VS","type":"vdc","pins":[[9,26],[9,30]],"p":{"v":5}},
+    {"id":"U1","type":"ctrl","pins":[[15,24],[21,23],[21,25],[18,29]],"p":{"inputs":1,"outputs":2,"fs":20000,"vhi":5,"vref":5,"code":"fn init(s) { }\\nfn step(s, t, ain) {\\n  let k = (t / 0.005).to_int();\\n  let ph = t - k.to_float() * 0.005;\\n  dout(0, ph < 0.0002);\\n  dout(1, k < 12);\\n}"}},
+    {"id":"U2","type":"stepdrv","variant":"a4988","pins":[[27,21],[27,23],[27,25],[27,27],[27,29],[27,31],[27,33],[27,35],[30,17],[31,39],[35,24],[35,26],[35,28],[35,30],[32,17],[35,32]],"p":{"ilim":1}},
+    {"id":"M1","type":"stepper","variant":"bipolar","pins":[[41,23],[41,25],[41,27],[41,29]],"p":{"i_rated":1,"r_phase":2.8,"l_phase":0.003}},
+    {"id":"GND1","type":"gnd","pins":[[9,22]]},
+    {"id":"GND2","type":"gnd","pins":[[9,31]]},
+    {"id":"GND3","type":"gnd","pins":[[14,25]]},
+    {"id":"GND4","type":"gnd","pins":[[18,30]]},
+    {"id":"GND5","type":"gnd","pins":[[26,22]]},
+    {"id":"GND6","type":"gnd","pins":[[26,24]]},
+    {"id":"GND7","type":"gnd","pins":[[26,26]]},
+    {"id":"GND8","type":"gnd","pins":[[26,28]]},
+    {"id":"GND9","type":"gnd","pins":[[31,40]]}
+  ],
+  "wires": [
+    [9,21,9,22], [9,30,9,31], [14,24,15,24], [14,24,14,25], [18,29,18,30], [26,21,27,21],
+    [26,21,26,22], [26,23,27,23], [26,23,26,24], [26,25,27,25], [26,25,26,26], [26,27,27,27],
+    [26,27,26,28], [31,39,31,40], [9,15,9,17], [30,15,30,17], [9,24,9,26], [25,29,27,29],
+    [25,31,27,31], [32,15,32,17], [35,24,36,24], [36,23,36,24], [36,23,41,23], [35,26,36,26],
+    [36,25,36,26], [36,25,41,25], [35,28,36,28], [36,27,36,28], [36,27,41,27], [35,30,36,30],
+    [36,29,36,30], [36,29,41,29], [21,23,23,23], [23,23,23,33], [23,33,27,33], [21,25,22,25],
+    [22,25,22,35], [22,35,27,35]
+  ],
+  "labels": [
+    {"name":"V12","at":[9,15]},
+    {"name":"V12","at":[30,15]},
+    {"name":"VCC","at":[9,24]},
+    {"name":"VCC","at":[25,29]},
+    {"name":"VCC","at":[25,31]},
+    {"name":"VCC","at":[32,15]},
+    {"name":"STEP","at":[21,23]},
+    {"name":"DIR","at":[21,25]}
+  ],
+  "probes": [
+    {"label":"I coil 1","kind":"i","part":"M1","pin":0},
+    {"label":"I coil 2","kind":"i","part":"M1","pin":2},
+    {"label":"STEP","kind":"v","at":[21,23]},
+    {"label":"DIR","kind":"v","at":[21,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[48.6,15],"text":"WHAT IT DOES: moves a bipolar\\nstepper motor one step for every\\npulse on STEP, with DIR choosing the\\ndirection, while the module limits\\neach winding's current by itself.\\n\\nHOW IT WORKS: U1 sends a 0.2 ms\\npulse on STEP every 5 ms (200 steps\\na second) and holds DIR high for the\\nfirst 12 steps (60 ms), then low. U2\\n(A4988 style) has two H-bridges, one\\nper winding, and a sequencer: each\\nrising edge on STEP moves it to the\\nnext of four states. Each state\\ngives the two windings the currents\\n(+,+), (-,+), (-,-), (+,-) in turn,\\neach ±0.707 A. DIR reverses the\\norder. On 12 V the 2.8 Ω windings\\nwould draw over 4 A, so U2 switches\\nits outputs on and off rapidly to\\nhold each winding at 0.707 A (70.7 %\\nof its 1 A limit in full-step mode).","explain":true},
+    {"kind":"text","at":[48.6,31.8],"text":"WATCH: I coil 1 and I coil 2 are\\nsquare waves of ±0.7 A that change\\nsign one after the other at each\\nSTEP, 5 ms apart. At 60 ms DIR drops\\nand the order reverses. The 12 V\\nsupply gives only 0.25 A on average,\\nfar less than the 0.7 A in each\\nwinding, because the rapid switching\\nworks like a buck converter.\\n\\nTRY: set U2's ilim to 0.5 A: the\\ncoil currents fall to ±0.35 A.","explain":true},
+    {"kind":"text","at":[9,33.6],"text":"U1 makes STEP: a 0.2 ms pulse\\nevery 5 ms (200 steps/s). DIR is\\nhigh for the first 12 steps (60\\nms), then low.","explain":true},
+    {"kind":"text","at":[9,38],"text":"U2 turns each STEP edge into one step of the motor and chops\\nthe winding current at its limit. VS (5 V) is its logic\\nsupply, V12 the motor supply.","explain":true},
+    {"kind":"text","at":[36.5,31.5],"text":"M1 is a bipolar\\nstepper (2.8 Ω, 3 mH\\nper phase). The two\\ncoil currents are 90\\ndegrees apart. The\\norder flips with DIR.","explain":true}
+  ]
+}
+`;export{e as default};

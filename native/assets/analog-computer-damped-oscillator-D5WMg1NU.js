@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Analog computer: solving a damped oscillator with op-amps",
+  "category": "Op-amp circuits",
+  "description": "Two integrators, an inverter and a summer solve x'' = -ω²x - 2ζωx' for ω = 1000 rad/s and ζ = 0.1: the second integrator starts at 1 V (the initial position) and its output rings at 159 Hz with the amplitude shrinking by 0.53 each period, exactly e^(-ζωT). Change RD (the damping resistor) to change ζ.",
+  "sim": {"dt":0.000005,"speed":0.003,"vRange":1.2,"simulate":{"stop":0.03,"maxStep":0.00001}},
+  "parts": [
+    {"id":"RI1","type":"res","pins":[[8,17],[12,17]],"p":{"r":100000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[16,18],[16,16],[22,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"C1","type":"cap","pins":[[17,9],[21,9]],"p":{"c":1e-8,"ic":0}},
+    {"id":"RI2","type":"res","pins":[[26,17],[30,17]],"p":{"r":100000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[34,18],[34,16],[40,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"C2","type":"cap","pins":[[35,9],[39,9]],"p":{"c":1e-8,"ic":-1}},
+    {"id":"RW1","type":"res","pins":[[26,28],[30,28]],"p":{"r":10000}},
+    {"id":"U4","type":"opamp","variant":"3pin","pins":[[34,29],[34,27],[40,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RW2","type":"res","pins":[[35,36],[39,36]],"p":{"r":10000}},
+    {"id":"RA","type":"res","pins":[[8,22],[12,22]],"p":{"r":10000}},
+    {"id":"RD","type":"res","pins":[[8,28],[12,28]],"p":{"r":50000}},
+    {"id":"U3","type":"opamp","variant":"3pin","pins":[[16,29],[16,27],[22,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[17,36],[21,36]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[16,18]]},
+    {"id":"GND2","type":"gnd","pins":[[34,18]]},
+    {"id":"GND3","type":"gnd","pins":[[34,29]]},
+    {"id":"GND4","type":"gnd","pins":[[16,29]]}
+  ],
+  "wires": [
+    [7,17,8,17], [22,28,23,28], [21,36,22,36], [22,17,23,17], [21,9,22,9], [26,17,26,19],
+    [26,28,26,30], [40,17,41,17], [39,9,40,9], [7,22,8,22], [40,28,41,28], [39,36,40,36],
+    [7,28,8,28], [12,16,12,17], [12,16,15,16], [15,16,16,16], [15,9,15,16], [15,9,17,9],
+    [30,16,30,17], [30,16,33,16], [33,16,34,16], [33,9,33,16], [33,9,35,9], [30,27,30,28],
+    [30,27,33,27], [33,27,34,27], [33,27,33,36], [33,36,35,36], [12,22,12,27], [12,27,12,28],
+    [12,27,15,27], [15,27,16,27], [15,27,15,36], [15,36,17,36], [23,28,23,36], [23,36,22,36],
+    [23,17,23,19], [23,19,26,19], [23,17,23,9], [23,9,22,9], [41,28,41,36], [41,36,40,36],
+    [41,17,41,9], [41,9,40,9]
+  ],
+  "labels": [
+    {"name":"S","at":[7,17]},
+    {"name":"S","at":[23,28]},
+    {"name":"V","at":[23,17]},
+    {"name":"V","at":[26,30]},
+    {"name":"X","at":[41,17]},
+    {"name":"X","at":[7,22]},
+    {"name":"W","at":[41,28]},
+    {"name":"W","at":[7,28]}
+  ],
+  "probes": [
+    {"label":"V x","kind":"v","at":[40,17]},
+    {"label":"V velocity","kind":"v","at":[22,17]},
+    {"label":"V s","kind":"v","at":[8,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-11.5,4],"text":"WHAT IT DOES: solves the equation for a weight on a spring with\\nfriction, using op-amps. X is the weight's position. It starts\\nat 1 V (the weight pulled aside), then swings back and forth at\\n159 Hz, each peak about half the height of the one before.\\n\\nHOW IT WORKS: speed is the running total of acceleration, and\\nposition is the running total of speed. An integrator (an op-amp\\nwith a capacitor in its feedback) is a running-total machine, so\\nU1 turns the acceleration S into the speed V, and U2 turns V\\ninto the position X. U3 closes the loop by making S from two\\nthings: the spring (the further X is from 0, the harder S pushes\\nit back) and friction (S also pushes against the speed). So the\\nweight is always accelerated toward 0, overshoots, comes back,\\nand loses some of its swing each time.\\n\\nWATCH: V x peaks at 1 V, then 0.53 V at 6.3 ms and 0.28 V at\\n12.6 ms. V velocity leads by a quarter cycle, because speed is\\ngreatest as X passes 0.\\n\\nTRY: change RD to 100k. Friction halves, and the second peak is\\n0.73 V instead of 0.53 V.","explain":true},
+    {"kind":"text","at":[5.5,12.5],"text":"U1 and C1 keep a running total\\nof the acceleration S. The total\\nis the speed V.","explain":true},
+    {"kind":"text","at":[22.5,11.5],"text":"U2 and C2 keep a running total\\nof the speed. The total is the\\nposition X. C2 is pre-charged so\\nX starts at 1 V.","explain":true},
+    {"kind":"text","at":[4,33],"text":"U3 adds the spring term (X, through\\nRA) and the friction term (W,\\nthrough RD) to make S. A bigger RD\\nmeans weaker friction.","explain":true},
+    {"kind":"text","at":[23.5,32],"text":"Each integrator flips the\\nsign. U4 flips V once more\\ninto W, so that the friction\\nterm works against the motion.","explain":true}
+  ]
+}
+`;export{e as default};

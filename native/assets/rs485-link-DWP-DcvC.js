@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "RS-485 half-duplex link",
+  "category": "Interface",
+  "description": "U1 drives the bus (DE high) with a 500 kbit/s test pattern. U2 listens (nRE low). The driver (2 V into 54 Ω, here 60 Ω of terminations through its 25 Ω output) puts about ±1.1 V of differential signal on A/B, and U2’s receiver turns it back into logic at RX. Watch A − B swing symmetrically around 2.5 V common mode while RX copies TX about 0.11 µs later (measured at the 50 % points, a 3.3 V transceiver is specified at tens of ns).",
+  "sim": {"dt":1e-9,"speed":0.000002,"vRange":5,"simulate":{"stop":0.00002,"maxStep":5e-9}},
+  "parts": [
+    {"id":"U1","type":"rs485","pins":[[7,7],[7,9],[7,11],[7,13],[10,17],[13,9],[13,11],[10,3]],"p":{"vod":2,"tpd":5e-8}},
+    {"id":"U2","type":"rs485","pins":[[33,7],[33,9],[33,11],[33,13],[30,17],[27,9],[27,11],[30,3]],"p":{"vod":2,"tpd":5e-8}},
+    {"id":"RT1","type":"res","pins":[[16,9],[16,11]],"p":{"r":120}},
+    {"id":"RT2","type":"res","pins":[[24,9],[24,11]],"p":{"r":120}},
+    {"id":"VTX","type":"vpulse","pins":[[3,13],[3,17]],"p":{"v1":0,"v2":5,"rise":5e-9,"fall":5e-9,"width":0.000002,"period":0.000006}},
+    {"id":"GND1","type":"gnd","pins":[[35,13]]},
+    {"id":"VCC","type":"vdc","pins":[[40,9],[40,13]],"p":{"v":5}},
+    {"id":"GND2","type":"gnd","pins":[[20,19]]}
+  ],
+  "wires": [
+    [13,9,16,9], [16,9,20,9], [20,9,24,9], [24,9,27,9], [13,11,16,11], [16,11,20,11],
+    [20,11,24,11], [24,11,27,11], [5,9,7,9], [5,11,7,11], [5,9,5,11], [5,7,5,9],
+    [3,13,7,13], [3,17,3,19], [33,9,35,9], [33,11,35,11], [33,13,35,13], [35,9,35,11],
+    [35,11,35,13], [33,7,37,7], [10,2,10,3], [30,2,30,3], [10,2,30,2], [30,2,40,2],
+    [40,2,40,9], [40,13,40,19], [10,17,10,19], [30,17,30,19], [3,19,10,19], [10,19,20,19],
+    [20,19,30,19], [30,19,40,19]
+  ],
+  "labels": [
+    {"name":"V5","at":[5,7]},
+    {"name":"RO1","at":[7,7]},
+    {"name":"RX","at":[37,7]},
+    {"name":"V5","at":[40,2]},
+    {"name":"TX","at":[7,13]},
+    {"name":"A","at":[20,9]},
+    {"name":"B","at":[20,11]}
+  ],
+  "probes": [
+    {"label":"TX","kind":"v","at":[7,13]},
+    {"label":"A","kind":"v","at":[20,9]},
+    {"label":"B","kind":"v","at":[20,11]},
+    {"label":"A − B","kind":"vd","at":[20,9],"ref":[20,11]},
+    {"label":"RX","kind":"v","at":[37,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-13.34],"text":"WHAT IT DOES: sends bits between two chips over a pair of wires, A and B, as a voltage\\ndifference between them. Noise that hits both wires equally cancels out.\\n\\nHOW IT WORKS: U1 is the driver (DE high lets it drive) and U2 the receiver (nRE low lets\\nit listen). When TX is high, U1 puts A at 3.04 V and B at 1.96 V, so A-B is +1.09 V.\\nWhen TX is low, it swaps them: A-B is -1.09 V. Both stay centred on 2.5 V (the common\\nmode level), so a disturbance that moves both wires moves them together and leaves the\\ndifference alone. U2's receiver reads only the sign of A-B and gives out a logic bit RX.\\nThe 120 Ω resistors RT1 and RT2 at both ends of the cable are the line's termination.\\nTogether the drivers see 60 Ω through their own 25 Ω outputs, so the swing is about 1.1\\nV instead of the open 2 V.\\n\\nWATCH: TX is a 500 kbit/s pattern. A and B swing symmetrically around 2.5 V, A-B\\nalternates between +1.09 V and -1.09 V, and RX repeats TX about 0.11 µs later (50 ns in\\nthe driver and 50 ns in the receiver).\\n\\nTRY: set RT1 and RT2 to 1G (open). A-B rises to 1.99 V, because the drivers are no\\nlonger loaded. This model has no cable, so it cannot show the reflections the\\nterminations are there to stop.","explain":true},
+    {"kind":"text","at":[15.5,3.7],"text":"RT1 and RT2 terminate the\\ncable. They absorb the signal\\nat its ends so it does not\\nbounce back, and they set the\\n60 Ω load the drivers see.","explain":true},
+    {"kind":"text","at":[12.6,13.4],"text":"U1 is the driver. With DE\\nhigh it turns TX into the\\nA-B voltage difference.","explain":true},
+    {"kind":"text","at":[22,13.4],"text":"U2 is the receiver. It\\nreads only the sign of\\nA-B and turns it back\\ninto the logic bit RX.","explain":true}
+  ]
+}
+`;export{e as default};

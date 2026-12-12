@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "Burglar alarm with an SCR latch",
+  "category": "Hobby circuits",
+  "description": "The loop wire shorts the SCR gate to ground while it is intact. Cutting (or briefly breaking) it lets the gate resistor pull current into the gate, the SCR fires and its anode current runs the siren. The SCR then stays on even after the loop is restored, because a thyristor only turns off when its current is interrupted. Here the loop is broken for 2 ms at 5 ms and the alarm keeps sounding.",
+  "sim": {"dt":0.00001,"speed":0.003,"vRange":9,"simulate":{"stop":0.03,"maxStep":0.000025}},
+  "parts": [
+    {"id":"V9","type":"vdc","pins":[[12,6],[12,10]],"p":{"v":9}},
+    {"id":"VL","type":"vpwl","pins":[[12,15],[12,19]],"p":{"points":[[0,5],[0.005,5],[0.005001,0],[0.007,0],[0.007001,5],[0.03,5]]}},
+    {"id":"S1","type":"vswitch","pins":[[18,16],[22,16],[19,18],[21,18]],"p":{"von":2.5,"voff":2.5,"ron":1,"roff":1000000000}},
+    {"id":"RG","type":"res","pins":[[26,6],[26,12]],"p":{"r":330}},
+    {"id":"BZ1","type":"buzzer","pins":[[34,6],[34,12]],"p":{"v_rated":9}},
+    {"id":"Q1","type":"scr","pins":[[32,20],[36,20],[35,22]]},
+    {"id":"GND1","type":"gnd","pins":[[12,11]]},
+    {"id":"GND2","type":"gnd","pins":[[12,20]]},
+    {"id":"GND3","type":"gnd","pins":[[23,17]]},
+    {"id":"GND4","type":"gnd","pins":[[21,19]]},
+    {"id":"GND5","type":"gnd","pins":[[37,21]]}
+  ],
+  "wires": [
+    [12,10,12,11], [12,19,12,20], [22,16,23,16], [23,16,23,17], [21,18,21,19], [36,20,37,20],
+    [37,20,37,21], [12,4,12,6], [26,4,26,6], [34,4,34,6], [12,14,12,15], [12,14,13,14],
+    [13,14,13,19], [13,19,19,19], [19,18,19,19], [34,12,34,13], [31,13,34,13], [31,13,31,20],
+    [31,20,32,20], [17,16,18,16], [17,14,17,16], [17,14,26,14], [26,12,26,14], [26,14,27,14],
+    [27,14,27,23], [27,23,36,23], [36,22,36,23], [35,22,36,22]
+  ],
+  "labels": [
+    {"name":"V9","at":[12,4]},
+    {"name":"V9","at":[26,4]},
+    {"name":"V9","at":[34,4]},
+    {"name":"LOOPV","at":[12,15]},
+    {"name":"AN","at":[34,12]},
+    {"name":"GATE","at":[18,16]}
+  ],
+  "probes": [
+    {"label":"I siren","kind":"i","part":"BZ1"},
+    {"label":"LOOPV","kind":"v","at":[12,15]},
+    {"label":"GATE","kind":"v","at":[18,16]},
+    {"label":"AN","kind":"v","at":[34,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[11,-12],"text":"WHAT IT DOES: a one-shot alarm. While a wire loop is intact the siren is silent. When the\\nloop breaks, even for a split second, the siren comes on and stays on.\\n\\nHOW IT WORKS: Q1 is an SCR (silicon controlled rectifier, a thyristor). It stays off until\\na small current is pushed into its gate, then it conducts from anode to cathode and keeps\\nconducting by itself for as long as current flows through it, even after the gate current\\nstops. While the loop is intact, S1 is closed and shorts the gate to ground, so the\\ncurrent RG supplies runs through S1 and not into the gate: GATE stays at 0.03 V. When the\\nloop breaks, S1 opens, RG's current goes into the gate and the SCR fires. The buzzer\\ncurrent (0.5 A) now flows through it and AN drops from 9 V to 1 V. Restoring the loop\\nshorts the gate again, but the SCR no longer needs the gate, so the siren keeps going.\\nOnly interrupting the siren current would switch it off again.\\n\\nWATCH: the loop breaks for 2 ms at 5 ms (LOOPV drops from 5 V to 0). GATE jumps from 0.03\\nV to 1 V, AN falls from 9 V to 1 V and the siren current climbs to 0.5 A within about 1\\nms. At 7 ms the loop is restored and GATE returns to 0.03 V, but the siren current stays\\nat 0.5 A.\\n\\nTRY: edit VL's points so the loop is open for only 2 microseconds. The alarm still\\nlatches: the siren current is 0.5 A at 29 ms.","explain":true},
+    {"kind":"text","at":[13.5,10.6],"text":"The loop wire: VL is 5 V while the\\nwire is intact, which closes S1\\nand shorts the gate to ground. VL\\ndrops to 0 V when the wire breaks.","explain":true},
+    {"kind":"text","at":[20.3,5.6],"text":"RG feeds the gate\\nfrom 9 V. While\\nS1 shorts the\\ngate, this\\ncurrent (27 mA)\\njust flows to\\nground.","explain":true},
+    {"kind":"text","at":[35.5,14],"text":"Q1 is the latch. Once it fires,\\nthe buzzer's current runs through\\nit and holds it on.","explain":true}
+  ]
+}
+`;export{e as default};

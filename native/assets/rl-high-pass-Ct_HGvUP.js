@@ -1,0 +1,31 @@
+var e=`{
+  "bsc": 1,
+  "name": "RL high-pass, 10 kHz",
+  "category": "Filters",
+  "description": "R1 in series, L1 to ground: fc = R/(2πL) = 10 kHz. The inductor shorts the 1 kHz component to ground and passes the 100 kHz one.",
+  "sim": {"dt":1e-7,"speed":0.00020833333333333335,"vRange":2,"simulate":{"stop":0.0025,"maxStep":2e-7},"ac":{"source":"V1","fStart":100,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":1000}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.5,"freq":100000}},
+    {"id":"R1","type":"res","pins":[[12,21],[16,21]],"p":{"r":1000}},
+    {"id":"L1","type":"ind","pins":[[20,19],[20,23]],"p":{"l":0.015915494309189534}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[20,23]]}
+  ],
+  "wires": [
+    [8,13,8,19], [16,19,16,21], [16,19,20,19], [8,9,12,9], [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[16,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[16,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-5],"text":"WHAT IT DOES: passes a 100 kHz signal and removes a 1 kHz one. V1 (1 kHz, 1 V) and V2 (100\\nkHz, 0.5 V) are in series, so IN carries both, and OUT keeps mostly the fast one.\\n\\nHOW IT WORKS: an inductor fights any change in its current, harder the faster the change,\\nso to an alternating signal it acts like a resistor that grows with frequency (reactance\\n2*pi*f*L). R1 is in series and L1 goes to ground, so OUT sits across L1 in a voltage\\ndivider. At 1 kHz L1 is only 100 Ω against R1 (1 kΩ), so L1 is nearly a short to ground\\nand holds OUT low. At 100 kHz L1 is 10 kΩ, ten times R1, so L1 takes nearly all of IN and\\nOUT follows it. The corner fc=R1/(2*pi*L1)=10 kHz is where L1 and R1 are equal: there OUT\\nis 70 % of IN (-3 dB).\\n\\nWATCH: V out is a 100 kHz sine of 0.50 V peak (nearly all of V2) with just 0.10 V of 1 kHz\\nleft from V1's 1.0 V. The AC sweep reads -20 dB at 1 kHz, -3 dB at 10 kHz and 0 dB at 100\\nkHz.\\n\\nTRY: change L1 to 1.59 mH. The corner moves up to 100 kHz, where L1 is 1 kΩ, equal to R1,\\nso OUT shows the 100 kHz sine at 0.35 V (-3 dB) and the 1 kHz part falls to 11 mV.","explain":true},
+    {"kind":"text","at":[22,23.5],"text":"L1 is the filter: to\\nslow signals it is\\nnearly a short to\\nground, to fast signals\\na high resistance, so\\nthey stay on OUT.","explain":true}
+  ]
+}
+`;export{e as default};

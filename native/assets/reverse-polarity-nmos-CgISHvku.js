@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "Reverse-polarity protection with a low-side NMOS",
+  "category": "Protection",
+  "description": "M1 sits in the ground return with its body diode pointing the right way. Powered correctly, the gate gets the battery voltage through RG and M1 turns fully on (only a few mV lost, unlike a series diode). From 10 to 20 ms the battery is connected backwards: the gate goes negative, M1 stays off, its body diode blocks and the load sees nothing. DZ protects the gate from transients.",
+  "sim": {"dt":0.00001,"speed":0.02,"vRange":12,"simulate":{"stop":0.03,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VBAT","type":"vpwl","pins":[[2,7],[2,11]],"p":{"points":[[0,12],[0.01,12],[0.0101,-12],[0.02,-12],[0.0201,12],[0.03,12]]}},
+    {"id":"RL","type":"res","pins":[[16,3],[16,7]],"p":{"r":24}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[14,12],[11,10],[14,8]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RG","type":"res","pins":[[8,4],[8,8]],"p":{"r":10000}},
+    {"id":"DZ","type":"diode","variant":"zener","pins":[[10,6],[10,10]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":15,"ibv":0.005}},
+    {"id":"GND1","type":"gnd","pins":[[6,16]]}
+  ],
+  "wires": [
+    [2,2,2,7], [2,11,2,16], [2,2,8,2], [8,2,16,2], [16,2,16,3], [16,7,16,8],
+    [14,8,16,8], [14,12,14,16], [8,2,8,4], [8,8,8,10], [8,10,10,10], [10,10,11,10],
+    [10,6,14,6], [14,6,14,8], [2,16,6,16], [6,16,14,16]
+  ],
+  "labels": [
+    {"name":"VBAT","at":[2,2]},
+    {"name":"LOADN","at":[16,8]},
+    {"name":"GATE","at":[8,10]}
+  ],
+  "probes": [
+    {"label":"Battery","kind":"v","at":[2,2]},
+    {"label":"V load","kind":"vd","at":[16,2],"ref":[16,8]},
+    {"label":"Gate","kind":"v","at":[8,10]},
+    {"label":"I load","kind":"i","part":"RL"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[20,1],"text":"WHAT IT DOES: protects a circuit from a battery connected the wrong way round, with\\nalmost no voltage lost when it is connected the right way.\\n\\nHOW IT WORKS: M1 is an N-MOSFET in the ground return of the load RL. When the battery is\\ncorrect, RG gives the gate the battery voltage while the source is at 0 V: V_GS is 12 V,\\nso M1 is fully on and its on resistance is under 10 mΩ: the load current 0.5 A drops\\nonly 4.2 mV, where a series diode would drop 0.6 V. When the battery is reversed (10 to\\n20 ms) VBAT goes to -12 V: the load, which has to return to 0 V through M1, finds the\\ngate and the source at the same voltage (V_GS = 0), so M1 is off, and the body diode in\\nM1 (the diode built into every MOSFET) points the other way and blocks too: no current\\nflows (0.3 nA) and the load node LOADN sits at -12 V. DZ limits the gate voltage so that\\na spike cannot break the oxide of the gate.\\n\\nWATCH: Battery and V load are the same rail: +12 V, then -12 V from 10 to 20 ms. V gate\\nfollows it. I load is 0.5 A, then about 0 while the battery is reversed. LOADN, the\\nload's low end, is 4.2 mV above ground when on and at -12 V when reversed.\\n\\nTRY: set M1 kp to 0.114, a transistor 100 times weaker. The drop across it rises from 4\\nmV to 0.41 V at 0.48 A: the lower the transistor's resistance, the smaller the loss.","explain":true},
+    {"kind":"text","at":[18,-2.5],"text":"RL (24 Ω) is the load.\\nIts low end, LOADN,\\nreturns to ground\\nthrough M1.","explain":true},
+    {"kind":"text","at":[4,12.5],"text":"RG (10 kΩ) gives the gate\\nthe battery voltage. DZ\\nkeeps a spike from hurting\\nthe gate.","explain":true},
+    {"kind":"text","at":[17,15.5],"text":"M1 is the protection: it\\nis on if the battery is\\nright and off if the\\nbattery is reversed.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Rotary encoder with a direction flip-flop",
+  "category": "Electromechanical",
+  "description": "The encoder turns continuously at 60 rpm (parameter rpm), opening and closing its A and B contacts to the common pin 90° apart. RA/RB pull them up to 5 V. A D flip-flop samples A on every rising edge of B: turning clockwise A leads, so DIR stays high. Set rpm to −60 to turn the other way and DIR goes low. Count the B edges for position.",
+  "sim": {"dt":0.00001,"speed":0.1,"vRange":5,"simulate":{"stop":0.3,"maxStep":0.00005}},
+  "parts": [
+    {"id":"SW1","type":"encoder","variant":"3pin","pins":[[9,12],[9,10],[9,8]],"p":{"ppr":20,"rpm":60}},
+    {"id":"GND1","type":"gnd","pins":[[11,11]]},
+    {"id":"RA","type":"res","pins":[[14,3],[14,7]],"p":{"r":10000}},
+    {"id":"RB","type":"res","pins":[[17,6],[17,10]],"p":{"r":10000}},
+    {"id":"U1","type":"dff","pins":[[22,9],[22,11],[28,9],[28,11]],"p":{"vdd":5}},
+    {"id":"VCC","type":"vdc","pins":[[34,4],[34,8]],"p":{"v":5}},
+    {"id":"GND2","type":"gnd","pins":[[34,10]]}
+  ],
+  "wires": [
+    [9,10,11,10], [11,10,11,11], [21,11,22,11], [14,12,21,12], [14,12,14,8], [21,12,21,11], [14,8,9,8],
+    [14,8,14,7], [17,14,10,14], [17,14,17,11], [17,10,17,11], [17,11,20,11], [10,14,10,12], [9,12,10,12],
+    [20,9,22,9], [20,9,20,11], [14,2,14,3], [17,2,17,6], [14,2,17,2], [28,9,30,9], [34,2,34,4],
+    [34,8,34,10]
+  ],
+  "labels": [
+    {"name":"V5","at":[14,2]},
+    {"name":"DIR","at":[30,9]},
+    {"name":"NDIR","at":[28,11]},
+    {"name":"V5","at":[34,2]},
+    {"name":"B","at":[14,8]},
+    {"name":"A","at":[17,14]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[17,14]},
+    {"label":"B","kind":"v","at":[14,8]},
+    {"label":"DIR","kind":"v","at":[30,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[3.9,-10.44],"text":"WHAT IT DOES: reads which way a knob (a rotary encoder) is being turned, as well as that\\nit is turning.\\n\\nHOW IT WORKS: the encoder is two switches that open and close as the shaft turns, set a\\nquarter of a cycle apart. RA and RB pull A and B to 5 V when their switch is open, and\\nthe switch pulls them to ground when closed. Turning one way, A changes before B, by\\n12.5 ms at this speed. The other way, B changes first. U1 is a D flip-flop: at each\\nrising edge of its clock input (B), it copies the level on its D input (A) to its\\noutput. Clockwise, A has already gone high 12.5 ms before B rises, so DIR becomes high.\\nCounter-clockwise, A is still low when B rises, so DIR is low.\\n\\nWATCH: A and B edges are 25 ms apart, with B 12.5 ms behind A. DIR rises to 5 V at the\\nfirst rising edge of B, at 50 ms, and then stays high.\\n\\nTRY: set rpm to -60. B now leads A, and DIR stays at 0 V throughout.","explain":true},
+    {"kind":"text","at":[0.25,2.5],"text":"SW1 closes each contact to\\nground in turn as the shaft\\nturns. RA and RB pull the lines\\nup when open.","explain":true},
+    {"kind":"text","at":[22,14.5],"text":"U1 samples A when B rises.\\nWhich way the knob turns\\ndecides whether A is already\\nhigh.","explain":true}
+  ]
+}
+`;export{e as default};

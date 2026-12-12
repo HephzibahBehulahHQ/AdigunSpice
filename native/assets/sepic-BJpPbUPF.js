@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "SEPIC, 9 V to 12 V",
+  "category": "Switching converters",
+  "description": "A SEPIC steps up or down without inverting: C1 couples the switch node to L2, and D1 feeds the output. At 58 % duty 9 V in gives about 12 V out (12.2 V simulated, ideal Vin·D/(1 − D) = 12.4 V). Lower the duty below 50 % to step down: 45 % gives 7.1 V (ideal 7.4 V). The two inductors are 100 µH so their currents stay continuous at the 24 Ω load. With 47 µH they reached zero each cycle and 45 % still gave 9.1 V.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":20,"simulate":{"stop":0.01,"maxStep":5e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,6],[2,10]],"p":{"v":9}},
+    {"id":"L1","type":"ind","pins":[[5,2],[9,2]],"p":{"l":0.0001,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[12,4],[9,6],[12,8]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[6,6],[6,10]],"p":{"v1":0,"v2":10,"delay":0,"width":0.0000058,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"C1","type":"cap","pins":[[13,2],[17,2]],"p":{"c":0.00001}},
+    {"id":"L2","type":"ind","pins":[[18,6],[18,10]],"p":{"l":0.0001,"dcr":0.03}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[19,2],[23,2]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"C2","type":"cap","pins":[[24,6],[24,10]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[28,6],[28,10]],"p":{"r":24}},
+    {"id":"GND1","type":"gnd","pins":[[16,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,5,2], [9,2,12,2], [12,2,12,4], [12,8,12,14],
+    [6,6,9,6], [6,10,6,14], [12,2,13,2], [17,2,18,2], [18,2,18,6], [18,10,18,14],
+    [18,2,19,2], [23,2,24,2], [24,2,24,6], [24,10,24,14], [24,2,28,2], [28,2,28,6],
+    [28,10,28,14], [2,14,6,14], [6,14,12,14], [12,14,16,14], [16,14,18,14], [18,14,24,14],
+    [24,14,28,14]
+  ],
+  "labels": [
+    {"name":"SW","at":[12,2]},
+    {"name":"VOUT","at":[28,2]}
+  ],
+  "probes": [
+    {"label":"V SW","kind":"v","at":[12,2]},
+    {"label":"V out","kind":"v","at":[28,2]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I L2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-16],"text":"WHAT IT DOES: a SEPIC converter turns 9 V into 12.2 V without inverting the output. It\\ncan step up or down.\\n\\nHOW IT WORKS: C1 sits between the switch node SW and L2 and settles at the input\\nvoltage, 9 V on average. While M1 is on (5.8 µs of 10 µs), SW is at 0 V. L1 is across\\nthe 9 V input, so its current ramps up from 0.27 A to 1.18 A. L2's top end sits about 9\\nV below ground, held there by C1, so L2 is also across 9 V and ramps up as well, its\\ncurrent flowing the other way (to -1.04 A), taken out of C1. Both inductors are 100 µH,\\nso neither current falls to zero. D1 is blocked, and C2 supplies the load. M1 carries\\nthe sum of both currents, 1.9 A at the peak. When M1 turns off, L1's current can't stop.\\nIt flows through C1 and D1 to the output, which pushes SW up to about 21 V (Vin + Vout).\\nBoth inductors now deliver into D1 and the output, and ramp down. Balancing the two\\nramps gives Vout = Vin × D / (1 - D): 9 V × 0.58 / 0.42 = 12.4 V ideal, 12.2 V measured.\\n\\nWATCH: V SW is 0 V (on) or about 21 V (off), with a spike to 22.3 V at turn-off. I L1\\nrises and falls between 0.27 A and 1.18 A, and I L2 is a mirror triangle between -1.04 A\\nand 0 A. V out is 12.2 V with 0.09 V ripple, once settled (it overshoots to 20.6 V\\nearly, is at 13.1 V at 2 ms and 12.3 V at 4 ms).\\n\\nTRY: set VG1 width to 4 µs (40 %). V out falls to 5.8 V, below the 9 V input, so it\\nsteps down. The formula says 6.0 V. At 45 % (4.5 µs) the output is 7.1 V.","explain":true},
+    {"kind":"text","at":[2,15.5],"text":"M1 pulls SW to ground for 5.8 µs\\nof every 10 µs (58 %). While it is\\non, L1 stores energy from the 9 V\\ninput.","explain":true},
+    {"kind":"text","at":[18,15.5],"text":"C1 (10 µF) passes energy from L1 to L2 and\\nalso blocks DC, so the output isn't tied to\\nthe input. D1 feeds the output only when M1\\nis off.","explain":true},
+    {"kind":"text","at":[30,5.5],"text":"C2 holds the output steady\\nand RL (24 Ω) draws 12.2 V\\n/ 24 = 0.51 A.","explain":true}
+  ]
+}
+`;export{e as default};

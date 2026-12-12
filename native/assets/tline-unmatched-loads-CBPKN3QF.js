@@ -1,0 +1,66 @@
+var e=`{
+  "bsc": 1,
+  "name": "Unmatched loads: open, short, 25 Ω and 100 Ω",
+  "category": "Transmission lines",
+  "description": "Four 50 Ω lines (5 ns) driven through 50 Ω. The 1 V incident wave reflects with Γ = (ZL − Z0)/(ZL + Z0): open +1 (far end 2 V), short −1, 25 Ω −1/3 (0.67 V), 100 Ω +1/3 (1.33 V). The near ends show the reflection after the 10 ns round trip. Edit RL2 / RL3 or the line Z0 and watch Γ change.",
+  "sim": {"dt":2e-11,"speed":2e-9,"vRange":2.5,"simulate":{"stop":6e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V0","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS0","type":"res","pins":[[4,4],[8,4]],"p":{"r":50}},
+    {"id":"T0","type":"tline","variant":"ideal","pins":[[13,4],[13,6],[19,4],[19,6]],"p":{"z0":50,"td":5e-9,"len":1}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]},
+    {"id":"V1","type":"vpulse","pins":[[2,18],[2,22]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS1","type":"res","pins":[[4,16],[8,16]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[13,16],[13,18],[19,16],[19,18]],"p":{"z0":50,"td":5e-9,"len":1}},
+    {"id":"GND2","type":"gnd","pins":[[6,24]]},
+    {"id":"V2","type":"vpulse","pins":[[2,30],[2,34]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS2","type":"res","pins":[[4,28],[8,28]],"p":{"r":50}},
+    {"id":"T2","type":"tline","variant":"ideal","pins":[[13,28],[13,30],[19,28],[19,30]],"p":{"z0":50,"td":5e-9,"len":1}},
+    {"id":"RL2","type":"res","pins":[[23,30],[23,34]],"p":{"r":25}},
+    {"id":"GND3","type":"gnd","pins":[[6,36]]},
+    {"id":"V3","type":"vpulse","pins":[[2,42],[2,46]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS3","type":"res","pins":[[4,40],[8,40]],"p":{"r":50}},
+    {"id":"T3","type":"tline","variant":"ideal","pins":[[13,40],[13,42],[19,40],[19,42]],"p":{"z0":50,"td":5e-9,"len":1}},
+    {"id":"RL3","type":"res","pins":[[23,42],[23,46]],"p":{"r":100}},
+    {"id":"GND4","type":"gnd","pins":[[6,48]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [8,4,10,4], [10,4,13,4], [13,6,13,12],
+    [19,6,19,12], [19,4,21,4], [2,12,6,12], [6,12,13,12], [13,12,19,12], [10,2,10,4],
+    [2,16,2,18], [2,22,2,24], [2,16,4,16], [8,16,10,16], [10,16,13,16], [13,18,13,24],
+    [19,18,19,24], [19,16,23,16], [23,16,23,24], [2,24,6,24], [6,24,13,24], [13,24,19,24],
+    [19,24,23,24], [10,14,10,16], [2,28,2,30], [2,34,2,36], [2,28,4,28], [8,28,10,28],
+    [10,28,13,28], [13,30,13,36], [19,30,19,36], [19,28,23,28], [23,28,23,30], [23,34,23,36],
+    [2,36,6,36], [6,36,13,36], [13,36,19,36], [19,36,23,36], [10,26,10,28], [2,40,2,42],
+    [2,46,2,48], [2,40,4,40], [8,40,10,40], [10,40,13,40], [13,42,13,48], [19,42,19,48],
+    [19,40,23,40], [23,40,23,42], [23,46,23,48], [2,48,6,48], [6,48,13,48], [13,48,19,48],
+    [19,48,23,48], [10,38,10,40]
+  ],
+  "labels": [
+    {"name":"NEAR_OPEN","at":[10,2]},
+    {"name":"FAR_OPEN","at":[21,4]},
+    {"name":"NEAR_SHORT","at":[10,14]},
+    {"name":"NEAR_R25","at":[10,26]},
+    {"name":"FAR_R25","at":[19,28]},
+    {"name":"NEAR_R100","at":[10,38]},
+    {"name":"FAR_R100","at":[19,40]}
+  ],
+  "probes": [
+    {"label":"Near open","kind":"v","at":[10,4]},
+    {"label":"Far open","kind":"v","at":[21,4]},
+    {"label":"Near short","kind":"v","at":[10,16]},
+    {"label":"Far short","kind":"v","at":[19,16]},
+    {"label":"Near r25","kind":"v","at":[10,28]},
+    {"label":"Far r25","kind":"v","at":[19,28]},
+    {"label":"Near r100","kind":"v","at":[10,40]},
+    {"label":"Far r100","kind":"v","at":[19,40]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[40,2],"text":"WHAT IT DOES: sends the same 2 V step down four identical 50 Ω, 5 ns lines that end\\ndifferently (open, short, 25 Ω, 100 Ω), to show how the end resistance decides what\\ncomes back. The echo as a fraction of the incoming wave is the reflection coefficient,\\n(RL-50)/(RL+50).\\n\\nHOW IT WORKS: every line is driven through a 50 Ω resistor, so each carries a 1 V step\\nwith a current of 20 mA. At the end, the load must obey Ohm's law, and the difference\\nis made up by an echo. Open: no current can flow, so the wave returns with the same\\nsign (+1) and FAR doubles to 2 V. Short: the voltage must be zero, so the wave returns\\ninverted (-1) and the line voltage goes to 0 V. 25 Ω: the echo is -1/3 of the wave,\\nFAR is 1 V × (1-1/3) = 0.67 V. 100 Ω: the echo is +1/3, FAR is 1.33 V. The echo\\nreaches the source 10 ns after the step started and is absorbed there, because RS\\nequals the line, so each NEAR settles at the same voltage as its FAR.\\n\\nWATCH: NEAR is 1 V at first for all four. After the round trip it goes to 2.0 V\\n(open), 0 V (short), 0.667 V (25 Ω) and 1.333 V (100 Ω).\\n\\nTRY: set RL3 to 200 Ω. The echo is +0.6, and FAR_R100 and NEAR_R100 settle at 1.6 V.","explain":true},
+    {"kind":"text","at":[26,4],"text":"T0 is left open at the far\\nend.","explain":true},
+    {"kind":"text","at":[26,16],"text":"T1 has its far end shorted to\\nground.","explain":true},
+    {"kind":"text","at":[26,32],"text":"RL2 (25 Ω) is lower than the\\nline, so the echo is inverted.","explain":true},
+    {"kind":"text","at":[26,44],"text":"RL3 (100 Ω) is higher than the\\nline, so the echo has the same\\nsign.","explain":true}
+  ]
+}
+`;export{e as default};

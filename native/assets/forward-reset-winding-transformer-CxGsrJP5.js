@@ -1,0 +1,60 @@
+var e=`{\r\r
+  "bsc": 1,\r\r
+  "name": "Forward converter with a reset winding on a customised transformer (48 V to 11.5 V)",\r\r
+  "category": "Transformers",\r\r
+  "description": "Primary, reset winding and secondary of 20 : 20 : 12 turns, magnetising inductance 2 mH. While M1 is on, D1 passes the secondary (0.6 × 48 V = 28.8 V) to the LC filter. When M1 opens, the reset winding and D3 return the 96 mA of magnetising current to the 48 V input and the drain goes to 2 × Vin. Design: Vout = D · Vin · Ns/Np = 0.4 × 48 × 0.6 = 11.5 V before diode and winding drops, 2 A into 5.5 Ω.",\r\r
+  "sim": {"dt":5e-8,"speed":0.00012,"vRange":110,"simulate":{"stop":0.0012,"maxStep":1e-7}},\r\r
+  "parts": [\r\r
+    {"id":"V1","type":"vdc","pins":[[0,4],[0,8]],"p":{"v":48}},\r\r
+    {"id":"T1","type":"xfmr_wdg","pins":[[20,10],[20,12],[20,14],[20,16],[26,10],[26,12]],"p":{"windings":[{"name":"Pri","pins":["P1","P2"],"turns":[20],"side":"l","r":0.04,"llk":4e-7},{"name":"Reset","pins":["R1","R2"],"turns":[20],"side":"l","r":0.04,"llk":4e-7},{"name":"Sec","pins":["S1","S2"],"turns":[12],"side":"r","r":0.02,"llk":1.5e-7}],"lp":0.002,"k":0.995,"ae":0.00004,"bsat":0.3,"lsat":0.03,"rc":30000,"calc_mode":"unipolar","calc_v":48,"calc_f":100000,"calc_d":0.4,"calc_i":0.1}},\r\r
+    {"id":"D3","type":"diode","pins":[[16,18],[16,14]],"p":{"is":1e-9,"n":1.1,"rs":0.1,"bv":200,"cj0":2e-11,"tt":5e-9}},\r\r
+    {"id":"M1","type":"nmos","variant":"power","pins":[[8,12],[5,14],[8,16]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},\r\r
+    {"id":"VG","type":"vpulse","pins":[[0,14],[0,18]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},\r\r
+    {"id":"D4","type":"diode","pins":[[12,12],[12,8]],"p":{"is":1e-9,"n":1.1,"rs":0.1,"bv":200,"cj0":2e-11,"tt":5e-9}},\r\r
+    {"id":"R2","type":"res","pins":[[10,8],[10,4]],"p":{"r":47000}},\r\r
+    {"id":"C2","type":"cap","pins":[[14,8],[14,4]],"p":{"c":4.7e-9}},\r\r
+    {"id":"D1","type":"diode","pins":[[30,10],[34,10]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},\r\r
+    {"id":"D2","type":"diode","pins":[[42,16],[42,12]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},\r\r
+    {"id":"R3","type":"res","pins":[[29,14],[33,14]],"p":{"r":22}},\r\r
+    {"id":"C3","type":"cap","pins":[[33,14],[37,14]],"p":{"c":1e-9}},\r\r
+    {"id":"L1","type":"ind","pins":[[44,10],[48,10]],"p":{"l":0.000047,"dcr":0.02}},\r\r
+    {"id":"C1","type":"cap","pins":[[50,10],[50,14]],"p":{"c":0.000047,"esr":0.03}},\r\r
+    {"id":"RL","type":"res","pins":[[54,10],[54,14]],"p":{"r":5.5}},\r\r
+    {"id":"GND1","type":"gnd","pins":[[0,8]]},\r\r
+    {"id":"GND2","type":"gnd","pins":[[20,14]]},\r\r
+    {"id":"GND3","type":"gnd","pins":[[26,12]]},\r\r
+    {"id":"GND4","type":"gnd","pins":[[8,16]]},\r\r
+    {"id":"GND5","type":"gnd","pins":[[0,18]]},\r\r
+    {"id":"GND6","type":"gnd","pins":[[42,16]]},\r\r
+    {"id":"GND7","type":"gnd","pins":[[50,14]]},\r\r
+    {"id":"GND8","type":"gnd","pins":[[54,14]]}\r\r
+  ],\r\r
+  "wires": [\r
+    [0,4,10,4], [10,4,14,4], [14,4,16,4], [16,4,20,4], [20,4,20,10], [20,12,12,12],\r
+    [12,12,8,12], [10,8,12,8], [12,8,14,8], [0,14,5,14], [20,16,20,18], [20,18,16,18],\r
+    [16,14,16,4], [26,10,28,10], [28,10,30,10], [34,10,37,10], [37,10,42,10], [42,10,44,10],\r
+    [28,10,28,14], [28,14,29,14], [37,14,37,10], [42,12,42,10], [48,10,50,10], [50,10,54,10]\r
+  ],\r\r
+  "labels": [\r
+    {"name":"DRAIN","at":[20,12]},\r
+    {"name":"X","at":[34,10]},\r
+    {"name":"OUT","at":[48,10]}\r
+  ],\r\r
+  "probes": [\r
+    {"label":"V drain","kind":"v","at":[20,12]},\r
+    {"label":"V x","kind":"v","at":[34,10]},\r
+    {"label":"V out","kind":"v","at":[48,10]},\r
+    {"label":"I L1","kind":"i","part":"L1"},\r
+    {"label":"I primary","kind":"i","part":"T1","pin":0},\r
+    {"label":"I reset","kind":"i","part":"T1","pin":2}\r
+  ],\r\r
+  "graphics": [\r\r
+    {"kind":"text","at":[2,28],"text":"WHAT IT DOES: a forward converter, 48 V to 11.1 V:\\npower reaches the output while M1 is on (a flyback\\nwaits until it is off).\\n\\nHOW IT WORKS: M1 is on for 4 µs of every 10 µs. T1\\nhas a 20-turn primary, a 20-turn reset winding and\\na 12-turn secondary. The primary sees 48 V, so the\\nsecondary shows 0.6 × 48 V = 28.8 V: D1 conducts\\nand L1, with 28.8 V minus Vout across it, ramps up\\nfrom 1.3 A to 2.7 A into C1 and the load. When M1\\nopens, D1 stops, D2 keeps L1's current flowing,\\nand the transformer's own magnetising current goes\\nback to the supply through the reset winding and\\nD3. Vout = 0.4 × 28.8 V = 11.5 V ideal, 11.1 V\\nmeasured.","explain":true},\r\r
+    {"kind":"text","at":[30,22],"text":"WATCH: V drain is 0 V while M1 is on, 96 V for\\nabout 3 µs after it opens (spikes to 107 V),\\nthen 48 V. I reset is a 90 mA pulse back to\\nzero in 3 µs. I L1 runs 1.3 A to 2.7 A and V\\nout settles at 11.1 V after about 1 ms.\\n\\nTRY: set VG width to 5.5 µs (55 %). The reset\\nis too short, the core saturates and V drain\\nspikes to 462 V and I primary to 30 A.","explain":true},\r\r
+    {"kind":"text","at":[22,17],"text":"Reset: the core's field was\\nbuilt by 48 V × 4 µs. D3 and\\nthe 20-turn reset winding\\nreturn the 96 mA to the input\\nin about 3 µs, drain at 2 × 48\\nV. Needs duty below 50 %.","explain":true},\r\r
+    {"kind":"text","at":[2,21],"text":"D4, R2 (47k) and C2 (4.7\\nnF) catch the leakage\\nspike.","explain":true},\r\r
+    {"kind":"text","at":[30,18],"text":"D1 passes the secondary\\nto L1. D2 keeps L1\\nflowing when M1 is off.\\nR3 and C3 damp ringing.","explain":true},\r\r
+    {"kind":"text","at":[46,17],"text":"C1 smooths. RL\\n(5.5 Ω) draws 2 A.","explain":true}\r\r
+  ]\r\r
+}\r\r
+`;export{e as default};

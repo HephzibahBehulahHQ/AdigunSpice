@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buck converter simulator: 12 V to 5 V, live</title>
+<meta name="description" content="Simulate a buck converter in your browser or on the desktop: size it, then watch the switch node, inductor current and 5 V output run live.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Buck converter simulator: 12 V to 5 V, live">
+<meta property="og:description" content="Simulate a buck converter in your browser or on the desktop: size it, then watch the switch node, inductor current and 5 V output run live.">
+<meta property="og:url" content="https://bspicesim.com/tutorial-buck-converter">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buck converter simulator: 12 V to 5 V, live">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buck converter simulator: 12 V to 5 V, live">
+<meta name="twitter:description" content="Simulate a buck converter in your browser or on the desktop: size it, then watch the switch node, inductor current and 5 V output run live.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<link rel="stylesheet" href="/assets/try.css?v=eb8fb5426e">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 12px}.art code{font-family:var(--mono);font-size:.92em;color:var(--text)}.tut-frame{height:clamp(420px,62vh,560px)!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Simulate a buck converter: 12 V to 5 V","description":"Simulate a buck converter in your browser or on the desktop: size it, then watch the switch node, inductor current and 5 V output run live.","datePublished":"2026-11-28","dateModified":"2026-12-05","url":"https://bspicesim.com/tutorial-buck-converter","mainEntityOfPage":"https://bspicesim.com/tutorial-buck-converter","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Simulate a buck converter: 12 V to 5 V","item":"https://bspicesim.com/tutorial-buck-converter"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free online buck converter simulator?","acceptedAnswer":{"@type":"Answer","text":"Yes. The viewer on this page runs the 12 V to 5 V example in your browser, and the full app at app.bspicesim.com lets you change the circuit while it runs. To size the stage first, use the buck converter calculator."}},{"@type":"Question","name":"What duty cycle does a buck converter need?","acceptedAnswer":{"@type":"Answer","text":"Ideally D = Vout / Vin, so 5 / 12 = 0.417 for 12 V to 5 V. Real parts drop some voltage, so the example runs at 43.5 % and settles at 5.04 V."}},{"@type":"Question","name":"How do I choose the inductor?","acceptedAnswer":{"@type":"Answer","text":"The ripple current is (Vin − Vout) × D / (fs × L). With 47 µH at 100 kHz that is 0.62 A. A larger L gives less ripple. Below half the ripple current, 0.31 A here, the converter goes discontinuous."}},{"@type":"Question","name":"Can I try it without installing anything?","acceptedAnswer":{"@type":"Answer","text":"Yes. The viewer above runs in your browser, and the full app runs at app.bspicesim.com. The manual chapter on live simulation is chapter 26."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap tut-top">
+    <p class="eyebrow">Tutorial</p>
+    <h1 class="h1-sm">Buck converter simulation: 12 V to 5 V, live</h1>
+    <div class="art">
+      <p class="lede">A buck converter is a switch, a diode, an inductor and a capacitor. The switch chops the input with duty D, ideally Vout / Vin, and the inductor and capacitor average it. In Adigun Spice it runs live, so you see the triangle inductor current and can change the duty while it runs. This tutorial uses the 12 V to 5 V, 1 A example.</p>
+      <p class="art-date">28 Nov 2026 &middot; Arwid Vasilev</p>
+    </div>
+    <figure class="tut-hero-fig"><img src="/assets/img/try/buck-12v-to-5v.jpg?v=59639d63b8" width="800" height="600" alt="A 12 V to 5 V buck converter running in Adigun Spice" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Steps</h2>
+      <ol class="stl">
+        <li>Size the stage with the <a href="/calculators/buck">buck calculator</a> (<a href="/manual/s58">manual chapter 58</a>). For 12 V in, 5 V out, 100 kHz and 47 &micro;H, the ideal duty is 5 / 12 = 0.417 and the ripple current is 0.62 A. The worked numbers are on that page.</li>
+        <li>Open the example <b>Buck converter, 12 V to 5 V, 1 A</b> (Examples, Switching converters). It is already loaded in the viewer below.</li>
+        <li>Run it (<kbd>Space</kbd> in the viewer, <kbd>Ctrl</kbd>+<kbd>R</kbd> in the app). Watch <b>V SW</b>: a square wave between 0 V and 12 V, while <b>V out</b> stays nearly flat near 5 V.</li>
+        <li>Read <b>I L1</b>. It is a triangle about 0.65 A peak to peak around 1 A, close to the 0.62 A you calculated. <b>I D1</b> flows only while the switch M1 is off.</li>
+        <li>Check the duty. VG1 is on for 4.35 &micro;s of every 10 &micro;s, which is 43.5 %. That is above the ideal 41.7 % because the switch and diode lose some voltage, so the output settles at 5.04 V.</li>
+        <li>Click VG1 and widen the pulse to 6 &micro;s. V out rises to about 7 V.</li>
+        <li>For measured values instead of the live picture, press <kbd>F5</kbd> to run <b>Simulate</b> on the same circuit (<a href="/manual/s28">chapter 28</a>).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="demo" id="player">
+    <div class="demo-head"><span class="ty-tag">Live viewer</span><span class="ty-now">Buck converter, 12 V to 5 V, 1 A</span><a class="ty-own" href="/view/#u=examples/buck-12v-to-5v.bsc" target="_blank" rel="noopener">Open in its own window</a></div>
+    <div class="demo-frame tut-frame"><iframe class="demo-app" title="Adigun Spice live viewer running a buck converter, 12 V to 5 V" src="/view/?embed#u=examples/buck-12v-to-5v.bsc" loading="lazy" allow="clipboard-write"></iframe></div>
+  </div>
+</div>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Is there a free online buck converter simulator?</h3>
+<p>Yes. The viewer on this page runs the 12 V to 5 V example in your browser, and the full app at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> lets you change the circuit while it runs. To size the stage first, use the <a href="/calculators/buck">buck converter calculator</a>.</p>
+<h3>What duty cycle does a buck converter need?</h3>
+<p>Ideally D = Vout / Vin, so 5 / 12 = 0.417 for 12 V to 5 V. Real parts drop some voltage, so the example runs at 43.5 % and settles at 5.04 V.</p>
+<h3>How do I choose the inductor?</h3>
+<p>The ripple current is (Vin &minus; Vout) &times; D / (fs &times; L). With 47 &micro;H at 100 kHz that is 0.62 A. A larger L gives less ripple. Below half the ripple current, 0.31 A here, the converter goes discontinuous.</p>
+<h3>Can I try it without installing anything?</h3>
+<p>Yes. The viewer above runs in your browser, and the full app runs at app.bspicesim.com. The manual chapter on live simulation is <a href="/manual/s26">chapter 26</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>Try it yourself</h2><p>The viewer and the full app run in your browser. The desktop app adds the vendor model library and ngspice.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

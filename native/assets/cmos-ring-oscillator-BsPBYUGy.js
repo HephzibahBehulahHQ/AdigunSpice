@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS ring oscillator (3 inverters)",
+  "category": "Logic families",
+  "description": "An odd number of inverters in a loop cannot settle and oscillates at a frequency set by the total propagation delay: the delay of each stage here comes from the transistors charging a 100 pF load. Ring oscillators are used to measure process speed and as the core of on-chip clocks and VCOs.",
+  "sim": {"dt":2e-9,"speed":2e-7,"vRange":5,"simulate":{"stop":0.0000015,"maxStep":4e-9}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[10,12],[10,16]],"p":{"v":5}},
+    {"id":"P1","type":"pmos","pins":[[19,16],[16,14],[19,12]],"p":{"vto":-1,"kp":0.001,"lambda":0.01}},
+    {"id":"N1","type":"nmos","pins":[[19,22],[16,24],[19,26]],"p":{"vto":1,"kp":0.001,"lambda":0.01}},
+    {"id":"C1","type":"cap","pins":[[25,18],[25,22]],"p":{"c":1e-10,"ic":0}},
+    {"id":"P2","type":"pmos","pins":[[34,16],[31,14],[34,12]],"p":{"vto":-1,"kp":0.001,"lambda":0.01}},
+    {"id":"N2","type":"nmos","pins":[[34,22],[31,24],[34,26]],"p":{"vto":1,"kp":0.001,"lambda":0.01}},
+    {"id":"C2","type":"cap","pins":[[40,18],[40,22]],"p":{"c":1e-10,"ic":5}},
+    {"id":"P3","type":"pmos","pins":[[49,16],[46,14],[49,12]],"p":{"vto":-1,"kp":0.001,"lambda":0.01}},
+    {"id":"N3","type":"nmos","pins":[[49,22],[46,24],[49,26]],"p":{"vto":1,"kp":0.001,"lambda":0.01}},
+    {"id":"C3","type":"cap","pins":[[55,18],[55,22]],"p":{"c":1e-10,"ic":0}},
+    {"id":"GND1","type":"gnd","pins":[[10,17]]},
+    {"id":"GND2","type":"gnd","pins":[[20,27]]},
+    {"id":"GND3","type":"gnd","pins":[[25,23]]},
+    {"id":"GND4","type":"gnd","pins":[[35,27]]},
+    {"id":"GND5","type":"gnd","pins":[[40,23]]},
+    {"id":"GND6","type":"gnd","pins":[[50,27]]},
+    {"id":"GND7","type":"gnd","pins":[[55,23]]}
+  ],
+  "wires": [
+    [10,16,10,17], [19,26,20,26], [20,26,20,27], [25,22,25,23], [34,26,35,26], [35,26,35,27],
+    [40,22,40,23], [49,26,50,26], [50,26,50,27], [55,22,55,23], [10,10,10,12], [19,12,21,12],
+    [34,12,36,12], [49,12,51,12], [19,16,20,16], [20,16,20,17], [20,17,20,22], [19,22,20,22],
+    [20,17,25,17], [25,17,25,18], [25,17,26,17], [26,14,26,17], [26,14,30,14], [30,14,31,14],
+    [30,14,30,24], [30,24,31,24], [34,16,35,16], [35,16,35,17], [35,17,35,22], [34,22,35,22],
+    [35,17,40,17], [40,17,40,18], [40,17,41,17], [41,14,41,17], [41,14,45,14], [45,14,46,14],
+    [45,14,45,24], [45,24,46,24], [15,14,16,14], [15,14,15,24], [15,24,16,24], [15,11,15,14],
+    [15,11,52,11], [52,11,52,16], [49,16,50,16], [50,16,52,16], [52,16,55,16], [55,16,55,18],
+    [50,16,50,22], [49,22,50,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,10]},
+    {"name":"VCC","at":[21,12]},
+    {"name":"VCC","at":[36,12]},
+    {"name":"VCC","at":[51,12]},
+    {"name":"S2","at":[19,16]},
+    {"name":"S3","at":[34,16]},
+    {"name":"S1","at":[16,14]}
+  ],
+  "probes": [
+    {"label":"S1","kind":"v","at":[16,14]},
+    {"label":"S2","kind":"v","at":[19,16]},
+    {"label":"S3","kind":"v","at":[34,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-2],"text":"WHAT IT DOES: three inverters in a loop that oscillate by themselves, at\\nabout 2.9 MHz, with no input. A ring oscillator is used to measure how fast\\na chip's transistors are.\\n\\nHOW IT WORKS: each inverter gives the opposite of its input. With an odd\\nnumber in a ring there is no steady state: if S1 were high, S2 would be\\nlow, S3 high, and S1 would have to be low. So the change keeps travelling\\nround the loop. Each inverter is slow because its small transistors (kp\\n0.001) have to charge or discharge a 100 pF capacitor (C1, C2, C3) at their\\noutput, and the next stage only reacts once that voltage has moved past\\nabout 2.5 V. The period is six of those delays, since each node has to rise\\nand fall once and there are three stages. C2 starts at 5 V and C1 and C3 at\\n0 V, which is the nudge that gets it going.\\nExample: S1 rises through 2.5 V at about 0.145 µs. The next inverter sees a\\nhigh input, so its NMOS conducts and S2 starts to fall from 4.9 V, reaching\\n2.5 V at about 0.20 µs, 0.055 µs after S1. A moment later S3 begins to\\nrise, and S1 falls again about 0.17 µs after it rose.","explain":true},
+    {"kind":"text","at":[36.35,-2],"text":"WATCH: S1, S2 and S3 are the same wave, each one-sixth of a period (0.057\\nµs) behind the one before it. The period is 0.34 µs (2.93 MHz) and the\\nlevels reach 0.0 V to 4.9 V.\\n\\nTRY: set C1, C2 and C3 to 50 pF. Each stage switches twice as fast, so the\\nfrequency doubles to 5.83 MHz.","explain":true},
+    {"kind":"text","at":[19,30],"text":"Stage 1: P1 and N1 invert\\nS1 to S2. C1 is the load\\nthey must charge.","explain":true},
+    {"kind":"text","at":[34,30],"text":"Stage 2: P2 and N2 invert\\nS2 to S3.","explain":true},
+    {"kind":"text","at":[49,30],"text":"Stage 3: P3 and N3 invert\\nS3 to S1, which closes the\\nring.","explain":true}
+  ]
+}
+`;export{e as default};

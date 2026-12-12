@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Sallen-Key low-pass, 1 kHz Butterworth",
+  "category": "Filters",
+  "description": "Unity-gain Sallen-Key: R1 = R2 = 11.3 kΩ, C1 = 20 nF, C2 = 10 nF make a 2nd-order Butterworth at 1 kHz (−40 dB/decade). The 10 kHz hum on the 300 Hz signal drops about 100 times.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":2,"simulate":{"stop":0.02,"maxStep":0.000002},"ac":{"source":"V1","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,6],[2,10]],"p":{"amp":1,"freq":300}},
+    {"id":"V2","type":"vsin","pins":[[2,12],[2,16]],"p":{"amp":0.3,"freq":10000}},
+    {"id":"R1","type":"res","pins":[[5,6],[9,6]],"p":{"r":11300}},
+    {"id":"R2","type":"res","pins":[[11,6],[15,6]],"p":{"r":11300}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[20,6],[20,8],[26,7],[23,9],[23,5]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"C1","type":"cap","pins":[[10,6],[10,2]],"p":{"c":2e-8}},
+    {"id":"C2","type":"cap","pins":[[16,6],[16,10]],"p":{"c":1e-8}},
+    {"id":"GND1","type":"gnd","pins":[[8,16]]},
+    {"id":"VP","type":"vdc","pins":[[34,6],[34,10]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[34,10],[34,14]],"p":{"v":12}},
+    {"id":"GND2","type":"gnd","pins":[[36,10]]}
+  ],
+  "wires": [
+    [2,10,2,12], [2,6,4,6], [4,6,5,6], [9,6,10,6], [10,6,11,6], [15,6,16,6],
+    [16,6,20,6], [10,2,28,2], [28,2,28,7], [26,7,28,7], [28,7,30,7], [16,10,16,16],
+    [20,8,20,12], [20,12,26,12], [26,7,26,12], [23,9,23,10], [23,4,23,5], [2,16,8,16],
+    [8,16,16,16], [34,10,36,10]
+  ],
+  "labels": [
+    {"name":"VCC","at":[23,10]},
+    {"name":"VEE","at":[23,4]},
+    {"name":"VCC","at":[34,6]},
+    {"name":"VEE","at":[34,14]},
+    {"name":"VOUT","at":[30,7]},
+    {"name":"IN","at":[2,6]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,6]},
+    {"label":"V out","kind":"v","at":[30,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14.5],"text":"WHAT IT DOES: keeps the 300 Hz signal (V1, 1 V) and removes the 10 kHz hum (V2, 0.3 V)\\nadded on top of it, with a much sharper cutoff than a single resistor and capacitor can\\ngive: the gain is flat up to about 300 Hz, then falls 40 dB for every tenfold rise in\\nfrequency. V1 and V2 are in series, so IN carries both.\\n\\nHOW IT WORKS: U1 is a follower: its output is wired to its - input, so OUT copies the +\\ninput exactly, and U1 supplies the current so nothing downstream loads the filter. R1 and\\nR2 carry IN to the + input and C2 ties that input to ground. At low frequency the\\ncapacitors have a huge resistance (1/(2*pi*f*C)), so no current flows in R1 and R2, the +\\ninput equals IN and so does OUT. At high frequency C2 becomes a short to ground, the +\\ninput is pulled to 0 V and OUT follows it, which alone would be a plain RC roll-off. C1 is\\nwhat makes it sharper: it feeds a copy of OUT back to the junction of R1 and R2. Near the\\ncorner that copy lifts the junction, so R2 keeps getting a full-size signal and the gain\\nstays flat close to 1 kHz instead of sagging early. Above the corner there is not enough\\nsignal left to lift anything and the gain falls twice as fast as a single RC. The ratio\\nC1/C2=2 sets how big the lift is. It gives Q=0.71 (Q is the amount of bump at the corner),\\nthe largest value that makes no bump at all.","explain":true},
+    {"kind":"text","at":[27.62,-7.5],"text":"WATCH: V out shows the 300 Hz sine at 0.996 V peak and only 3 mV of the 10 kHz hum, 100\\ntimes smaller than the 0.3 V that went in (-40 dB). In the AC sweep the gain is -3 dB at\\n1.0 kHz, -19 dB at 3 kHz and -40 dB at 10 kHz.\\n\\nTRY: change C1 to 80 nF. C1/C2 becomes 8, so the lift grows (Q=1.4): the gain peaks at\\n+3.6 dB near 450 Hz instead of staying flat, and the 300 Hz signal comes out at 1.31 V\\ninstead of 1.0 V, while the 10 kHz hum drops to 0.8 mV.","explain":true},
+    {"kind":"text","at":[5,9.5],"text":"R1 and R2 carry the signal to the\\n+ input. C2 drains the fast part\\nof it to ground, as in an ordinary\\nRC filter.","explain":true},
+    {"kind":"text","at":[13,-1.2],"text":"C1 sends a copy of OUT back to the middle of R1\\nand R2. This is the lift that sharpens the knee.","explain":true},
+    {"kind":"text","at":[20,12.8],"text":"U1 repeats the + input at OUT,\\nsupplies the load's current, and\\nleaves the capacitors and resistors\\nunloaded.","explain":true},
+    {"kind":"text","at":[30,17],"text":"VP and VN give U1 +12 V and -12 V, so\\nits output can swing above and below 0 V\\nwith the AC signal.","explain":true}
+  ]
+}
+`;export{e as default};

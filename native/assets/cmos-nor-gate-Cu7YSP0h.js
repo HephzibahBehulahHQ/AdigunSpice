@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS NOR gate (4 transistors)",
+  "category": "Logic families",
+  "description": "The dual of the NAND: two series PMOS pull the output up only when both inputs are low, and two parallel NMOS pull it down when either input is high. With A and B stepping through all combinations OUT is high only for A = B = 0.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[16,12],[16,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[16,21],[16,25]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[16,30],[16,34]],"p":{"v":5}},
+    {"id":"PA","type":"pmos","pins":[[29,16],[26,14],[29,12]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"PB","type":"pmos","pins":[[29,24],[26,22],[29,20]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"NA","type":"nmos","pins":[[25,32],[22,34],[25,36]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"NB","type":"nmos","pins":[[37,32],[34,34],[37,36]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"CL","type":"cap","pins":[[43,24],[43,28]],"p":{"c":1e-11}},
+    {"id":"GND1","type":"gnd","pins":[[16,17]]},
+    {"id":"GND2","type":"gnd","pins":[[16,26]]},
+    {"id":"GND3","type":"gnd","pins":[[16,35]]},
+    {"id":"GND4","type":"gnd","pins":[[26,37]]},
+    {"id":"GND5","type":"gnd","pins":[[38,37]]},
+    {"id":"GND6","type":"gnd","pins":[[43,29]]}
+  ],
+  "wires": [
+    [16,16,16,17], [16,25,16,26], [16,34,16,35], [25,36,26,36], [26,36,26,37], [37,36,38,36],
+    [38,36,38,37], [43,28,43,29], [16,28,16,30], [29,12,31,12], [29,16,30,16], [30,16,30,20],
+    [29,20,30,20], [16,20,16,21], [16,20,17,20], [17,20,17,22], [17,22,25,22], [25,22,26,22],
+    [25,22,25,24], [25,24,27,24], [27,24,27,34], [27,34,34,34], [16,11,16,12], [16,11,17,11],
+    [17,11,17,14], [17,14,21,14], [21,14,26,14], [21,14,21,34], [21,34,22,34], [29,24,30,24],
+    [30,24,30,31], [30,31,30,32], [25,32,30,32], [30,31,38,31], [38,31,38,32], [37,32,38,32],
+    [30,23,30,24], [30,23,43,23], [43,23,43,24]
+  ],
+  "labels": [
+    {"name":"VCC","at":[16,28]},
+    {"name":"VCC","at":[31,12]},
+    {"name":"B","at":[16,21]},
+    {"name":"A","at":[16,12]},
+    {"name":"Y","at":[29,24]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[16,12]},
+    {"label":"B","kind":"v","at":[16,21]},
+    {"label":"Y","kind":"v","at":[29,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[46,9],"text":"WHAT IT DOES: a NOR gate built from four transistors, the dual\\nof the NAND. Y is high only when A and B are both low.\\n\\nHOW IT WORKS: PA and PB (PMOS) are in series between VCC and Y.\\nA PMOS conducts when its input is low, and a series path needs\\nboth, so Y reaches 5 V only if A and B are both low. NA and NB\\n(NMOS) are in parallel between Y and ground. An NMOS conducts\\nwhen its input is high, so either input high joins Y to ground.\\nExactly one network conducts for every input combination, so no\\nsteady current flows.\\nWith A=0 and B=0, PA and PB are both on and NA and NB both off,\\nso Y goes to 5 V. With A=1 and B=0, NA is on and pulls Y to 0 V,\\nand PA is off, which cuts the path from VCC. With A=0 and B=1,\\nNB does the same. With A=1 and B=1, both NMOS are on.\\n\\nWATCH: A is high 0 to 0.5 ms and B 0 to 1.0 ms. At 0.25 ms\\n(A=B=5 V) Y is 0 V. At 0.75 ms (A=0, B=1) 0 V. At 1.25 ms (A=1,\\nB=0) 0 V. At 1.75 ms (A=B=0) 5 V. The supply current is zero in\\nall four. The node between the two PMOS rises to 5 V when A=0\\nand B=1, but falls to 1.0 V when A=1 and B=0: PB can only pass\\ndown to its 1 V threshold above 0 V.","explain":true},
+    {"kind":"text","at":[46,25.02],"text":"TRY: set VA and VB vhi to 3 V. Y no longer reaches 0 V when it\\nshould: it is 0.07 V, 0.22 V and 0.28 V in the first three\\ncases, and the supply gives 5 to 10 mA, because the PMOS (VCC\\nminus 3 V is 2 V, above their 1 V threshold) stay on while the\\nNMOS are on.","explain":true},
+    {"kind":"text","at":[19,11],"text":"VA, VB: the\\ninputs. VS: 5 V\\nsupply.","explain":true},
+    {"kind":"text","at":[33,12.5],"text":"PA and PB in series: pull Y\\nup only when both inputs are\\nlow.","explain":true},
+    {"kind":"text","at":[22,39],"text":"NA and NB in parallel: pull Y down\\nwhen either input is high.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "LM317 as a 10 mA constant-current source",
+  "category": "Linear regulators",
+  "description": "Wire R1 = 125 Ω between OUT and ADJ and connect the load from ADJ to ground: the regulator holds 1.25 V across R1, so the current is 1.25 V / 125 Ω = 10 mA whatever the load. A swept voltage source (0 V to 8 V) stands in for the load: the current stays flat at 10.0 mA over the whole sweep. With 12 V in it would only fall once the load comes within the dropout of the input: about 10.2 V for the model (its dropout is proportional to the current, 0.1 V at 10 mA), about 8.75 V for a real LM317 with its 2 V, both beyond the sweep.",
+  "sim": {"dt":0.0001,"speed":0.004,"vRange":14,"simulate":{"stop":0.04,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,15],[8,19]],"p":{"v":12}},
+    {"id":"U1","type":"ldo","variant":"adj3","pins":[[17,20],[22,17],[12,17]],"p":{"vset":5,"vdo":2,"ilim":1.5,"vref":1.25,"iadj":0.00005}},
+    {"id":"R1","type":"res","pins":[[15,9],[19,9]],"p":{"r":125}},
+    {"id":"V2","type":"vfunc","pins":[[17,26],[17,30]],"p":{"wave":"triangle","freq":50,"vpp":8,"levels":"from0"}},
+    {"id":"GND1","type":"gnd","pins":[[8,19]]},
+    {"id":"GND2","type":"gnd","pins":[[17,30]]}
+  ],
+  "wires": [
+    [8,15,10,15], [10,15,10,17], [10,17,12,17], [22,17,23,17], [23,15,23,17], [15,15,23,15],
+    [15,9,15,15], [17,20,17,21], [17,21,17,26], [17,21,24,21], [24,9,24,21], [19,9,24,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,15]},
+    {"name":"OUT","at":[22,17]},
+    {"name":"LOAD","at":[17,20]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,15]},
+    {"label":"V out","kind":"v","at":[22,17]},
+    {"label":"V load","kind":"v","at":[17,20]},
+    {"label":"I load","kind":"i","part":"R1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26,9],"text":"WHAT IT DOES: makes a constant 10 mA that flows through\\nwhatever load is connected, whatever voltage the load needs.\\n\\nHOW IT WORKS: the LM317 (U1) holds 1.25 V between OUT and\\nADJ. R1 (125 Ω) is wired between them, so R1 carries 1.25 V\\n/ 125 = 10 mA, always. That current leaves through ADJ and\\ngoes into the load (V2 here), so the load current equals\\nR1's current plus a 50 µA ADJ-pin current. If the load\\nvoltage rises, U1 raises OUT by the same amount to keep 1.25\\nV across R1. If it falls, U1 lowers OUT. The current never\\nchanges, only the voltage does. It works as long as IN (12\\nV) stays above OUT, the load voltage plus 1.25 V.\\n\\nWATCH: V2 sweeps the load voltage 0 V to 8 V. V load\\nfollows, V out follows 1.25 V higher (up to 9.25 V), and I\\nR1 stays at 10.0 mA.\\n\\nTRY: set V2's amplitude (vpp) to 12 V so the load voltage\\nreaches IN: the current stays 10.0 mA until the load voltage\\nreaches about 10.2 V (OUT 11.45 V, close to IN), then falls\\nto zero at 12 V.","explain":true},
+    {"kind":"text","at":[8,23],"text":"V2 stands in for the load: a\\nvoltage source swept from 0 V\\nto 8 V.","explain":true},
+    {"kind":"text","at":[7,10],"text":"R1 (125 Ω) carries\\nthe 1.25 V U1 holds:\\n10 mA.","explain":true}
+  ]
+}
+`;export{e as default};

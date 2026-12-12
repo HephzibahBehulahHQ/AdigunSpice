@@ -1,0 +1,33 @@
+var e=`{
+  "bsc": 1,
+  "name": "Quarter-wave stub: a notch at 100 MHz",
+  "category": "Transmission lines",
+  "description": "An open 50 Ω stub with 2.5 ns delay hangs off a 50 Ω path. At 100 MHz it is a quarter wavelength long, so its open end shows up as a short at the junction and the 100 MHz sine almost vanishes there. Run AC (Bode) to see the notches at 100, 300 and 500 MHz. Set V1 to 200 MHz: the stub is then half a wavelength, its open end reappears as an open and the sine passes undisturbed.",
+  "sim": {"dt":1e-10,"speed":5e-9,"vRange":1.2,"simulate":{"stop":1e-7,"maxStep":1e-10},"ac":{"source":"V1","fStart":1000000,"fStop":1000000000,"ppd":100}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,6],[2,10]],"p":{"amp":1,"freq":100000000}},
+    {"id":"RS","type":"res","pins":[[4,4],[8,4]],"p":{"r":50}},
+    {"id":"RL","type":"res","pins":[[13,6],[13,10]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[17,4],[17,6],[23,4],[23,6]],"p":{"z0":50,"td":2.5e-9,"len":0.5}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [8,4,10,4], [10,4,13,4], [13,4,13,6],
+    [13,10,13,12], [13,4,17,4], [17,6,17,12], [23,6,23,12], [23,4,25,4], [2,12,6,12],
+    [6,12,13,12], [13,12,17,12], [17,12,23,12], [13,2,13,4]
+  ],
+  "labels": [
+    {"name":"JUNCTION","at":[13,2]},
+    {"name":"STUB_END","at":[25,4]}
+  ],
+  "probes": [
+    {"label":"Junction","kind":"v","at":[13,4]},
+    {"label":"Stub end","kind":"v","at":[25,4]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-15],"text":"WHAT IT DOES: a plain 50 Ω path (RS into RL) with a length of open-ended cable hanging\\noff the middle. At 100 MHz that dangling cable acts as a short circuit and removes the\\nsignal, so it is a notch filter made of a piece of cable.\\n\\nHOW IT WORKS: a wave sent into the stub reaches the open end, is reflected with the\\nsame sign, and comes back. The stub takes 2.5 ns each way, so the echo returns 5 ns\\nlater, which is half a period of 100 MHz (10 ns). Half a period late means upside\\ndown, so the echo cancels the voltage at the junction: the stub is a short to ground\\nthere, even though its far end is open. A stub a quarter of a wavelength long does\\nthis (the wave travels there and back in half a wavelength). At 200 MHz the 5 ns round\\ntrip is a whole period, the echo arrives in step with the signal, and the stub changes\\nnothing.\\n\\nWATCH: at 100 MHz JUNCTION is nearly 0 V (0.0004 V peak) while STUB_END swings 1 V\\npeak, the largest swing along the stub because an open end cannot hold a current. In\\nthe AC sweep the response is flat at -6 dB, half of V1 (RS and RL divide it), except\\nfor deep notches at 100, 300 and 500 MHz.\\n\\nTRY: set the frequency of V1 to 200 MHz. JUNCTION now carries 0.5 V peak, half of V1:\\nthe stub is invisible.","explain":true},
+    {"kind":"text","at":[10,14],"text":"RS and RL make up the 50 Ω path.\\nWithout the stub they would pass\\nhalf of V1 at every frequency.","explain":true},
+    {"kind":"text","at":[27,6.5],"text":"T1 is the stub: 50 Ω, 2.5 ns,\\nopen at the far end. Only its\\nlength (delay) matters for\\nwhere the notch is.","explain":true}
+  ]
+}
+`;export{e as default};

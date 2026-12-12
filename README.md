@@ -1,5 +1,9 @@
 # Adigun Spice
 
+Live site: https://adigunspice.hephzibahbehulah.com/ — this is a partial implementation. Accounts, server trial, BOT and hosted share/MCP/report services are not configured. Full acceptance remains tracked in PROJECT_STATUS.md and docs/HB_ACCEPTANCE.md.
+
+The existing GitHub Pages configuration serves `main` at `/`. After building and testing a reviewed source commit, `npm run release:pages` copies its generated files into that layout without overwriting tracked source files. `pages-manifest.json` records the generated file hashes and `release.json` identifies the built source. `.nojekyll` preserves native filenames; `CNAME` retains the existing product domain. Publication requires an explicit reviewed commit and merge/push. The static host cannot run account or other server APIs.
+
 HB Elektroniker's independent, branded derivative of [BetterSPICE](https://github.com/arwidcool/BetterSPICE). The real native editor and Rust/WebAssembly simulator are preserved in `simulator/`. The public landing preserves the upstream page's content and interactions, with locally copied Hephzibah Behulah corporate navigation and identity. Enter the mounted native editor at `/#studio`.
 
 ## Build and run

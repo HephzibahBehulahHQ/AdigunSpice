@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Positive clamper (DC restorer)",
+  "category": "Diode circuits",
+  "description": "C1 charges on the negative half-cycles through D1, so the output sine is lifted to swing from about −0.6 V to +9.4 V: same shape, new DC level.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":10,"simulate":{"stop":0.01,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[4,4],[4,8]],"p":{"amp":5,"freq":1000}},
+    {"id":"C1","type":"cap","pins":[[7,2],[11,2]],"p":{"c":0.00001}},
+    {"id":"D1","type":"diode","variant":"signal","pins":[[14,8],[14,4]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RL","type":"res","pins":[[20,4],[20,8]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[9,10]]}
+  ],
+  "wires": [
+    [4,10,9,10], [9,10,14,10], [14,10,20,10], [4,2,4,4], [4,8,4,10], [4,2,6,2],
+    [6,2,7,2], [11,2,12,2], [12,2,14,2], [14,2,20,2], [14,2,14,4], [14,8,14,10],
+    [20,2,20,4], [20,8,20,10]
+  ],
+  "labels": [
+    {"name":"IN","at":[4,2]},
+    {"name":"OUT","at":[20,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,2]},
+    {"label":"V out","kind":"v","at":[20,2]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.39,-11.39],"text":"WHAT IT DOES: moves an alternating signal up so that it never goes below about 0 V: the\\nsine keeps its shape but its whole range changes from -5/+5 V to -0.6/+9.4 V.\\n\\nHOW IT WORKS: C1 passes the changes of the input but not its DC level. When the input\\nfalls below 0 V, D1 turns on and charges C1 to the peak, about 4.4 V (5 V less a diode\\ndrop). It stops conducting as soon as the input rises, and C1 keeps its charge as a\\nbattery in series with the signal, so the output is the input plus that charge. The bottom\\nof each swing is then stuck at the point where D1 conducts, one diode drop below ground.\\nC1 only discharges slowly through the 100 kΩ load, so the shift stays.\\n\\nWATCH: V in swings -5 V to +5 V. V out is the same sine with the same 10 V swing, shifted\\nup to between -0.63 V and +9.38 V.\\n\\nTRY: change RL to 1k. The capacitor now discharges much faster between peaks, so the shift\\nis not maintained: V out ranges from -0.83 V to 9.08 V.","explain":true},
+    {"kind":"text","at":[8.16,3.31],"text":"C1 stores the DC\\nshift. It charges\\nthrough D1 on the\\nlow swings.","explain":true},
+    {"kind":"text","at":[10.64,10.66],"text":"D1 conducts only when\\nthe output would go\\nbelow ground, and holds\\nthe bottom there.","explain":true},
+    {"kind":"text","at":[23.2,5.08],"text":"RL is the\\nload. It\\nslowly drains\\nC1.","explain":true}
+  ]
+}
+`;export{e as default};

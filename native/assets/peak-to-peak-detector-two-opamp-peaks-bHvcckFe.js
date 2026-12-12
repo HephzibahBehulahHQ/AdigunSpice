@@ -1,0 +1,58 @@
+var e=`{
+  "bsc": 1,
+  "name": "Peak-to-peak detector: positive and negative precision peak holds and a subtractor",
+  "category": "Op-amp circuits",
+  "description": "Two precision peak detectors (a diode in each op-amp loop, a hold capacitor and a follower), one for the positive and one for the negative peaks, feed a difference amplifier: the output is Vpp whatever the DC level of the signal. The input is a 1 kHz sine of 1 V amplitude riding on 0.3 V of DC. The peaks are +1.3 V and -0.7 V and the output reads 2.02 V (each held peak is within 10 mV of the true one: the diode loops overshoot slightly).",
+  "sim": {"dt":0.000002,"speed":0.0008,"vRange":3,"simulate":{"stop":0.008,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,16],[8,20]],"p":{"amp":1,"freq":1000,"offset":0.3}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[17,11],[17,9],[23,10]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D1","type":"diode","pins":[[26,10],[30,10]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"C1","type":"cap","pins":[[33,11],[33,15]],"p":{"c":1e-7}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[39,9],[39,11],[45,10]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"U3","type":"opamp","variant":"3pin","pins":[[17,25],[17,27],[23,26]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D2","type":"diode","pins":[[30,26],[26,26]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"C2","type":"cap","pins":[[33,27],[33,31]],"p":{"c":1e-7}},
+    {"id":"U4","type":"opamp","variant":"3pin","pins":[[39,25],[39,27],[45,26]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[50,24],[54,24]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[60,24],[64,24]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[50,12],[54,12]],"p":{"r":10000}},
+    {"id":"R4","type":"res","pins":[[56,14],[56,18]],"p":{"r":10000}},
+    {"id":"U5","type":"opamp","variant":"3pin","pins":[[59,17],[59,19],[65,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[33,15]]},
+    {"id":"GND3","type":"gnd","pins":[[33,31]]},
+    {"id":"GND4","type":"gnd","pins":[[56,18]]}
+  ],
+  "wires": [
+    [23,10,26,10], [23,26,26,26], [64,24,66,24], [66,18,66,24], [65,18,66,18], [54,12,56,12],
+    [56,12,56,14], [56,14,58,14], [58,14,58,17], [58,17,59,17], [54,24,58,24], [58,24,60,24],
+    [58,19,58,24], [58,19,59,19], [38,11,39,11], [38,11,38,13], [38,13,46,13], [46,10,46,12],
+    [46,12,46,13], [45,10,46,10], [46,12,50,12], [38,27,39,27], [38,27,38,29], [38,29,46,29],
+    [46,26,46,29], [45,26,46,26], [46,26,50,26], [50,24,50,26], [8,11,8,16], [8,11,16,11],
+    [16,11,17,11], [16,11,16,25], [16,25,17,25], [16,9,17,9], [16,7,16,9], [16,7,30,7],
+    [30,7,30,9], [30,9,30,10], [30,10,30,11], [30,11,33,11], [30,9,39,9], [16,27,17,27],
+    [16,27,16,29], [16,29,30,29], [30,26,30,27], [30,27,30,29], [30,27,33,27], [33,25,33,27],
+    [33,25,39,25]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,16]},
+    {"name":"PKB","at":[39,11]},
+    {"name":"NKB","at":[39,27]},
+    {"name":"PP","at":[64,24]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,16]},
+    {"label":"PKB","kind":"v","at":[39,11]},
+    {"label":"NKB","kind":"v","at":[39,27]},
+    {"label":"V pp","kind":"v","at":[64,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-1],"text":"WHAT IT DOES: reports how far a signal swings from its lowest point to its highest point\\nas a steady DC voltage, even when the signal sits on a DC offset.\\n\\nHOW IT WORKS: the top half (U1, D1, C1, U2) is a precision peak detector. U1 raises its\\noutput only while IN is above C1's voltage, charging C1 through D1 until they match.\\nThen D1 blocks and C1 holds the highest value IN reached. D1 sits inside U1's feedback\\nloop, so U1 pays the diode drop itself. The bottom half is the same with the diode\\nturned round, so C2 can only be pulled down and holds the lowest value, NKB. U5 with\\nR1..R4 (10 kΩ each) subtracts: PP = PKB - NKB. An offset raises both peaks equally, so\\nit cancels. Neither capacitor can discharge, so the readings remember the largest swing\\nso far.","explain":true},
+    {"kind":"text","at":[33,-1],"text":"WATCH: IN is a 1 V amplitude sine on 0.3 V of DC, swinging from -0.7 V to +1.3\\nV. PKB settles at 1.32 V, NKB at -0.71 V, and V pp at 2.03 V (true swing 2.0 V).\\n\\nTRY: set V1 offset to 1 V. PKB rises to 2.0 V and NKB to 0 V, but V pp stays at\\n2.0 V.","explain":true},
+    {"kind":"text","at":[21.5,16.5],"text":"Positive peak detector: C1 is charged\\nthrough D1 only when IN is above C1's\\nvoltage, so it holds the top of the\\nwave. U2 reads it without loading it.","explain":true},
+    {"kind":"text","at":[21.5,20.6],"text":"The same circuit with D2 reversed: C2\\ncan only be pulled down, so it holds the\\nbottom of the wave (NKB).","explain":true},
+    {"kind":"text","at":[46.5,15],"text":"U5 and R1..R4 subtract the two\\nheld values: PP = PKB - NKB.\\nWhatever both have in common,\\nsuch as an offset, drops out.","explain":true}
+  ]
+}
+`;export{e as default};

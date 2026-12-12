@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Two-way loudspeaker crossover (3 kHz, 12 dB/octave)",
+  "category": "Audio",
+  "description": "A second-order Butterworth crossover splits the amplifier signal at 3 kHz: an L-C low-pass (0.6 mH series, 4.7 µF shunt) feeds the 8 Ω woofer and a C-L high-pass (4.7 µF series, 0.6 mH shunt) feeds the 8 Ω tweeter (Q = R / (ω0 L) = 0.707 for both: L = 1.414 R / ω0, C = 1 / (ω0² L)). At the crossover frequency both are 3 dB down and 90° from the input, so 180° from each other (a 12 dB/octave tweeter is usually wired in reverse). Run the AC analysis to see the two responses cross.",
+  "sim": {"dt":0.000002,"speed":0.0002,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.0000049999999999999996},"ac":{"source":"V1","fStart":50,"fStop":50000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,12],[10,16]],"p":{"amp":2,"freq":3000,"offset":0}},
+    {"id":"L1","type":"ind","pins":[[16,12],[22,12]],"p":{"l":0.0006}},
+    {"id":"C1","type":"cap","pins":[[24,12],[24,16]],"p":{"c":0.0000047}},
+    {"id":"R1","type":"res","pins":[[30,12],[30,16]],"p":{"r":8}},
+    {"id":"C2","type":"cap","pins":[[16,22],[22,22]],"p":{"c":0.0000047}},
+    {"id":"L2","type":"ind","pins":[[24,22],[24,26]],"p":{"l":0.0006}},
+    {"id":"R2","type":"res","pins":[[30,22],[30,26]],"p":{"r":8}},
+    {"id":"GND1","type":"gnd","pins":[[10,17]]},
+    {"id":"GND2","type":"gnd","pins":[[24,17]]},
+    {"id":"GND3","type":"gnd","pins":[[30,17]]},
+    {"id":"GND4","type":"gnd","pins":[[24,27]]},
+    {"id":"GND5","type":"gnd","pins":[[30,27]]}
+  ],
+  "wires": [
+    [10,16,10,17], [24,16,24,17], [30,16,30,17], [24,26,24,27], [30,26,30,27], [22,12,23,12],
+    [23,11,23,12], [23,11,24,11], [24,11,24,12], [24,11,30,11], [30,11,30,12], [22,22,23,22],
+    [23,21,23,22], [23,21,24,21], [24,21,24,22], [24,21,30,21], [30,21,30,22], [10,11,10,12],
+    [10,11,11,11], [11,11,11,12], [11,12,15,12], [15,12,16,12], [15,12,15,22], [15,22,16,22]
+  ],
+  "labels": [
+    {"name":"WOOF","at":[22,12]},
+    {"name":"TWEET","at":[22,22]},
+    {"name":"IN","at":[10,12]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[10,12]},
+    {"label":"WOOF","kind":"v","at":[22,12]},
+    {"label":"TWEET","kind":"v","at":[22,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-5.5],"text":"WHAT IT DOES: splits an amplifier's signal between two speakers so each gets only the\\nnotes it can play: low notes to the woofer (the big speaker), high notes to the tweeter\\n(the small one). The split is at 3 kHz.\\n\\nHOW IT WORKS: a coil resists changes in current, and the faster the signal changes, the\\nmore it resists, so it passes slow (low) notes and holds back fast (high) ones. A\\ncapacitor does the opposite: it passes fast changes easily and blocks slow ones. The\\nwoofer branch has L1 in series, which lets the low notes through and holds back the high\\nones, and C1 across the woofer, which carries off to ground any high notes that get past\\nL1. The tweeter branch swaps the two: C2 in series blocks the low notes, and L2 across\\nthe tweeter drains low notes to ground. With 0.6 mH and 4.7 µF, each speaker gets 71 %\\nof the signal at 3 kHz (3 dB less), and above or below that one branch rapidly cuts off\\nwhile the other passes everything.\\n\\nWATCH: V1 is a 2 V peak sine at 3 kHz, the crossover frequency itself, so WOOF and TWEET\\nboth peak at about 1.41 V (71 % of 2 V). In the AC analysis the woofer curve stays flat\\nand then falls steeply above 3 kHz (-19 dB at 9 kHz), while the tweeter curve rises up\\nto 3 kHz and stays flat.\\n\\nTRY: change V1's frequency to 300. WOOF is the full 2 V and TWEET only 0.02 V. At 10 kHz\\nit flips: WOOF 0.18 V and TWEET 1.99 V.","explain":true},
+    {"kind":"text","at":[15.5,14.5],"text":"L1 and C1 form the woofer\\nbranch. L1 lets low notes\\nthrough and holds back\\nhigh ones, C1 drains what\\ngets past it, so R1 (the\\nwoofer, 8 Ω) gets the\\nlows.","explain":true},
+    {"kind":"text","at":[15,24.5],"text":"C2 and L2 form the tweeter\\nbranch, the mirror image:\\nC2 blocks the lows, L2\\ndrains them, so R2 (the\\ntweeter, 8 Ω) gets the\\nhighs.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,39 @@
+var e=`{
+  "bsc": 1,
+  "name": "Full-wave rectifier, centre-tapped winding",
+  "category": "Diode circuits",
+  "description": "V1 and V2 are the two halves of a centre-tapped 2 × 12 V secondary with the centre grounded. D1 and D2 take turns, so C1 is recharged at 100 Hz and the ripple is half that of a half-wave rectifier.",
+  "sim": {"dt":0.00001,"speed":0.02,"vRange":18,"simulate":{"stop":0.2,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[4,2],[4,6]],"p":{"amp":17,"freq":50}},
+    {"id":"V2","type":"vsin","pins":[[4,6],[4,10]],"p":{"amp":17,"freq":50}},
+    {"id":"GND1","type":"gnd","pins":[[8,6]]},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[7,2],[11,2]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D2","type":"diode","variant":"rectifier","pins":[[7,10],[11,10]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"C1","type":"cap","pins":[[18,3],[18,7]],"p":{"c":0.00047}},
+    {"id":"RL","type":"res","pins":[[22,3],[22,7]],"p":{"r":220}},
+    {"id":"GND2","type":"gnd","pins":[[20,8]]}
+  ],
+  "wires": [
+    [4,6,8,6], [4,2,6,2], [6,2,7,2], [11,2,12,2], [4,10,6,10], [6,10,7,10],
+    [11,10,12,10], [12,10,14,10], [14,2,14,10], [12,2,14,2], [14,2,18,2], [18,2,22,2],
+    [18,2,18,3], [18,7,18,8], [22,2,22,3], [22,7,22,8], [18,8,20,8], [20,8,22,8]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[22,2]},
+    {"name":"TOP","at":[4,2]}
+  ],
+  "probes": [
+    {"label":"V top","kind":"v","at":[4,2]},
+    {"label":"V out","kind":"v","at":[22,2]},
+    {"label":"I D1","kind":"i","part":"D1"},
+    {"label":"I D2","kind":"i","part":"D2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.93,-12.63],"text":"WHAT IT DOES: turns the two halves of a centre-tapped secondary into about 15.5 V of DC,\\ncharging the capacitor twice per cycle so that it has half the ripple of a half-wave\\ncircuit.\\n\\nHOW IT WORKS: V1 and V2 are the two halves of the transformer's secondary, joined at the\\ncentre tap, which is grounded. When TOP is positive, D1 conducts and charges C1 from V1.\\nHalf a cycle later, TOP is negative, so the other end is positive, and D2 conducts and\\ncharges C1 from V2. So one diode or the other is delivering current at every peak, twice\\nper cycle (100 Hz). The capacitor C1 only has to supply the 220 Ω load for half as long\\nbetween charges.\\n\\nWATCH: V top swings +/-17 V. V out sits near 15.5 V, between 14.88 V and 16.14 V (1.3 V\\nripple at 100 Hz). I D1 and I D2 are tall pulses of up to 0.87 A, in turn, one every 10\\nms.\\n\\nTRY: change C1 to 100u. It holds less charge, so V out sags much more between pulses: 11.6\\nV to 16.2 V.","explain":true},
+    {"kind":"text","at":[-1.29,4.36],"text":"The two halves\\nof the\\nsecondary, with\\nthe grounded\\ncentre tap.","explain":true},
+    {"kind":"text","at":[5.6,11.6],"text":"D1 and D2 take turns: each\\nconducts on the half-cycle\\nwhen its end is positive.","explain":true},
+    {"kind":"text","at":[25.2,4.08],"text":"C1 smooths the\\noutput and RL\\n(220 Ω) is the\\nload.","explain":true}
+  ]
+}
+`;export{e as default};

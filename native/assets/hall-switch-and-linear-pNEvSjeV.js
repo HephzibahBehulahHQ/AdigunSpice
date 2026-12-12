@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "Hall switch and linear Hall sensor",
+  "category": "Sensors",
+  "description": "Both sensors see a 15 mT magnet (parameter b). U1, a unipolar Hall switch, turns on above its 10 mT operate point: its open-drain output pulls OUT low and the LED lights. It only releases below 7 mT. U2, a linear sensor (14 mV/mT), outputs 2.5 V + 0.21 V = 2.71 V. Change b on both parts to move the magnet.",
+  "sim": {"dt":0.00001,"speed":0.01,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,7],[2,11]],"p":{"v":5}},
+    {"id":"U1","type":"hall","variant":"switch","pins":[[10,4],[10,12],[14,8]],"p":{"b":15,"bop":10,"brp":7}},
+    {"id":"RPU","type":"res","pins":[[14,3],[14,7]],"p":{"r":10000}},
+    {"id":"RL","type":"res","pins":[[21,3],[21,7]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[21,8],[21,12]],"p":{"color":"red"}},
+    {"id":"U2","type":"hall","variant":"linear","pins":[[30,4],[30,12],[34,8]],"p":{"b":15,"sens":14}},
+    {"id":"RLD","type":"res","pins":[[37,10],[37,14]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[24,16]]}
+  ],
+  "wires": [
+    [2,2,2,7], [2,11,2,16], [2,2,10,2], [10,2,14,2], [14,2,21,2], [21,2,30,2],
+    [10,2,10,4], [10,12,10,16], [14,2,14,3], [14,7,14,8], [14,8,18,8], [21,2,21,3],
+    [21,7,21,8], [18,12,21,12], [18,8,18,12], [30,2,30,4], [30,12,30,16], [34,8,37,8],
+    [37,8,37,10], [37,14,37,16], [2,16,10,16], [10,16,24,16], [24,16,30,16], [30,16,37,16]
+  ],
+  "labels": [
+    {"name":"V5","at":[2,2]},
+    {"name":"OUT","at":[18,8]},
+    {"name":"VLIN","at":[37,8]}
+  ],
+  "probes": [
+    {"label":"Switch out","kind":"v","at":[18,8]},
+    {"label":"Linear out","kind":"v","at":[37,8]},
+    {"label":"I LED","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[0.27,-10.83],"text":"WHAT IT DOES: shows two kinds of Hall sensor reacting to the same magnet: one that gives a\\nyes or no, and one that gives a voltage in proportion to the magnetic field.\\n\\nHOW IT WORKS: a Hall sensor makes a voltage when a magnetic field passes through it. Both\\nsensors see 15 mT (the b parameter). U1 is a switch: when the field rises above its\\noperate point, 10 mT, its open-drain output turns on and pulls OUT to ground, otherwise\\nRPU holds OUT at 5 V. With OUT low, current flows from 5 V through RL and the LED D1 into\\nU1, so the LED lights. U1 only lets go again when the field falls below 7 mT. The gap\\nbetween 10 mT and 7 mT is hysteresis, and it stops the output flickering when the magnet\\nsits near the threshold. U2 is linear: its output rests at 2.5 V and moves 14 mV for every\\nmT, so at 15 mT it reads 2.5 V + 0.21 V.\\n\\nWATCH: Switch out is low at 0.09 V and I LED is 3.1 mA, because 15 mT is above 10 mT.\\nLinear out is 2.707 V.\\n\\nTRY: set b to 5 on both parts. U1 releases, so Switch out goes to 5 V and the LED goes\\nout, and Linear out falls to 2.57 V (2.5 V + 5 × 14 mV).","explain":true},
+    {"kind":"text","at":[2.35,5.08],"text":"U1 is the switch\\ntype. RPU holds\\nOUT high until U1\\npulls it low.","explain":true},
+    {"kind":"text","at":[21.3,12],"text":"The LED lights when U1\\npulls OUT low. RL limits\\nits current.","explain":true},
+    {"kind":"text","at":[37.8,2.24],"text":"U2 is the linear\\ntype. RLD is a\\nload. Its voltage\\nfollows the\\nfield: 14 mV per\\nmT around 2.5 V.","explain":true}
+  ]
+}
+`;export{e as default};

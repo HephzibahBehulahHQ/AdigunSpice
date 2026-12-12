@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Position servo loop (integrator plant)",
+  "category": "Control systems",
+  "description": "A motor driving a load is a speed lag followed by an integrator (position is the integral of speed). A proportional position controller closes the loop: when the setpoint jumps from 1 V to 3 V the position follows in a slightly under-damped step and settles on the target without steady-state error, because the plant itself integrates.",
+  "sim": {"dt":0.00005,"speed":0.015,"vRange":5,"simulate":{"stop":0.15,"maxStep":0.000125}},
+  "parts": [
+    {"id":"VS","type":"vpwl","pins":[[13,14],[13,18]],"p":{"points":[[0,1],[0.05,1],[0.050001,3],[0.15,3]]}},
+    {"id":"U1","type":"pid","pins":[[19,17],[19,19],[25,18],[22,23]],"p":{"kd":0,"fs":4000,"out_min":-5,"out_max":5,"kp":1.5,"ki":0}},
+    {"id":"RS","type":"res","pins":[[31,18],[37,18]],"p":{"r":1000}},
+    {"id":"CS","type":"cap","pins":[[39,18],[39,22]],"p":{"c":0.000005}},
+    {"id":"G1","type":"vccs","pins":[[47,26],[47,30],[45,27],[45,29]],"p":{"gm":0.0001}},
+    {"id":"CP","type":"cap","pins":[[53,20],[53,24]],"p":{"c":0.000001,"ic":1}},
+    {"id":"GND1","type":"gnd","pins":[[13,19]]},
+    {"id":"GND2","type":"gnd","pins":[[22,24]]},
+    {"id":"GND3","type":"gnd","pins":[[39,23]]},
+    {"id":"GND4","type":"gnd","pins":[[47,25]]},
+    {"id":"GND5","type":"gnd","pins":[[44,30]]},
+    {"id":"GND6","type":"gnd","pins":[[53,25]]}
+  ],
+  "wires": [
+    [13,18,13,19], [22,23,22,24], [39,22,39,23], [47,25,47,26], [44,29,45,29], [44,29,44,30],
+    [53,24,53,25], [25,18,31,18], [13,13,13,14], [13,13,14,13], [14,13,14,19], [14,19,19,19],
+    [37,18,38,18], [38,17,38,18], [38,17,39,17], [39,17,39,18], [39,17,40,17], [40,17,40,27],
+    [40,27,45,27], [18,17,19,17], [18,14,18,17], [18,14,53,14], [53,14,53,19], [53,19,53,20],
+    [52,19,53,19], [52,19,52,31], [47,31,52,31], [47,30,47,31]
+  ],
+  "labels": [
+    {"name":"U","at":[25,18]},
+    {"name":"SP","at":[13,14]},
+    {"name":"SPD","at":[37,18]},
+    {"name":"POS","at":[19,17]}
+  ],
+  "probes": [
+    {"label":"SP","kind":"v","at":[13,14]},
+    {"label":"POS","kind":"v","at":[19,17]},
+    {"label":"SPD","kind":"v","at":[37,18]},
+    {"label":"U","kind":"v","at":[25,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[12,-1.5],"text":"WHAT IT DOES: moves a motor shaft to a commanded position and holds it there. VS is the\\ntarget position and steps from 1 V to 3 V at 50 ms. POS is the position the shaft actually\\nreaches.\\n\\nHOW IT WORKS: motor speed SPD follows the drive voltage U with a lag (RS and CS, 5 ms),\\nbecause a motor cannot reach speed instantly. Position is the running total of speed: G1\\nfeeds SPD as current into CP, so POS keeps changing while SPD is not zero, like an\\nodometer. The plant itself is an integrator. POS can only stop moving when SPD is zero, so\\na proportional controller (U = 1.5 x error) already reaches the target exactly: no\\nintegral term is needed. At the step the error is 2 V, so U jumps to 3 V, SPD builds up\\nand POS climbs. The shaft is moving fast when it reaches the target, so it carries on past\\nit, the error reverses and U goes slightly negative to brake it.\\n\\nWATCH: POS rises, first crosses 3 V at 65 ms, overshoots to 3.23 V and settles on 3.00 V\\nby about 120 ms. U jumps to 3.0 V at the step and dips to -0.35 V during the braking.\\n\\nTRY: lower U1's kp to 0.5. The overshoot disappears but POS is slower: it reaches 2.9 V at\\n97 ms instead of 64 ms. With kp = 4 it overshoots by 0.58 V and U hits its 5 V limit.","explain":true},
+    {"kind":"text","at":[4.8,14.4],"text":"VS is the target position.\\nU1 compares it with the\\nreal position POS and sets\\nthe motor drive U.","explain":true},
+    {"kind":"text","at":[26,21.2],"text":"The motor: RS and CS make the speed\\nlag the drive voltage by 5 ms.","explain":true},
+    {"kind":"text","at":[34,31.6],"text":"G1 turns speed into current, and\\nCP adds it up. The voltage on CP\\nis the position.","explain":true}
+  ]
+}
+`;export{e as default};

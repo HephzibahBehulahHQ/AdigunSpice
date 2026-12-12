@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "Gain of -1000 with modest resistors: T-network feedback",
+  "category": "Op-amp circuits",
+  "description": "An inverting amplifier of gain -1000 normally needs a 10 MΩ feedback resistor. A T network (100 k, 100 k and a 1 kΩ leg to ground) gives the same effective feedback resistance, 100 k + 100 k + (100 k × 100 k) / 1 k = 10.2 MΩ, so the gain is -10.2 MΩ / 10 kΩ = -1020 with resistors no larger than 100 kΩ. A 1 mV, 100 Hz input gives 1.02 V.",
+  "sim": {"dt":0.00002,"speed":0.003,"vRange":1.5,"simulate":{"stop":0.03,"maxStep":0.00004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,15],[8,19]],"p":{"amp":0.001,"freq":100}},
+    {"id":"R1","type":"res","pins":[[12,17],[16,17]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,18],[20,16],[26,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R2","type":"res","pins":[[21,9],[25,9]],"p":{"r":100000}},
+    {"id":"R3","type":"res","pins":[[29,9],[33,9]],"p":{"r":100000}},
+    {"id":"R4","type":"res","pins":[[31,15],[31,19]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,19]]},
+    {"id":"GND2","type":"gnd","pins":[[20,18]]},
+    {"id":"GND3","type":"gnd","pins":[[31,19]]}
+  ],
+  "wires": [
+    [8,15,12,15], [12,15,12,17], [25,9,29,9], [29,9,29,15], [29,15,31,15], [16,16,16,17],
+    [16,16,19,16], [19,16,20,16], [19,9,19,16], [19,9,21,9], [26,17,27,17], [27,17,27,22],
+    [27,22,33,22], [33,9,33,22]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,15]},
+    {"name":"OUT","at":[26,17]},
+    {"name":"J","at":[25,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,15]},
+    {"label":"V out","kind":"v","at":[26,17]},
+    {"label":"V j","kind":"v","at":[25,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-6.4],"text":"WHAT IT DOES: an inverting amplifier with a gain of about -1000 (-1020) built from\\nordinary resistors, none bigger than 100 kΩ. A plain inverting amplifier with a gain of\\n1000 and a 10 kΩ input resistor would need a 10 MΩ feedback resistor, which is noisy,\\nunstable and leaks.\\n\\nHOW IT WORKS: the op-amp holds its - input at 0 V, so R1 turns the 1 mV input into a\\ncurrent of only 0.1 µA. That current has to flow through R2 (100k), which pulls the\\njunction J down to -10 mV. R4 (1 kΩ) ties J to ground, so it draws 10 µA, a hundred\\ntimes the signal current. That 10 µA has to come from somewhere: it is supplied from OUT\\nthrough R3 (100k), which needs OUT to sit about 1.0 V below J. So a signal current of\\njust 0.1 µA ends up controlling a feedback current of about 10 µA, as if it flowed\\nthrough a single resistor of 10.2 MΩ (R2+R3+R2xR3/R4).\\n\\nWATCH: V in is 1 mV peak. V out is 1.02 V peak, upside down (gain -1020). V j, the\\njunction, is 10 mV peak, a 102nd of the output, which is what makes the arrangement\\nwork.\\n\\nTRY: set R4 to 2 kΩ. The leg draws half the current, so less feedback current flows for\\nthe same output and the gain falls to about -520: V out is 0.52 V peak.","explain":true},
+    {"kind":"text","at":[33.5,11],"text":"R2, R3 and R4 form a T. R4 shrinks\\nthe voltage at J to 1/102 of OUT,\\nso the large feedback current\\nneeded for the gain is made with\\nsmall resistors.","explain":true}
+  ]
+}
+`;export{e as default};

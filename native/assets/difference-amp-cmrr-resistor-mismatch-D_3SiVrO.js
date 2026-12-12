@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Difference amplifier: how resistor mismatch ruins common-mode rejection",
+  "category": "Op-amp circuits",
+  "description": "Both amplifiers see a 10 mV, 100 Hz signal riding on a 5 V, 1 kHz common-mode hum. With exact resistors (U1) the hum is cancelled. With R8 = 99 kΩ instead of 100 kΩ (U2, a 1 % error) 5 V × 0.917 % = 46 mV of the hum leaks through, almost half as large as the 100 mV signal.",
+  "sim": {"dt":0.00001,"speed":0.002,"vRange":0.5,"simulate":{"stop":0.02,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VD","type":"vsin","pins":[[8,11],[8,15]],"p":{"amp":0.01,"freq":100}},
+    {"id":"VC","type":"vsin","pins":[[8,15],[8,19]],"p":{"amp":5,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[19,13],[23,13]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[28,8],[32,8]],"p":{"r":100000}},
+    {"id":"R3","type":"res","pins":[[19,17],[23,17]],"p":{"r":10000}},
+    {"id":"R4","type":"res","pins":[[26,19],[26,23]],"p":{"r":100000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[27,15],[27,13],[33,14]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R5","type":"res","pins":[[19,31],[23,31]],"p":{"r":10000}},
+    {"id":"R6","type":"res","pins":[[28,26],[32,26]],"p":{"r":100000}},
+    {"id":"R7","type":"res","pins":[[19,35],[23,35]],"p":{"r":10000}},
+    {"id":"R8","type":"res","pins":[[26,37],[26,41]],"p":{"r":99000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[27,33],[27,31],[33,32]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,19]]},
+    {"id":"GND2","type":"gnd","pins":[[26,23]]},
+    {"id":"GND3","type":"gnd","pins":[[26,41]]}
+  ],
+  "wires": [
+    [8,10,8,11], [18,17,19,17], [18,35,19,35], [8,15,9,15], [18,13,19,13], [18,31,19,31],
+    [32,8,34,8], [34,8,34,14], [33,14,34,14], [32,26,34,26], [34,26,34,32], [33,32,34,32],
+    [23,17,26,17], [26,17,26,19], [26,15,26,17], [26,15,27,15], [23,35,26,35], [26,35,26,37],
+    [26,33,26,35], [26,33,27,33], [23,13,26,13], [26,13,27,13], [26,8,26,13], [26,8,28,8],
+    [23,31,26,31], [26,31,27,31], [26,26,26,31], [26,26,28,26], [9,15,18,15], [18,15,18,13]
+  ],
+  "labels": [
+    {"name":"INP","at":[8,10]},
+    {"name":"INP","at":[18,17]},
+    {"name":"INP","at":[18,35]},
+    {"name":"INN","at":[9,15]},
+    {"name":"INN","at":[18,31]},
+    {"name":"O1","at":[32,8]},
+    {"name":"O2","at":[32,26]}
+  ],
+  "probes": [
+    {"label":"V O1","kind":"v","at":[32,8]},
+    {"label":"V O2","kind":"v","at":[32,26]},
+    {"label":"V hum","kind":"v","at":[8,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-12,6.5],"text":"WHAT IT DOES: shows that a difference amplifier is only as good at\\nignoring hum as its resistors are well matched. Both amplifiers see\\nthe same 10 mV, 100 Hz signal on top of 5 V of 1 kHz hum. The top\\none has exact resistors. The bottom one has a single 1 % error.\\n\\nHOW IT WORKS: a difference amplifier cancels whatever is common to\\nits two inputs, but only if the divider on the + side (R3 and R4)\\nhas exactly the same ratio as the feedback on the - side (R1 and\\nR2). Then a shared voltage is multiplied by +11 on one path and -10\\non the other and the two parts cancel to zero. U1 has exact 10 kΩ\\nand 100 kΩ resistors. In U2, R8 is 99k instead of 100k, so the +\\npath is slightly weaker than the - path, the cancellation is 0.9 %\\nshort, and 5 V × 0.917 % = 46 mV of the hum gets through.\\n\\nWATCH: both outputs carry the 100 Hz signal at 10 × 10 mV = 0.1 V\\npeak. O1 is clean. O2 has a 1 kHz ripple on it and peaks at 0.145 V.\\n\\nTRY: remove the signal (set VD to 0 V) and look at the hum alone: O1\\nhas under 1 µV of it and O2 has 46 mV. Then change R8 to 99.9k: the\\nleak falls to 4.5 mV, ten times smaller for a ten times smaller\\nerror.","explain":true},
+    {"kind":"text","at":[34.5,13],"text":"U1: exact resistors (10k\\nand 100k on both sides),\\nso the hum cancels\\ncompletely.","explain":true},
+    {"kind":"text","at":[34.5,31],"text":"U2: R8 is 1 % low, which\\nunbalances the two sides\\nand lets some hum through.","explain":true}
+  ]
+}
+`;export{e as default};

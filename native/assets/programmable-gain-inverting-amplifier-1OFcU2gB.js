@@ -1,0 +1,65 @@
+var e=`{
+  "bsc": 1,
+  "name": "Programmable-gain inverting amplifier (switched feedback)",
+  "category": "Op-amp circuits",
+  "description": "Four feedback resistors (10k, 20k, 50k, 100k) can be switched into the loop of an inverting amplifier with a 10 kΩ input resistor, for gains of -1, -2, -5 and -10. A 100 mV, 1 kHz sine is amplified. Every 3 ms the controller selects the next gain and the output grows from 100 mV to 1 V.",
+  "sim": {"dt":0.000004,"speed":0.001,"vRange":1.5,"simulate":{"stop":0.012,"maxStep":0.000008}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,31],[8,35]],"p":{"amp":0.1,"freq":1000}},
+    {"id":"RIN","type":"res","pins":[[11,32],[15,32]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[21,34],[21,32],[27,33]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R0","type":"res","pins":[[24,3],[28,3]],"p":{"r":100000000}},
+    {"id":"RF1","type":"res","pins":[[21,27],[25,27]],"p":{"r":10000}},
+    {"id":"S1","type":"vswitch","pins":[[27,27],[31,27],[28,29],[30,29]],"p":{"von":2.5,"voff":2.5,"ron":1,"roff":1000000000000}},
+    {"id":"VC1","type":"vpulse","pins":[[40,34],[40,38]],"p":{"v1":0,"v2":5,"delay":0,"width":0.003,"period":0.012,"rise":1e-7,"fall":1e-7}},
+    {"id":"RF2","type":"res","pins":[[21,21],[25,21]],"p":{"r":20000}},
+    {"id":"S2","type":"vswitch","pins":[[27,21],[31,21],[28,23],[30,23]],"p":{"von":2.5,"voff":2.5,"ron":1,"roff":1000000000000}},
+    {"id":"VC2","type":"vpulse","pins":[[49,34],[49,38]],"p":{"v1":0,"v2":5,"delay":0.003,"width":0.003,"period":0.012,"rise":1e-7,"fall":1e-7}},
+    {"id":"RF3","type":"res","pins":[[21,15],[25,15]],"p":{"r":50000}},
+    {"id":"S3","type":"vswitch","pins":[[27,15],[31,15],[28,17],[30,17]],"p":{"von":2.5,"voff":2.5,"ron":1,"roff":1000000000000}},
+    {"id":"VC3","type":"vpulse","pins":[[58,34],[58,38]],"p":{"v1":0,"v2":5,"delay":0.006,"width":0.003,"period":0.012,"rise":1e-7,"fall":1e-7}},
+    {"id":"RF4","type":"res","pins":[[21,9],[25,9]],"p":{"r":100000}},
+    {"id":"S4","type":"vswitch","pins":[[27,9],[31,9],[28,11],[30,11]],"p":{"von":2.5,"voff":2.5,"ron":1,"roff":1000000000000}},
+    {"id":"VC4","type":"vpulse","pins":[[67,34],[67,38]],"p":{"v1":0,"v2":5,"delay":0.009000000000000001,"width":0.003,"period":0.012,"rise":1e-7,"fall":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,35]]},
+    {"id":"GND2","type":"gnd","pins":[[21,34]]},
+    {"id":"GND3","type":"gnd","pins":[[30,29]]},
+    {"id":"GND4","type":"gnd","pins":[[40,38]]},
+    {"id":"GND5","type":"gnd","pins":[[30,23]]},
+    {"id":"GND6","type":"gnd","pins":[[49,38]]},
+    {"id":"GND7","type":"gnd","pins":[[30,17]]},
+    {"id":"GND8","type":"gnd","pins":[[58,38]]},
+    {"id":"GND9","type":"gnd","pins":[[30,11]]},
+    {"id":"GND10","type":"gnd","pins":[[67,38]]}
+  ],
+  "wires": [
+    [28,29,28,30], [40,33,40,34], [28,23,28,24], [49,33,49,34], [28,17,28,18], [58,33,58,34],
+    [28,11,28,12], [67,33,67,34], [25,27,27,27], [25,21,27,21], [25,15,27,15], [25,9,27,9],
+    [8,31,11,31], [11,31,11,32], [27,33,33,33], [33,27,33,33], [31,27,33,27], [33,21,33,27],
+    [31,21,33,21], [33,15,33,21], [31,15,33,15], [33,9,33,15], [31,9,32,9], [32,9,33,9],
+    [32,3,32,9], [28,3,32,3], [15,32,20,32], [20,32,21,32], [20,27,20,32], [20,27,21,27],
+    [21,21,21,27], [21,15,21,21], [21,9,21,15], [21,3,21,9], [21,3,24,3]
+  ],
+  "labels": [
+    {"name":"C1","at":[28,30]},
+    {"name":"C1","at":[40,33]},
+    {"name":"C2","at":[28,24]},
+    {"name":"C2","at":[49,33]},
+    {"name":"C3","at":[28,18]},
+    {"name":"C3","at":[58,33]},
+    {"name":"C4","at":[28,12]},
+    {"name":"C4","at":[67,33]},
+    {"name":"IN","at":[8,31]},
+    {"name":"OUT","at":[27,33]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,31]},
+    {"label":"V out","kind":"v","at":[27,33]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,3.5],"text":"WHAT IT DOES: an inverting amplifier whose gain can be switched between -1, -2, -5 and\\n-10 by choosing which feedback resistor is connected. A 100 mV sine is amplified, and\\nevery 3 ms the next gain is selected.\\n\\nHOW IT WORKS: the op-amp holds its - input at 0 V, so the current from IN through RIN\\n(10 kΩ) is IN/10k, and all of it has to flow on through whichever RF is connected, to\\nOUT. OUT therefore ends up at -IN × RF/10k: a bigger RF gives a bigger gain. The\\nswitches S1..S4 each connect one of RF1..RF4 (10k, 20k, 50k, 100k) between the - input\\nand OUT, and the pulses VC1..VC4 close them one after the other, 3 ms each, so exactly\\none is on at any time. In the instant between two pulses no switch is closed, so the\\nloop would be open and OUT would run away. R0 (100 MΩ), permanently across the\\namplifier, keeps the loop closed during that gap.\\n\\nWATCH: V out is an inverted copy of V in whose size steps up every 3 ms: 0.1, 0.2, 0.5\\nand 1.0 V peak.\\n\\nTRY: set RF4 to 200 kΩ. In the last 3 ms the gain is -20 and V out reaches 2.0 V peak.","explain":true},
+    {"kind":"text","at":[11.5,20.5],"text":"RIN turns V in into a current.\\nWhichever RF is switched in\\ncarries that same current to\\nOUT and turns it back into a\\nvoltage, so the gain is\\n-RF/RIN.","explain":true},
+    {"kind":"text","at":[34.5,23.5],"text":"S1..S4 connect one RF at a time,\\neach for 3 ms, from the pulses\\nVC1..VC4. R0 only closes the loop\\nin the instant when none is on.","explain":true}
+  ]
+}
+`;export{e as default};

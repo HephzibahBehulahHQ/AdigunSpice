@@ -1,0 +1,49 @@
+{
+  "bsc": 1,
+  "name": "Bang-bang thermostat with hysteresis",
+  "category": "Control systems",
+  "description": "The simplest controller: a comparator with hysteresis switches the heater fully on when the temperature falls below the setpoint minus half the hysteresis and fully off above it. The temperature never settles but cycles inside a band around 1.5 V (a limit cycle), and the heater duty cycle adjusts itself to the heat loss.",
+  "sim": {"dt":0.00002,"speed":0.012,"vRange":5,"simulate":{"stop":0.12,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VSP","type":"vdc","pins":[[11,8],[11,12]],"p":{"v":1.5}},
+    {"id":"VS","type":"vdc","pins":[[11,17],[11,21]],"p":{"v":5}},
+    {"id":"U1","type":"comparator","pins":[[17,19],[17,17],[23,18],[20,16],[20,20]],"p":{"hyst":0.2,"tpd":0.000001}},
+    {"id":"RUP","type":"res","pins":[[31,18],[37,18]],"p":{"r":1000}},
+    {"id":"CP","type":"cap","pins":[[39,18],[39,22]],"p":{"c":0.00001}},
+    {"id":"RLP","type":"res","pins":[[45,18],[45,22]],"p":{"r":1000}},
+    {"id":"RD1","type":"res","pins":[[29,8],[32,8]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[32,8],[36,8]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[11,13]]},
+    {"id":"GND2","type":"gnd","pins":[[11,22]]},
+    {"id":"GND3","type":"gnd","pins":[[21,21]]},
+    {"id":"GND4","type":"gnd","pins":[[39,23]]},
+    {"id":"GND5","type":"gnd","pins":[[45,23]]},
+    {"id":"GND6","type":"gnd","pins":[[37,9]]}
+  ],
+  "wires": [
+    [11,12,11,13], [11,21,11,22], [20,20,21,20], [21,20,21,21], [39,22,39,23], [45,22,45,23],
+    [36,8,37,8], [37,8,37,9], [11,15,11,17], [20,16,22,16], [11,7,11,8], [11,7,12,7],
+    [12,7,12,19], [12,19,17,19], [23,18,28,18], [28,18,31,18], [28,8,28,18], [28,8,29,8],
+    [16,17,17,17], [16,15,16,17], [16,15,38,15], [38,15,38,17], [38,17,38,18], [37,18,38,18],
+    [38,17,39,17], [39,17,39,18], [39,17,45,17], [45,17,45,18]
+  ],
+  "labels": [
+    {"name":"VCC","at":[11,15]},
+    {"name":"VCC","at":[22,16]},
+    {"name":"SP","at":[11,8]},
+    {"name":"HEAT","at":[23,18]},
+    {"name":"T","at":[17,17]}
+  ],
+  "probes": [
+    {"label":"SP","kind":"v","at":[11,8]},
+    {"label":"T","kind":"v","at":[17,17]},
+    {"label":"HEAT","kind":"v","at":[23,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-7.5],"text":"WHAT IT DOES: keeps a room near 1.5 V (the temperature, as a voltage) by switching a\nheater fully on or fully off, with nothing in between.\n\nHOW IT WORKS: comparator U1 compares the temperature T with the setpoint SP and drives\nHEAT to 5 V (heater on) or 0 V (off). While the heater is on, current flows through RUP\ninto capacitor CP (the heat stored in the room), so T rises. RLP is heat leaking outside,\nso T falls whenever the heater is off. Hysteresis is a gap built into the comparator: it\nswitches the heater on below 1.4 V but waits until T reaches 1.6 V before switching it\noff. Without that gap the heater would flip on and off thousands of times a second right\nat 1.5 V (with a gap of just 1 mV it flips about 80000 times a second). With it, T saws up\nand down inside the band, called a limit cycle, and the heater's share of on-time (its\nduty) sorts itself out to replace the heat that leaked away.\n\nWATCH: T zig-zags between 1.40 V and 1.60 V around 1.5 V, one cycle every 1.7 ms. The\nheater is on for 1.0 ms of each cycle, about 61 %, and D1 is lit while it is.\n\nTRY: halve RLP to 500 Ω so the room leaks heat twice as fast. T still stays between 1.4 V\nand 1.6 V, but the cycle stretches to 6.1 ms with the heater on for 5.7 ms of it (93 %).","explain":true},
+    {"kind":"text","at":[12.5,10.2],"text":"VSP is the temperature you\nwant: 1.5 V. U1 compares it\nwith T.","explain":true},
+    {"kind":"text","at":[13.5,23.8],"text":"U1 only changes its mind at the\nedges of the band: the heater turns\non when T falls below 1.4 V and off\nwhen T rises above 1.6 V. Between\nthose it keeps its last decision.","explain":true},
+    {"kind":"text","at":[26,22.4],"text":"The room: RUP carries heat in from the\nheater, CP stores it, RLP lets it leak\nout. T is the voltage across CP. The\ntime constant is 5 ms.","explain":true},
+    {"kind":"text","at":[38.5,5.2],"text":"D1 lights while the heater\nis on.","explain":true}
+  ]
+}

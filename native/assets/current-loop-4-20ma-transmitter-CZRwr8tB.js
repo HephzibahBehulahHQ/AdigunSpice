@@ -1,0 +1,53 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-20 mA current-loop transmitter and receiver",
+  "category": "Sensors",
+  "description": "Industrial sensors send their value as a current: 4 mA for zero, 20 mA for full scale, so a broken wire (0 mA) is detectable and the line resistance does not matter. An op-amp and a transistor regulate the loop current through a 50 Ω sense resistor to 4 mA + 16 mA × VIN, and the receiver turns it back into 1 to 5 V across 250 Ω. VIN ramps from 0 to 1 V.",
+  "sim": {"dt":0.00001,"speed":0.001,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.000025}},
+  "parts": [
+    {"id":"VI","type":"vpwl","pins":[[14,8],[14,12]],"p":{"points":[[0,0],[0.01,1]]}},
+    {"id":"VO","type":"vdc","pins":[[14,17],[14,21]],"p":{"v":0.2}},
+    {"id":"VL","type":"vdc","pins":[[14,26],[14,30]],"p":{"v":24}},
+    {"id":"E1","type":"vcvs","pins":[[22,14],[22,18],[20,15],[20,17]],"p":{"gain":0.8}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[29,19],[29,17],[35,18]]},
+    {"id":"RB","type":"res","pins":[[38,18],[42,18]],"p":{"r":1000}},
+    {"id":"Q1","type":"npn","pins":[[47,20],[44,22],[47,24]]},
+    {"id":"RS","type":"res","pins":[[47,24],[53,24]],"p":{"r":50}},
+    {"id":"RX","type":"res","pins":[[47,8],[47,12]],"p":{"r":250}},
+    {"id":"GND1","type":"gnd","pins":[[14,13]]},
+    {"id":"GND2","type":"gnd","pins":[[14,22]]},
+    {"id":"GND3","type":"gnd","pins":[[14,31]]},
+    {"id":"GND4","type":"gnd","pins":[[19,18]]},
+    {"id":"GND5","type":"gnd","pins":[[54,25]]}
+  ],
+  "wires": [
+    [14,12,14,13], [14,21,14,22], [14,30,14,31], [19,17,20,17], [19,17,19,18], [53,24,54,24],
+    [54,24,54,25], [35,18,38,18], [42,18,43,18], [43,18,43,22], [43,22,44,22], [47,12,47,20],
+    [14,16,14,17], [14,16,15,16], [15,16,15,19], [15,19,22,19], [22,18,22,19], [22,13,22,14],
+    [22,13,24,13], [24,13,24,19], [24,19,29,19], [14,7,14,8], [14,7,15,7], [15,7,15,15],
+    [15,15,20,15], [27,17,29,17], [27,17,27,25], [27,25,47,25], [47,24,47,25], [14,25,14,26],
+    [13,25,14,25], [13,6,13,25], [13,6,47,6], [47,6,47,8]
+  ],
+  "labels": [
+    {"name":"COL","at":[47,20]},
+    {"name":"TGT","at":[22,14]},
+    {"name":"VIN","at":[14,8]},
+    {"name":"SENSE","at":[29,17]}
+  ],
+  "probes": [
+    {"label":"I loop","kind":"i","part":"RX"},
+    {"label":"VIN","kind":"v","at":[14,8]},
+    {"label":"TGT","kind":"v","at":[22,14]},
+    {"label":"SENSE","kind":"v","at":[29,17]},
+    {"label":"COL","kind":"v","at":[47,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-1.25,6.36],"text":"WHAT IT DOES: sends a sensor value, here a voltage\\nfrom 0 to 1 V, as a current of 4 to 20 mA down two\\nwires, and turns it back into 1 to 5 V at the far\\nend.\\n\\nHOW IT WORKS: a current signal does not change\\nwith the length or resistance of the wire, and 4\\nmA for zero means a broken wire (0 mA) can be told\\napart from a real zero reading. E1 scales VIN to\\n0.8 × VIN and adds the 0.2 V of VO. TGT is between\\n0.2 V and 1.0 V. U1 compares TGT with SENSE, the\\nvoltage across the 50 Ω resistor RS, and drives\\nthe base of Q1 through RB until SENSE equals TGT.\\nAll the loop current must pass through Q1 and RS,\\nso it is forced to TGT / 50 Ω: 0.2 V gives 4 mA\\nand 1.0 V gives 20 mA. The 24 V supply, the 250 Ω\\nreceiver resistor RX and Q1 are in series. RX\\nturns the loop current into 1 V to 5 V, and Q1\\ntakes whatever voltage is left, so the current\\ndoes not depend on the supply.","explain":true},
+    {"kind":"text","at":[-1.25,21.76],"text":"WATCH: VIN ramps from 0 to 1 V in 10 ms. TGT and\\nSENSE rise together from 0.2 V to 1.0 V, I loop\\nclimbs from 4.0 mA to 20 mA, and COL falls from\\n23.0 V to 19.1 V as RX takes more voltage.\\n\\nTRY: set VL to 12 V. I loop still runs from 4 mA\\nto 20 mA, and COL ends at 7.1 V instead of 19.1 V.\\nThe loop supply can change without changing the\\nsignal.","explain":true},
+    {"kind":"text","at":[15.17,20.46],"text":"E1 and VO turn VIN (0 to 1\\nV) into a target between\\n0.2 V and 1.0 V. The 0.2 V\\nis what makes 4 mA the\\nlowest current.","explain":true},
+    {"kind":"text","at":[32.04,20.66],"text":"U1 makes the voltage\\nacross RS equal the\\ntarget, by giving Q1 more\\nor less base current\\nthrough RB.","explain":true},
+    {"kind":"text","at":[51.1,19.64],"text":"Q1 and RS carry\\nthe whole loop\\ncurrent. RS (50\\nΩ) turns it into\\nthe voltage U1\\nwatches.","explain":true},
+    {"kind":"text","at":[47.8,15.58],"text":"VL is the 24 V loop\\nsupply. RX (250 Ω) is\\nthe receiver: 4 to 20 mA\\nacross it is 1 to 5 V.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,54 @@
+var e=`{
+  "bsc": 1,
+  "name": "Tuned IF amplifier at 10.7 MHz",
+  "category": "RF",
+  "description": "A common-emitter stage with a parallel LC tank load (2.2 µH, 100 pF) resonating at 10.7 MHz: the gain peaks there and falls on both sides (the frequency-response plot shows the band: -3 dB from 10.33 to 10.88 MHz, 0.55 MHz wide, peaking at 10.57 MHz with a gain of 340). A 10.7 MHz input of 5 mV amplitude gives about 1.3 V at the output (gain of roughly 270).",
+  "sim": {"dt":5e-9,"speed":1e-7,"vRange":12,"simulate":{"stop":0.0000015,"maxStep":1e-8},"ac":{"source":"V1","fStart":3000000,"fStop":30000000,"ppd":20}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[10,17],[10,21]],"p":{"v":9}},
+    {"id":"V1","type":"vsin","pins":[[10,35],[10,39]],"p":{"amp":0.005,"freq":10700000}},
+    {"id":"CIN","type":"cap","pins":[[8,29],[12,29]],"p":{"c":1e-9}},
+    {"id":"R1","type":"res","pins":[[16,9],[16,13]],"p":{"r":33000}},
+    {"id":"R2","type":"res","pins":[[16,35],[16,39]],"p":{"r":10000}},
+    {"id":"Q1","type":"npn","pins":[[17,19],[14,21],[17,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[20,35],[20,39]],"p":{"r":470}},
+    {"id":"CE","type":"cap","pins":[[24,35],[24,39]],"p":{"c":1e-8}},
+    {"id":"L1","type":"ind","pins":[[20,9],[20,13]],"p":{"l":0.0000022}},
+    {"id":"C1","type":"cap","pins":[[24,9],[24,13]],"p":{"c":1.006e-10}},
+    {"id":"CO","type":"cap","pins":[[22,19],[26,19]],"p":{"c":1e-9}},
+    {"id":"RL","type":"res","pins":[[24,25],[24,29]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[10,21]]},
+    {"id":"GND2","type":"gnd","pins":[[10,39]]},
+    {"id":"GND3","type":"gnd","pins":[[16,39]]},
+    {"id":"GND4","type":"gnd","pins":[[20,39]]},
+    {"id":"GND5","type":"gnd","pins":[[24,39]]},
+    {"id":"GND6","type":"gnd","pins":[[24,29]]}
+  ],
+  "wires": [
+    [10,16,10,17], [16,8,16,9], [20,8,20,9], [24,8,24,9], [8,35,10,35], [8,29,8,35],
+    [26,19,26,25], [24,25,26,25], [17,19,20,19], [20,19,22,19], [20,13,20,19], [20,13,24,13],
+    [17,23,17,35], [17,35,20,35], [20,35,24,35], [12,29,12,35], [12,35,16,35], [12,21,12,29],
+    [12,21,13,21], [13,21,14,21], [13,18,13,21], [13,18,16,18], [16,13,16,18]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,16]},
+    {"name":"VCC","at":[16,8]},
+    {"name":"VCC","at":[20,8]},
+    {"name":"VCC","at":[24,8]},
+    {"name":"IN","at":[10,35]},
+    {"name":"COLLECTOR","at":[17,19]},
+    {"name":"OUT","at":[26,19]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,35]},
+    {"label":"V collector","kind":"v","at":[17,19]},
+    {"label":"V out","kind":"v","at":[26,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[31,12],"text":"WHAT IT DOES: amplifies a weak 10.7 MHz signal (the standard IF of an FM radio) about\\n270 times and mostly ignores signals at other frequencies, so it is an amplifier and a\\nfilter in one.\\n\\nHOW IT WORKS: Q1 is a common-emitter amplifier: a small change of base voltage makes a\\nmuch larger change of collector current, so the collector carries an inverted, larger\\ncopy of the input. R1 and R2 hold the base at about 2.1 V so that Q1 passes 2.8 mA\\nwith no signal, CIN lets the signal in without disturbing that, and CE keeps the\\nemitter steady for the signal so RE does not cut the gain. The collector load is a\\ntank, L1 (2.2 µH) in parallel with C1 (100.6 pF). At 1/(2 x pi x sqrt(LC)) = 10.7 MHz\\nthe coil and capacitor pass the energy back and forth and look, from outside, like a\\nvery high impedance, so the signal current of Q1 makes a large voltage. Off that\\nfrequency one of them nearly shorts the other and the voltage is small. L1 also\\ncarries the 9 V supply to the collector without loss, so the collector rests at 9 V\\nand the signal swings it up to 10.3 V, above the supply. CO passes the output to RL.\\n\\nWATCH: V in is 5 mV peak, V out 1.34 V peak and V collector swings from 7.7 V to 10.3\\nV. At 9 MHz or 12 MHz the same 5 mV gives only 0.29 V or 0.33 V. The AC sweep peaks\\nnear 10.6 MHz (340 times) with a -3 dB band from 10.35 to 10.82 MHz.\\n\\nTRY: set RL to 1 kΩ. The load takes current from the tank, so V out falls to 0.42 V\\npeak and the pass band widens from 0.46 MHz to 1.85 MHz.","explain":true},
+    {"kind":"text","at":[27,6.5],"text":"L1 and C1 are the tank load\\nthat makes the gain peak at\\n10.7 MHz.","explain":true},
+    {"kind":"text","at":[1,23],"text":"Q1 is the amplifier. R1 and R2 set\\nits bias, CIN brings in the signal\\nand CE bypasses RE.","explain":true},
+    {"kind":"text","at":[24,32],"text":"CO couples the output to RL (10\\nkΩ), which also loads the tank.","explain":true}
+  ]
+}
+`;export{e as default};

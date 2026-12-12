@@ -1,0 +1,17 @@
+/* "Get an email when a new version is out": two boxes on the home page (download section and above the footer). Tokens from site.css. */
+.notify { max-width: 820px; margin: 0 0 32px; padding: 16px 18px; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius-surface); background: var(--surface); }
+.notify.strip { max-width: none; margin: 0; border-left-width: 1px; border-top: 1px solid var(--rule); border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; background: var(--ground); padding: 22px 0; }
+.notify h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+.notify p { margin: 0 0 12px; color: var(--soft); font-size: 15px; line-height: 1.5; }
+.notify .nf-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.notify input[type=email] { flex: 1 1 240px; min-width: 0; height: 44px; padding: 0 14px; background: var(--ground); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius-surface); font: inherit; font-size: 16px; }
+.notify input[type=email]::placeholder { color: var(--muted); }
+.notify input[type=email]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.notify input[aria-invalid="true"] { border-color: var(--danger); }
+.notify .nf-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.notify .nf-msg { margin: 10px 0 0; min-height: 1.4em; font-size: 15px; color: var(--soft); }
+.notify .nf-msg.ok { color: var(--ok); }
+.notify .nf-msg.bad { color: var(--danger); }
+.notify .nf-priv { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.notify .nf-priv a { color: var(--soft); }
+@media (max-width: 520px) { .notify .btn { width: 100%; } }

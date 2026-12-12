@@ -1,0 +1,39 @@
+var e=`{
+  "bsc": 1,
+  "name": "Difference amplifier rejects common-mode hum",
+  "category": "Op-amp circuits",
+  "description": "VA carries a 50 mV, 1 kHz signal on top of 2 V of 50 Hz hum. VB carries the hum only. With R3/R1 = R4/R2 = 10 the output is 10 × (VA − VB): the 1 kHz signal at 0.5 V, the hum cancelled.",
+  "sim": {"dt":0.000001,"speed":0.01,"vRange":3,"simulate":{"stop":0.1,"maxStep":0.000001},"ac":{"source":"VD","fStart":10,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"VD","type":"vsin","pins":[[2,4],[2,8]],"p":{"amp":0.05,"freq":1000}},
+    {"id":"VCM","type":"vsin","pins":[[2,8],[2,12]],"p":{"amp":2,"freq":50}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[18,10],[18,8],[24,9]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"R1","type":"res","pins":[[9,8],[13,8]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[18,5],[22,5]],"p":{"r":100000}},
+    {"id":"R2","type":"res","pins":[[9,10],[13,10]],"p":{"r":10000}},
+    {"id":"R4","type":"res","pins":[[16,10],[16,14]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[9,14]]}
+  ],
+  "wires": [
+    [2,12,2,14], [2,4,4,4], [2,8,4,8], [8,8,9,8], [13,8,14,8], [14,8,16,8],
+    [16,8,18,8], [16,5,16,8], [16,5,18,5], [22,5,24,5], [24,5,24,9], [24,9,26,9],
+    [8,10,9,10], [13,10,14,10], [14,10,16,10], [16,10,18,10], [2,14,9,14], [9,14,16,14],
+    [4,4,5,4], [5,4,5,10], [5,10,8,10], [4,8,8,8]
+  ],
+  "labels": [
+    {"name":"VA","at":[4,4]},
+    {"name":"VB","at":[4,8]},
+    {"name":"VOUT","at":[26,9]}
+  ],
+  "probes": [
+    {"label":"V A","kind":"v","at":[2,4]},
+    {"label":"V B","kind":"v","at":[2,8]},
+    {"label":"V out","kind":"v","at":[26,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[24.5,-9],"text":"WHAT IT DOES: amplifies only the difference between two inputs\\nby 10 and ignores any voltage they share. VA carries a 50 mV,\\n1 kHz signal on top of 2 V of 50 Hz hum. VB carries just the\\nhum, as when two wires pick up the same interference. OUT is\\nthe 1 kHz signal at 0.5 V with the hum gone.\\n\\nHOW IT WORKS: each input has its own path to the output. VB\\ngoes through R1 to the - input, and feedback R3 makes that\\npath an inverting amplifier with a gain of -10. VA goes\\nthrough the R2 and R4 divider, which takes off 1/11 of it, to\\nthe + input, and the amplifier gives that a gain of 1+R3/R1 =\\n11. So VA arrives multiplied by 11 × 10/11 = 10. The hum is on\\nboth inputs: VA's path gives it +10 and VB's path -10, and the\\nsum is zero. This works only because R3/R1 equals R4/R2.\\n\\nWATCH: V A and V B both wobble 2 V at 50 Hz, but V out is a\\nclean 0.5 V peak sine at 1 kHz with no 50 Hz. The AC analysis\\nshows a flat gain of 20 dB (x10).\\n\\nTRY: set VD to 0 V, so only hum remains: V out is then nearly\\n0. Change R4 to 110k and the hum comes out at 0.17 V peak,\\nbecause the two paths no longer cancel.","explain":true},
+    {"kind":"text","at":[10.5,15],"text":"R1 and R3 handle VB (gain\\n-10). R2 and R4 handle VA\\n(gain +10).","explain":true},
+    {"kind":"text","at":[26,11],"text":"U1 turns the two\\npaths into one\\noutput.","explain":true}
+  ]
+}
+`;export{e as default};

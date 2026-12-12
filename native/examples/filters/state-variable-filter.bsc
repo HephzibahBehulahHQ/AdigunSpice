@@ -1,0 +1,56 @@
+{
+  "bsc": 1,
+  "name": "State-variable filter: high-pass, band-pass and low-pass at once",
+  "category": "Filters",
+  "description": "Three op-amps (summer + two integrators, R = 15.9 kΩ, C = 10 nF) give simultaneous high-pass, band-pass and low-pass outputs at f0 = 1 kHz. The divider Ra/Rb sets Q = 1/(3β) = 10. A 1 kHz sine at resonance builds up (gain Q = 10 at the band-pass and low-pass outputs) over a few cycles.",
+  "sim": {"dt":0.000002,"speed":0.0016666666666666668,"vRange":2,"simulate":{"stop":0.02,"maxStep":0.000004},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,16],[8,20]],"p":{"amp":0.1,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,18],[16,18]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[12,9],[16,9]],"p":{"r":10000}},
+    {"id":"RF","type":"res","pins":[[21,9],[25,9]],"p":{"r":10000}},
+    {"id":"RA","type":"res","pins":[[12,29],[16,29]],"p":{"r":29000}},
+    {"id":"RB","type":"res","pins":[[23,27],[23,31]],"p":{"r":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,19],[20,17],[26,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R3","type":"res","pins":[[30,18],[34,18]],"p":{"r":15915}},
+    {"id":"C1","type":"cap","pins":[[39,9],[43,9]],"p":{"c":1e-8}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[38,19],[38,17],[44,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R4","type":"res","pins":[[48,18],[52,18]],"p":{"r":15915}},
+    {"id":"C2","type":"cap","pins":[[57,9],[61,9]],"p":{"c":1e-8}},
+    {"id":"U3","type":"opamp","variant":"3pin","pins":[[56,19],[56,17],[62,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[23,31]]},
+    {"id":"GND3","type":"gnd","pins":[[38,19]]},
+    {"id":"GND4","type":"gnd","pins":[[56,19]]}
+  ],
+  "wires": [
+    [8,16,12,16], [12,16,12,18], [34,17,34,18], [34,17,37,17], [37,17,38,17], [37,9,37,17],
+    [37,9,39,9], [52,17,52,18], [52,17,55,17], [55,17,56,17], [55,9,55,17], [55,9,57,9],
+    [16,27,16,29], [16,27,19,27], [19,27,23,27], [19,19,19,27], [19,19,20,19], [16,17,16,18],
+    [16,17,20,17], [16,9,16,11], [16,11,16,17], [16,11,25,11], [25,9,25,11], [21,7,21,9],
+    [21,7,27,7], [27,7,27,18], [26,18,27,18], [27,18,30,18], [12,29,12,34], [12,34,45,34],
+    [45,18,45,34], [44,18,45,18], [45,18,48,18], [45,9,45,18], [43,9,45,9], [12,6,12,9],
+    [12,6,61,6], [61,6,61,9], [61,9,63,9], [63,9,63,18], [62,18,63,18]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,16]},
+    {"name":"HP","at":[21,9]},
+    {"name":"BP","at":[12,29]},
+    {"name":"LP","at":[12,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,16]},
+    {"label":"V hp","kind":"v","at":[21,9]},
+    {"label":"V bp","kind":"v","at":[12,29]},
+    {"label":"V lp","kind":"v","at":[12,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6.4,0],"text":"WHAT IT DOES: one input (V1, 0.1 V at 1 kHz)\nfeeds three filters at once: HP passes\nfrequencies above 1 kHz, LP those below it, and\nBP only a narrow band about 100 Hz wide around 1\nkHz. At 1 kHz all three outputs are 1.0 V, ten\ntimes the input.","explain":true},
+    {"kind":"text","at":[20.2,0],"text":"HOW IT WORKS: the three stages form a ring. U1 makes HP, U2 integrates\nit into BP (a quarter-cycle turn), U3 integrates that into LP (another\nquarter turn), and LP returns to U1, which flips it (a half turn). The\nturns add up to one full turn at exactly 1 kHz, so a signal arrives back\nin step with itself and builds up, like a swing pushed in time. At other\nfrequencies it arrives out of step. RA and RB return 1/30 of BP to U1,\nwhich takes energy out of the ring and sets Q=1/(3*RB/(RA+RB))=10.","explain":true},
+    {"kind":"text","at":[40.1,0],"text":"WATCH: at 1 kHz HP, BP and LP each show a 1.0 V sine, built up over several cycles. In the\nAC sweep BP peaks at +20 dB with -3 dB points at 952 Hz and 1051 Hz. LP falls 40 dB per\ntenfold above the peak. HP is the reverse. The phases against V in are the quarter turns:\nHP -90, BP 0, LP +90 degrees.\n\nTRY: change RA to 9 kΩ. Q falls to 3.3, the outputs at 1 kHz fall to 0.33 V, and BP widens\nto 862 Hz to 1161 Hz.","explain":true},
+    {"kind":"text","at":[11.5,22],"text":"U1 adds the input, the LP\noutput and the HP output,\nand flips the sign. Its\noutput is HP. The ring\nthrough U2 and U3 comes\nback here.","explain":true},
+    {"kind":"text","at":[28,21.5],"text":"U2, R3 and C1 are an integrator: its\noutput is the running total of its\ninput, upside down. For a sine that is\na quarter-cycle turn, and a size of\n1/(2*pi*f*R*C) times the input's:\nexactly 1 at 1 kHz (15.9 kΩ, 10 nF),\nbigger below and smaller above.","explain":true},
+    {"kind":"text","at":[47,21.5],"text":"U3, R4 and C2 are a second, identical\nintegrator: they turn BP into LP,\nanother quarter turn.","explain":true},
+    {"kind":"text","at":[25,28],"text":"RA and RB feed 1/30 of BP back to U1. This\nlimits how much the ring builds up, which\nsets Q.","explain":true}
+  ]
+}

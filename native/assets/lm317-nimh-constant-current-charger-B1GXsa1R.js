@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "LM317 constant-current NiMH charger",
+  "category": "Batteries and charging",
+  "description": "An LM317 with R1 = 12.5 Ω forces 100 mA into a 2-cell NiMH pack (2.4 V nominal) regardless of its voltage: the cell voltage climbs as the 200 mAh pack charges (a 0.05 mAh model, so it fills in about a second), the current stays constant. A diode blocks reverse current when the supply is off.",
+  "sim": {"dt":0.002,"speed":0.1,"vRange":12,"simulate":{"stop":1.4,"maxStep":0.004}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,15],[8,19]],"p":{"v":9}},
+    {"id":"U1","type":"ldo","variant":"adj3","pins":[[17,20],[22,17],[12,17]],"p":{"vset":5,"vdo":2,"ilim":1.5,"vref":1.25,"iadj":0.00005}},
+    {"id":"R1","type":"res","pins":[[15,9],[19,9]],"p":{"r":12.5}},
+    {"id":"D1","type":"diode","pins":[[26,17],[30,17]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"B1","type":"battery","variant":"nimh","pins":[[28,23],[28,27]],"p":{"capacity_ah":0.00005,"soc":0.3,"cells":2,"r":0.2}},
+    {"id":"GND1","type":"gnd","pins":[[8,19]]},
+    {"id":"GND2","type":"gnd","pins":[[28,27]]}
+  ],
+  "wires": [
+    [8,15,10,15], [10,15,10,17], [10,17,12,17], [30,17,30,23], [28,23,30,23], [22,17,23,17],
+    [23,15,23,17], [15,15,23,15], [15,9,15,15], [17,20,17,21], [17,21,26,21], [26,17,26,21],
+    [26,9,26,17], [19,9,26,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,15]},
+    {"name":"PACK","at":[30,17]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,15]},
+    {"label":"V pack","kind":"v","at":[30,17]},
+    {"label":"I charge","kind":"i","part":"R1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26.5,2.5],"text":"WHAT IT DOES: charges a 2-cell NiMH pack at a steady 100 mA, whatever the pack voltage\\nis, with just a regulator, a resistor and a diode.\\n\\nHOW IT WORKS: The LM317 always keeps 1.25 V between its OUT and ADJ pins. R1 (12.5 Ω) is\\nconnected from OUT to ADJ, so the voltage across R1 is 1.25 V and the current through it\\nis 1.25 V/12.5 Ω = 100 mA, set by the regulator and not by what is connected after it.\\nThat current continues from the ADJ node through D1 into the pack. If the pack voltage\\nrises, U1 raises its output by the same amount to keep the current at 100 mA, until it\\nruns out of input voltage. D1 stops the pack from discharging into U1 if the supply is\\nswitched off. The pack is a small model (0.05 mAh) so that it charges in about a second.\\n\\nWATCH: I charge is 99.8 mA the whole run, while V pack climbs from 2.46 V to 2.82 V in\\n1.4 s. V in stays at 9 V.\\n\\nTRY: set R1 to 6.25 Ω. The current doubles to 199 mA: I = 1.25 V/R1. At V1 = 5 V the\\ncharger runs out of headroom near the end and the current drops (to 96 mA at 1.3 s).","explain":true},
+    {"kind":"text","at":[8.5,10.5],"text":"V1 is the 9 V supply.\\nU1 needs a few volts\\nabove the pack voltage\\nplus 1.25 V.","explain":true},
+    {"kind":"text","at":[14,4.5],"text":"R1 (12.5 Ω) sets the current:\\nthe LM317 holds 1.25 V across\\nit, so 100 mA.","explain":true},
+    {"kind":"text","at":[19,12.5],"text":"D1 blocks reverse\\ncurrent when the supply\\nis off.","explain":true},
+    {"kind":"text","at":[31,20],"text":"B1 is a 2-cell NiMH\\npack. Its voltage\\nrises as it charges.\\nThe current does not\\nchange.","explain":true}
+  ]
+}
+`;export{e as default};

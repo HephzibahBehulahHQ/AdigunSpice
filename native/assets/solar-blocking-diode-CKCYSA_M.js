@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Solar panel charging through a blocking diode",
+  "category": "Batteries and charging",
+  "description": "The \\"panel\\" is a 20 V source behind 15 Ω whose output follows a day: 0 V at night, full in the middle. D1 lets it charge the 12.6 V battery only while the panel is above battery voltage plus one diode drop, and stops the battery from discharging back into the panel at night.",
+  "sim": {"dt":0.0001,"speed":1,"vRange":20,"simulate":{"stop":10,"maxStep":0.001}},
+  "parts": [
+    {"id":"VPV","type":"vpwl","pins":[[2,6],[2,10]],"p":{"points":[[0,0],[2,0],[5,20],[8,0],[10,0]]}},
+    {"id":"RPV","type":"res","pins":[[3,2],[7,2]],"p":{"r":15}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[9,2],[13,2]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":40,"cj0":1.1e-10}},
+    {"id":"B1","type":"battery","pins":[[18,6],[18,10]],"p":{"v":12.6,"r":0.05,"capacity_ah":7}},
+    {"id":"GND1","type":"gnd","pins":[[10,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,3,2], [7,2,8,2], [8,2,9,2], [13,2,14,2],
+    [14,2,18,2], [18,2,18,6], [18,10,18,14], [2,14,10,14], [10,14,18,14]
+  ],
+  "labels": [
+    {"name":"VPANEL","at":[8,2]},
+    {"name":"VBAT","at":[18,2]}
+  ],
+  "probes": [
+    {"label":"V panel","kind":"v","at":[8,2]},
+    {"label":"V battery","kind":"v","at":[18,2]},
+    {"label":"I charge","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[22,1],"text":"WHAT IT DOES: charges a 12.6 V battery from a solar panel during the day, and stops the\\nbattery from discharging back into the panel at night.\\n\\nHOW IT WORKS: The panel is modelled as a 20 V source behind 15 Ω (RPV) whose voltage\\nfollows a day: 0 V until 2 s, rising to 20 V at 5 s and back to 0 at 8 s. D1 is a diode,\\na one-way valve for current. Early in the day the panel is below the battery voltage and\\nD1 is reverse biased, so nothing flows (a 30 µA leak). When the panel reaches about 12.9\\nV (the battery's 12.6 V plus the 0.3 V that the diode needs to conduct), at 3.9 s, D1\\nconducts and the battery charges. The current is what 15 Ω lets through: (20 V - 12.9\\nV)/15 Ω = 0.47 A at noon. After 6.1 s the panel falls below 12.9 V and charging stops.\\nAt night the panel is 0 V: without D1 the battery would discharge through the 15 Ω\\nresistor at 0.84 A, while with D1 only 30 µA leaks.\\n\\nWATCH: V panel follows a hump up to 12.9 V (it is held there by the charging battery). V\\nbattery stays near 12.6 V. I charge is 0 until 3.9 s, peaks at 0.47 A at 5 s and ends at\\n6.1 s.\\n\\nTRY: set RPV to 5 Ω, a stiffer panel. The charge current peaks at 1.40 A and the charge\\nwindow is the same, 3.9 s to 6.1 s.","explain":true},
+    {"kind":"text","at":[2.5,10],"text":"VPV is the sun: 0 V\\nat night, 20 V at\\nnoon. RPV (15 Ω) is\\nthe panel's internal\\nresistance.","explain":true},
+    {"kind":"text","at":[8,5],"text":"D1 conducts only when the\\npanel is above the battery\\nplus about 0.3 V. It is\\nthe blocking diode.","explain":true},
+    {"kind":"text","at":[18,15.5],"text":"B1 is a 12.6 V battery\\nwith 50 mΩ inside.","explain":true}
+  ]
+}
+`;export{e as default};

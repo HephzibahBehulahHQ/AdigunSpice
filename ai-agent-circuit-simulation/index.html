@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPICE simulator MCP server for AI agents and Claude Code</title>
+<meta name="description" content="Adigun Spice has an MCP server and a bspice CLI so an AI agent such as Claude Code can build and simulate circuits on your open schematic.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="SPICE simulator MCP server for AI agents and Claude Code">
+<meta property="og:description" content="Adigun Spice has an MCP server and a bspice CLI so an AI agent such as Claude Code can build and simulate circuits on your open schematic.">
+<meta property="og:url" content="https://bspicesim.com/ai-agent-circuit-simulation">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SPICE simulator MCP server for AI agents and Claude Code">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPICE simulator MCP server for AI agents and Claude Code">
+<meta name="twitter:description" content="Adigun Spice has an MCP server and a bspice CLI so an AI agent such as Claude Code can build and simulate circuits on your open schematic.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Let an AI agent build and simulate circuits (MCP server and CLI)","description":"Adigun Spice has an MCP server and a bspice CLI so an AI agent such as Claude Code can build and simulate circuits on your open schematic.","datePublished":"2026-11-19","dateModified":"2026-12-05","url":"https://bspicesim.com/ai-agent-circuit-simulation","mainEntityOfPage":"https://bspicesim.com/ai-agent-circuit-simulation","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"},{"@type":"Thing","name":"Model Context Protocol"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"AI agent circuit simulation","item":"https://bspicesim.com/ai-agent-circuit-simulation"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there an MCP server for LTspice, PSpice or ngspice?","acceptedAnswer":{"@type":"Answer","text":"Community MCP servers that wrap LTspice or ngspice exist, for example ltspice-mcp on PyPI (listed 19 November 2026). They take a netlist or file and return results. Adigun Spice’s own server is different: the agent edits the schematic you have open, running live. It does not drive LTspice or PSpice, but Adigun Spice imports LTspice schematics."}},{"@type":"Question","name":"Is there an AI circuit simulator?","acceptedAnswer":{"@type":"Answer","text":"Adigun Spice is a circuit simulator that an AI agent can drive through bspice mcp. The agent builds the circuit, but the numbers come from simulation, and verify_circuit compares the engine with ngspice on what it built. You watch every edit and can undo it."}},{"@type":"Question","name":"What is the Adigun Spice MCP server?","acceptedAnswer":{"@type":"Answer","text":"It is bspice mcp, a Model Context Protocol server that lets an AI agent such as Claude Code open, build, simulate and measure circuits. With the Adigun Spice window open it edits the circuit you have open. Without the window it edits circuit files on disk."}},{"@type":"Question","name":"How do I connect Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Run claude mcp add bspice -- bspice mcp, or put the command bspice with the argument mcp into an MCP configuration file. The agent name shown in the app comes from BSPICE_AGENT_NAME or from the name the client reports."}},{"@type":"Question","name":"Can I watch and stop the agent?","acceptedAnswer":{"@type":"Answer","text":"Yes. The top bar of the canvas names the agent and its action, its cursor marks the part, and Activity logs every edit. Ctrl+Z undoes its edits, and Esc takes over: the agent’s edits are refused for 10 seconds."}},{"@type":"Question","name":"Is it safe to let an agent edit my circuits?","acceptedAnswer":{"@type":"Answer","text":"The server answers only on 127.0.0.1 and needs a key from your computer. Edits are undo steps, a failed batch applies nothing, no command writes over the circuit it reads, and drawings that break the rules, such as shorts, are refused with the fix. It is a new program, so keep your own copies of work that matters."}},{"@type":"Question","name":"Does it work without the app open?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same tools edit .bsc files headless, and plain commands such as bspice tran run an analysis from a script. Each headless result says it ran on files and not in the window."}},{"@type":"Question","name":"Which analyses can the agent run?","acceptedAnswer":{"@type":"Answer","text":"Operating point, transient, AC, DC sweep, noise, pole-zero and loop gain through the simulate tool, with ngspice or PSpice for vendor models."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">Let an AI agent build and simulate circuits (MCP server and CLI)</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice has an MCP server, <code>bspice mcp</code>, that lets an AI agent such as Claude Code build, simulate and measure circuits. The agent edits the circuit you have open, you see each edit as it happens, and you can undo it or take over with Esc. Without the app, the same tools work on circuit files, and <code>bspice</code> runs analyses from a shell.</p>
+      <p class="art-date">Checked on 28 November 2026 against Adigun Spice 1.0.0. Everything about Adigun Spice here comes from its manual (chapters 70 and 71) and its agent API reference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What an agent can do</h2>
+      <p>The MCP server is <code>bspice mcp</code>. It speaks MCP over standard input and output, so Claude Code or any other MCP client can use it. When the Adigun Spice window is open, the agent edits the circuit you have open, with the same operations as your own clicks. When it is not, the same tools edit circuit files on disk.</p>
+      <ul class="plus">
+        <li><b>Build.</b> Open a circuit or an example, add parts with a type, id and position, draw wires, set a parameter, move, delete and undo. A list of edits sent together is one undo step, and if one edit fails none is applied.</li>
+        <li><b>Simulate.</b> Run an operating point, transient, AC, DC sweep, noise, pole-zero or loop-gain analysis, with ngspice or PSpice for vendor models, and get the signals and measurements back. Numbers can be written the way an engineer writes them, such as <code>10m</code>.</li>
+        <li><b>Read.</b> Live probe values, the minimum, maximum, mean, RMS, peak to peak and final value of the last run, a signal&rsquo;s data thinned to a number of points, the diagnostics, a screenshot of the canvas or a render when there is no window, and the HTML report.</li>
+        <li><b>Check.</b> <code>verify_circuit</code> compares the engine with ngspice on the circuit the agent just built.</li>
+      </ul>
+      <p>Every tool is listed in <a href="/manual/s70#s70-5">manual chapter 70.3</a>. The command line is in <a href="/manual/s71">chapter 71</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>A short example</h2>
+      <p>Set it up once, from a terminal:</p>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> claude mcp add bspice -- bspice mcp</pre></div>
+      <p>Then open Adigun Spice and ask, in the words of the manual&rsquo;s own exercise: &ldquo;Build a 1 kHz second-order Sallen-Key low-pass with a TL072 and show me its Bode plot.&rdquo; What you should see, according to the manual: the bar at the top of the canvas shows each step as the agent places the parts, wires them, probes the output and runs the AC sweep in the Analysis view in front of you. Its cursor marks the part it is touching, and the Activity tab logs each edit with the agent&rsquo;s name.</p>
+      <p>The same steps are available from the shell, one command for each tool, with JSON out:</p>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> bspice app add-part res --at 10,0
+<span class="p">$</span> bspice app simulate tran --stop 10m
+<span class="p">$</span> bspice app screenshot -o shot.png
+<span class="p">$</span> bspice app help</pre></div>
+      <p>And with no window at all, on a file:</p>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> bspice validate f.bsc
+<span class="p">$</span> bspice tran f.bsc --stop 10m --max-step 1u --out waves.csv
+<span class="p">$</span> bspice render f.bsc --png out.png</pre></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <figure class="art-fig wide">
+      <div class="shot"><img data-zoom src="/assets/img/ai-presence.jpg?v=5f8f488eff" width="1600" height="1000" loading="lazy" alt="An agent at work in Adigun Spice: the top bar names the agent and what it is doing, its cursor marks the part, and the Activity tab logs each edit"></div>
+      <figcaption class="cap">An agent at work: the top bar says what it is doing, its cursor marks the part, and Activity logs each edit.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="Ways an agent can work with Adigun Spice, checked 19 November 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Needs the window open</th><th scope="col">What it works on</th><th scope="col">Use it for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">MCP, window open</th><td data-label="Needs the window open">Yes</td><td data-label="What it works on">The circuit you have open, and you watch each edit</td><td data-label="Use it for">Building a circuit together, and Esc takes over</td></tr>
+          <tr><th scope="row">MCP, headless</th><td data-label="Needs the window open">No</td><td data-label="What it works on">Circuit files on disk</td><td data-label="Use it for">Batch work on files, and the result says it ran headless</td></tr>
+          <tr><th scope="row"><code>bspice app</code></th><td data-label="Needs the window open">Yes</td><td data-label="What it works on">The open circuit, one command per tool</td><td data-label="Use it for">Shell scripts that need the window&rsquo;s view and scope</td></tr>
+          <tr><th scope="row"><code>bspice op</code>, <code>tran</code>, <code>ac</code>, <code>dc</code></th><td data-label="Needs the window open">No</td><td data-label="What it works on">A file, never written over</td><td data-label="Use it for">Simulating in a script or CI</td></tr>
+          <tr><th scope="row">WebSocket control API</th><td data-label="Needs the window open">Window or <code>bspice serve</code></td><td data-label="What it works on">The same methods as the tools, plus events</td><td data-label="Use it for">Your own agent or program</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Safety</h2>
+      <ul class="plus">
+        <li><b>Local only.</b> The app listens on 127.0.0.1, port 47800, and no other address. The agent needs a key that the app creates on your computer, and the MCP server reads it by itself. Treat it as a secret.</li>
+        <li><b>You stay in control.</b> Edits are normal undo steps, <kbd>Ctrl</kbd> <kbd>Z</kbd> takes them back, and <kbd>Esc</kbd> (Take over) refuses the agent&rsquo;s edits for 10 seconds. Follow AI can be turned off to keep your view where it is.</li>
+        <li><b>Headless runs are labelled.</b> If the app is not running, or the connection fails, the result says that it ran on files and not in the window. <code>BSPICE_PORT</code> changes the port for the app and the agent together, so a script that must never touch your open window can use a port the app is not on.</li>
+        <li><b>Files are protected.</b> No command writes over the circuit it reads, and edits to a file are locked one at a time so parallel runs keep every edit.</li>
+        <li><b>Drawings follow the rules an engineer would.</b> An agent&rsquo;s edit is refused, with the fix, if it uses a made-up symbol, ties two close labels instead of drawing the wire, shorts a net or leaves a wire through a part.</li>
+        <li><b>Runs are bounded.</b> A transient that would not fit in memory is refused at once with <code>E_MEMORY</code> and the ways out, and <code>--timeout</code> stops a run in time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>How this differs from wrappers around other simulators</h2>
+      <p>Community MCP servers exist that wrap LTspice or ngspice, for example <a href="https://pypi.org/project/ltspice-mcp/" rel="noopener">ltspice-mcp</a> on PyPI (listed 19 November 2026). They take a netlist or file and return results. In Adigun Spice the agent and you share one schematic that is already running, so you can watch and stop it. I have not compared it with those servers feature by feature, and other simulators may add their own agent support.</p>
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Adigun Spice manual: <a href="/manual/s70">chapter 70, Working with an AI agent</a> (setup, what you see, every tool, errors) and <a href="/manual/s71">chapter 71, The command line</a>.</li>
+        <li>Adigun Spice, the agent API reference (<a href="https://github.com/arwidcool/BetterSPICE/blob/main/docs/AGENT_API.md" rel="noopener"><code>docs/AGENT_API.md</code></a> in the repository): ports, authentication, headless behaviour, drawing rules.</li>
+        <li><a href="https://pypi.org/project/ltspice-mcp/" rel="noopener">ltspice-mcp on PyPI</a>, listed 19 November 2026.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>Watch an agent work</h2><p>Connect Claude to the app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> through its MCP server, with nothing to install, or <a href="/#download">download the desktop app</a>, which adds the bspice command line and the agent tools that save files, make parts, write the report and check against ngspice.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Is there an MCP server for LTspice, PSpice or ngspice?</h3>
+<p>Community MCP servers that wrap LTspice or ngspice exist, for example ltspice-mcp on PyPI (listed 19 November 2026). They take a netlist or file and return results. Adigun Spice’s own server is different: the agent edits the schematic you have open, running live. It does not drive LTspice or PSpice, but Adigun Spice imports LTspice schematics.</p>
+<h3>Is there an AI circuit simulator?</h3>
+<p>Adigun Spice is a circuit simulator that an AI agent can drive through bspice mcp. The agent builds the circuit, but the numbers come from simulation, and verify_circuit compares the engine with ngspice on what it built. You watch every edit and can undo it.</p>
+<h3>What is the Adigun Spice MCP server?</h3>
+<p>It is bspice mcp, a Model Context Protocol server that lets an AI agent such as Claude Code open, build, simulate and measure circuits. With the Adigun Spice window open it edits the circuit you have open. Without the window it edits circuit files on disk.</p>
+<h3>How do I connect Claude Code?</h3>
+<p>Run claude mcp add bspice -- bspice mcp, or put the command bspice with the argument mcp into an MCP configuration file. The agent name shown in the app comes from BSPICE_AGENT_NAME or from the name the client reports.</p>
+<h3>Can I watch and stop the agent?</h3>
+<p>Yes. The top bar of the canvas names the agent and its action, its cursor marks the part, and Activity logs every edit. Ctrl+Z undoes its edits, and Esc takes over: the agent&rsquo;s edits are refused for 10 seconds.</p>
+<h3>Is it safe to let an agent edit my circuits?</h3>
+<p>The server answers only on 127.0.0.1 and needs a key from your computer. Edits are undo steps, a failed batch applies nothing, no command writes over the circuit it reads, and drawings that break the rules, such as shorts, are refused with the fix. It is a new program, so keep your own copies of work that matters.</p>
+<h3>Does it work without the app open?</h3>
+<p>Yes. The same tools edit .bsc files headless, and plain commands such as bspice tran run an analysis from a script. Each headless result says it ran on files and not in the window.</p>
+<h3>Which analyses can the agent run?</h3>
+<p>Operating point, transient, AC, DC sweep, noise, pole-zero and loop gain through the simulate tool, with ngspice or PSpice for vendor models.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/pspice-alternative">PSpice alternative</a>: includes the PSpice MCP question</li><li><a href="/ngspice-gui">ngspice GUI</a>: ngspice and its front ends</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

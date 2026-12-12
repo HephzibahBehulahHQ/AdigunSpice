@@ -1,0 +1,57 @@
+var e=`{
+  "bsc": 1,
+  "name": "Hysteretic (ripple) buck regulator with one comparator",
+  "category": "Discrete switching regulators",
+  "description": "No oscillator and no error amplifier: a comparator with 50 mV of hysteresis watches the divided output against 2.5 V and turns the P-channel switch on when it is low and off when it is high. The output ripple (set by the 0.1 Ω ESR) is the control signal, the switching frequency follows from L, C and the band, and the reply to a load step is immediate.",
+  "sim": {"dt":1e-7,"speed":0.0002,"vRange":14,"simulate":{"stop":0.004,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,20],[8,24]],"p":{"v":12}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[16,22],[13,20],[16,18]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"L1","type":"ind","pins":[[19,22],[23,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","pins":[[18,28],[18,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[27,24],[27,28]],"p":{"c":0.0001,"esr":0.1}},
+    {"id":"RL","type":"res","pins":[[31,24],[31,28]],"p":{"r":5}},
+    {"id":"R1","type":"res","pins":[[36,24],[36,28]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[36,30],[36,34]],"p":{"r":10000}},
+    {"id":"VREF","type":"vdc","pins":[[40,22],[40,26]],"p":{"v":2.5}},
+    {"id":"U1","type":"comparator","pins":[[43,29],[43,27],[49,28],[46,26],[46,30]],"p":{"hyst":0.05,"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[18,28]]},
+    {"id":"GND3","type":"gnd","pins":[[27,28]]},
+    {"id":"GND4","type":"gnd","pins":[[31,28]]},
+    {"id":"GND5","type":"gnd","pins":[[36,34]]},
+    {"id":"GND6","type":"gnd","pins":[[40,26]]},
+    {"id":"GND7","type":"gnd","pins":[[46,30]]}
+  ],
+  "wires": [
+    [8,19,8,20], [16,17,16,18], [46,25,46,26], [12,20,13,20], [49,28,50,28], [16,22,16,23],
+    [16,23,18,23], [18,23,19,23], [19,22,19,23], [18,23,18,24], [40,22,42,22], [42,22,42,27],
+    [42,27,43,27], [36,28,36,29], [36,29,36,30], [36,29,43,29], [23,22,27,22], [27,22,27,24],
+    [27,24,31,24], [31,24,36,24]
+  ],
+  "labels": [
+    {"name":"VIN","at":[8,19]},
+    {"name":"VIN","at":[16,17]},
+    {"name":"VIN","at":[46,25]},
+    {"name":"GATE","at":[12,20]},
+    {"name":"GATE","at":[50,28]},
+    {"name":"OUT","at":[23,22]},
+    {"name":"SW","at":[16,22]},
+    {"name":"FB","at":[36,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[23,22]},
+    {"label":"V sw","kind":"v","at":[16,22]},
+    {"label":"V fb","kind":"v","at":[36,28]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,6.9],"text":"WHAT IT DOES: turns 12 V into 5 V\\nwith nothing but a comparator: no\\nclock, no error amplifier and no\\ncompensation. The comparator turns\\nthe switch on whenever the output is\\na little low and off whenever it is\\na little high, so the output stays\\ninside a narrow band around 5 V.","explain":true},
+    {"kind":"text","at":[17.8,6.9],"text":"HOW IT WORKS: R1 and R2 halve OUT to make FB, and comparator U1 compares FB with the 2.5 V\\nof VREF. U1 has hysteresis: it switches at slightly different levels going up and going\\ndown, here 2.475 V and 2.525 V, so it cannot chatter. When FB falls to 2.475 V, U1's\\noutput goes low and pulls the gate of the P-channel switch M1 below its 12 V source. M1\\nconducts, SW jumps to 12 V, 7 V sits across L1 and its current ramps up. Once it passes\\nthe 1 A the load takes, the surplus flows into C1 and through its 0.1 Ω series resistance\\n(ESR), so OUT rises. When FB reaches 2.525 V U1 flips high, M1 turns off, and L1's current\\ncontinues through D1 from ground (SW just below 0 V) while it ramps down. Below 1 A the\\nload draws on C1, OUT falls, and at 2.475 V the cycle starts again. There is no\\noscillator: the switching rate is just how long L1's current takes to ramp up and down\\nbetween the two trip points. The band sets the output ripple, and the output is compared\\ndirectly, with nothing in between to slow the reaction.","explain":true},
+    {"kind":"text","at":[43.7,6.9],"text":"WATCH: V sw is a square wave, high for 7.0 µs of\\nevery 16.2 µs (62 kHz). I L1 is a triangle from\\n0.48 A to 1.52 A around 1.00 A. V fb moves only\\nbetween 2.475 V and 2.526 V, so V out stays\\nbetween 4.95 V and 5.05 V.\\n\\nTRY: set the ESR of C1 to 0.3 Ω. The output\\nstill stays inside 4.95 V to 5.05 V, but the\\nfrequency rises to 173 kHz and the I L1 swing\\nshrinks from 1.04 A to 0.37 A, because with a\\nlarger ESR a smaller current swing is enough to\\nmove OUT across the same band.","explain":true},
+    {"kind":"text","at":[9,30.5],"text":"M1 on: L1 charges from 12 V minus\\nthe 5 V out. M1 off: D1 gives L1's\\ncurrent a path from ground.","explain":true},
+    {"kind":"text","at":[21,30.5],"text":"C1 smooths the output. Its ESR (0.1 Ω)\\nturns L1's current swing into a\\nvoltage step at OUT, which is what the\\ncomparator reacts to.","explain":true},
+    {"kind":"text","at":[38,32],"text":"R1 and R2 halve OUT to FB. U1\\ncompares FB with 2.5 V and has 50\\nmV of hysteresis. Its low output\\nturns M1 on.","explain":true}
+  ]
+}
+`;export{e as default};

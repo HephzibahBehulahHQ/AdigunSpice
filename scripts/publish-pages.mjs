@@ -21,7 +21,7 @@ if(!head.startsWith(version.commit))throw Error('Rebuild the current source comm
 const paths=files(dist).sort();
 const previous=existsSync(manifestPath)?JSON.parse(readFileSync(manifestPath,'utf8')).files:[];
 const generated=new Set(previous.map(file=>file.path));
-const tracked=new Set(execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'}).split('\0'));
+const tracked=new Set(execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024}).split('\0'));
 // Source documentation can coexist with published documentation, but must never be overwritten.
 for(const path of paths)if(tracked.has(path)&&!generated.has(path))throw Error(`Publication would overwrite source: ${path}`);
 const entries=paths.map(path=>{

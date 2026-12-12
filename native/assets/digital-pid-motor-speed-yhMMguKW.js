@@ -1,0 +1,70 @@
+var e=`{
+  "bsc": 1,
+  "name": "Digital PID block holding a motor’s speed",
+  "category": "Mixed-signal",
+  "description": "No code: the PID block samples TACH (speed / 4) and the setpoint at 1 kHz and sets the PWM modulator’s duty (0 V to 5 V = 0–100 %). The motor is modelled electrically (RA, LA, back-EMF E1, E2 + RM-CM give the 0.1 s mechanical time constant, SPEED volts = rad/s ÷ 100). The setpoint steps from 400 to 800 rad/s at 0.5 s and back at 1 s. Watch SPEED climb from standstill and follow each step within about 0.3 s while the PID output (duty) settles.",
+  "sim": {"dt":0.00001,"speed":0.2,"vRange":12,"simulate":{"stop":1.5,"maxStep":0.00005}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,10],[2,14]],"p":{"v":12}},
+    {"id":"RA","type":"res","pins":[[16,2],[16,5]],"p":{"r":1}},
+    {"id":"LA","type":"ind","pins":[[16,5],[16,8]],"p":{"l":0.001}},
+    {"id":"E1","type":"vcvs","pins":[[16,8],[16,12],[14,9],[14,11]],"p":{"gain":1}},
+    {"id":"GND1","type":"gnd","pins":[[12,11]]},
+    {"id":"RSN","type":"res","pins":[[10,13],[10,17]],"p":{"r":10}},
+    {"id":"CSN","type":"cap","pins":[[10,18],[10,22]],"p":{"c":1e-7}},
+    {"id":"DF","type":"diode","variant":"schottky","pins":[[16,14],[20,14]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[16,14],[13,16],[16,18]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RS","type":"res","pins":[[16,18],[16,22]],"p":{"r":0.1}},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"E2","type":"vcvs","pins":[[30,4],[30,8],[28,5],[28,7]],"p":{"gain":500}},
+    {"id":"GND3","type":"gnd","pins":[[26,9]]},
+    {"id":"GND4","type":"gnd","pins":[[30,10]]},
+    {"id":"RM","type":"res","pins":[[33,4],[37,4]],"p":{"r":10000}},
+    {"id":"CM","type":"cap","pins":[[38,5],[38,9]],"p":{"c":0.00001,"ic":0}},
+    {"id":"GND5","type":"gnd","pins":[[38,10]]},
+    {"id":"RT","type":"res","pins":[[42,4],[42,8]],"p":{"r":300000}},
+    {"id":"RB","type":"res","pins":[[42,8],[42,12]],"p":{"r":100000}},
+    {"id":"GND6","type":"gnd","pins":[[42,12]]},
+    {"id":"U1","type":"pid","pins":[[27,17],[27,19],[33,18],[30,23]],"p":{"kp":1,"ki":16,"kd":0,"fs":1000,"out_min":0,"out_max":4.75}},
+    {"id":"VSP","type":"vpwl","pins":[[24,19],[24,23]],"p":{"points":[[0,1],[0.5,1],[0.501,2],[1,2],[1.001,1],[1.5,1]]}},
+    {"id":"GND7","type":"gnd","pins":[[24,23]]},
+    {"id":"GND8","type":"gnd","pins":[[30,23]]},
+    {"id":"U2","type":"pwmgen","pins":[[34,18],[42,18],[38,21]],"p":{"freq":2000,"vramp_lo":0,"vramp_hi":5,"vhi":5,"tr":0.000001}},
+    {"id":"GND9","type":"gnd","pins":[[38,21]]}
+  ],
+  "wires": [
+    [2,2,2,10], [2,14,2,22], [2,2,16,2], [12,9,14,9], [12,11,14,11], [16,12,16,13],
+    [16,13,16,14], [10,13,16,13], [10,17,10,18], [20,2,20,14], [16,2,20,2], [11,16,13,16],
+    [16,18,18,18], [2,22,8,22], [8,22,10,22], [10,22,16,22], [26,5,28,5], [26,7,28,7],
+    [26,7,26,9], [30,8,30,10], [30,4,32,4], [32,4,33,4], [37,4,38,4], [38,4,42,4],
+    [38,4,38,5], [38,9,38,10], [42,8,44,8], [25,17,27,17], [24,19,27,19], [33,18,34,18],
+    [42,18,44,18]
+  ],
+  "labels": [
+    {"name":"SPEED","at":[12,9]},
+    {"name":"PWM","at":[11,16]},
+    {"name":"IM","at":[18,18]},
+    {"name":"IM","at":[26,5]},
+    {"name":"SPEED","at":[42,4]},
+    {"name":"TACH","at":[44,8]},
+    {"name":"TACH","at":[25,17]},
+    {"name":"PWM","at":[44,18]},
+    {"name":"SETPOINT","at":[24,19]},
+    {"name":"DUTY","at":[34,18]}
+  ],
+  "probes": [
+    {"label":"Speed (rad/s / 100)","kind":"v","at":[42,4]},
+    {"label":"Setpoint (TACH units)","kind":"v","at":[24,19]},
+    {"label":"TACH","kind":"v","at":[44,8]},
+    {"label":"PID out","kind":"v","at":[34,18]},
+    {"label":"I motor","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[48,1],"text":"WHAT IT DOES: holds a motor at a chosen\\nspeed by feedback. The PID block measures\\nthe speed (TACH) and adjusts the PWM duty\\nuntil it matches SETPOINT, which steps from\\n400 to 800 rad/s at 0.5 s and back at 1 s.\\n\\nHOW IT WORKS: the motor is modelled with\\nordinary parts. M1 switches the winding (RA,\\nLA) from 12 V under PWM control, E1 is its\\nback-EMF (a voltage proportional to speed\\nthat opposes the supply), and E2, RM and CM\\nturn motor current into speed with a 0.1 s\\ninertia. SPEED is in volts (rad/s / 100) and\\nRT and RB scale it to TACH. Every\\nmillisecond U1 computes error = SETPOINT -\\nTACH and outputs kp x error + ki x (total of\\npast errors), which sets the duty of U2:\\nDUTY / 5 V is the share of time M1 is on.\\nMore duty gives more current, torque and\\nspeed.","explain":true},
+    {"kind":"text","at":[46,16.6],"text":"WATCH: SPEED climbs to 4.0 V (400 rad/s), 90\\n% there by 0.16 s. At 0.5 s DUTY jumps from\\n1.03 V to 2.04 V, eases to 1.87 V and\\nsettles near 2.06 V. TACH reaches 1.8 V by\\n0.59 s with no overshoot.\\n\\nTRY: set U1's ki to 0. TACH settles at 0.43\\nV instead of 1.0 V (170 rad/s, not 400).\\nWith ki = 60 it is faster (90 % in 48 ms)\\nbut overshoots 3 %.","explain":true},
+    {"kind":"text","at":[3.6,3.4],"text":"V1 feeds the motor: winding RA and LA,\\nback-EMF E1, M1 as the switch, DF as\\nfreewheel diode and RS to sense current.\\nRSN and CSN just calm the switching\\nspikes.","explain":true},
+    {"kind":"text","at":[22.4,1.8],"text":"E2, RM and CM turn motor current into speed with the inertia\\nof a real rotor (0.1 s). RT and RB scale SPEED down to TACH.","explain":true},
+    {"kind":"text","at":[30.9,23.1],"text":"U1 is the PID: it compares\\nTACH with SETPOINT every\\nmillisecond. U2 turns its\\noutput (0 to 5 V) into a\\nPWM duty of 0 to 100 %.","explain":true}
+  ]
+}
+`;export{e as default};

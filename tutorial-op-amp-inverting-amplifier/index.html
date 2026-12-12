@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverting op-amp amplifier and virtual ground: tutorial</title>
+<meta name="description" content="Build and run an inverting op-amp amplifier with gain −10, see the virtual ground at the inverting input, and check the gain by hand.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Inverting op-amp amplifier and virtual ground: tutorial">
+<meta property="og:description" content="Build and run an inverting op-amp amplifier with gain −10, see the virtual ground at the inverting input, and check the gain by hand.">
+<meta property="og:url" content="https://bspicesim.com/tutorial-op-amp-inverting-amplifier">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Inverting op-amp amplifier and virtual ground: tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inverting op-amp amplifier and virtual ground: tutorial">
+<meta name="twitter:description" content="Build and run an inverting op-amp amplifier with gain −10, see the virtual ground at the inverting input, and check the gain by hand.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<link rel="stylesheet" href="/assets/try.css?v=eb8fb5426e">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 12px}.art code{font-family:var(--mono);font-size:.92em;color:var(--text)}.tut-frame{height:clamp(420px,62vh,560px)!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Inverting op-amp amplifier: gain −10","description":"Build and run an inverting op-amp amplifier with gain −10, see the virtual ground at the inverting input, and check the gain by hand.","datePublished":"2026-11-28","dateModified":"2026-11-28","url":"https://bspicesim.com/tutorial-op-amp-inverting-amplifier","mainEntityOfPage":"https://bspicesim.com/tutorial-op-amp-inverting-amplifier","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Inverting op-amp amplifier: gain −10","item":"https://bspicesim.com/tutorial-op-amp-inverting-amplifier"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a virtual ground?","acceptedAnswer":{"@type":"Answer","text":"A point held at 0 V by feedback without being connected to ground. The op-amp moves its output until the two inputs match. The + input is grounded, so the − input is held at 0 V."}},{"@type":"Question","name":"What input resistance does the circuit have?","acceptedAnswer":{"@type":"Answer","text":"RIN, because the input side of RIN is the source and the other side is a virtual ground. Here the source sees 1 kΩ."}},{"@type":"Question","name":"What limits the gain at high frequency?","acceptedAnswer":{"@type":"Answer","text":"The op-amp’s gain-bandwidth. The closed-loop bandwidth is about the gain-bandwidth divided by the noise gain, 1 + RF / RIN. For this example that is 3 MHz / 11, about 270 kHz, a hand estimate you can check with the AC sweep."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap tut-top">
+    <p class="eyebrow">Tutorial</p>
+    <h1 class="h1-sm">Inverting op-amp amplifier: gain &#8722;10</h1>
+    <div class="art">
+      <p class="lede">An inverting amplifier has gain &minus;RF / RIN. With RF = 10 k&#937; and RIN = 1 k&#937;, a 0.5 V sine comes out as a 5 V sine, upside down. The op-amp moves its output until the inverting input sits at 0 V, a virtual ground. In Adigun Spice you can probe that node and watch it stay at 0 V.</p>
+      <p class="art-date">28 Nov 2026 &middot; Arwid Vasilev</p>
+    </div>
+    <figure class="tut-hero-fig"><img src="/assets/img/try/inverting-amplifier.jpg?v=3db5b8087b" width="800" height="600" alt="An inverting op-amp amplifier with gain minus 10 in Adigun Spice" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Steps</h2>
+      <ol class="stl">
+        <li>Open the example <b>Inverting amplifier, gain &#8722;10</b> (Examples, Op-amp circuits). It is loaded in the viewer below.</li>
+        <li>Run it (<kbd>Space</kbd> in the viewer). <b>V in</b> is a 0.5 V peak sine at 1 kHz. <b>V out</b> is a 5 V peak sine, opposite in phase.</li>
+        <li>Look at <b>V in&#8722;</b>, the probe on the inverting input. It stays at 0 V all the time. That is the virtual ground.</li>
+        <li>Check by hand. When IN is +0.5 V, RIN has 0.5 V across it and passes 0.5 mA. The op-amp input takes none of it, so it all flows through RF: 10 k&#937; &times; 0.5 mA = 5 V, with the input side at 0 V, so OUT is &minus;5 V.</li>
+        <li>Click RF and change it to 4.7k. The gain is &minus;4.7 and V out is 2.35 V peak.</li>
+        <li>Press <kbd>F7</kbd> for an AC sweep of the same circuit and see where the gain starts to fall. The noise gain is 1 + RF / RIN = 11, so with the example’s 3 MHz gain-bandwidth the hand estimate is about 270 kHz.</li>
+        <li>The <a href="/calculators/opamp">op-amp gain calculator</a> and <a href="/manual/s56">chapter 56</a> do the same sums for other resistor values.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="demo" id="player">
+    <div class="demo-head"><span class="ty-tag">Live viewer</span><span class="ty-now">Inverting amplifier, gain −10</span><a class="ty-own" href="/view/#u=examples/inverting-amplifier.bsc" target="_blank" rel="noopener">Open in its own window</a></div>
+    <div class="demo-frame tut-frame"><iframe class="demo-app" title="Adigun Spice live viewer running an inverting op-amp amplifier with gain minus 10" src="/view/?embed#u=examples/inverting-amplifier.bsc" loading="lazy" allow="clipboard-write"></iframe></div>
+  </div>
+</div>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>What is a virtual ground?</h3>
+<p>A point held at 0 V by feedback without being connected to ground. The op-amp moves its output until the two inputs match. The + input is grounded, so the &minus; input is held at 0 V.</p>
+<h3>What input resistance does the circuit have?</h3>
+<p>RIN, because the input side of RIN is the source and the other side is a virtual ground. Here the source sees 1 k&#937;.</p>
+<h3>What limits the gain at high frequency?</h3>
+<p>The op-amp’s gain-bandwidth. The closed-loop bandwidth is about the gain-bandwidth divided by the noise gain, 1 + RF / RIN. For this example that is 3 MHz / 11, about 270 kHz, a hand estimate you can check with the AC sweep.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>Try it yourself</h2><p>The viewer and the full app run in your browser. The desktop app adds the vendor model library and ngspice.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

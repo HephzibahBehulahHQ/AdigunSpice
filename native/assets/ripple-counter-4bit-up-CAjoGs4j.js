@@ -1,0 +1,58 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-bit ripple up counter",
+  "category": "Counters and registers",
+  "description": "Four D flip-flops each divide by two (inverted output fed back to D). The inverted output of each stage clocks the next, so the stages ripple: Q0 toggles every clock, Q1 every second clock and so on, and the LEDs count 0 to 15 in binary.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[9,13],[9,17]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"F0","type":"dff","pins":[[15,15],[15,17],[21,15],[21,17]]},
+    {"id":"RD0","type":"res","pins":[[20,23],[20,26]],"p":{"r":330}},
+    {"id":"D0","type":"led","pins":[[20,26],[20,30]],"p":{"color":"red"}},
+    {"id":"F1","type":"dff","pins":[[27,15],[27,17],[33,15],[33,17]]},
+    {"id":"RD1","type":"res","pins":[[32,23],[32,26]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[32,26],[32,30]],"p":{"color":"yellow"}},
+    {"id":"F2","type":"dff","pins":[[39,15],[39,17],[45,15],[45,17]]},
+    {"id":"RD2","type":"res","pins":[[44,23],[44,26]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[44,26],[44,30]],"p":{"color":"green"}},
+    {"id":"F3","type":"dff","pins":[[51,15],[51,17],[57,15],[57,17]]},
+    {"id":"RD3","type":"res","pins":[[56,23],[56,26]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[56,26],[56,30]],"p":{"color":"blue"}},
+    {"id":"GND1","type":"gnd","pins":[[9,18]]},
+    {"id":"GND2","type":"gnd","pins":[[20,31]]},
+    {"id":"GND3","type":"gnd","pins":[[32,31]]},
+    {"id":"GND4","type":"gnd","pins":[[44,31]]},
+    {"id":"GND5","type":"gnd","pins":[[56,31]]}
+  ],
+  "wires": [
+    [9,17,9,18], [20,30,20,31], [32,30,32,31], [44,30,44,31], [56,30,56,31], [50,15,51,15],
+    [50,13,50,15], [50,13,59,13], [59,13,59,17], [57,17,59,17], [21,15,23,15], [23,15,23,19],
+    [20,19,23,19], [20,19,20,23], [33,15,35,15], [35,15,35,19], [32,19,35,19], [32,19,32,23],
+    [45,15,47,15], [47,15,47,19], [44,19,47,19], [44,19,44,23], [57,15,61,15], [61,15,61,19],
+    [56,19,61,19], [56,19,56,23], [9,12,9,13], [9,12,10,12], [10,12,10,17], [10,17,15,17],
+    [14,15,15,15], [14,13,14,15], [14,13,24,13], [24,13,24,17], [21,17,24,17], [24,17,27,17],
+    [26,15,27,15], [26,13,26,15], [26,13,36,13], [36,13,36,17], [33,17,36,17], [36,17,39,17],
+    [38,15,39,15], [38,13,38,15], [38,13,48,13], [48,13,48,17], [45,17,48,17], [48,17,51,17]
+  ],
+  "labels": [
+    {"name":"Q0","at":[21,15]},
+    {"name":"Q1","at":[33,15]},
+    {"name":"Q2","at":[45,15]},
+    {"name":"Q3","at":[57,15]},
+    {"name":"CLK","at":[9,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[9,13]},
+    {"label":"Q0","kind":"v","at":[21,15]},
+    {"label":"Q1","kind":"v","at":[33,15]},
+    {"label":"Q2","kind":"v","at":[45,15]},
+    {"label":"Q3","kind":"v","at":[57,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,34],"text":"WHAT IT DOES: counts clock pulses in binary, 0000 to 1111, and wraps to 0000. The four\\nLEDs show the count: Q0 is the 1s bit, Q1 the 2s, Q2 the 4s and Q3 the 8s.\\n\\nHOW IT WORKS: each flip-flop has its inverted output (QN) wired back to its own D, so it\\nflips its state at every rising edge of its clock. F0's clock is CLK, so Q0 flips on every\\npulse. F1's clock is F0's QN, which rises exactly when Q0 falls from 1 to 0, so Q1 flips\\nonly once for every two clock pulses. F2 is clocked by F1's QN in the same way, and F3 by\\nF2's. Each bit therefore flips half as often as the one before, which is exactly how the\\nbits of a binary number change as it counts up. Take 0111 plus one. The clock makes Q0\\nfall, QN0 rises and Q1 falls, QN1 rises and Q2 falls, QN2 rises and Q3 rises: 1000. The\\nchange ripples from stage to stage, one flip-flop delay each, which is why this is called\\na ripple counter.","explain":true},
+    {"kind":"text","at":[41.3,34],"text":"WATCH: at 0.3 ms the count is 0001 (Q3 Q2 Q1 Q0), at 6.3 ms 0111, at 7.3 ms 1000 and at\\n14.3 ms 1111. At 15.3 ms it wraps to 0000. The first edge at 0 ms takes it from 0000 to\\n0001.\\n\\nTRY: set VC's freq to 2000. It counts twice as fast and wraps after 8 ms instead of 16 ms.","explain":true},
+    {"kind":"text","at":[15,9.5],"text":"Each flip-flop's D is joined to its own QN, so it toggles at every rising edge\\nof its clock. F1 is clocked by F0's QN, F2 by F1's QN, F3 by F2's QN.","explain":true},
+    {"kind":"text","at":[22,24],"text":"LEDs show Q0 (1s) to Q3\\n(8s).","explain":true}
+  ]
+}
+`;export{e as default};

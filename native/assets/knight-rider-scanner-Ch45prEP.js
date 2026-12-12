@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Knight Rider scanner",
+  "category": "State machines",
+  "description": "A ten-state machine moves one lit LED along a row of six and back again, bouncing at the ends like the scanner on KITT: 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and round again. One state per clock. The logic analyzer shows the six outputs as a back-and-forth staircase.",
+  "sim": {"dt":0.00002,"speed":0.002,"vRange":5,"simulate":{"stop":0.024,"maxStep":0.00004}},
+  "parts": [
+    {"id":"U1","type":"fsm","pins":[[19,20],[25,15],[25,17],[25,19],[25,21],[25,23],[25,25],[22,29]],"p":{"vhi":5,"initial":"s0","clk":1000,"states":[{"name":"s0","out":[1,0,0,0,0,0]},{"name":"s1","out":[0,1,0,0,0,0]},{"name":"s2","out":[0,0,1,0,0,0]},{"name":"s3","out":[0,0,0,1,0,0]},{"name":"s4","out":[0,0,0,0,1,0]},{"name":"s5","out":[0,0,0,0,0,1]},{"name":"s6","out":[0,0,0,0,1,0]},{"name":"s7","out":[0,0,0,1,0,0]},{"name":"s8","out":[0,0,1,0,0,0]},{"name":"s9","out":[0,1,0,0,0,0]}],"transitions":[{"from":"s0","to":"s1","after":0.0005},{"from":"s1","to":"s2","after":0.0005},{"from":"s2","to":"s3","after":0.0005},{"from":"s3","to":"s4","after":0.0005},{"from":"s4","to":"s5","after":0.0005},{"from":"s5","to":"s6","after":0.0005},{"from":"s6","to":"s7","after":0.0005},{"from":"s7","to":"s8","after":0.0005},{"from":"s8","to":"s9","after":0.0005},{"from":"s9","to":"s0","after":0.0005}],"inputs":1,"outputs":6}},
+    {"id":"RD1","type":"res","pins":[[31,10],[34,10]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[34,10],[38,10]],"p":{"color":"red"}},
+    {"id":"RD2","type":"res","pins":[[31,14],[34,14]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[34,14],[38,14]],"p":{"color":"red"}},
+    {"id":"RD3","type":"res","pins":[[31,18],[34,18]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[34,18],[38,18]],"p":{"color":"red"}},
+    {"id":"RD4","type":"res","pins":[[31,22],[34,22]],"p":{"r":330}},
+    {"id":"D4","type":"led","pins":[[34,22],[38,22]],"p":{"color":"red"}},
+    {"id":"RD5","type":"res","pins":[[31,26],[34,26]],"p":{"r":330}},
+    {"id":"D5","type":"led","pins":[[34,26],[38,26]],"p":{"color":"red"}},
+    {"id":"RD6","type":"res","pins":[[31,30],[34,30]],"p":{"r":330}},
+    {"id":"D6","type":"led","pins":[[34,30],[38,30]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[18,21]]},
+    {"id":"GND2","type":"gnd","pins":[[22,30]]},
+    {"id":"GND3","type":"gnd","pins":[[39,11]]},
+    {"id":"GND4","type":"gnd","pins":[[39,15]]},
+    {"id":"GND5","type":"gnd","pins":[[39,19]]},
+    {"id":"GND6","type":"gnd","pins":[[39,23]]},
+    {"id":"GND7","type":"gnd","pins":[[39,27]]},
+    {"id":"GND8","type":"gnd","pins":[[39,31]]}
+  ],
+  "wires": [
+    [18,20,19,20], [18,20,18,21], [22,29,22,30], [38,10,39,10], [39,10,39,11], [38,14,39,14],
+    [39,14,39,15], [38,18,39,18], [39,18,39,19], [38,22,39,22], [39,22,39,23], [38,26,39,26],
+    [39,26,39,27], [38,30,39,30], [39,30,39,31], [25,19,26,19], [26,18,26,19], [26,18,31,18],
+    [25,21,26,21], [26,21,26,22], [26,22,31,22], [25,17,27,17], [27,14,27,17], [27,14,31,14],
+    [25,23,27,23], [27,23,27,26], [27,26,31,26], [25,15,26,15], [26,10,26,15], [26,10,31,10],
+    [25,25,26,25], [26,25,26,30], [26,30,31,30]
+  ],
+  "labels": [
+    {"name":"L2","at":[25,19]},
+    {"name":"L3","at":[25,21]},
+    {"name":"L1","at":[25,17]},
+    {"name":"L4","at":[25,23]},
+    {"name":"L0","at":[25,15]},
+    {"name":"L5","at":[25,25]}
+  ],
+  "probes": [
+    {"label":"L0","kind":"v","at":[25,15]},
+    {"label":"L1","kind":"v","at":[25,17]},
+    {"label":"L2","kind":"v","at":[25,19]},
+    {"label":"L3","kind":"v","at":[25,21]},
+    {"label":"L4","kind":"v","at":[25,23]},
+    {"label":"L5","kind":"v","at":[25,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[41,10],"text":"WHAT IT DOES: lights one LED at a time and sweeps the light\\nalong a row of six LEDs and back again, like the scanner on\\nthe car in a 1980s TV series.\\n\\nHOW IT WORKS: U1 is a state machine with ten states, s0 to s9,\\none per step of the sweep. Each state turns on exactly one\\noutput: s0 lights L0, s1 L1 and so on up to s5, which lights\\nL5. Then the light returns: s6 lights L4, s7 L3, s8 L2, s9 L1,\\nand s9 goes back to s0. That is why there are ten states for\\nsix LEDs: the two end LEDs appear once and the four middle\\nones twice, so the light does not stop at the ends. U1's own 1\\nkHz clock moves it on one state per tick, so every LED stays\\nlit for 1 ms and a whole sweep takes 10 ms. The machine uses\\nno input. Its in0 pin is tied to ground.\\n\\nWATCH: L0 is high from 0 to 1 ms. At the 1 ms tick it falls\\nand L1 rises. At 5.2 ms L5 is high. At 6.2 ms it is L4 on the\\nway back. At 9.2 ms L1. At 10.2 ms L0 again.\\n\\nTRY: set U1's clk to 2000. Every step takes 0.5 ms, L5 is lit\\nat 2.6 ms and L0 comes back at 5.1 ms: the sweep takes 5 ms.","explain":true},
+    {"kind":"text","at":[41,26.5],"text":"Each output drives its LED through\\n330 Ω: L0 lights D1 at the top, L5\\nlights D6 at the bottom.","explain":true}
+  ]
+}
+`;export{e as default};

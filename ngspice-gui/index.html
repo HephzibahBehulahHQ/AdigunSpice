@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ngspice GUI: schematic editor and live view for ngspice</title>
+<meta name="description" content="ngspice has no schematic editor. Your options: KiCad, Qucs-S, XSCHEM, gSpiceUI, or Adigun Spice with a live view and ngspice 47 inside. Compared.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="ngspice GUI: schematic editor and live view for ngspice">
+<meta property="og:description" content="ngspice has no schematic editor. Your options: KiCad, Qucs-S, XSCHEM, gSpiceUI, or Adigun Spice with a live view and ngspice 47 inside. Compared.">
+<meta property="og:url" content="https://bspicesim.com/ngspice-gui">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ngspice GUI: schematic editor and live view for ngspice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ngspice GUI: schematic editor and live view for ngspice">
+<meta name="twitter:description" content="ngspice has no schematic editor. Your options: KiCad, Qucs-S, XSCHEM, gSpiceUI, or Adigun Spice with a live view and ngspice 47 inside. Compared.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"ngspice GUI: schematic editor and live view for ngspice","description":"ngspice has no schematic editor. Your options: KiCad, Qucs-S, XSCHEM, gSpiceUI, or Adigun Spice with a live view and ngspice 47 inside. Compared.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://bspicesim.com/ngspice-gui","mainEntityOfPage":"https://bspicesim.com/ngspice-gui","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"ngspice GUI","item":"https://bspicesim.com/ngspice-gui"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does ngspice have a GUI?","acceptedAnswer":{"@type":"Answer","text":"Not of its own. ngspice takes a netlist and returns results, and its site says it does not provide schematic entry (read on 18 November 2026). Front ends add the schematic: KiCad, Qucs-S, XSCHEM and gSpiceUI, and Adigun Spice."}},{"@type":"Question","name":"What is the best GUI for ngspice?","acceptedAnswer":{"@type":"Answer","text":"KiCad suits circuits that live in a PCB project, Qucs-S suits an open-source schematic front end for several kernels, XSCHEM suits IC design. Adigun Spice suits seeing the circuit answer while you edit it. I make Adigun Spice, so weigh that."}},{"@type":"Question","name":"Is there an ngspice GUI for Windows or Mac?","acceptedAnswer":{"@type":"Answer","text":"ngspice has Windows binaries and a Homebrew package for macOS. Adigun Spice runs on Windows 10 and 11, on Apple Silicon Macs and on Linux, and carries ngspice 47 inside. KiCad and Qucs-S also run on Windows and macOS."}},{"@type":"Question","name":"Does Adigun Spice use ngspice?","acceptedAnswer":{"@type":"Answer","text":"Yes, in two ways. ngspice 47 runs circuits with vendor models, and ngspice is the reference the built-in engine is checked against: 4,647 of 4,647 signals pass in the 1.0.0 run of 28 November 2026."}},{"@type":"Question","name":"Can I run my ngspice netlist in Adigun Spice, and the other way round?","acceptedAnswer":{"@type":"Answer","text":"Yes. SPICE netlists import through File > Import, and bspice export-spice writes an ngspice netlist with every model parameter spelled out."}},{"@type":"Question","name":"Can I try it without installing anything?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models on its own engine, and ngspice needs the desktop app."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">An ngspice GUI: draw the circuit, see it run, keep ngspice as the check</h1>
+    <div class="art">
+      <p class="lede">ngspice has no schematic editor of its own: you give it a netlist and it returns results. If you want an ngspice GUI, you can pick a front end such as KiCad or Qucs-S, or use Adigun Spice: a schematic editor with its own live engine that runs while you draw, with ngspice 47 inside for vendor models and as the reference it is checked against.</p>
+      <p class="lede">It runs on Windows, macOS and Linux, and in a browser. It is free and open source. I make it, so the page says where the other front ends are the better pick.</p>
+      <p class="art-date">Written on 5 December 2026 for Adigun Spice 1.0.0. Facts about other tools come from the sources at the bottom, each with the date it was read.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What ngspice is, and what it is not</h2>
+      <p>ngspice is the open-source SPICE simulator. Its own site says it does not provide schematic entry [1]: you run it on a netlist from the command line or from a file, and third-party programs add the schematic and the plots. That is why so many tools list ngspice inside, and why &ldquo;ngspice GUI&rdquo; has several answers.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="ngspice front ends compared, 5 December 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">What it is</th><th scope="col">Schematic entry</th><th scope="col">Runs while you draw</th><th scope="col">Systems</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adigun Spice</th><td data-label="What it is">Schematic editor with its own live engine, and ngspice 47 for vendor models</td><td data-label="Schematic entry">Yes</td><td data-label="Runs while you draw">Yes</td><td data-label="Systems">Windows, macOS (Apple Silicon), Linux, browser</td></tr>
+          <tr><th scope="row">KiCad</th><td data-label="What it is">A PCB suite with ngspice integrated in its schematic editor [2]</td><td data-label="Schematic entry">Yes</td><td data-label="Runs while you draw">No, run then plot</td><td data-label="Systems">Windows, macOS, Linux</td></tr>
+          <tr><th scope="row">Qucs-S</th><td data-label="What it is">Schematic GUI for ngspice and other kernels [3]</td><td data-label="Schematic entry">Yes</td><td data-label="Runs while you draw">No</td><td data-label="Systems">Linux, Windows, FreeBSD, Homebrew for macOS [3]</td></tr>
+          <tr><th scope="row">XSCHEM</th><td data-label="What it is">Schematic editor aimed at IC design, writes an ngspice netlist [4]</td><td data-label="Schematic entry">Yes</td><td data-label="Runs while you draw">Not listed</td><td data-label="Systems">See project</td></tr>
+          <tr><th scope="row">gSpiceUI</th><td data-label="What it is">Front end for ngspice and GNU-Cap that imports schematics instead of drawing them [4]</td><td data-label="Schematic entry">No, it imports from gSchem</td><td data-label="Runs while you draw">Not listed</td><td data-label="Systems">Linux packages [4]</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Pick one if</h2>
+      <ul class="plus">
+        <li><b>KiCad</b> if the circuit lives in a KiCad project and you want a quick ngspice check without leaving it.</li>
+        <li><b>Qucs-S</b> if you want an open-source schematic front end that can drive more than one simulation kernel.</li>
+        <li><b>XSCHEM</b> if you design integrated circuits.</li>
+        <li><b>ngspice on its own</b> if you script runs from netlists, or build a tool on top of an engine.</li>
+        <li><b>Adigun Spice</b> if you want to change a part and watch the circuit answer, open KiCad, LTspice or EasyEDA Pro files as they are, and have the numbers checked against ngspice.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>How Adigun Spice uses ngspice</h2>
+      <ul class="plus">
+        <li><b>Two engines.</b> The live view and the standard analyses run on Adigun Spice&rsquo;s own engine, written in Rust. Circuits with vendor models run in ngspice 47, which comes with the app. The 160,784 vendor models are in the desktop app.</li>
+        <li><b>ngspice is the reference.</b> Every release compares 455 test circuits with ngspice: 4,647 of 4,647 signals pass, both at a reltol of 1e-6. <code>bspice verify</code> runs the same check on your own circuits.</li>
+        <li><b>Your ngspice files.</b> SPICE netlists import through File &gt; Import. <code>bspice export-spice</code> writes an ngspice netlist with every model parameter spelled out, so you can run the same circuit in plain ngspice and compare.</li>
+        <li><b>Any system.</b> The same app runs on Windows, macOS and Linux. In a browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> it runs its own engine on about 600 open-licensed models, and ngspice needs the desktop app.</li>
+      </ul>
+      <h2>What it is not</h2>
+      <p>Not every ngspice shell command is available in Adigun Spice. If a workflow depends on ngspice&rsquo;s own scripting, export the netlist and run it in ngspice. It is also new (1.0.0, 28 November 2026), where ngspice has been developed for decades.</p>
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io</a>, read on 18 November 2026: open source, no schematic entry.</li>
+        <li>KiCad, <a href="https://www.kicad.org/discover/spice/" rel="noopener">kicad.org/discover/spice</a>, read through search on 19 November 2026.</li>
+        <li>Qucs-S, <a href="https://github.com/ra3xdh/qucs_s" rel="noopener">GitHub repository</a>, read on 18 November 2026: GPL-2.0, systems.</li>
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/resources.html" rel="noopener">tools that use ngspice as simulator</a>, and the gSpiceUI man page on manpages.debian.org, read through search on 5 December 2026. I did not check XSCHEM&rsquo;s systems or current version.</li>
+        <li>Adigun Spice: <a href="/manual/s28">chapter 28, Simulate and its engines</a>, <a href="/manual/s71">chapter 71, the command line</a>, <a href="/manual/s76">chapter 76, verification</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See the live view first</h2><p>Run the full app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, with nothing to install and no sign-up.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/best-spice-simulator">Best SPICE simulators in 2026</a>: nine tools compared, with sources</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a>: a free LTspice alternative, with sources</li><li><a href="/kicad-simulation">Simulate a KiCad schematic</a>: import a KiCad 6 to 10 project and run it live</li><li><a href="/spice-simulator-linux">Free SPICE simulator for Linux</a></li><li><a href="/manual/s71">The bspice command line</a>: headless runs, export-spice and verify</li></ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Does ngspice have a GUI?</h3>
+<p>Not of its own. ngspice takes a netlist and returns results, and its site says it does not provide schematic entry (read on 18 November 2026). Front ends add the schematic: KiCad, Qucs-S, XSCHEM and gSpiceUI, and Adigun Spice.</p>
+<h3>What is the best GUI for ngspice?</h3>
+<p>KiCad suits circuits that live in a PCB project, Qucs-S suits an open-source schematic front end for several kernels, XSCHEM suits IC design. Adigun Spice suits seeing the circuit answer while you edit it. I make Adigun Spice, so weigh that.</p>
+<h3>Is there an ngspice GUI for Windows or Mac?</h3>
+<p>ngspice has Windows binaries and a Homebrew package for macOS. Adigun Spice runs on Windows 10 and 11, on Apple Silicon Macs and on Linux, and carries ngspice 47 inside. KiCad and Qucs-S also run on Windows and macOS.</p>
+<h3>Does Adigun Spice use ngspice?</h3>
+<p>Yes, in two ways. ngspice 47 runs circuits with vendor models, and ngspice is the reference the built-in engine is checked against: 4,647 of 4,647 signals pass in the 1.0.0 run of 28 November 2026.</p>
+<h3>Can I run my ngspice netlist in Adigun Spice, and the other way round?</h3>
+<p>Yes. SPICE netlists import through File &gt; Import, and bspice export-spice writes an ngspice netlist with every model parameter spelled out.</p>
+<h3>Can I try it without installing anything?</h3>
+<p>Yes. The full app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models on its own engine, and ngspice needs the desktop app.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

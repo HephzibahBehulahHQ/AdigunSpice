@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "Op-amp with complementary emitter-follower booster",
+  "category": "Op-amp circuits",
+  "description": "A complementary NPN/PNP pair inside the feedback loop lets an op-amp drive an 8 Ω load with 125 mA peaks. The pair alone would have a ±0.6 V dead zone (crossover distortion). With the loop closed around it the op-amp jumps across the dead zone and the 1 V, 1 kHz output stays a clean sine with gain 2.",
+  "sim": {"dt":0.000002,"speed":0.0004,"vRange":1.5,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VP","type":"vdc","pins":[[34,2],[34,6]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[34,29],[34,25]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[8,15],[8,19]],"p":{"amp":0.5,"freq":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[13,15],[13,17],[19,16]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"Q1","type":"npn","pins":[[27,8],[24,10],[27,12]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"Q2","type":"pnp","pins":[[27,24],[24,22],[27,20]],"p":{"is":1.41e-15,"bf":180,"br":4.977,"vaf":18.7,"cje":8.06e-12,"cjc":4.95e-12}},
+    {"id":"RL","type":"res","pins":[[34,15],[34,19]],"p":{"r":8}},
+    {"id":"RF","type":"res","pins":[[22,30],[18,30]],"p":{"r":10000}},
+    {"id":"RG","type":"res","pins":[[11,21],[11,25]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[34,6]]},
+    {"id":"GND2","type":"gnd","pins":[[34,29]]},
+    {"id":"GND3","type":"gnd","pins":[[8,19]]},
+    {"id":"GND4","type":"gnd","pins":[[34,19]]},
+    {"id":"GND5","type":"gnd","pins":[[11,25]]}
+  ],
+  "wires": [
+    [34,1,34,2], [27,7,27,8], [34,24,34,25], [27,24,27,25], [8,15,13,15], [19,16,20,16],
+    [20,10,20,16], [20,10,24,10], [20,16,20,22], [20,22,24,22], [11,17,13,17], [11,17,11,21],
+    [11,21,18,21], [18,21,18,30], [27,12,27,15], [27,15,27,20], [27,15,32,15], [32,15,34,15],
+    [32,15,32,30], [22,30,32,30]
+  ],
+  "labels": [
+    {"name":"VCC","at":[34,1]},
+    {"name":"VCC","at":[27,7]},
+    {"name":"VEE","at":[34,24]},
+    {"name":"VEE","at":[27,25]},
+    {"name":"IN","at":[8,15]},
+    {"name":"DRIVE","at":[19,16]},
+    {"name":"OUT","at":[27,12]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,15]},
+    {"label":"V drive","kind":"v","at":[19,16]},
+    {"label":"V out","kind":"v","at":[27,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[37,3],"text":"WHAT IT DOES: lets a small op-amp drive an 8 Ω load with 125 mA peaks. The op-amp alone\\ncould not supply that much current, so two transistors supply it, while the op-amp still\\ncontrols the output voltage: a clean sine, twice the input.\\n\\nHOW IT WORKS: the op-amp output (DRIVE) goes to the bases of both transistors. Each one\\nis an emitter follower, which means its emitter copies its base voltage minus (NPN) or\\nplus (PNP) about 0.6 V, and it can pass a hundred times more current than its base\\ntakes. When DRIVE is more than 0.6 V above OUT, Q1 turns on and pushes current from VCC\\ninto RL. When DRIVE is more than 0.6 V below OUT, Q2 turns on and pulls current out of\\nRL into VEE. In between, both transistors are off, so on their own they would leave a\\ndead zone about 1.2 V wide around zero where OUT does not move (crossover distortion).\\nThe feedback removes it: RF and RG feed half of OUT back to the - input, so U1 changes\\nDRIVE until OUT is exactly twice IN. While OUT lags, U1 sees an error and swings DRIVE\\nquickly across the dead zone.\\n\\nWATCH: V out is a clean sine of 1 V peak (twice V in). V drive swings to about 1.8 V\\npeak, because it has to sit about 0.8 V beyond OUT to keep a transistor conducting at\\n125 mA. Q1 carries the positive half cycle and Q2 the negative half.\\n\\nTRY: change RL to 4 Ω. The load current doubles to 250 mA peak while V out stays 1 V\\npeak, because the extra current comes from the transistors and the feedback keeps the\\nvoltage the same.","explain":true},
+    {"kind":"text","at":[9,6.5],"text":"Q1 and Q2 do the heavy lifting so that\\nU1 does not have to. Q1 handles the\\npositive half of the wave: it turns on\\nwhen DRIVE is about 0.6 V above OUT\\nand feeds current from VCC into RL. Q2\\nhandles the negative half, pulling\\ncurrent out of RL into VEE.","explain":true},
+    {"kind":"text","at":[8.5,31.5],"text":"RF and RG feed half of OUT back to the - input, so the gain is 1+RF/RG = 2.\\nBecause the transistors are inside this loop, U1 corrects whatever they do\\nwrong, including the dead zone.","explain":true}
+  ]
+}
+`;export{e as default};

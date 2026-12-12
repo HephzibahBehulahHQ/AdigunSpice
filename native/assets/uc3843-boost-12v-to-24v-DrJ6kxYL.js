@@ -1,0 +1,70 @@
+var e=`{
+  "bsc": 1,
+  "name": "UC3843 current-mode boost 12 V to 24 V",
+  "category": "Power management",
+  "description": "U1 (UC3843-class peak-current-mode controller, 100 kHz) turns M1 on at every clock tick and off when the current-sense voltage on RS reaches (COMP − 1.4 V) / 3. Slope compensation (30 mV/µs) keeps the inner loop stable at 50 % duty and 150 ns of leading-edge blanking hides the turn-on spike. The error amplifier compares FB with 2.5 V: R1/R2 set 2.5 × (1 + 86.4k/10k) = 24 V. RC/CC/CP compensate the outer loop. Watch I L1 ramp up and down every cycle and V out settle at 24 V after the 2 ms soft start. At the default 0.5 A load the inductor current falls to zero before each clock (discontinuous mode: 4.4 µs on, 4.2 µs falling, 1.4 µs idle), so the duty is 44 %, not the 50 % of 1 − 12 / 24.",
+  "sim": {"dt":1e-7,"speed":0.001,"vRange":30,"simulate":{"stop":0.01,"maxStep":2e-7}},
+  "parts": [
+    {"id":"VIN","type":"vdc","pins":[[2,7],[2,11]],"p":{"v":12}},
+    {"id":"GND1","type":"gnd","pins":[[2,14]]},
+    {"id":"U1","type":"pwmctl","variant":"cmode","pins":[[9,5],[12,18],[9,7],[9,9],[15,9],[15,11],[9,11],[9,13],[9,15]],"p":{"fsw":100000,"vref":2.5,"uvlo_on":8.4,"uvlo_off":7.6,"slope":30000,"ss_time":0.002,"dmax":0.9,"blanking":1.5e-7}},
+    {"id":"GND2","type":"gnd","pins":[[12,19]]},
+    {"id":"L1","type":"ind","pins":[[21,4],[25,4]],"p":{"l":0.000022,"dcr":0.02}},
+    {"id":"M1","type":"nmos","pins":[[26,8],[23,10],[26,12]],"p":{"vto":2,"kp":20}},
+    {"id":"RS","type":"res","pins":[[26,13],[26,17]],"p":{"r":0.1}},
+    {"id":"GND3","type":"gnd","pins":[[26,18]]},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[27,4],[31,4]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"C1","type":"cap","pins":[[32,6],[32,10]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"GND4","type":"gnd","pins":[[32,12]]},
+    {"id":"RL","type":"res","pins":[[35,6],[35,10]],"p":{"r":48}},
+    {"id":"GND5","type":"gnd","pins":[[35,12]]},
+    {"id":"R1","type":"res","pins":[[38,5],[38,9]],"p":{"r":86400}},
+    {"id":"R2","type":"res","pins":[[38,11],[38,15]],"p":{"r":10000}},
+    {"id":"GND6","type":"gnd","pins":[[38,16]]},
+    {"id":"RC","type":"res","pins":[[4,21],[4,25]],"p":{"r":20000}},
+    {"id":"CC","type":"cap","pins":[[4,27],[4,31]],"p":{"c":1e-8}},
+    {"id":"GND7","type":"gnd","pins":[[4,32]]},
+    {"id":"CP","type":"cap","pins":[[7,21],[7,25]],"p":{"c":2.2e-10}},
+    {"id":"GND8","type":"gnd","pins":[[7,26]]}
+  ],
+  "wires": [
+    [2,4,2,7], [2,11,2,14], [8,5,9,5], [8,7,9,7], [8,9,9,9], [8,11,9,11],
+    [8,13,9,13], [8,15,9,15], [15,9,16,9], [15,11,16,11], [12,18,12,19], [20,4,21,4],
+    [25,4,26,4], [26,4,26,8], [22,10,23,10], [26,12,26,13], [26,17,26,18], [26,12,27,12],
+    [26,4,27,4], [31,4,32,4], [32,4,32,6], [32,10,32,12], [35,4,35,6], [35,10,35,12],
+    [32,4,35,4], [38,4,38,5], [38,9,38,10], [35,4,38,4], [38,10,38,11], [38,15,38,16],
+    [38,10,39,10], [4,20,4,21], [4,25,4,26], [4,26,4,27], [4,31,4,32], [4,20,7,20],
+    [7,20,7,21], [7,25,7,26], [16,11,22,11], [22,11,22,10]
+  ],
+  "labels": [
+    {"name":"VCC","at":[2,4]},
+    {"name":"VCC","at":[8,5]},
+    {"name":"FB","at":[8,7]},
+    {"name":"COMP","at":[8,9]},
+    {"name":"SS","at":[8,11]},
+    {"name":"VCC","at":[8,13]},
+    {"name":"RT","at":[8,15]},
+    {"name":"CS","at":[16,9]},
+    {"name":"GATE","at":[16,11]},
+    {"name":"VCC","at":[20,4]},
+    {"name":"CS","at":[27,12]},
+    {"name":"VOUT","at":[32,4]},
+    {"name":"FB","at":[39,10]},
+    {"name":"COMP","at":[4,20]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[32,4]},
+    {"label":"GATE","kind":"v","at":[23,10]},
+    {"label":"CS","kind":"v","at":[27,12]},
+    {"label":"COMP","kind":"v","at":[4,20]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[16,20.5],"text":"WHAT IT DOES: boosts 12 V up to 24 V for a 48 Ω load (0.5 A, 12 W): an inductor stores\\nenergy from the input, then dumps it onto the output capacitor, and the controller\\nwatches the inductor current.\\n\\nHOW IT WORKS: In each 10 µs cycle, at the clock tick U1 turns M1 on. 12 V sits across L1\\n(through RS to ground) and its current rises at 12 V/22 µH = 0.55 A/us, while C1 alone\\nfeeds the load. RS turns the current into a voltage (CS = I × 0.1 Ω). When CS reaches\\nthe limit COMP sets (0.24 V, 2.4 A, after 4.4 µs) U1 turns M1 off. L1 keeps its current\\nflowing, so its bottom end flies above 24 V, D1 conducts and the current goes into C1\\nand the load, falling at 0.57 A/us to zero after 4.2 µs. The next tick comes 1.4 µs\\nlater. U1 compares FB with 2.5 V: Vout low raises COMP, so the limit and each packet of\\nenergy grow. Vout high lowers it. It settles at FB = 2.5 V: 2.5x(1+86.4k/10k) = 24.1 V.\\n\\nWATCH: I L1 is a train of triangles from 0 to 2.39 A, M1 on 44 % of each cycle. V CS\\npeaks at 0.24 V. V out is 24.1 V with 53 mV of ripple.\\n\\nTRY: set RL to 24 Ω (1 A out). COMP rises from 2.49 V to 2.87 V, the peak current to\\n3.46 A and the duty to 52 %. The current no longer falls to zero (minimum 0.7 A) and V\\nout stays 24.1 V.","explain":true},
+    {"kind":"text","at":[23,-1.5],"text":"L1 (22 µH), M1, D1 and C1 are the\\nboost stage. M1 on charges L1 from\\n12 V. M1 off sends L1's current\\nthrough D1 into C1.","explain":true},
+    {"kind":"text","at":[29.5,14.5],"text":"RS (0.1 Ω) turns the\\nM1 current into the\\nvoltage CS. U1 ends\\nthe cycle when CS\\nreaches the limit\\nCOMP sets: 0.24 V is\\n2.4 A.","explain":true},
+    {"kind":"text","at":[41.5,5],"text":"R1 and R2 divide Vout\\nby 9.64 so that FB =\\n2.5 V when Vout = 24.1\\nV.","explain":true},
+    {"kind":"text","at":[6,30.5],"text":"RC, CC and CP on COMP set how fast\\nthe loop reacts. The controller's\\nown ss_time gives the 2 ms soft\\nstart and its fsw the 100 kHz clock\\n(its SS and RT pins are not used).","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC time constant calculator online: tau, rise time | Adigun Spice</title>
+<meta name="description" content="Time constant calculator for RC and L/R circuits: tau, the step response, the 10 to 90 % rise time and the time to reach any percentage of the step.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="RC time constant calculator online: tau, rise time | Adigun Spice">
+<meta property="og:description" content="Time constant calculator for RC and L/R circuits: tau, the step response, the 10 to 90 % rise time and the time to reach any percentage of the step.">
+<meta property="og:url" content="https://bspicesim.com/calculators/tau">
+<meta property="og:image" content="https://bspicesim.com/assets/og/calculators.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RC time constant calculator online: tau, rise time | Adigun Spice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RC time constant calculator online: tau, rise time | Adigun Spice">
+<meta name="twitter:description" content="Time constant calculator for RC and L/R circuits: tau, the step response, the 10 to 90 % rise time and the time to reach any percentage of the step.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/calculators.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://bspicesim.com/calculators"},{"@type":"ListItem","position":3,"name":"RC time constant calculator (and L/R)","item":"https://bspicesim.com/calculators/tau"}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/calculators">Calculators</a> <span aria-hidden="true">/</span> Circuit</p>
+    <h1 class="h1-sm">RC time constant calculator (and L/R)</h1>
+    <div class="art">
+      <p>For an RC circuit &tau; = RC, for an inductor and a resistor &tau; = L / R. The calculator draws the charge curve of a step, v(t) = V (1 &minus; e<sup>&minus;t/&tau;</sup>), and gives the time to reach any percentage p of it, t<sub>p</sub> = &minus;&tau; ln(1 &minus; p).</p><p>The 10 to 90 % rise time is &tau; ln 9, about 2.2 &tau;, and the 2 % settling time is &tau; ln 50, about 3.9 &tau;. In the app the placed check runs a transient and measures both.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <h2 class="vh">The calculator</h2>
+    <div class="calc-embed"><iframe title="Time constant calculator, Adigun Spice" src="/calc/?c=tau" loading="lazy"></iframe></div>
+    <p class="calc-embed-note">The app’s own calculator window, built from the Adigun Spice 1.1.0 source. What needs a schematic is greyed out here: placing the circuit, running it, applying values to parts and picking parts from the library. <a href="/calc/?c=tau" target="_blank" rel="noopener">Open it in its own window</a>.</p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Worked example: 10 k&#937; and 10 &micro;F</h2>
+<p>An RC circuit driven by a 5 V step, R = 10 k&#937;, C = 10 &micro;F.</p>
+<ul class="fx-math"><li><b>&tau;</b> = R C = 10 k&#937; &times; 10 &micro;F = <b>0.100 s</b></li><li><b>Time to 90 %</b>: t = &#8722;&tau; ln(1 &#8722; 0.9) = 0.1 &times; 2.3026 = <b>0.230 s</b></li><li><b>Rise time 10 to 90 %</b> = &tau; ln 9 = 0.1 &times; 2.1972 = <b>0.220 s</b></li><li><b>Settling to 2 %</b> = &tau; ln 50 = 0.1 &times; 3.912 = <b>0.391 s</b></li></ul>
+<p>After one &tau; the capacitor is at 63.2 % of the step (3.16 V of 5 V). After 5 &tau; = 0.5 s it is at 99.3 % (4.97 V).</p>
+      <p class="art-more"><a class="btn pri sm" href="/view/#u=examples/calc-tau.bsc" target="_blank" rel="noopener">Open this circuit live</a></p><p class="art-src">This opens the worked example live: a 5 V step into 10 k&#937; and 10 &#181;F. Change R or C there to see &#964; move. The same formulas hold for L / R with &#964; = L / R.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>The formulas it uses</h2>
+      <p>These are the formulas the calculator shows, copied from its source code. The results in the window above come from the same code as the app.</p>
+      <h3>RC step response</h3>
+<ul class="fx-math"><li><b>τ</b> = RC</li><li>v(t) = V (1 − e<sup>−t/τ</sup>)</li><li><b>t<sub>p</sub></b> = −τ ln(1 − p)</li><li><b>t<sub>r</sub></b> = τ ln 9</li></ul>
+<h3>L / R step response</h3>
+<ul class="fx-math"><li><b>τ</b> = L / R</li><li>v(t) = V (1 − e<sup>−t/τ</sup>)</li><li><b>t<sub>p</sub></b> = −τ ln(1 − p)</li><li><b>t<sub>r</sub></b> = τ ln 9</li></ul>
+      <p class="art-src"><b>Sources.</b> First-order step response (any circuit theory text). The placed check measures the 10 to 90 % rise (τ ln 9) and the 2 % settling time (τ ln 50).</p>
+    </div>
+    <div class="art">
+      <h2>Simple and Advanced</h2>
+      <p><b>Simple</b> is the main values, one set of results and a plot. <b>Advanced</b> is the full design view: the operating range with its corners, tolerance and temperature, checks with their margin (a green tick, an amber warning or a red cross), the parts to order with the ratings they need, warnings that give the fact, the number and the fix, and plots over the whole range. A value typed in one view is the same in the other.</p>
+      
+      <h2>In the app it also places the circuit and checks it</h2>
+      <p>In the app, the buttons under the result act on your circuit: <b>Place and run transient</b>, <b>Place as circuit</b>. The circuit is drawn with library symbols, wires, a source and probes, placed at a free spot in the view, and the analysis that checks it runs at once. With parts selected, <b>Apply to the selected parts</b> writes the result into them, as one undo step.</p>
+      <p>The last tab of the Advanced view, <b>Verify in simulation</b>, places the calculator’s circuit and runs it, with measurements whose pass limits are the calculator’s own numbers. A row the simulator cannot check shows the reason. More in the manual: <a href="/manual/s53">Time constant</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <h2>Goes with this one</h2><ul class="cx-rel"><li><a href="/calculators/filter">Low pass / high pass filter</a></li><li><a href="/calculators/reactance">Reactance</a></li><li><a href="/calculators/lc">LC resonance and Q</a></li><li><a href="/calculators/divider">Voltage divider</a></li></ul>
+    <h2>All 17 calculators</h2>
+    <div class="cx-all"><div><h3>Circuit</h3><ul><li><a href="/calculators/divider">Voltage divider</a></li><li><a href="/calculators/filter">Low pass / high pass filter</a></li><li><a href="/calculators/lc">LC resonance and Q</a></li><li><a href="/calculators/reactance">Reactance</a></li><li><span aria-current="page">Time constant</span></li><li><a href="/calculators/atten">Attenuator pads</a></li></ul></div><div><h3>Parts</h3><ul><li><a href="/calculators/led">LED resistor</a></li><li><a href="/calculators/opamp">Op-amp gain</a></li><li><a href="/calculators/timer555">555 timer</a></li><li><a href="/calculators/buck">Buck and boost stage</a></li><li><a href="/calculators/crystal">Crystal load capacitors</a></li><li><a href="/calculators/thermal">Heatsink and junction</a></li></ul></div><div><h3>PCB</h3><ul><li><a href="/calculators/trace">Trace current and width</a></li><li><a href="/calculators/via">Via current and parasitics</a></li><li><a href="/calculators/impedance">Trace impedance</a></li><li><a href="/calculators/wire">Wire gauge and fusing</a></li></ul></div><div><h3>Units</h3><ul><li><a href="/calculators/db">dB and unit converter</a></li></ul></div></div>
+    <p class="art-more"><a class="btn sm" href="/calculators">All calculators in one window</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></p>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

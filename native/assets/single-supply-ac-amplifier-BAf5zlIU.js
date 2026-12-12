@@ -1,0 +1,56 @@
+var e=`{
+  "bsc": 1,
+  "name": "Single-supply AC-coupled amplifier",
+  "category": "Op-amp circuits",
+  "description": "On a single 9 V rail the op-amp is biased at 4.5 V by two 100 kΩ resistors. C1 and C3 block DC. Gain 1 + Rf/R1 = 11 amplifies a 100 mV, 1 kHz signal to 1.1 V peak centred on half the supply, leaving headroom both ways.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":9,"simulate":{"stop":0.004,"maxStep":0.000004},"ac":{"source":"V1","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,28],[8,32]],"p":{"v":9}},
+    {"id":"V1","type":"vsin","pins":[[8,18],[8,22]],"p":{"amp":0.1,"freq":1000}},
+    {"id":"C1","type":"cap","pins":[[12,20],[16,20]],"p":{"c":0.000001}},
+    {"id":"RA","type":"res","pins":[[14,9],[14,13]],"p":{"r":100000}},
+    {"id":"RB","type":"res","pins":[[14,28],[14,32]],"p":{"r":100000}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[20,21],[20,19],[26,20],[23,18],[23,22]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"RF","type":"res","pins":[[21,11],[25,11]],"p":{"r":100000}},
+    {"id":"R1","type":"res","pins":[[21,30],[25,30]],"p":{"r":10000}},
+    {"id":"CG","type":"cap","pins":[[23,36],[23,40]],"p":{"c":0.0001}},
+    {"id":"C3","type":"cap","pins":[[30,20],[34,20]],"p":{"c":0.000001}},
+    {"id":"RL","type":"res","pins":[[32,26],[32,30]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,32]]},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"GND3","type":"gnd","pins":[[14,32]]},
+    {"id":"GND4","type":"gnd","pins":[[23,22]]},
+    {"id":"GND5","type":"gnd","pins":[[23,40]]},
+    {"id":"GND6","type":"gnd","pins":[[32,30]]}
+  ],
+  "wires": [
+    [8,27,8,28], [14,8,14,9], [23,17,23,18], [8,18,12,18], [12,18,12,20], [25,30,25,36],
+    [23,36,25,36], [34,20,34,26], [32,26,34,26], [26,20,28,20], [28,20,30,20], [28,11,28,20],
+    [25,11,28,11], [19,19,20,19], [19,11,19,19], [19,11,21,11], [18,19,19,19], [18,19,18,30],
+    [18,30,21,30], [16,20,16,21], [16,21,20,21], [16,13,16,20], [14,13,16,13], [16,21,16,28],
+    [14,28,16,28]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,27]},
+    {"name":"VCC","at":[14,8]},
+    {"name":"VCC","at":[23,17]},
+    {"name":"IN","at":[8,18]},
+    {"name":"OUT","at":[34,20]},
+    {"name":"BIAS","at":[16,20]},
+    {"name":"OP","at":[26,20]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,18]},
+    {"label":"V out","kind":"v","at":[34,20]},
+    {"label":"V bias","kind":"v","at":[16,20]},
+    {"label":"V op","kind":"v","at":[26,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,9],"text":"WHAT IT DOES: amplifies an AC signal by 11 using a single 9 V supply and no\\nnegative rail. The output is an AC wave centred on 0 V again, 11 times bigger than\\nthe input.\\n\\nHOW IT WORKS: with only 0 V and 9 V to work with, an op-amp cannot output a\\nnegative voltage, so the signal has to ride on a DC middle level. RA and RB halve\\nthe 9 V to 4.5 V, and that sets the + input. C1 lets the AC signal from V1 through\\nbut blocks its DC, so the signal is added on top of the 4.5 V. The gain uses RF\\nand R1: for AC, CG (100 µF) acts like a wire, so R1 is effectively grounded and\\nthe gain is 1+RF/R1 = 11. For DC, CG blocks current, so no current flows in R1 and\\nthe gain is 1: the 4.5 V bias passes unchanged instead of being multiplied by 11,\\nwhich a 9 V supply could not produce. So OP is the 4.5 V bias with the signal, 11\\ntimes bigger, on top. C3 blocks the 4.5 V and passes only the signal to RL.\\n\\nWATCH: V bias is 4.5 V with a 0.1 V wiggle. V op swings between 3.4 V and 5.6 V\\naround 4.5 V. V out is the same swing without the 4.5 V: 1.1 V peak around 0 V.\\n\\nTRY: set CG to 1 pF, which removes it. R1 no longer does anything, the gain falls\\nto 1 and V out is only 0.1 V peak.","explain":true},
+    {"kind":"text","at":[8,6],"text":"RA and RB hold\\nthe + input at\\n4.5 V, half way\\nbetween the\\nrails, so the\\noutput can swing\\nboth ways. C1\\nblocks V1's DC.","explain":true},
+    {"kind":"text","at":[29.5,10],"text":"RF and R1 set the gain for\\nthe signal: 1+RF/R1 = 11. CG\\n(100 µF) connects R1 to\\nground for AC only, so the\\n4.5 V DC bias gets a gain of\\njust 1.","explain":true},
+    {"kind":"text","at":[26,36.5],"text":"CG makes R1 act as grounded\\nfor the signal, but is open\\nfor DC.","explain":true},
+    {"kind":"text","at":[29,32.5],"text":"C3 blocks the 4.5 V DC, so RL only\\ngets the signal.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "RIAA phono equalisation stage",
+  "category": "Op-amp circuits",
+  "description": "An inverting stage whose feedback network (100k, 14.54k + 21.87n and 7.5n in parallel) produces the three RIAA playback time constants 3180 µs, 318 µs and 75 µs: +19 dB at 20 Hz, 0 dB at 1 kHz, -19.6 dB at 20 kHz relative to 1 kHz, the exact inverse of the record cutting curve. Open the Bode plot.",
+  "sim": {"dt":0.00001,"speed":0.001,"vRange":0.2,"simulate":{"stop":0.01,"maxStep":0.00002},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,25],[8,29]],"p":{"amp":0.005,"freq":1000}},
+    {"id":"RIN","type":"res","pins":[[12,27],[16,27]],"p":{"r":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,28],[20,26],[26,27]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[21,19],[25,19]],"p":{"r":100000}},
+    {"id":"R2","type":"res","pins":[[12,14],[16,14]],"p":{"r":14540}},
+    {"id":"C2","type":"cap","pins":[[21,14],[25,14]],"p":{"c":2.187e-8}},
+    {"id":"C3","type":"cap","pins":[[21,9],[25,9]],"p":{"c":7.5e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,29]]},
+    {"id":"GND2","type":"gnd","pins":[[20,28]]}
+  ],
+  "wires": [
+    [16,14,21,14], [8,25,12,25], [12,25,12,27], [26,27,27,27], [27,19,27,27], [25,19,27,19],
+    [25,14,25,19], [25,9,25,14], [16,26,16,27], [16,26,19,26], [19,26,20,26], [19,19,19,26],
+    [19,19,21,19], [11,19,19,19], [11,9,11,14], [11,14,11,19], [11,9,21,9], [11,14,12,14]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,25]},
+    {"name":"OUT","at":[26,27]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,25]},
+    {"label":"V out","kind":"v","at":[26,27]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30,9],"text":"WHAT IT DOES: restores the sound of a record. Records are cut with the bass turned down\\nand the treble turned up (so the groove is not too wide for the bass or too noisy for\\nthe treble), and this stage does the exact opposite: gain of 100 (40 dB) for the lowest\\nnotes, falling to 10 (20 dB) at 1 kHz and to about 1 (0.5 dB) at 20 kHz.\\n\\nHOW IT WORKS: this is an inverting amplifier whose gain is (feedback impedance)/RIN, so\\nshaping the feedback impedance shapes the gain. At low frequencies the capacitors pass\\nalmost no current, so the feedback is just R1 (100 kΩ) and the gain is 100. As the\\nfrequency rises, C2 (in series with R2) starts to carry current in parallel with R1,\\nwhich lowers the feedback impedance, so the gain falls. Higher still, C3 (7.5 nF)\\nconducts too and lowers it further. Each capacitor takes over at its own frequency,\\nwhich gives the three bends of the RIAA curve.\\n\\nWATCH: V in is 5 mV at 1 kHz and V out is about 50 mV peak, a gain of 10 (20 dB). Open\\nthe Bode plot: the gain is 39.4 dB at 20 Hz, 20.1 dB at 1 kHz and 0.5 dB at 20 kHz,\\nwhich is +19 dB and -19.6 dB relative to 1 kHz.\\n\\nTRY: set C3 to 1 pF, which removes it. The treble is no longer cut: the gain at 20 kHz\\nstays at 22 dB instead of 0.5 dB, and it is 23 dB at 1 kHz.","explain":true},
+    {"kind":"text","at":[0,19],"text":"RIN sets the input current. The feedback\\nnetwork of R1, R2, C2 and C3 sets the\\nfeedback impedance, which changes with\\nfrequency, so the gain does too: large\\nat low frequency, small at high\\nfrequency.","explain":true}
+  ]
+}
+`;export{e as default};

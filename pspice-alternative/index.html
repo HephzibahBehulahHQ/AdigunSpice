@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSpice alternative: free, open source, reads PSpice models</title>
+<meta name="description" content="A free PSpice alternative for Windows, Mac, Linux and the browser. It reads PSpice-dialect models and runs while you draw. Where PSpice is stronger.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="PSpice alternative: free, open source, reads PSpice models">
+<meta property="og:description" content="A free PSpice alternative for Windows, Mac, Linux and the browser. It reads PSpice-dialect models and runs while you draw. Where PSpice is stronger.">
+<meta property="og:url" content="https://bspicesim.com/pspice-alternative">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PSpice alternative: free, open source, reads PSpice models">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PSpice alternative: free, open source, reads PSpice models">
+<meta name="twitter:description" content="A free PSpice alternative for Windows, Mac, Linux and the browser. It reads PSpice-dialect models and runs while you draw. Where PSpice is stronger.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"PSpice alternative: free, open source, reads PSpice models","description":"A free PSpice alternative for Windows, Mac, Linux and the browser. It reads PSpice-dialect models and runs while you draw. Where PSpice is stronger.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://bspicesim.com/pspice-alternative","mainEntityOfPage":"https://bspicesim.com/pspice-alternative","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"PSpice alternative","item":"https://bspicesim.com/pspice-alternative"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a free PSpice alternative?","acceptedAnswer":{"@type":"Answer","text":"Adigun Spice is a free, open-source SPICE simulator with a schematic editor that reads PSpice-dialect models and runs on Windows, macOS, Linux and in a browser. LTspice, ngspice, Qucs-S and KiCad are other free options, and TI offers PSpice for TI free with a MyTI account. The table above compares them."}},{"@type":"Question","name":"Is PSpice free?","acceptedAnswer":{"@type":"Answer","text":"PSpice for TI, the version TI offers, is free with a MyTI account and comes with TI models (read on 28 November 2026). For the paid Cadence editions, see the vendor. I have not checked their prices."}},{"@type":"Question","name":"Can Adigun Spice use my PSpice models?","acceptedAnswer":{"@type":"Answer","text":"Yes, in most cases. PSpice, LTspice and HSPICE model dialects are converted when the model loads, and vendor models then run in ngspice 47. Models that Cadence has encrypted for PSpice for TI need PSpice for TI itself. Without it Adigun Spice uses fitted models and names them in the run’s warnings."}},{"@type":"Question","name":"Is there PSpice for Linux or Mac?","acceptedAnswer":{"@type":"Answer","text":"PSpice for TI is a Windows program, and I found no Linux or Mac version of PSpice from Cadence (read on 5 December 2026). Adigun Spice runs natively on Linux and on Apple Silicon Macs."}},{"@type":"Question","name":"Is there a PSpice online?","acceptedAnswer":{"@type":"Answer","text":"I found no browser version of PSpice. The full Adigun Spice app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models, and the vendor library needs the desktop app."}},{"@type":"Question","name":"Can I open OrCAD schematics in Adigun Spice?","acceptedAnswer":{"@type":"Answer","text":"No. OrCAD Capture schematics are not on the import list. Export a SPICE netlist from OrCAD and import that. KiCad 6 to 10, EasyEDA Pro, LTspice, Altium and Multisim schematics do import."}},{"@type":"Question","name":"Is there a PSpice MCP server for AI agents?","acceptedAnswer":{"@type":"Answer","text":"Adigun Spice has its own MCP server, bspice mcp, that lets an agent such as Claude Code build and simulate circuits in Adigun Spice. It does not drive PSpice."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">A free PSpice alternative that reads your PSpice models</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice is a free, open-source PSpice alternative with a schematic editor that runs the circuit while you draw. It runs on Windows, macOS and Linux, and in a browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>. It converts PSpice-dialect models when it loads them, so a model you used with PSpice can go into a circuit here.</p>
+      <p class="lede">I make Adigun Spice, so this page also says where PSpice is the better choice. PSpice is a Cadence product. TI offers a free version, PSpice for TI, and below I have written down what I could check about it.</p>
+      <p class="art-date">Written on 5 December 2026 for Adigun Spice 1.0.0. Facts about other tools come from the sources at the bottom, each with the date it was read.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>The short answer</h2>
+      <p><b>Stay with PSpice</b> (or PSpice for TI) when your company is built on Cadence and OrCAD Capture, when you design around TI parts and want the models TI packages for it, or when you need a tool that your employer already supports. <b>Try Adigun Spice</b> when you want a free PSpice alternative that runs on Linux or a Mac, when you want to see the circuit answer while you change it, or when you want the numbers checked against ngspice. Your PSpice models and SPICE netlists come with you.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What carries over from PSpice</h2>
+      <ul class="plus">
+        <li><b>Models.</b> PSpice, LTspice and HSPICE model dialects are converted when the model loads, and vendor models then run in ngspice 47. The catalog holds 160,784 vendor models from more than 70 makers in the desktop app.</li>
+        <li><b>The exception.</b> Texas Instruments models that Cadence has encrypted for PSpice for TI need PSpice for TI itself. Without it Adigun Spice uses fitted models and names them in the run’s warnings.</li>
+        <li><b>Netlists.</b> SPICE netlists come in through File &gt; Import, and <code>bspice export-spice</code> writes a netlist with every model parameter spelled out. OrCAD Capture schematics are not on the import list, so export a netlist from OrCAD first. Schematic imports: KiCad 6 to 10, EasyEDA Pro, LTspice, Altium and Multisim.</li>
+        <li><b>Analyses.</b> Transient, AC, DC sweep, operating point, parameter step, FFT, noise, pole-zero, loop gain, Monte Carlo and worst case, with measurements that say PASS or FAIL.</li>
+        <li><b>Checked.</b> Each release compares 455 test circuits with ngspice: 4,647 of 4,647 signals pass.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>PSpice on Linux, on a Mac, and online</h2>
+      <p>Texas Instruments&rsquo; forum describes PSpice for TI as a Windows program [2], and I found no Linux or Mac version of PSpice from Cadence. People run it in a Windows virtual machine. Adigun Spice has native builds for <a href="/spice-simulator-linux">Linux</a>, <a href="/circuit-simulator-mac">macOS on Apple Silicon</a> and <a href="/spice-simulator-windows">Windows</a>. For &ldquo;PSpice online&rdquo;, the full app runs in a browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>. In the browser every part runs on a generic or open-licensed model (about 600). The vendor models need the desktop app.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="PSpice alternatives compared, 5 December 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Price</th><th scope="col">Systems</th><th scope="col">Schematic editor</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PSpice for TI</th><td data-label="Price">Free, needs a MyTI account to download [1]</td><td data-label="Systems">Windows [2]</td><td data-label="Schematic editor">Yes, OrCAD Capture [1]</td><td data-label="Notes">Cadence PSpice, offered by TI [1]. TI models. See the vendor for other makers.</td></tr>
+          <tr><th scope="row">Adigun Spice</th><td data-label="Price">Free, also for work</td><td data-label="Systems">Windows, macOS (Apple Silicon), Linux, and a browser app</td><td data-label="Schematic editor">Yes, runs while you draw</td><td data-label="Notes">Reads PSpice-dialect models. Open source. Version 1.1.0.</td></tr>
+          <tr><th scope="row">LTspice</th><td data-label="Price">Free [3]</td><td data-label="Systems">Windows, macOS [3]</td><td data-label="Schematic editor">Yes</td><td data-label="Notes">The most widely used free simulator. <a href="/vs-ltspice">Compared here</a>.</td></tr>
+          <tr><th scope="row">ngspice</th><td data-label="Price">Free, open source [4]</td><td data-label="Systems">Windows binaries, Linux, Cygwin, FreeBSD, Homebrew for macOS [4]</td><td data-label="Schematic editor">No, netlist in, results out [4]</td><td data-label="Notes">The engine inside KiCad and Adigun Spice. <a href="/ngspice-gui">Front ends for it</a>.</td></tr>
+          <tr><th scope="row">Qucs-S</th><td data-label="Price">Free, GPL-2.0 [5]</td><td data-label="Systems">Linux, Windows, FreeBSD, Homebrew for macOS [5]</td><td data-label="Schematic editor">Yes</td><td data-label="Notes">Schematic GUI that drives ngspice and other kernels.</td></tr>
+          <tr><th scope="row">KiCad</th><td data-label="Price">Free, open source [6]</td><td data-label="Systems">Windows, macOS, Linux</td><td data-label="Schematic editor">Yes, ngspice built in [6]</td><td data-label="Notes">A PCB suite first. <a href="/kicad-simulation">Adigun Spice opens its files</a>.</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Where PSpice is stronger</h2>
+      <ul class="plus">
+        <li>It is the Cadence tool, with OrCAD Capture and the Cadence PCB flow around it. Adigun Spice does not read OrCAD schematics.</li>
+        <li>TI packages its models for PSpice for TI, including the encrypted ones that only it can run.</li>
+        <li>It is established in courses and companies, and Cadence can support a team. Adigun Spice is new (1.0.0, 28 November 2026).</li>
+        <li>I have not compared analysis features or speed with PSpice, so this page makes no such claim. For the paid Cadence editions, see the vendor.</li>
+      </ul>
+      <p>Adigun Spice is also not a field solver, its MCU part runs its own Arduino-style language and not compiled firmware, and its installers are not code-signed yet.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>An AI agent next to PSpice</h2>
+      <p>People also look for a PSpice MCP server. Adigun Spice has one for itself: <code>bspice mcp</code> lets an AI agent such as Claude Code build, simulate and measure circuits on the schematic you have open, with every edit visible and undoable. It does not drive PSpice. See <a href="/ai-agent-circuit-simulation">the agent page</a>.</p>
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Texas Instruments, <a href="https://www.ti.com/tool/PSPICE-FOR-TI" rel="noopener">PSpice for TI</a>, and the Cadence PSpice for TI page, read through search on 28 November 2026: free, MyTI account, OrCAD Capture.</li>
+        <li>Texas Instruments E2E forum, <a href="https://e2e.ti.com/support/tools/simulation-hardware-system-design-tools-group/sim-hw-system-design/f/simulation-hardware-system-design-tools-forum/1176649/operating-system-requirements-for-pspice-for" rel="noopener">operating system requirements for PSpice for TI</a>, read through search on 5 December 2026: a Windows program.</li>
+        <li>Analog Devices, <a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" rel="noopener">LTspice</a>, as archived on 17 September 2026.</li>
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io</a>, read on 18 November 2026.</li>
+        <li>Qucs-S, <a href="https://github.com/ra3xdh/qucs_s" rel="noopener">GitHub repository</a>, read on 18 November 2026.</li>
+        <li>KiCad, <a href="https://www.kicad.org/discover/spice/" rel="noopener">kicad.org/discover/spice</a>, read through search on 19 November 2026.</li>
+        <li>Adigun Spice: <a href="/#download">downloads</a>, <a href="/manual/s13">chapter 13, import and export</a>, <a href="/manual/s76">chapter 76, verification</a>, <a href="/license">license</a>.</li>
+      </ol>
+      <p class="fine">PSpice and OrCAD are trademarks of Cadence Design Systems, Inc. LTspice is a registered trademark of Analog Devices, Inc. Adigun Spice is not affiliated with either.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See the live view first</h2><p>Run the full app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, with nothing to install and no sign-up.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/best-spice-simulator">Best SPICE simulators in 2026</a>: nine tools compared, with sources</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a>: a free LTspice alternative, with sources</li><li><a href="/spice-simulator-linux">Free SPICE simulator for Linux</a>: native, no Wine</li><li><a href="/multisim-live-alternative">Multisim Live alternative</a>: free, in the browser or on the desktop</li><li><a href="/kicad-simulation">Simulate a KiCad schematic</a></li></ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>What is a free PSpice alternative?</h3>
+<p>Adigun Spice is a free, open-source SPICE simulator with a schematic editor that reads PSpice-dialect models and runs on Windows, macOS, Linux and in a browser. LTspice, ngspice, Qucs-S and KiCad are other free options, and TI offers PSpice for TI free with a MyTI account. The table above compares them.</p>
+<h3>Is PSpice free?</h3>
+<p>PSpice for TI, the version TI offers, is free with a MyTI account and comes with TI models (read on 28 November 2026). For the paid Cadence editions, see the vendor. I have not checked their prices.</p>
+<h3>Can Adigun Spice use my PSpice models?</h3>
+<p>Yes, in most cases. PSpice, LTspice and HSPICE model dialects are converted when the model loads, and vendor models then run in ngspice 47. Models that Cadence has encrypted for PSpice for TI need PSpice for TI itself. Without it Adigun Spice uses fitted models and names them in the run’s warnings.</p>
+<h3>Is there PSpice for Linux or Mac?</h3>
+<p>PSpice for TI is a Windows program, and I found no Linux or Mac version of PSpice from Cadence (read on 5 December 2026). Adigun Spice runs natively on Linux and on Apple Silicon Macs.</p>
+<h3>Is there a PSpice online?</h3>
+<p>I found no browser version of PSpice. The full Adigun Spice app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models, and the vendor library needs the desktop app.</p>
+<h3>Can I open OrCAD schematics in Adigun Spice?</h3>
+<p>No. OrCAD Capture schematics are not on the import list. Export a SPICE netlist from OrCAD and import that. KiCad 6 to 10, EasyEDA Pro, LTspice, Altium and Multisim schematics do import.</p>
+<h3>Is there a PSpice MCP server for AI agents?</h3>
+<p>Adigun Spice has its own MCP server, bspice mcp, that lets an agent such as Claude Code build and simulate circuits in Adigun Spice. It does not drive PSpice.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

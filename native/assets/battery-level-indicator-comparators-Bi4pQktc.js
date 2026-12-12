@@ -1,0 +1,75 @@
+var e=`{
+  "bsc": 1,
+  "name": "Battery level indicator with three comparators",
+  "category": "Hobby circuits",
+  "description": "A 12 V lead-acid battery discharges from 12.6 V to 9 V. Three comparators watch it through voltage dividers against a 2.5 V reference: the green LED stays on above 11 V, the yellow one above 10 V, and the red LED lights below 10 V. Each divider scales the threshold voltage to 2.5 V so all three use the same reference.",
+  "sim": {"dt":0.00002,"speed":0.002,"vRange":12,"simulate":{"stop":0.02,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VB","type":"vpwl","pins":[[16,10],[16,14]],"p":{"points":[[0,12.6],[0.02,9]]}},
+    {"id":"VR","type":"vdc","pins":[[16,19],[16,23]],"p":{"v":2.5}},
+    {"id":"V5","type":"vdc","pins":[[16,28],[16,32]],"p":{"v":5}},
+    {"id":"RTG","type":"res","pins":[[22,10],[22,14]],"p":{"r":34000}},
+    {"id":"RBG","type":"res","pins":[[22,16],[22,20]],"p":{"r":10000}},
+    {"id":"CG","type":"comparator","pins":[[28,17],[28,15],[34,16],[31,14],[31,18]]},
+    {"id":"RLG","type":"res","pins":[[40,16],[43,16]],"p":{"r":470}},
+    {"id":"DG","type":"led","pins":[[43,16],[47,16]],"p":{"color":"green"}},
+    {"id":"RTY","type":"res","pins":[[22,24],[22,28]],"p":{"r":30000}},
+    {"id":"RBY","type":"res","pins":[[22,30],[22,34]],"p":{"r":10000}},
+    {"id":"CY","type":"comparator","pins":[[28,31],[28,29],[34,30],[31,28],[31,32]]},
+    {"id":"RLY","type":"res","pins":[[40,30],[43,30]],"p":{"r":470}},
+    {"id":"DY","type":"led","pins":[[43,30],[47,30]],"p":{"color":"yellow"}},
+    {"id":"RTR","type":"res","pins":[[22,38],[22,42]],"p":{"r":30000}},
+    {"id":"RBR","type":"res","pins":[[22,44],[22,48]],"p":{"r":10000}},
+    {"id":"CR","type":"comparator","pins":[[28,45],[28,43],[34,44],[31,42],[31,46]]},
+    {"id":"RLR","type":"res","pins":[[40,44],[43,44]],"p":{"r":470}},
+    {"id":"DR","type":"led","pins":[[43,44],[47,44]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[16,15]]},
+    {"id":"GND2","type":"gnd","pins":[[16,24]]},
+    {"id":"GND3","type":"gnd","pins":[[16,33]]},
+    {"id":"GND4","type":"gnd","pins":[[22,21]]},
+    {"id":"GND5","type":"gnd","pins":[[32,19]]},
+    {"id":"GND6","type":"gnd","pins":[[48,17]]},
+    {"id":"GND7","type":"gnd","pins":[[22,35]]},
+    {"id":"GND8","type":"gnd","pins":[[32,33]]},
+    {"id":"GND9","type":"gnd","pins":[[48,31]]},
+    {"id":"GND10","type":"gnd","pins":[[22,49]]},
+    {"id":"GND11","type":"gnd","pins":[[32,47]]},
+    {"id":"GND12","type":"gnd","pins":[[48,45]]}
+  ],
+  "wires": [
+    [16,14,16,15], [16,23,16,24], [16,32,16,33], [22,20,22,21], [31,18,32,18], [32,18,32,19],
+    [47,16,48,16], [48,16,48,17], [22,34,22,35], [31,32,32,32], [32,32,32,33], [47,30,48,30],
+    [48,30,48,31], [22,48,22,49], [31,46,32,46], [32,46,32,47], [47,44,48,44], [48,44,48,45],
+    [16,26,16,28], [31,14,33,14], [31,28,33,28], [31,42,33,42], [34,16,40,16], [34,30,40,30],
+    [34,44,40,44], [22,42,22,43], [22,43,22,44], [22,43,28,43], [22,14,22,15], [22,15,22,16],
+    [22,15,23,15], [23,15,23,17], [23,17,28,17], [22,28,22,29], [22,29,22,30], [22,29,23,29],
+    [23,29,23,31], [23,31,28,31], [16,9,16,10], [16,9,21,9], [21,9,22,9], [22,9,22,10],
+    [21,9,21,22], [21,22,22,22], [22,22,22,23], [22,23,22,24], [21,23,22,23], [21,23,21,36],
+    [21,36,22,36], [22,36,22,38], [16,18,16,19], [15,18,16,18], [15,8,15,18], [15,8,24,8],
+    [24,8,24,15], [24,15,26,15], [26,15,28,15], [26,15,26,29], [26,29,28,29], [26,29,26,45],
+    [26,45,28,45]
+  ],
+  "labels": [
+    {"name":"VCC","at":[16,26]},
+    {"name":"VCC","at":[33,14]},
+    {"name":"VCC","at":[33,28]},
+    {"name":"VCC","at":[33,42]},
+    {"name":"OG","at":[34,16]},
+    {"name":"OY","at":[34,30]},
+    {"name":"OR","at":[34,44]},
+    {"name":"BAT","at":[16,10]}
+  ],
+  "probes": [
+    {"label":"BAT","kind":"v","at":[16,10]},
+    {"label":"OG","kind":"v","at":[34,16]},
+    {"label":"OY","kind":"v","at":[34,30]},
+    {"label":"OR","kind":"v","at":[34,44]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-11,7],"text":"WHAT IT DOES: a fuel gauge for a 12 V battery, built from three LEDs. As the battery\\ndrains from 12.6 V to 9 V, green and yellow are both lit above 11 V, only yellow between\\n11 V and 10 V, and only red below 10 V.\\n\\nHOW IT WORKS: a comparator switches its output high or low depending on which of its two\\ninputs is higher. The battery is far above the 2.5 V reference VR, so each comparator sees\\nit through a voltage divider: BAT × 10k/(RT+10k). RT is chosen so that the divider output\\nequals 2.5 V at exactly the battery voltage to detect: 34k gives 11 V, 30k gives 10 V.\\nAbove that voltage the divider is above VR and the green and yellow comparators (divider\\non the + input) switch their LEDs on. The red comparator has its inputs the other way\\nround, so its output goes high when the divider falls below VR, which is when the battery\\ndrops under 10 V.\\n\\nWATCH: BAT falls from 12.6 V to 9 V in 20 ms. OG goes low at 8.9 ms (BAT = 11.0 V). OY\\ngoes low and OR high together at 14.4 ms (BAT = 10.0 V). Each lit LED carries about 6 mA.\\n\\nTRY: change RTG to 38k. The divider now reaches 2.5 V at 2.5 × 48k/10k = 12.0 V, so green\\ngoes out at 3.3 ms, when BAT passes 12.0 V, instead of 8.9 ms.","explain":true},
+    {"kind":"text","at":[34,18.7],"text":"Green row: 34k over 10k divides BAT by\\n4.4, so the divider reaches 2.5 V at 11\\nV. CG switches its output, and the green\\nLED, on above that.","explain":true},
+    {"kind":"text","at":[34,32.7],"text":"Yellow row: 30k over 10k divides by 4,\\nso it reaches 2.5 V at 10 V. CY works\\nlike CG, so yellow stays on above 10 V.","explain":true},
+    {"kind":"text","at":[34,46.7],"text":"Red row: the same 30k and 10k divider,\\nbut CR has its inputs swapped, so its\\noutput goes high when the divider is\\nbelow 2.5 V. Red lights below 10 V.","explain":true}
+  ]
+}
+`;export{e as default};

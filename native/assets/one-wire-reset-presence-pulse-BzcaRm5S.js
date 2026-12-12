@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "1-Wire bus reset and presence pulse",
+  "category": "Interface",
+  "description": "A 1-Wire bus is one open-drain data line with a 4.7 kΩ pull-up. The master starts a transaction by pulling the line low for 480 µs (reset), releases it, and a slave answers 70 µs later by pulling it low for about 150 µs: the presence pulse. The line is the wired-AND of the two drivers.",
+  "sim": {"dt":2e-7,"speed":0.0001,"vRange":5,"simulate":{"stop":0.001,"maxStep":5e-7}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[17,10],[17,14]],"p":{"v":5}},
+    {"id":"VM","type":"vpwl","pins":[[17,19],[17,23]],"p":{"points":[[0,5],[0.0001,5],[0.00010001,0],[0.00058,0],[0.00058001,5],[0.001,5]]}},
+    {"id":"VSL","type":"vpwl","pins":[[17,28],[17,32]],"p":{"points":[[0,0],[0.00065,0],[0.00065001,5],[0.0008,5],[0.00080001,0],[0.001,0]]}},
+    {"id":"GM","type":"gate","variant":"buf","pins":[[23,16],[29,16]],"p":{"od":1}},
+    {"id":"GS","type":"gate","variant":"inv","pins":[[23,26],[29,26]],"p":{"od":1}},
+    {"id":"RP","type":"res","pins":[[35,10],[35,14]],"p":{"r":4700}},
+    {"id":"CB","type":"cap","pins":[[41,14],[41,18]],"p":{"c":2e-10}},
+    {"id":"GND1","type":"gnd","pins":[[17,15]]},
+    {"id":"GND2","type":"gnd","pins":[[17,24]]},
+    {"id":"GND3","type":"gnd","pins":[[17,33]]},
+    {"id":"GND4","type":"gnd","pins":[[41,19]]}
+  ],
+  "wires": [
+    [17,14,17,15], [17,23,17,24], [17,32,17,33], [41,18,41,19], [17,8,17,10], [35,8,35,10],
+    [17,26,17,28], [17,26,23,26], [17,16,17,19], [17,16,23,16], [29,16,30,16], [30,16,35,16],
+    [35,14,35,15], [35,15,35,16], [35,15,36,15], [36,13,36,15], [36,13,41,13], [41,13,41,14],
+    [30,16,30,26], [29,26,30,26]
+  ],
+  "labels": [
+    {"name":"VCC","at":[17,8]},
+    {"name":"VCC","at":[35,8]},
+    {"name":"SP","at":[17,28]},
+    {"name":"MR","at":[17,19]},
+    {"name":"BUS","at":[29,16]}
+  ],
+  "probes": [
+    {"label":"MR","kind":"v","at":[17,19]},
+    {"label":"SP","kind":"v","at":[17,28]},
+    {"label":"BUS","kind":"v","at":[29,16],"logic":true,"thr":2.5}
+  ],
+  "logic": {"decoders":[{"kind":"onewire","ch":{"line":"BUS"},"onewire":{"overdrive":false}}]},
+  "graphics": [
+    {"kind":"text","at":[44,7.86],"text":"WHAT IT DOES: starts a 1-Wire conversation: the master says reset, and any\\ndevice on the line answers that it is present, all on a single data wire.\\n\\nHOW IT WORKS: the wire is open drain: master and device can each only pull it to\\nground or let go, and RP (4.7 kΩ) pulls it up to 5 V when nobody pulls. The line\\nis low if either one pulls low. The master pulls it low for 480 µs (the reset)\\nand lets go. RP and the line capacitance CB (200 pF) lift it to 5 V in about 2\\nµs. A device waits 70 µs after the release, then pulls the line low for 150 µs:\\nthe presence pulse. The master sees that low and knows a device is there. Pulls\\nfrom the master use the VM source and from the device the VSL source.\\n\\nWATCH: BUS falls at 100 µs and stays low until 580 µs (the reset). It rises from\\n0.5 V to 4.5 V in 2.1 µs, stays high until 650 µs, drops low again until 800 µs\\n(the presence pulse), then returns to 5 V.\\n\\nTRY: set CB to 1n. The rise now takes 10.3 µs instead of 2.1 µs, and the\\npresence pulse is still seen.","explain":true},
+    {"kind":"text","at":[31,18.5],"text":"GM is the master's driver. It\\npulls BUS low for the 480 µs\\nreset, then lets go.","explain":true},
+    {"kind":"text","at":[31,25],"text":"GS is the device's driver. It\\nwaits 70 µs after the release,\\nthen pulls BUS low to say it\\nis there.","explain":true},
+    {"kind":"text","at":[37,9.5],"text":"RP pulls BUS up to 5\\nV. CB is the line's\\ncapacitance, which\\nsets the speed of the\\nrising edge.","explain":true}
+  ]
+}
+`;export{e as default};

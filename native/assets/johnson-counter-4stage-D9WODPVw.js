@@ -1,0 +1,62 @@
+var e=`{
+  "bsc": 1,
+  "name": "Johnson (twisted ring) counter, 4 stages",
+  "category": "Counters and registers",
+  "description": "A shift register whose last inverted output feeds the first input: 0000, 0001, 0011, 0111, 1111, 1110, 1100, 1000 and back, so four flip-flops make a mod-8 counter with only one bit changing per step.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[9,13],[9,17]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"F0","type":"dff","pins":[[15,15],[15,17],[21,15],[21,17]]},
+    {"id":"RD0","type":"res","pins":[[20,23],[20,26]],"p":{"r":330}},
+    {"id":"D0","type":"led","pins":[[20,26],[20,30]],"p":{"color":"red"}},
+    {"id":"F1","type":"dff","pins":[[27,15],[27,17],[33,15],[33,17]]},
+    {"id":"RD1","type":"res","pins":[[32,23],[32,26]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[32,26],[32,30]],"p":{"color":"yellow"}},
+    {"id":"F2","type":"dff","pins":[[39,15],[39,17],[45,15],[45,17]]},
+    {"id":"RD2","type":"res","pins":[[44,23],[44,26]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[44,26],[44,30]],"p":{"color":"green"}},
+    {"id":"F3","type":"dff","pins":[[51,15],[51,17],[57,15],[57,17]]},
+    {"id":"RD3","type":"res","pins":[[56,23],[56,26]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[56,26],[56,30]],"p":{"color":"blue"}},
+    {"id":"GND1","type":"gnd","pins":[[9,18]]},
+    {"id":"GND2","type":"gnd","pins":[[20,31]]},
+    {"id":"GND3","type":"gnd","pins":[[32,31]]},
+    {"id":"GND4","type":"gnd","pins":[[44,31]]},
+    {"id":"GND5","type":"gnd","pins":[[56,31]]}
+  ],
+  "wires": [
+    [9,17,9,18], [20,30,20,31], [32,30,32,31], [44,30,44,31], [56,30,56,31], [21,17,23,17],
+    [33,17,35,17], [45,17,47,17], [57,15,59,15], [59,15,59,19], [56,19,59,19], [56,19,56,23],
+    [57,17,58,17], [21,15,24,15], [24,15,27,15], [24,15,24,19], [20,19,24,19], [20,19,20,23],
+    [33,15,36,15], [36,15,39,15], [36,15,36,19], [32,19,36,19], [32,19,32,23], [45,15,48,15],
+    [48,15,51,15], [48,15,48,19], [44,19,48,19], [44,19,44,23], [9,12,9,13], [9,12,10,12],
+    [10,12,10,13], [10,13,10,17], [10,17,15,17], [10,13,25,13], [25,13,25,17], [25,17,27,17],
+    [25,13,37,13], [37,13,37,17], [37,17,39,17], [37,13,49,13], [49,13,49,17], [49,17,51,17]
+  ],
+  "labels": [
+    {"name":"NC_F0_qn","at":[23,17]},
+    {"name":"NC_F1_qn","at":[35,17]},
+    {"name":"NC_F2_qn","at":[47,17]},
+    {"name":"Q3","at":[57,15]},
+    {"name":"N3","at":[58,17]},
+    {"name":"N3","at":[15,15]},
+    {"name":"Q0","at":[21,15]},
+    {"name":"Q1","at":[33,15]},
+    {"name":"Q2","at":[45,15]},
+    {"name":"CLK","at":[9,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[9,13]},
+    {"label":"Q0","kind":"v","at":[21,15]},
+    {"label":"Q1","kind":"v","at":[33,15]},
+    {"label":"Q2","kind":"v","at":[45,15]},
+    {"label":"Q3","kind":"v","at":[57,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,35],"text":"WHAT IT DOES: counts through eight states with four flip-flops, 0000, 0001, 0011, 0111,\\n1111, 1110, 1100, 1000 and back, with only one bit changing at each clock. Twice as many\\nstates as stages is the point of a Johnson (twisted ring) counter, and it needs no gates\\nto do it.\\n\\nHOW IT WORKS: the four flip-flops form a shift register: on each rising clock edge F1\\ncopies Q0, F2 copies Q1 and F3 copies Q2, so everything moves one place to the right. F0\\ngets the new bit, and that is the twist: its D input is N3, the inverted output of the\\nlast flip-flop. While Q3 is 0, N3 is 1, so each clock shifts another 1 into F0 and the\\nones fill up from the left: 0001, 0011, 0111, 1111. Now Q3 is 1, N3 is 0, so zeros are\\nshifted in and the ones leave in the same order: 1110, 1100, 1000, 0000. Then Q3 is 0\\nagain and it repeats.","explain":true},
+    {"kind":"text","at":[41.3,35],"text":"WATCH: with a 1 kHz clock the state at 0.3, 1.3, 2.3 and 3.3 ms is 0001, 0011, 0111 and\\n1111 (Q0 first). At 4.3 ms Q0 has dropped (1110, Q3 to Q0 high high high low), at 7.3 ms\\nevery LED is out, and at 8.3 ms D0 lights again: the whole cycle takes 8 ms.\\n\\nTRY: set VC's freq to 2000. The cycle halves to 4 ms: at 3.0 ms Q2 and Q3 are high and by\\n3.8 ms all four are low.","explain":true},
+    {"kind":"text","at":[49,10],"text":"The twist: N3, the inverse of the\\nlast output, goes back to the\\nfirst D input.","explain":true},
+    {"kind":"text","at":[11,9.5],"text":"F0 to F3 form a shift register on one clock: each copies the\\nstage on its left, and the LEDs show the four states.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "JK flip-flop from a D flip-flop and gates",
+  "category": "Latches and flip-flops",
+  "description": "D = J·Q′ + K′·Q turns a D flip-flop into a JK: J=K=0 holds, J=1 K=0 sets, J=0 K=1 resets, J=K=1 toggles. J and K are slow square waves that step through all four combinations while the clock runs.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VJ","type":"vsquare","pins":[[9,10],[9,14]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VK","type":"vsquare","pins":[[9,19],[9,23]],"p":{"vlo":0,"vhi":5,"freq":125}},
+    {"id":"VC","type":"vsquare","pins":[[9,28],[9,32]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"NK","type":"gate","variant":"inv","pins":[[15,12],[21,12]]},
+    {"id":"A1","type":"gate","variant":"and2","pins":[[27,16],[27,18],[33,17]]},
+    {"id":"A2","type":"gate","variant":"and2","pins":[[27,22],[27,24],[33,23]]},
+    {"id":"O1","type":"gate","variant":"or2","pins":[[39,19],[39,21],[45,20]]},
+    {"id":"FF","type":"dff","pins":[[51,19],[51,21],[57,19],[57,21]]},
+    {"id":"RD1","type":"res","pins":[[60,19],[63,19]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[63,19],[67,19]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[9,15]]},
+    {"id":"GND2","type":"gnd","pins":[[9,24]]},
+    {"id":"GND3","type":"gnd","pins":[[9,33]]},
+    {"id":"GND4","type":"gnd","pins":[[68,20]]}
+  ],
+  "wires": [
+    [9,14,9,15], [9,23,9,24], [9,32,9,33], [67,19,68,19], [68,19,68,20], [45,20,46,20],
+    [46,19,46,20], [46,19,51,19], [33,17,34,17], [34,17,34,19], [34,19,39,19], [33,23,34,23],
+    [34,21,34,23], [34,21,39,21], [9,18,9,19], [9,18,10,18], [10,12,10,18], [10,12,15,12],
+    [21,12,22,12], [22,12,22,22], [22,22,27,22], [9,9,9,10], [9,9,23,9], [23,9,23,16],
+    [23,16,27,16], [26,18,27,18], [26,18,26,20], [26,20,35,20], [35,20,35,23], [35,23,58,23],
+    [58,21,58,23], [57,21,58,21], [9,27,9,28], [9,27,45,27], [45,21,45,27], [45,21,51,21],
+    [26,24,27,24], [26,24,26,26], [26,26,59,26], [59,19,59,26], [57,19,59,19], [59,19,60,19]
+  ],
+  "labels": [
+    {"name":"K","at":[9,19]},
+    {"name":"J","at":[9,10]},
+    {"name":"CLK","at":[9,28]},
+    {"name":"Q","at":[27,24]}
+  ],
+  "probes": [
+    {"label":"J","kind":"v","at":[9,10]},
+    {"label":"K","kind":"v","at":[9,19]},
+    {"label":"CLK","kind":"v","at":[9,28]},
+    {"label":"Q","kind":"v","at":[27,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8.1,-1.4],"text":"WHAT IT DOES: makes a JK flip-flop out of a plain D flip-flop and three gates. A JK\\nflip-flop has four behaviours at each clock edge: J=0,K=0 holds Q, J=1,K=0 sets Q to 1,\\nJ=0,K=1 resets Q to 0, and J=1,K=1 flips (toggles) Q.\\n\\nHOW IT WORKS: the D flip-flop FF copies its D input to Q at each rising edge of CLK. The\\ngates work out what D must be to get the JK behaviour: D = (J and not Q) or (not K and Q).\\nA1 gives 1 only if J=1 and Q=0, so it can only ever set. A2 gives 1 only if Q=1 and K=0,\\nso it keeps Q high unless K says to clear it. O1 ORs the two together. With Q=0, D is just\\nJ. With Q=1, D is not K. With J=K=1, D is the opposite of Q, so Q flips at every edge.\\nExample, J=1 and K=1: at the edge at 0.5 ms Q is 0, so A1 sees J=1 and not-Q=1 and outputs\\n1. NK makes K into 0 so A2 outputs 0. O1 gives D=1 and Q goes high. At the edge at 1.0 ms\\nQ=1: now A1 sees not-Q=0 and outputs 0, A2 still outputs 0, so D=0 and Q goes low.","explain":true},
+    {"kind":"text","at":[32.1,-1.4],"text":"WATCH: J is high 0 to 2 ms and 4 to\\n6 ms, K is high 0 to 4 ms. From 0 to\\n2 ms (J=K=1) Q toggles at every\\nedge: 4.6 V for 0.5 ms, 0 V for 0.5\\nms. From 2 to 4 ms (J=0,K=1) Q stays\\nat 0. From 4 to 6 ms (J=1,K=0) Q\\ngoes high at the 4.5 ms edge and\\nstays. From 6 to 8 ms (J=K=0) it\\nholds the 4.6 V.\\n\\nTRY: set VC freq to 1k. Toggling is\\nhalf as fast: Q is high from 1.0 to\\n2.0 ms, 1 ms per half cycle.","explain":true},
+    {"kind":"text","at":[13.5,15.5],"text":"NK flips K, so A2\\ncan use the\\ncondition K is 0.","explain":true},
+    {"kind":"text","at":[24,28],"text":"A1 = J and not Q (can only\\nset). A2 = not K and Q (keeps\\na 1 unless K clears it).","explain":true},
+    {"kind":"text","at":[38,28.4],"text":"O1 ORs them into D. FF copies D to\\nQ at each rising clock edge. Its\\ninverse output feeds A1.","explain":true}
+  ]
+}
+`;export{e as default};

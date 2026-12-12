@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "Clock doubler from an XOR and a delay",
+  "category": "PLL and clocking",
+  "description": "XOR-ing a clock with a copy of itself delayed by a quarter period gives a pulse at every edge, so the output runs at twice the input frequency (10 kHz in, 20 kHz out, 50 % duty). The delay is a pair of buffers set to 25 µs. Delay-based multipliers are cheap but only work over a narrow frequency range.",
+  "sim": {"dt":5e-8,"speed":0.00005,"vRange":5,"simulate":{"stop":0.0004,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[7,14],[7,18]],"p":{"vlo":0,"vhi":5,"freq":10000}},
+    {"id":"B1","type":"gate","variant":"buf","pins":[[13,16],[19,16]],"p":{"tpd":0.000025}},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[25,17],[25,19],[31,18]]},
+    {"id":"RD1","type":"res","pins":[[34,18],[37,18]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[37,18],[41,18]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[7,19]]},
+    {"id":"GND2","type":"gnd","pins":[[42,19]]}
+  ],
+  "wires": [
+    [7,18,7,19], [41,18,42,18], [42,18,42,19], [31,18,34,18], [19,16,20,16], [20,16,20,19],
+    [20,19,25,19], [7,13,7,14], [7,13,8,13], [8,13,8,14], [8,14,8,16], [8,16,13,16],
+    [8,14,21,14], [21,14,21,17], [21,17,25,17]
+  ],
+  "labels": [
+    {"name":"OUT2X","at":[31,18]},
+    {"name":"CLKD","at":[19,16]},
+    {"name":"CLK","at":[7,14]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[7,14]},
+    {"label":"CLKD","kind":"v","at":[19,16]},
+    {"label":"OUT2X","kind":"v","at":[31,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6,0.4],"text":"WHAT IT DOES: turns a 10 kHz clock into a 20 kHz clock using one gate and a delay. It is a\\ncheap frequency doubler.\\n\\nHOW IT WORKS: B1 makes a copy of CLK that arrives 25 µs late (CLKD). An XOR gate is high\\nonly while its two inputs differ. Right after every edge of CLK, rising or falling, the\\ndelayed copy has not caught up yet, so the two inputs differ for exactly the delay, 25 µs.\\nOUT2X therefore pulses high for 25 µs after every edge. A 10 kHz clock has two edges in\\neach 100 µs period, so there are two pulses per period: 20 kHz. The delay is a quarter of\\nthe period, which makes each pulse half of the 50 µs spacing: 50 % duty.\\n\\nWATCH: CLKD is CLK shifted 25 µs later. OUT2X runs at 20 kHz, high for 25 µs and low for\\n25 µs.\\n\\nTRY: change B1's tpd to 10u. OUT2X is still 20 kHz, but each pulse is only 10 µs wide (20\\n% duty). The delay sets the pulse width, and it has to stay shorter than half the clock\\nperiod, so this doubler only works over a narrow range of frequencies.","explain":true},
+    {"kind":"text","at":[2.5,21.2],"text":"VC is the 10 kHz clock\\nto be doubled.","explain":true},
+    {"kind":"text","at":[12.2,19.6],"text":"B1 is a delay: its output CLKD\\nis CLK, 25 µs later.","explain":true},
+    {"kind":"text","at":[24,21.4],"text":"X1 is high only when CLK and CLKD\\ndiffer, which is the 25 µs after\\neach edge.","explain":true}
+  ]
+}
+`;export{e as default};

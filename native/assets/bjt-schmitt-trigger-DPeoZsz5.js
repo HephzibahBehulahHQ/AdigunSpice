@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Emitter-coupled Schmitt trigger",
+  "category": "Transistor amplifiers",
+  "description": "Two transistors share RE. The divider from Q1's collector sets Q2's base. As the input triangle rises Q1 takes over and the output (Q2 collector) snaps high at an input of 5.4 V. On the way down it snaps back low at 3.6 V, so the two thresholds differ by about 1.8 V.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":13,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,29],[8,33]],"p":{"v":12}},
+    {"id":"V1","type":"vfunc","pins":[[8,19],[8,23]],"p":{"wave":"triangle","freq":500,"vpp":8,"levels":"from0"}},
+    {"id":"RC1","type":"res","pins":[[8,9],[8,13]],"p":{"r":1000}},
+    {"id":"Q1","type":"npn","pins":[[15,19],[12,21],[15,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RA","type":"res","pins":[[12,11],[16,11]],"p":{"r":2200}},
+    {"id":"RB","type":"res","pins":[[14,29],[14,33]],"p":{"r":4700}},
+    {"id":"Q2","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RC2","type":"res","pins":[[22,9],[22,13]],"p":{"r":1000}},
+    {"id":"RE","type":"res","pins":[[22,29],[22,33]],"p":{"r":470}},
+    {"id":"GND1","type":"gnd","pins":[[8,33]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[14,33]]},
+    {"id":"GND4","type":"gnd","pins":[[22,33]]}
+  ],
+  "wires": [
+    [8,28,8,29], [8,8,8,9], [22,8,22,9], [8,19,10,19], [10,19,10,21], [10,21,12,21],
+    [23,13,23,19], [22,13,23,13], [15,23,15,24], [15,24,22,24], [22,24,23,24], [23,23,23,24],
+    [22,24,22,29], [8,13,12,13], [12,11,12,13], [12,13,15,13], [15,13,15,19], [16,11,16,21],
+    [16,21,20,21], [16,21,16,29], [14,29,16,29]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,28]},
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"IN","at":[8,19]},
+    {"name":"C1","at":[8,13]},
+    {"name":"OUT","at":[23,19]},
+    {"name":"EMITTER","at":[15,23]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V c1","kind":"v","at":[8,13]},
+    {"label":"V out","kind":"v","at":[23,19]},
+    {"label":"V emitter","kind":"v","at":[15,23]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-20.99,7.91],"text":"WHAT IT DOES: turns a slowly rising and falling voltage into a sharp on-off\\nswitch that flips at two different levels: up at 5.4 V and back down at 3.6 V.\\nThis gap is hysteresis, and it keeps a noisy input from making the output\\nchatter.\\n\\nHOW IT WORKS: Q1 and Q2 share the emitter resistor RE, and only one of them can\\nbe conducting strongly at a time. At first the input is low, Q1 is off, and Q2\\nis on, held on by the divider RA and RB which gets its voltage from Q1's\\ncollector. As IN rises, Q1 starts to conduct and takes current from RE. The\\nvoltage at the shared emitter rises, which is enough to start turning Q2 off. Q2\\npassing less current makes OUT rise. Meanwhile Q1's collector falls, and that\\nlowers Q2's base through RA/RB, which turns Q2 off even more: positive feedback,\\nso the change is sudden instead of gradual. On the way down the same thing\\nhappens in reverse, but Q1 needs a lower input to let go, because Q2 was taking\\na share of RE's current.\\n\\nWATCH: V in is a triangle between 0 V and 8 V. V out snaps to 12 V when V in\\npasses 5.4 V (at 0.67 ms), and back to 4.1 V when V in comes back down to 3.6 V\\n(at 1.55 ms). V c1 mirrors it in the opposite direction.\\n\\nTRY: set RE to 1k. A bigger common emitter resistor raises the switching levels:\\nV out now flips up at 6.8 V and down at 4.8 V.","explain":true},
+    {"kind":"text","at":[1.52,15.08],"text":"Q1 is the input\\ntransistor. Its\\ncollector C1 feeds the\\ndivider that drives Q2.","explain":true},
+    {"kind":"text","at":[10.66,34.86],"text":"RA and RB carry Q1's\\ncollector voltage to\\nQ2's base. This is the\\nfeedback that makes the\\nswitching sharp.","explain":true},
+    {"kind":"text","at":[23.4,13.86],"text":"Q2 is the\\noutput\\ntransistor.\\nOUT is its\\ncollector.","explain":true},
+    {"kind":"text","at":[17.57,29.36],"text":"RE is shared\\nby both\\ntransistors,\\nso only one of\\nthem can win.","explain":true}
+  ]
+}
+`;export{e as default};

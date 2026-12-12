@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Window comparator",
+  "category": "Op-amp circuits",
+  "description": "Two comparators watch for the input leaving the 1 V to 3 V window. A diode-OR makes the output go high whenever Vin is outside it. The triangle sweeps 0 V to 4 V so both limits are crossed in each cycle.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":6,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[8,10],[8,14]],"p":{"wave":"triangle","freq":500,"vpp":4,"levels":"from0"}},
+    {"id":"VCC","type":"vdc","pins":[[8,26],[8,30]],"p":{"v":5}},
+    {"id":"VH","type":"vdc","pins":[[12,26],[12,30]],"p":{"v":3}},
+    {"id":"VL","type":"vdc","pins":[[16,26],[16,30]],"p":{"v":1}},
+    {"id":"UH","type":"comparator","pins":[[20,13],[20,11],[26,12],[23,10],[23,14]],"p":{"tpd":1e-7}},
+    {"id":"UL","type":"comparator","pins":[[20,29],[20,27],[26,28],[23,26],[23,30]],"p":{"tpd":1e-7}},
+    {"id":"D1","type":"diode","pins":[[30,12],[34,12]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[30,28],[34,28]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RL","type":"res","pins":[[32,18],[32,22]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]},
+    {"id":"GND2","type":"gnd","pins":[[8,30]]},
+    {"id":"GND3","type":"gnd","pins":[[12,30]]},
+    {"id":"GND4","type":"gnd","pins":[[16,30]]},
+    {"id":"GND5","type":"gnd","pins":[[23,14]]},
+    {"id":"GND6","type":"gnd","pins":[[23,30]]},
+    {"id":"GND7","type":"gnd","pins":[[32,22]]}
+  ],
+  "wires": [
+    [8,25,8,26], [23,9,23,10], [23,25,23,26], [26,12,30,12], [26,28,30,28], [16,26,18,26],
+    [18,26,18,29], [18,29,20,29], [34,12,34,18], [32,18,34,18], [34,18,34,28], [12,11,12,26],
+    [12,11,20,11], [8,10,10,10], [10,10,10,13], [10,13,19,13], [19,13,20,13], [19,13,19,27],
+    [19,27,20,27]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,25]},
+    {"name":"VCC","at":[23,9]},
+    {"name":"VCC","at":[23,25]},
+    {"name":"IN","at":[8,10]},
+    {"name":"OUT","at":[34,12]},
+    {"name":"HIGH","at":[26,12]},
+    {"name":"LOW","at":[26,28]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,10]},
+    {"label":"V out","kind":"v","at":[34,12]},
+    {"label":"V high","kind":"v","at":[26,12]},
+    {"label":"V low","kind":"v","at":[26,28]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,10],"text":"WHAT IT DOES: tells you when the input is outside a window of allowed values: OUT goes\\nhigh whenever IN is below 1 V or above 3 V, and stays low while IN is in between. It is\\nused for limit checks, such as a supply voltage that must stay within a range.\\n\\nHOW IT WORKS: two comparators watch IN. UH has IN on its + input and VH (3 V) on its -\\ninput, so its output is high only while IN is above 3 V. UL has IN on its - input and VL\\n(1 V) on its + input, so its output is high only while IN is below 1 V. The two diodes\\njoin the outputs like an OR gate: whichever comparator is high pushes OUT up through its\\ndiode, and the diode of the one that is low blocks the current, so a low comparator\\ncannot pull OUT down. RL pulls OUT back to 0 V when both are low. OUT reaches 4.45 V\\nrather than 5 V because the diode drops about 0.5 V.\\n\\nWATCH: V in is a triangle between 0 and 4 V at 500 Hz. V out is high from 0 V to 1 V (V\\nlow is high), low from 1 V to 3 V, and high again above 3 V (V high is high), so both\\nlimits are crossed in every cycle.\\n\\nTRY: set VH to 2.5 V and VL to 1.5 V. The window shrinks to 1 V wide, and V out is now\\nhigh whenever V in is below 1.5 V or above 2.5 V.","explain":true},
+    {"kind":"text","at":[19.5,16],"text":"UH trips when IN is above VH (3 V)\\nand UL when it is below VL (1 V).\\nD1 and D2 combine them as an OR,\\nso that OUT is high when either\\none is. RL returns OUT to 0 V.","explain":true}
+  ]
+}
+`;export{e as default};

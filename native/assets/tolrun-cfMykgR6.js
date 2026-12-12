@@ -1,0 +1,1 @@
+var e=(e,t)=>({op:`set`,id:`$doc`,key:e===`tran`?`sim.simulate`:`sim.ac`,value:t});function t(e,t,n,r){return{view:`split`,analysis:{kind:`tol`,args:{mode:`mc`,runs:t,seed:1,base:e}},measurements:n,note:r}}export{t as n,e as t};

@@ -1,0 +1,70 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete Cuk regulator, 12 V to -5 V",
+  "category": "Discrete switching regulators",
+  "description": "Two inductors, a coupling capacitor and a diode: the Cuk converter has continuous current on both input and output, so both are smooth. The N-channel switch pulls the coupling capacitor's left plate to ground, the diode lets L2 freewheel, and the same discrete op-amp / sawtooth / comparator loop holds -5 V. The 10 µF capacitor carries Vin + |Vout| = 17 V.",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":18,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,24],[8,28]],"p":{"v":12}},
+    {"id":"V5","type":"vdc","pins":[[8,34],[8,38]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[12,22],[16,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[20,24],[17,26],[20,28]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"C1","type":"cap","pins":[[20,22],[24,22]],"p":{"c":0.00001,"esr":0.05}},
+    {"id":"D1","type":"diode","pins":[[26,24],[26,28]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"L2","type":"ind","pins":[[28,22],[32,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"C2","type":"cap","pins":[[36,24],[36,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[40,24],[40,28]],"p":{"r":10}},
+    {"id":"VREF","type":"vpwl","pins":[[40,12],[40,16]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[44,12],[44,16]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[44,18],[44,22]],"p":{"r":20000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[49,19],[49,17],[55,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[50,13],[54,13]],"p":{"c":3.3e-7,"ic":-5}},
+    {"id":"VRAMP","type":"vfunc","pins":[[57,22],[57,26]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[59,19],[59,17],[65,18],[62,16],[62,20]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,28]]},
+    {"id":"GND2","type":"gnd","pins":[[8,38]]},
+    {"id":"GND3","type":"gnd","pins":[[20,28]]},
+    {"id":"GND4","type":"gnd","pins":[[26,28]]},
+    {"id":"GND5","type":"gnd","pins":[[36,28]]},
+    {"id":"GND6","type":"gnd","pins":[[40,28]]},
+    {"id":"GND7","type":"gnd","pins":[[40,16]]},
+    {"id":"GND8","type":"gnd","pins":[[49,19]]},
+    {"id":"GND9","type":"gnd","pins":[[57,26]]},
+    {"id":"GND10","type":"gnd","pins":[[62,20]]}
+  ],
+  "wires": [
+    [8,33,8,34], [62,15,62,16], [16,26,17,26], [65,18,66,18], [40,12,44,12], [57,19,57,22],
+    [57,19,59,19], [8,24,12,24], [12,22,12,24], [16,22,20,22], [20,22,20,24], [24,22,26,22],
+    [26,22,26,24], [26,22,28,22], [55,18,56,18], [56,17,56,18], [56,17,59,17], [56,13,56,17],
+    [54,13,56,13], [44,16,44,17], [44,17,44,18], [44,17,48,17], [48,17,49,17], [48,13,48,17],
+    [48,13,50,13], [32,22,36,22], [36,22,36,24], [36,24,40,24], [36,22,44,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,33]},
+    {"name":"VCC","at":[62,15]},
+    {"name":"GATE","at":[16,26]},
+    {"name":"GATE","at":[66,18]},
+    {"name":"OUT","at":[32,22]},
+    {"name":"A","at":[16,22]},
+    {"name":"B","at":[24,22]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[32,22]},
+    {"label":"V a","kind":"v","at":[16,22]},
+    {"label":"V b","kind":"v","at":[24,22]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I L2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,-1.2],"text":"WHAT IT DOES: turns +12 V into a\\nregulated -5 V (below ground), with\\na smooth current at both the input\\nand the output because an inductor\\nsits in series with each. The\\ncoupling capacitor C1 carries the\\nenergy from one side to the other.","explain":true},
+    {"kind":"text","at":[17.3,-1.2],"text":"HOW IT WORKS: when the N-channel switch M1 is on, node A is at ground and L1 has the full\\n12 V across it, so its current ramps up. C1, charged to about 17 V, now has its left plate\\nat ground, so its right plate B sits at -17 V. That puts 12 V across L2 as well (from B at\\n-17 V to OUT at -5 V), so L2's current builds too, fed by C1, and D1 is reversed. When M1\\nturns off, L1's current cannot stop: it pushes A up until D1 conducts and B is held at\\nabout 0 V, so A rises to 17 V. L1's current now flows through C1, recharging it, and out\\nthrough D1, while L2's current continues from ground through D1 and through the load,\\nfalling. Energy goes in at 12 V, rides across on C1, and comes out at -5 V. In steady\\nstate each inductor must lose as much current while M1 is off as it gains while it is on,\\nwhich makes |Vout| = Vin × D/(1-D) = 12 × 0.293/0.707 = 5 V, with D the fraction of time\\nM1 is on. The loop finds D itself. RFB1 brings in VREF (+2.5 V) and RFB2 brings in OUT (-5\\nV). Their currents cancel exactly only at OUT = -5 V, and UEA, an integrator (an op-amp\\nwith a capacitor, CC, from its output back to its input), changes COMP until the node\\nbetween them sits at 0 V. UPWM turns M1 on while the sawtooth is above COMP, so a lower\\nCOMP means a longer on-time.","explain":true},
+    {"kind":"text","at":[41.8,-1.2],"text":"WATCH: V a swings between 0 V and 17.4 V and V b\\nbetween -17.1 V and +0.35 V, always 17 V apart:\\nthat is the voltage on C1. M1 is on for 2.9 µs\\nof each 10 µs. I L1 ramps from -0.14 A to 0.62 A\\nand I L2 between -0.89 A and -0.13 A (negative\\nbecause it flows from ground through the load\\ninto OUT). V out holds -5.00 V within 13 mV.\\n\\nTRY: set V1 to 15 V. The loop shortens the\\non-time to compensate: the duty falls from 29.3\\n% to 23.7 % (V comp rises from 3.53 V to 3.81 V)\\nand V out stays at -5.00 V.","explain":true},
+    {"kind":"text","at":[11,30.5],"text":"L1 sits in series with the input, so\\nthe input current is smooth. M1 on:\\nL1 charges. M1 off: its current is\\nforced on into C1.","explain":true},
+    {"kind":"text","at":[22.5,30.5],"text":"C1 carries the energy across.\\nD1 conducts while M1 is off\\nand holds B at about 0 V.","explain":true},
+    {"kind":"text","at":[32,30.5],"text":"L2 and C2 smooth the output, so the\\noutput current is smooth too. RL (10\\nΩ) takes 0.5 A from the -5 V output.","explain":true},
+    {"kind":"text","at":[29,14],"text":"RFB1 brings in VREF (+2.5 V) and\\nRFB2 brings in OUT (-5 V). Their\\ncurrents cancel when OUT is\\nexactly -5 V, so UEA holds their\\njunction at 0 V.","explain":true},
+    {"kind":"text","at":[45.5,23.5],"text":"UEA and CC integrate the error\\ninto COMP, which keeps moving\\nuntil the junction is at 0 V. VREF\\nramps up over 3 ms.","explain":true},
+    {"kind":"text","at":[58,28.5],"text":"UPWM turns M1 on while the 0 to 5 V\\nsawtooth is above COMP, so the duty is 1\\n- COMP/5 V.","explain":true}
+  ]
+}
+`;export{e as default};

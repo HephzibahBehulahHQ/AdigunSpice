@@ -1,0 +1,57 @@
+{
+  "bsc": 1,
+  "name": "CMOS XOR from transmission gates",
+  "category": "Logic families",
+  "description": "Two transmission gates select between B and its complement: when A = 0 the first gate passes B, when A = 1 the second gate passes B inverted, which is exactly A XOR B. Eight transistors (plus two inverters) instead of a dozen gate-level ones.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[9,12],[9,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[9,21],[9,25]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[9,30],[9,34]],"p":{"v":5}},
+    {"id":"IA","type":"gate","variant":"inv","pins":[[15,16],[21,16]]},
+    {"id":"IB","type":"gate","variant":"inv","pins":[[15,22],[21,22]]},
+    {"id":"T1N","type":"nmos","variant":"4pin","pins":[[30,12],[27,14],[30,16],[31,14]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"T1P","type":"pmos","variant":"4pin","pins":[[30,26],[27,24],[30,22],[31,24]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"T2N","type":"nmos","variant":"4pin","pins":[[30,34],[27,36],[30,38],[31,36]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"T2P","type":"pmos","variant":"4pin","pins":[[30,48],[27,46],[30,44],[31,46]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"RL","type":"res","pins":[[37,24],[37,28]],"p":{"r":1000000}},
+    {"id":"GND1","type":"gnd","pins":[[9,17]]},
+    {"id":"GND2","type":"gnd","pins":[[9,26]]},
+    {"id":"GND3","type":"gnd","pins":[[9,35]]},
+    {"id":"GND4","type":"gnd","pins":[[32,15]]},
+    {"id":"GND5","type":"gnd","pins":[[32,37]]},
+    {"id":"GND6","type":"gnd","pins":[[37,29]]}
+  ],
+  "wires": [
+    [9,16,9,17], [9,25,9,26], [9,34,9,35], [31,14,32,14], [32,14,32,15], [31,36,32,36],
+    [32,36,32,37], [37,28,37,29], [9,28,9,30], [31,24,33,24], [31,46,33,46], [21,22,22,22],
+    [22,22,22,28], [22,28,30,28], [30,28,30,33], [30,33,30,34], [30,33,33,33], [33,33,33,40],
+    [30,40,33,40], [30,40,30,44], [21,16,22,16], [22,14,22,16], [22,14,25,14], [25,14,27,14],
+    [25,14,25,46], [25,46,27,46], [9,20,9,21], [9,20,10,20], [10,20,10,22], [10,22,15,22],
+    [10,20,30,20], [30,20,30,22], [30,20,33,20], [33,11,33,20], [30,11,33,11], [30,11,30,12],
+    [9,11,9,12], [9,11,10,11], [10,11,10,16], [10,16,14,16], [14,16,15,16], [14,16,14,18],
+    [14,18,23,18], [23,18,23,24], [23,24,26,24], [26,24,27,24], [26,24,26,36], [26,36,27,36],
+    [30,16,30,17], [30,17,35,17], [35,17,35,23], [35,23,35,27], [30,27,34,27], [34,27,35,27],
+    [30,26,30,27], [35,23,37,23], [37,23,37,24], [34,27,34,39], [30,39,34,39], [30,38,30,39],
+    [34,39,34,49], [30,49,34,49], [30,48,30,49]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,28]},
+    {"name":"VCC","at":[33,24]},
+    {"name":"VCC","at":[33,46]},
+    {"name":"B","at":[9,21]},
+    {"name":"A","at":[9,12]},
+    {"name":"Y","at":[30,16]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[9,12]},
+    {"label":"B","kind":"v","at":[9,21]},
+    {"label":"Y","kind":"v","at":[30,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[44.5,9.8],"text":"WHAT IT DOES: an exclusive-OR gate: Y is high when exactly one of A and B is\nhigh. It does it with two analog switches choosing between B and the opposite of\nB.\n\nHOW IT WORKS: a transmission gate (T1N with T1P, or T2N with T2P) is an NMOS and\na PMOS in parallel that together pass any voltage from 0 to 5 V when closed. IA\nand IB make the opposite of A and the opposite of B. T1 is closed when A is low\n(T1N's gate is the opposite of A, T1P's gate is A) and it connects B to Y. T2 is\nclosed when A is high and connects the opposite of B to Y. Exactly one of them\nis closed at a time, so Y is B when A=0 and not-B when A=1. That is A xor B.\nExample: with A=1 and B=1, T2 is closed and IB gives 0 V, so Y is 0 V. With A=0\nand B=1, T1 is closed and passes B, so Y is 5 V. RL (1 MΩ) is just a light load.\n\nWATCH: A is high 0 to 0.5 ms and B 0 to 1.0 ms. At 0.25 ms (A=1, B=1) Y is 0 V.\nAt 0.75 ms (A=0, B=1) 5 V. At 1.25 ms (A=1, B=0) 5 V. At 1.75 ms (A=0, B=0) 0 V.\n\nTRY: set T2N and T2P kp to 1e-9, so T2 cannot conduct. Y is still right when A=0\n(T1 works) but when A=1 and B=0 it should be 5 V and is 0.017 V: nothing drives\nY high any more. The second switch is what supplies the A=1 half of the truth\ntable.","explain":true},
+    {"kind":"text","at":[16,9.8],"text":"IA and IB make the\nopposite of A and B for\nthe second switch.","explain":true},
+    {"kind":"text","at":[38.5,15.5],"text":"T1N and T1P:\nclosed when A=0,\npasses B.","explain":true},
+    {"kind":"text","at":[38.5,39],"text":"T2N and T2P:\nclosed when A=1,\npasses the\nopposite of B.","explain":true}
+  ]
+}

@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "Battery internal resistance under pulsed load",
+  "category": "Batteries and charging",
+  "description": "A Li-ion cell (3.7 V, 50 mΩ internal resistance) feeds a 10 Ω standby load. Every 50 ms a 1 Ω load is added for 20 ms. The terminal voltage drops by I·R ≈ 0.2 V during the pulses: the drop you see when a phone transmits.",
+  "sim": {"dt":0.00001,"speed":0.05,"vRange":4,"simulate":{"stop":0.2,"maxStep":0.00002}},
+  "parts": [
+    {"id":"B1","type":"battery","pins":[[2,6],[2,10]],"p":{"v":3.7,"r":0.05,"capacity_ah":2}},
+    {"id":"R1","type":"res","pins":[[8,6],[8,10]],"p":{"r":10}},
+    {"id":"R2","type":"res","pins":[[14,2],[14,6]],"p":{"r":1}},
+    {"id":"S1","type":"vswitch","pins":[[14,6],[14,10],[12,7],[12,9]],"p":{"von":2.5,"voff":2.4,"ron":0.005}},
+    {"id":"VP","type":"vpulse","pins":[[18,8],[18,12]],"p":{"v1":0,"v2":5,"delay":0.01,"width":0.02,"period":0.05,"rise":0.00001,"fall":0.00001}},
+    {"id":"GND1","type":"gnd","pins":[[12,12]]},
+    {"id":"GND2","type":"gnd","pins":[[5,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,2,8,2], [8,2,14,2], [8,2,8,6], [2,10,2,14], [8,10,8,14], [14,10,14,14], [18,12,18,14],
+    [2,14,5,14], [5,14,8,14], [8,14,14,14], [14,14,18,14], [16,7,18,7], [16,7,16,5], [12,7,11,7],
+    [12,7,12,5], [16,5,12,5], [18,7,18,8], [12,9,12,12]
+  ],
+  "labels": [
+    {"name":"LOADON","at":[11,7]},
+    {"name":"VBAT","at":[8,2]}
+  ],
+  "probes": [
+    {"label":"V terminal","kind":"v","at":[8,2]},
+    {"label":"I battery","kind":"i","part":"B1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[16.5,-5],"text":"WHAT IT DOES: shows why a battery's voltage sags when a heavy load switches on: the cell\\nhas a small resistance inside, and the load current flows through it.\\n\\nHOW IT WORKS: B1 is a 3.7 V cell with 50 mΩ in series inside the case. R1 (10 Ω) is the\\nstanding load: 0.37 A flows, 0.37 A × 0.05 Ω = 18 mV is lost inside the cell, and the\\nterminal reads 3.682 V. Every 50 ms VP closes S1 for 20 ms, which adds R2 (1 Ω) in\\nparallel with R1. The total load falls to 0.91 Ω and the cell must supply 3.84 A. The\\nsame 50 mΩ now drops 0.19 V inside the cell, so the terminal falls to 3.508 V. The\\ncell's real voltage has not changed: you cannot reach it from outside, only through its\\nown resistance. The drop is I × R, so it is proportional to the load current. It is why\\na phone cuts out when its radio transmits while the battery is old or cold.\\n\\nWATCH: V terminal is 3.682 V, drops to 3.508 V (0.174 V lower) for 20 ms every 50 ms,\\nstarting at 10 ms. I battery goes from 0.37 A to 3.84 A during each pulse.\\n\\nTRY: set B1 r to 0.2 Ω, like an old cell. The terminal reads 3.627 V at rest and sags to\\n3.035 V in the pulses, a 0.59 V drop.","explain":true},
+    {"kind":"text","at":[6.5,17],"text":"B1 is the cell: an ideal\\n3.7 V source with 50 mΩ\\nin series, both inside\\nthe one part.","explain":true},
+    {"kind":"text","at":[13,15],"text":"R1 (10 Ω) is the load that\\nis always on: 0.37 A.","explain":true},
+    {"kind":"text","at":[19.5,11.5],"text":"VP closes S1 for 20 ms\\nin every 50 ms, adding\\nR2 (1 Ω) in parallel\\nwith R1.","explain":true}
+  ]
+}
+`;export{e as default};

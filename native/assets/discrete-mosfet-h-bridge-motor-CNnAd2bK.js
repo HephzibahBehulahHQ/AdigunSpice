@@ -1,0 +1,53 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete MOSFET H-bridge for a DC motor",
+  "category": "Motors",
+  "description": "Two CMOS half-bridges (a PMOS above an NMOS, gates tied) drive the motor between OUTA and OUTB. A = 0, B = 1 puts the supply across the motor one way, A = 1, B = 0 the other way, and A = B shorts both motor terminals to the same rail for braking. The sequence is brake, forward, brake, reverse. The motor current changes sign with the direction.",
+  "sim": {"dt":0.00002,"speed":0.015,"vRange":12,"simulate":{"stop":0.15,"maxStep":0.00005}},
+  "parts": [
+    {"id":"V12","type":"vdc","pins":[[20,12],[20,16]],"p":{"v":12}},
+    {"id":"VA","type":"vpwl","pins":[[20,21],[20,25]],"p":{"points":[[0,12],[0.01,12],[0.010001,0],[0.07,0],[0.07000100000000001,12],[0.15,12],[0.150001,12]]}},
+    {"id":"VB","type":"vpwl","pins":[[20,30],[20,34]],"p":{"points":[[0,12],[0.01,12],[0.010001,12],[0.09,12],[0.090001,0],[0.15,0],[0.150001,0]]}},
+    {"id":"P1","type":"pmos","variant":"power","pins":[[29,16],[26,14],[29,12]],"p":{"vto":-2,"kp":5,"lambda":0.01,"bodyDiode":1}},
+    {"id":"N1","type":"nmos","variant":"power","pins":[[29,26],[26,28],[29,30]],"p":{"vto":2,"kp":5,"lambda":0.01,"bodyDiode":1}},
+    {"id":"P2","type":"pmos","variant":"power","pins":[[46,16],[43,14],[46,12]],"p":{"vto":-2,"kp":5,"lambda":0.01,"bodyDiode":1}},
+    {"id":"N2","type":"nmos","variant":"power","pins":[[46,26],[43,28],[46,30]],"p":{"vto":2,"kp":5,"lambda":0.01,"bodyDiode":1}},
+    {"id":"M1","type":"dcmotor","variant":"brushed","pins":[[37,18],[37,26]],"p":{"v_rated":12,"rpm_noload":3000,"i_stall":1,"tau_mech":0.02}},
+    {"id":"GND1","type":"gnd","pins":[[20,17]]},
+    {"id":"GND2","type":"gnd","pins":[[20,26]]},
+    {"id":"GND3","type":"gnd","pins":[[20,35]]},
+    {"id":"GND4","type":"gnd","pins":[[29,31]]},
+    {"id":"GND5","type":"gnd","pins":[[46,31]]}
+  ],
+  "wires": [
+    [20,16,20,17], [20,25,20,26], [20,34,20,35], [29,30,29,31], [46,30,46,31], [20,10,20,12],
+    [29,10,29,12], [46,10,46,12], [29,16,29,17], [29,17,29,26], [29,17,37,17], [37,17,37,18],
+    [46,16,46,25], [46,25,46,26], [43,25,46,25], [43,25,43,27], [37,27,43,27], [37,26,37,27],
+    [20,20,20,21], [20,20,21,20], [21,14,21,20], [21,14,26,14], [21,20,21,28], [21,28,26,28],
+    [20,29,20,30], [20,29,21,29], [21,29,21,32], [21,32,31,32], [31,28,31,32], [31,28,42,28],
+    [42,28,43,28], [42,14,42,28], [42,14,43,14]
+  ],
+  "labels": [
+    {"name":"V12","at":[20,10]},
+    {"name":"V12","at":[29,10]},
+    {"name":"V12","at":[46,10]},
+    {"name":"OA","at":[29,16]},
+    {"name":"OB","at":[46,16]},
+    {"name":"A","at":[20,21]},
+    {"name":"B","at":[20,30]}
+  ],
+  "probes": [
+    {"label":"I motor","kind":"i","part":"M1"},
+    {"label":"A","kind":"v","at":[20,21]},
+    {"label":"B","kind":"v","at":[20,30]},
+    {"label":"OA","kind":"v","at":[29,16]},
+    {"label":"OB","kind":"v","at":[46,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[50,10],"text":"WHAT IT DOES: drives a DC motor forward, in reverse or braked from a 12 V\\nsupply, with two push-pull pairs of MOSFETs and two logic inputs, A and B.\\n\\nHOW IT WORKS: each side of the bridge is a P-channel MOSFET over an\\nN-channel one with their gates joined (P1 and N1 on A, P2 and N2 on B). A\\nlow gate turns the P-channel on and connects the output (OA or OB) to 12\\nV. A high gate turns the N-channel on and connects it to ground. The motor\\nsits between OA and OB, so the two inputs decide what it sees. A low, B\\nhigh: OA is 12 V, OB 0 V, current runs left to right and the motor turns\\nforward. A high, B low: the reverse. Both high: both outputs are at ground\\nand the motor is shorted, so a spinning motor works against itself and\\nbrakes. As the motor speeds up, its back-EMF (the voltage it generates, in\\nproportion to its speed) cuts the current.\\n\\nWATCH: 0 to 10 ms brake, nothing moves. 10 to 70 ms forward: I motor jumps\\nto 0.98 A and falls to 0.1 A as the motor spins up. At 70 ms the motor is\\nshorted and generates -0.7 to -0.9 A against itself. From 90 ms reverse: I\\nmotor starts at -1.3 A (more than the 1 A stall current, because the motor\\nis still turning the other way) and falls to -0.12 A.\\n\\nTRY: set M1's tau_mech to 0.1 s (a heavy rotor): it speeds up more slowly,\\nso I motor is still 0.57 A at 70 ms instead of 0.1 A.","explain":true},
+    {"kind":"text","at":[22.2,19.6],"text":"P1 and N1 form\\none half of the\\nbridge, driven by\\nA: A low puts OA\\nat 12 V, A high\\nputs it at\\nground.","explain":true},
+    {"kind":"text","at":[31.5,13.4],"text":"VA and VB set the pattern: both 12\\nV = brake (0 to 10 ms, 70 to 90\\nms). A 0 V, B 12 V = forward (10\\nto 70 ms). A 12 V, B 0 V = reverse\\n(90 to 150 ms).","explain":true},
+    {"kind":"text","at":[33,32.6],"text":"P2 and N2 are the other half, driven\\nby B. The motor M1 sits between OA\\nand OB.","explain":true}
+  ]
+}
+`;export{e as default};

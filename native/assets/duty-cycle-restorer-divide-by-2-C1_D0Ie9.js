@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Duty-cycle corrector (divide by two)",
+  "category": "PLL and clocking",
+  "description": "A toggle flip-flop divides by two and, because it only reacts to rising edges, its output is always a 50 % duty square wave whatever the duty cycle of the input: here a 20 kHz clock with 20 % duty becomes a 10 kHz clock with exactly 50 %. Used wherever a clean 50 % clock is required.",
+  "sim": {"dt":5e-8,"speed":0.00005,"vRange":5,"simulate":{"stop":0.0004,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[13,13],[13,17]],"p":{"vlo":0,"vhi":5,"freq":20000,"duty":0.2}},
+    {"id":"F0","type":"dff","pins":[[19,15],[19,17],[25,15],[25,17]]},
+    {"id":"RD1","type":"res","pins":[[30,15],[33,15]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[33,15],[37,15]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[13,18]]},
+    {"id":"GND2","type":"gnd","pins":[[38,16]]}
+  ],
+  "wires": [
+    [13,17,13,18], [37,15,38,15], [38,15,38,16], [25,15,30,15], [17,15,19,15], [17,15,17,19],
+    [17,19,26,19], [26,17,26,19], [25,17,26,17], [13,12,13,13], [13,12,14,12], [14,12,14,17],
+    [14,17,19,17]
+  ],
+  "labels": [
+    {"name":"Q","at":[25,15]},
+    {"name":"CLK","at":[13,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[13,13]},
+    {"label":"Q","kind":"v","at":[25,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[12,-0.6],"text":"WHAT IT DOES: turns a lopsided clock (20 kHz, high for only 20 % of each cycle) into a\\nclean 10 kHz clock that is high exactly half of the time. Wherever a circuit needs a true\\n50 % clock, a divide-by-two can supply it.\\n\\nHOW IT WORKS: F0 is a D flip-flop whose inverted output is wired back to its D input, so\\non each rising edge of CLK it flips to the opposite state. It is a toggle flip-flop. It\\nonly looks at rising edges, and CLK has exactly one per period however long it stays high.\\nSo Q changes state once per CLK period: it stays high for one whole CLK period (50 µs),\\nthen low for the next. That is half the frequency, and exactly 50 % duty, whatever the\\nduty of CLK was.\\n\\nWATCH: CLK is high for 10 µs out of every 50 µs. Q is high for 50 µs and low for 50 µs (10\\nkHz).\\n\\nTRY: change VC's duty to 0.8, so CLK is high 80 % of the time. Q is still 10 kHz and still\\n50 %.","explain":true},
+    {"kind":"text","at":[6.8,20.1],"text":"VC is the lopsided clock: 20\\nkHz, high for 20 % of each\\ncycle.","explain":true},
+    {"kind":"text","at":[18,19.9],"text":"F0 flips on every rising edge of CLK\\nand ignores the falling edges, so\\nthe length of CLK's high time does\\nnot matter.","explain":true}
+  ]
+}
+`;export{e as default};

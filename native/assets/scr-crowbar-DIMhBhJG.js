@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "SCR crowbar overvoltage protection",
+  "category": "Protection",
+  "description": "The supply slowly rises from 5 V towards 8 V (a failed regulator). Above about 6.3 V DZ (5.6 V) conducts, RG2 develops the SCR’s gate voltage and SCR1 fires, shorting the rail. The short current blows F1 within milliseconds, so the 5 V load never sees more than about 6.3 V. An SCR stays on once fired, which is exactly what a crowbar wants.",
+  "sim": {"dt":0.000001,"speed":0.05,"vRange":8,"simulate":{"stop":0.05,"maxStep":0.000005}},
+  "parts": [
+    {"id":"VCC","type":"vpwl","pins":[[2,8],[2,12]],"p":{"points":[[0,5],[0.005,5],[0.04,8],[0.05,8]]}},
+    {"id":"RS","type":"res","pins":[[3,2],[7,2]],"p":{"r":0.2}},
+    {"id":"F1","type":"fuse","variant":"fast","pins":[[8,2],[12,2]],"p":{"irated":2}},
+    {"id":"DZ","type":"diode","variant":"zener","pins":[[16,8],[16,2]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":5.6,"ibv":0.005}},
+    {"id":"RG2","type":"res","pins":[[16,11],[16,15]],"p":{"r":100}},
+    {"id":"SCR1","type":"scr","pins":[[20,7],[20,11],[18,10]],"p":{"igt":0.0002,"ih":0.005,"vgt":0.7}},
+    {"id":"RL","type":"res","pins":[[24,8],[24,12]],"p":{"r":10}},
+    {"id":"GND1","type":"gnd","pins":[[10,18]]}
+  ],
+  "wires": [
+    [2,2,2,8], [2,12,2,18], [2,2,3,2], [7,2,8,2], [12,2,16,2], [16,2,20,2],
+    [20,2,24,2], [16,8,16,10], [16,10,16,11], [16,15,16,18], [20,2,20,7], [20,11,20,18],
+    [16,10,18,10], [24,2,24,8], [24,12,24,18], [2,18,10,18], [10,18,16,18], [16,18,20,18],
+    [20,18,24,18]
+  ],
+  "labels": [
+    {"name":"VRAIL","at":[24,2]},
+    {"name":"GATE","at":[16,10]}
+  ],
+  "probes": [
+    {"label":"Rail","kind":"v","at":[24,2]},
+    {"label":"SCR gate","kind":"v","at":[16,10]},
+    {"label":"I fuse","kind":"i","part":"F1"},
+    {"label":"I SCR","kind":"i","part":"SCR1","pin":0}
+  ],
+  "graphics": [
+    {"kind":"text","at":[28,1],"text":"WHAT IT DOES: protects a 5 V load from an overvoltage by deliberately short-circuiting\\nthe supply, which blows the fuse, after the voltage has risen too far.\\n\\nHOW IT WORKS: A thyristor (SCR) is a switch that, once its gate is triggered, stays on\\nuntil the current stops. The supply rises slowly from 5 V to 8 V between 5 and 40 ms, as\\na failed regulator might. The load RL (10 Ω) sees 4.88 V. Zener DZ blocks until the rail\\nis above 5.6 V, then it conducts a small current, and RG2 turns that into the gate\\nvoltage of SCR1. At 22.6 ms the rail is 6.34 V and the gate has reached the 0.7 V that\\nSCR1 needs: it turns on and connects the rail to ground. The rail collapses to 2.3 V, so\\nthe load sees only 6.35 V at most and then less. The supply now pushes 16 A through RS\\nand F1, and F1 melts at 34.3 ms: the supply is now disconnected for good.\\n\\nWATCH: V rail rises from 4.9 V to 6.35 V, falls to 2.3 V at 22.6 ms and to 0 V at 34 ms.\\nI SCR jumps to 16 A when it fires. I fuse follows it and falls to 0 at 34.3 ms.\\n\\nTRY: set DZ bv to 6.8 V. The SCR fires later, at 36.9 ms, with the rail at 7.55 V, and\\nthe fuse opens at 45.6 ms: the Zener value decides how much overvoltage the load must\\ntake.","explain":true},
+    {"kind":"text","at":[4,4],"text":"RS (0.2 Ω) is the\\nsupply resistance\\nand F1 (2 A fast\\nfuse) the safety: it\\nblows when the SCR\\nshorts the rail.","explain":true},
+    {"kind":"text","at":[9,13],"text":"DZ (5.6 V) and RG2\\n(100 Ω) detect the\\novervoltage and make\\nthe gate voltage.","explain":true},
+    {"kind":"text","at":[24.5,15],"text":"SCR1 is the crowbar.\\nOnce on it stays on. RL\\n(10 Ω) is the 5 V load.","explain":true}
+  ]
+}
+`;export{e as default};

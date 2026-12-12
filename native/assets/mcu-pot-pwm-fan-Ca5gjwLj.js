@@ -1,0 +1,55 @@
+var e=`{
+  "bsc": 1,
+  "name": "MCU pot to PWM fan speed",
+  "category": "Digital control",
+  "description": "The ADC reads the pot wiper (0 to 3.3 V) and sets the duty of a 25 kHz PWM: FAN = POT / 3.3 V. M1 switches the 12 V fan, D1 catches the motor current at turn-off. Turn RV1 and watch the duty and the fan current follow.",
+  "sim": {"dt":0.000001,"speed":0.02,"vRange":12,"simulate":{"stop":0.1,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,2],[2,6]],"p":{"v":3.3}},
+    {"id":"GND1","type":"gnd","pins":[[2,7]]},
+    {"id":"V2","type":"vdc","pins":[[40,2],[40,6]],"p":{"v":12}},
+    {"id":"GND2","type":"gnd","pins":[[40,7]]},
+    {"id":"RV1","type":"pot","pins":[[2,20],[6,20],[4,18]],"p":{"r":10000,"pos":0.5}},
+    {"id":"GND3","type":"gnd","pins":[[0,20]]},
+    {"id":"U1","type":"mcu","pins":[[16,10],[16,18],[12,14],[20,14]],"p":{"code":"# Pot to PWM fan: the duty follows the wiper voltage\\npin POT analog\\npin FAN pwm 25kHz\\n\\nloop\\n  FAN = POT / 3.3V\\n  wait 5ms\\nend\\n"}},
+    {"id":"GND4","type":"gnd","pins":[[16,20]]},
+    {"id":"RG","type":"res","pins":[[26,22],[30,22]],"p":{"r":100}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[34,20],[31,22],[34,24]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"GND5","type":"gnd","pins":[[34,25]]},
+    {"id":"M2","type":"dcmotor","variant":"fan","pins":[[44,10],[44,14]],"p":{"v_rated":12,"rpm_noload":3000,"i_stall":1,"tau_mech":0.01}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[50,10],[50,14]],"p":{"is":0.00001,"n":1.1,"rs":0.05,"bv":40,"cj0":1.1e-10}}
+  ],
+  "wires": [
+    [2,1,2,2], [2,6,2,7], [40,1,40,2], [40,6,40,7], [0,20,2,20], [6,20,8,20], [4,16,4,18], [4,16,5,16],
+    [5,16,5,14], [5,14,12,14], [16,8,16,10], [16,18,16,20], [26,16,21,16], [26,16,26,22],
+    [26,22,24,22], [21,14,21,16], [21,14,20,14], [30,22,31,22], [34,24,34,25], [34,18,34,20],
+    [44,9,44,10], [50,9,50,10], [50,9,47,9], [44,15,47,15], [44,15,44,14], [47,15,47,9], [50,14,50,15]
+  ],
+  "labels": [
+    {"name":"3V3","at":[2,1]},
+    {"name":"V12","at":[40,1]},
+    {"name":"3V3","at":[8,20]},
+    {"name":"POT","at":[4,16]},
+    {"name":"3V3","at":[16,8]},
+    {"name":"PWM","at":[24,22]},
+    {"name":"DRAIN","at":[34,18]},
+    {"name":"V12","at":[44,9]},
+    {"name":"DRAIN","at":[44,15]},
+    {"name":"V12","at":[50,15]}
+  ],
+  "probes": [
+    {"label":"V POT","kind":"v","at":[4,16]},
+    {"label":"V PWM","kind":"v","at":[24,22]},
+    {"label":"I fan","kind":"i","part":"M2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[23,0.9],"text":"WHAT IT DOES: sets the speed of a 12 V fan from\\na potentiometer by switching the fan on and off\\n25,000 times a second and changing how long it\\nis on each time.\\n\\nHOW IT WORKS: RV1 is a 10 kΩ pot between 3.3 V\\nand ground, so its wiper POT is anywhere from 0\\nto 3.3 V. Every 5 ms U1 reads POT and sets FAN =\\nPOT / 3.3 V, a number from 0 to 1. The FAN pin\\nmakes a 25 kHz square wave whose on-time, the\\nduty, is that number. RG (100 Ω) takes it to the\\ngate of M1, a MOSFET in series with the fan:\\nwhen the gate is high M1 conducts and the fan\\ngets 12 V, when low it is off. The fan runs on\\nthe average, so a larger duty makes it faster.\\nThe fan winding is an inductor and keeps its\\ncurrent flowing when M1 turns off. D1 gives that\\ncurrent a path back to the 12 V rail, so the\\ndrain is not driven high. Example: wiper in the\\nmiddle, POT = 1.65 V, duty 50 %: PWM is high for\\n20 µs of each 40 µs.","explain":true},
+    {"kind":"text","at":[37.5,16.9],"text":"WATCH: V POT is flat at 1.65 V. V\\nPWM is a square wave with a 40 µs\\nperiod and 50 % duty. I fan is\\npulses of up to about 90 mA,\\naveraging 30 mA.\\n\\nTRY: set RV1's position to 0.9. POT\\nbecomes 2.96 V, the duty 90 % and\\nthe average fan current rises from\\n30 mA to 80 mA. At full travel it is\\n93 mA.","explain":true},
+    {"kind":"text","at":[5,17.5],"text":"RV1 sets POT from 0 to\\n3.3 V.","explain":true},
+    {"kind":"text","at":[18,17.5],"text":"U1 reads POT with its ADC\\nand makes the 25 kHz PWM\\non FAN.","explain":true},
+    {"kind":"text","at":[26,27],"text":"RG and M1: M1 switches the\\nfan current on and off.","explain":true},
+    {"kind":"text","at":[47,5],"text":"M2 is the fan motor on\\nthe 12 V rail.","explain":true},
+    {"kind":"text","at":[53,10],"text":"D1 catches the motor\\ncurrent when M1 turns\\noff.","explain":true}
+  ]
+}
+`;export{e as default};

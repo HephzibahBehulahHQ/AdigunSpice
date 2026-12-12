@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "H-bridge driver with PWM speed and direction",
+  "category": "Motors",
+  "description": "A controller sweeps the motor speed sinusoidally through zero: while the demand is positive it puts PWM on IN1 and holds IN2 low, while negative it swaps them, so the H-bridge IC drives the motor forward with a growing duty cycle, slows it down, and reverses. The motor voltage is the difference OUT1 − OUT2 and its average follows the demand.",
+  "sim": {"dt":0.000002,"speed":0.01,"vRange":12,"simulate":{"stop":0.1,"maxStep":0.0000049999999999999996}},
+  "parts": [
+    {"id":"V12","type":"vdc","pins":[[9,14],[9,18]],"p":{"v":12}},
+    {"id":"U1","type":"ctrl","pins":[[15,22],[21,21],[21,23],[18,27]],"p":{"inputs":1,"outputs":2,"fs":5000,"vhi":5,"vref":5,"code":"fn init(s) { }\\nfn step(s, t, ain) {\\n  let d = sin(2.0 * pi() * t / 0.1);\\n  if d >= 0.0 { pwm(0, 20000.0, d); dout(1, false); }\\n  else { pwm(1, 20000.0, -d); dout(0, false); }\\n}"}},
+    {"id":"U2","type":"hbridge","variant":"in1_in2","pins":[[30,17],[30,27],[27,21],[27,23],[33,21],[33,23]]},
+    {"id":"M1","type":"dcmotor","variant":"brushed","pins":[[39,14],[39,22]],"p":{"v_rated":12,"rpm_noload":3000,"i_stall":1,"tau_mech":0.02}},
+    {"id":"GND1","type":"gnd","pins":[[9,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,23]]},
+    {"id":"GND3","type":"gnd","pins":[[18,28]]},
+    {"id":"GND4","type":"gnd","pins":[[30,28]]}
+  ],
+  "wires": [
+    [9,18,9,19], [14,22,15,22], [14,22,14,23], [18,27,18,28], [30,27,30,28], [9,12,9,14],
+    [30,15,30,17], [21,21,27,21], [21,23,27,23], [33,23,39,23], [39,22,39,23], [33,21,34,21],
+    [34,13,34,21], [34,13,39,13], [39,13,39,14]
+  ],
+  "labels": [
+    {"name":"V12","at":[9,12]},
+    {"name":"V12","at":[30,15]},
+    {"name":"IN1","at":[21,21]},
+    {"name":"IN2","at":[21,23]},
+    {"name":"OUT2","at":[33,23]},
+    {"name":"OUT1","at":[33,21]}
+  ],
+  "probes": [
+    {"label":"I motor","kind":"i","part":"M1"},
+    {"label":"IN1","kind":"v","at":[21,21]},
+    {"label":"IN2","kind":"v","at":[21,23]},
+    {"label":"OUT1","kind":"v","at":[33,21]},
+    {"label":"OUT2","kind":"v","at":[33,23]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[9,-4.7],"text":"WHAT IT DOES: runs a 12 V DC motor smoothly forward, down to a stop and then in reverse,\\nby changing the duty cycle of a 20 kHz PWM signal.\\n\\nHOW IT WORKS: U1 is a small program that computes a demand d = sin(2 pi t / 0.1 s).\\nWhile d is positive it puts 20 kHz PWM with duty d on IN1 and holds IN2 low. While d is\\nnegative it does the same on IN2 with duty -d. U2 is an H-bridge driver chip: with IN1\\nhigh and IN2 low it connects OUT1 to 12 V and OUT2 to ground, and with both inputs low\\nit lets go of the motor. So the motor sees 12 V for the fraction d of every 50 µs. The\\nwinding smooths the pulses and the motor feels their average, d x 12 V. Each time the\\npulse ends, the motor's current has nowhere to go but through the bridge's internal\\ndiodes: OUT1 dips 0.9 V below ground and OUT2 rises 0.9 V above 12 V for a few\\nmicroseconds until it is gone.\\n\\nWATCH: the duty follows the sine: 45 % at 5 ms, 99 % at 20 to 25 ms, 0 at 50 ms, then\\nthe pulses move to IN2. I motor peaks at 0.62 A at 20 ms while the motor accelerates,\\nthen falls as the speed rises. In reverse the peak is -0.86 A because the motor first\\nhas to stop.\\n\\nTRY: set M1's tau_mech to 0.2 s (a heavy rotor): the speed builds more slowly and the\\naverage current at 17 to 23 ms is 0.77 A instead of 0.60 A.","explain":true},
+    {"kind":"text","at":[13,13.2],"text":"U1 is a small program: demand\\n= sin(2 pi t / 0.1 s).\\nPositive: 20 kHz PWM on IN1,\\nIN2 low. Negative: PWM on IN2,\\nIN1 low.","explain":true},
+    {"kind":"text","at":[22.5,13.2],"text":"U2 (an IN1 / IN2\\nH-bridge) drives OUT1\\nand OUT2 from 12 V.\\nThe motor voltage is\\nOUT1 - OUT2.","explain":true},
+    {"kind":"text","at":[35,24.8],"text":"M1 (12 V, 3000 rpm, 1 A\\nstall) speeds up, slows\\nand reverses every 100 ms\\nas the duty follows the\\nsine.","explain":true}
+  ]
+}
+`;export{e as default};

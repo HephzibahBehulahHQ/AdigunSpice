@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS inverter: transfer curve and shoot-through current",
+  "category": "Transistor amplifiers",
+  "description": "A slow 0 V to 5 V triangle on the input of a complementary pair. The output flips near VDD/2 and the supply current has a sharp spike there, where both transistors conduct (shoot-through). Outside the transition the current is zero.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":6,"simulate":{"stop":0.01,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VDD","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":5}},
+    {"id":"V1","type":"vfunc","pins":[[8,19],[8,23]],"p":{"wave":"triangle","freq":200,"vpp":5,"levels":"from0"}},
+    {"id":"MP","type":"pmos","pins":[[15,9],[12,11],[15,13]],"p":{"vto":-1.5,"kp":0.15,"lambda":0.02,"cgs":2e-11,"cgd":6e-12}},
+    {"id":"MN","type":"nmos","pins":[[15,19],[12,21],[15,23]],"p":{"vto":1.3,"kp":0.2,"lambda":0.02,"cgs":2.1e-11,"cgd":6e-12}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[15,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [15,13,15,14], [15,9,20,9], [20,9,20,19], [15,19,20,19], [8,19,10,19],
+    [10,19,10,21], [10,21,12,21], [10,11,10,19], [10,11,12,11]
+  ],
+  "labels": [
+    {"name":"VDD","at":[8,8]},
+    {"name":"VDD","at":[15,14]},
+    {"name":"IN","at":[8,19]},
+    {"name":"OUT","at":[15,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V out","kind":"v","at":[15,9]},
+    {"label":"I VDD","kind":"i","part":"VDD"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-20.9,7.91],"text":"WHAT IT DOES: shows how a CMOS inverter flips from high to low as its input\\nslowly rises, and that the supply only draws current at the moment of flipping.\\n\\nHOW IT WORKS: MP (P-channel) pulls the output up to the supply when the input is\\nlow, and MN (N-channel) pulls it down to ground when the input is high. V1 is a\\nslow triangle from 0 V to 5 V and back. When IN is below about 1.3 V, MN is off\\nand MP is on: OUT is at 5 V and no current flows from VDD to ground, since one\\nof the transistors is always off. When IN is above about 3.5 V, MP is off and MN\\nis on: OUT is 0 V and again there is no current. In between, both transistors\\nconduct a little, and a current goes straight from the supply to ground through\\nboth. This is shoot-through current, and it peaks at the point where the output\\ncrosses the middle. The switching threshold is where the two transistors are\\nequally strong. Here NMOS is slightly stronger, so the threshold is a little\\nbelow half of the supply.\\n\\nWATCH: V in rises 0 V to 5 V in 2.5 ms. V out falls from 5 V to 0 V as V in\\npasses 2.32 V. I VDD is zero outside the transition and peaks at 0.11 A in the\\nmiddle.\\n\\nTRY: set MN's kp to 0.8, an N-channel four times stronger. The threshold falls\\nto 1.97 V and the shoot-through peak rises to 0.19 A.","explain":true},
+    {"kind":"text","at":[15.4,10.5],"text":"MP pulls OUT up\\nwhen the input is\\nlow.","explain":true},
+    {"kind":"text","at":[15.4,20.5],"text":"MN pulls OUT\\ndown when the\\ninput is high.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit simulator for Mac: free, native on Apple Silicon</title>
+<meta name="description" content="A free SPICE circuit simulator and LTspice for Mac alternative for Apple Silicon (macOS 11+). Live view, opens LTspice and KiCad files.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Circuit simulator for Mac: free, native on Apple Silicon">
+<meta property="og:description" content="A free SPICE circuit simulator and LTspice for Mac alternative for Apple Silicon (macOS 11+). Live view, opens LTspice and KiCad files.">
+<meta property="og:url" content="https://bspicesim.com/circuit-simulator-mac">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Circuit simulator for Mac: free, native on Apple Silicon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Circuit simulator for Mac: free, native on Apple Silicon">
+<meta name="twitter:description" content="A free SPICE circuit simulator and LTspice for Mac alternative for Apple Silicon (macOS 11+). Live view, opens LTspice and KiCad files.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Circuit simulator for Mac (Apple Silicon)","description":"A free SPICE circuit simulator and LTspice for Mac alternative for Apple Silicon (macOS 11+). Live view, opens LTspice and KiCad files.","datePublished":"2026-11-19","dateModified":"2026-12-05","url":"https://bspicesim.com/circuit-simulator-mac","mainEntityOfPage":"https://bspicesim.com/circuit-simulator-mac","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice","operatingSystem":"macOS 11 or later, Apple Silicon"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Circuit simulator for Mac","item":"https://bspicesim.com/circuit-simulator-mac"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best SPICE simulator for Mac?","acceptedAnswer":{"@type":"Answer","text":"LTspice has a macOS download, and ngspice, Qucs-S and KiCad run on a Mac. Adigun Spice has a native Apple Silicon build that runs the circuit while you draw. Best SPICE simulators in 2026 compares them with sources."}},{"@type":"Question","name":"Is there a free circuit simulator for Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adigun Spice is free and open source, on macOS 11 or later on Apple Silicon, and the full app also runs in a browser at app.bspicesim.com. LTspice, KiCad and Qucs-S are free too."}},{"@type":"Question","name":"Does Adigun Spice run natively on Apple Silicon?","acceptedAnswer":{"@type":"Answer","text":"The Mac build is made for Apple Silicon and needs macOS 11 or later. The site lists no Intel Mac build. It is new, and nobody has yet used the full installer on their own Mac, so expect rough edges."}},{"@type":"Question","name":"Is there an LTspice for Apple Silicon?","acceptedAnswer":{"@type":"Answer","text":"LTspice 17.2.4 for macOS is reported to be a universal build that runs natively. Version 26 for macOS is reported to be Intel-only and to need Rosetta 2, and Analog Devices staff say an Apple Silicon version is in progress with no date."}},{"@type":"Question","name":"Can I open my LTspice files on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes. File > Import reads LTspice .asc schematics, and so does dropping one on the window. On LTspice’s 61 example schematics the imported connections match LTspice’s own netlists."}},{"@type":"Question","name":"Is it free, and where is the download?","acceptedAnswer":{"@type":"Answer","text":"It is free to use, also at work, and open source. The 1.1.0 Mac installers are in the download section of bspicesim.com, and the browser demo at /try needs no install."}},{"@type":"Question","name":"Why does macOS block the first start?","acceptedAnswer":{"@type":"Answer","text":"The app is not code-signed yet. Allow the first start in System Settings > Privacy & Security > Open Anyway."}},{"@type":"Question","name":"Do vendor SPICE models work on a Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, in ngspice 47. The one exception is Texas Instruments models encrypted by Cadence, which need PSpice for TI. That is not available on macOS, so fitted behavioural models are used."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">A free circuit simulator for Mac, an LTspice for Mac alternative built for Apple Silicon</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice is a free SPICE circuit simulator with a Mac build for Apple Silicon, on macOS 11 or later. According to Analog Devices staff on its forum, LTspice 26 for Mac is still an Intel build that runs under Rosetta 2, with an Apple Silicon version in progress. The 1.1.0 Mac installers are in the <a href="/#download">download section</a>.</p>
+      <p class="art-date">Checked on 28 November 2026 against Adigun Spice 1.0.0. The LTspice facts come from Analog Devices&rsquo; own page and from its EngineerZone forum. The sources are listed at the bottom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What you get on a Mac</h2>
+      <ul class="plus">
+        <li><b>The same program.</b> The Mac build is version 1.1.0 for Apple Silicon, on macOS 11 or later. The installers are a <code>.dmg</code> of 91 MB and a full installer of 867 MB.</li>
+        <li><b>The live view.</b> The circuit runs while you draw: wire colours follow the voltage, dots show the current, and you can change a value while it runs. <kbd>F5</kbd> runs the full analysis on the same schematic.</li>
+        <li><b>Analyses.</b> Transient, AC, DC sweep, operating point, parameter step, FFT, noise, pole-zero, loop gain, Monte Carlo and worst case, with measurements that say PASS or FAIL.</li>
+        <li><b>Vendor models.</b> 160,784 models in the catalog, run in ngspice 47 under Simulate. LTspice, PSpice and HSPICE dialects are converted on the way in.</li>
+        <li><b>Other tools&rsquo; files.</b> KiCad 6 to 10, EasyEDA Pro, LTspice <code>.asc</code>, Altium and Multisim schematics open through File &gt; Import, or by dropping the file on the window.</li>
+        <li><b>The same numbers.</b> The engine uses one math library on every system, so a circuit gives the same numbers on Windows, Linux and macOS (<a href="/manual/s28">manual chapter 28</a>). Against ngspice, 4,647 of 4,647 signals pass on 455 test circuits.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <figure class="art-fig wide">
+      <div class="shot"><img data-zoom src="/assets/img/exe-wien-live.jpg?v=9a16f8a549" width="1162" height="843" loading="lazy" alt="Circuit simulator for Mac: a Wien-bridge oscillator running live in Adigun Spice, with the output and the op-amp input on the scope"></div>
+      <figcaption class="cap">The live view: a Wien-bridge oscillator running, wires coloured by voltage. This screenshot comes from the app. The site has no Mac-specific screenshot yet.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>LTspice on a Mac: an Intel build under Rosetta 2</h2>
+      <p>Analog Devices lists LTspice for macOS as a free download [1]. What matters on a current Mac is the processor type. In the EngineerZone forum, a user reports that version 26 for macOS is Intel x86-64 only, while 17.2.4 is a universal build that runs natively on Apple Silicon. An Analog Devices reply in the same forum says the Mac version is a port of the Windows program and runs under Rosetta 2, and a later staff reply says an Apple Silicon version is being worked on, because Intel support through Rosetta is ending [2][3]. No release date was given in the threads I could read.</p>
+      <p>So an Apple Silicon Mac can run LTspice today, either the Intel build under Rosetta 2 or the older 17.2.4 natively. If you would rather not depend on that, Adigun Spice is built for Apple Silicon from the start, and it opens LTspice <code>.asc</code> schematics.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="Adigun Spice and LTspice on a Mac, checked 19 November 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Adigun Spice 1.1.0</th><th scope="col">LTspice 26 for macOS</th><th scope="col">LTspice 17.2.4 for macOS</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Processor</th><td data-label="Adigun Spice 1.1.0">Apple Silicon, macOS 11 or later</td><td data-label="LTspice 26 for macOS">Intel x86-64, runs under Rosetta 2 on Apple Silicon, as reported in EngineerZone [2][3]</td><td data-label="LTspice 17.2.4 for macOS">Universal build, native on Apple Silicon, as reported in EngineerZone [2]</td></tr>
+          <tr><th scope="row">Status</th><td data-label="Adigun Spice 1.1.0">1.1.0, on the GitHub release page</td><td data-label="LTspice 26 for macOS">Current release line</td><td data-label="LTspice 17.2.4 for macOS">Listed on Analog Devices&rsquo; download page as end of support [1]</td></tr>
+          <tr><th scope="row">Runs while you draw</th><td data-label="Adigun Spice 1.1.0">Yes</td><td data-label="LTspice 26 for macOS">No, you run a simulation and read the waveform viewer</td><td data-label="LTspice 17.2.4 for macOS">No</td></tr>
+          <tr><th scope="row">Opens</th><td data-label="Adigun Spice 1.1.0">KiCad 6 to 10, EasyEDA Pro, LTspice <code>.asc</code>, Altium, Multisim and SPICE netlists</td><td data-label="LTspice 26 for macOS">LTspice schematics</td><td data-label="LTspice 17.2.4 for macOS">LTspice schematics</td></tr>
+          <tr><th scope="row">Vendor models</th><td data-label="Adigun Spice 1.1.0">160,784 in the catalog. PSpice-encrypted TI models are not available on macOS, so fitted models are used</td><td data-label="LTspice 26 for macOS">Models for Analog Devices parts and the usual SPICE libraries</td><td data-label="LTspice 17.2.4 for macOS">As for 26, older</td></tr>
+          <tr><th scope="row">Cost</th><td data-label="Adigun Spice 1.1.0">Free</td><td data-label="LTspice 26 for macOS">Free</td><td data-label="LTspice 17.2.4 for macOS">Free</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Good to know on a Mac</h2>
+      <ul class="limits">
+        <li>PSpice for TI is not available on macOS. Texas Instruments models that Cadence has encrypted use fitted behavioural models instead, and Adigun Spice names the model that is used.</li>
+        <li>The app is not code-signed yet. On a Mac, allow the first start in System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</li>
+        <li>Intel Macs are not listed.</li>
+      </ul>
+      <p>LTspice is the mature release you can download today (<a href="/vs-ltspice">comparison</a>).</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Install notes</h2>
+      <p>The <a href="/#download">download section</a> has two Mac files, both 1.1.0: the .dmg with the app alone, 91 MB, and the Full installer with the app and the vendor model library, 867 MB.</p>
+      <p>Pick the <code>.dmg</code> without the library (91 MB) if you only want the program, or the full installer (867 MB) if you want the vendor models too. The library can be added later. Open it, then allow the first start as described above. <a href="/manual/s01">Chapter 1 of the manual</a> walks through the first run. Its step-by-step install text is written for Windows, so use the notes above for the Mac. To try the live view before installing anything, use the <a href="/try">browser demo</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Analog Devices, <a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" rel="noopener">LTspice</a>, as archived on 17 September 2026 (macOS download listed, version 17.2.4 for macOS marked End of Support in search results of 19 November 2026). The page timed out when re-fetched, so the processor facts rest on the forum.</li>
+        <li>EngineerZone, <a href="https://ez.analog.com/design-tools-and-calculators/ltspice/f/q-a/606235/ltspice-v17-2-4-for-macos-is-apple-silicon-default-while-ltspice-v26-is-intel-x86-64-only-why" rel="noopener">LTspice v17.2.4 for macOS is Apple Silicon default, while LTspice v26 is Intel x86-64 only. Why?</a>, as summarised in search results on 19 November 2026: Intel-only version 26, Rosetta 2, no timeline.</li>
+        <li>EngineerZone, <a href="https://ez.analog.com/design-tools-and-calculators/ltspice/f/q-a/606342/i-have-various-computers-windows-11-working-using-26-1-and-also-windows-10-pro-26-1-will-not-load-my-actual-request-is-to-know-when-ltspice-will-be-released-for-mac-os-27-a-lot-to-ask-but-mac-s-are-my-daily-machines-running-l" rel="noopener">a thread about LTspice on macOS 27</a>, as summarised in search results on 19 November 2026: an Apple Silicon version is in progress.</li>
+        <li>Adigun Spice: <a href="/#download">download section</a> (Mac installers), <a href="/manual/s15">manual chapter 15</a> (PSpice on macOS), <a href="/manual/s28">chapter 28</a>, <a href="/manual/s76">chapter 76</a>.</li>
+      </ol>
+      <p class="fine">LTspice is a registered trademark of Analog Devices, Inc. macOS and Apple Silicon are trademarks of Apple Inc. Adigun Spice is not affiliated with either company.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>Try it before you install</h2><p>The full app runs in Safari, Chrome or Firefox at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, or read <a href="/manual/s01">Install and start</a> in the manual.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>What is the best SPICE simulator for Mac?</h3>
+<p>LTspice has a macOS download, and ngspice, Qucs-S and KiCad run on a Mac. Adigun Spice has a native Apple Silicon build that runs the circuit while you draw. <a href="/best-spice-simulator">Best SPICE simulators in 2026</a> compares them with sources.</p>
+<h3>Is there a free circuit simulator for Mac?</h3>
+<p>Yes. Adigun Spice is free and open source, on macOS 11 or later on Apple Silicon, and the full app also runs in a browser at app.bspicesim.com. LTspice, KiCad and Qucs-S are free too.</p>
+<h3>Does Adigun Spice run natively on Apple Silicon?</h3>
+<p>The Mac build is made for Apple Silicon and needs macOS 11 or later. The site lists no Intel Mac build. It is new, and nobody has yet used the full installer on their own Mac, so expect rough edges.</p>
+<h3>Is there an LTspice for Apple Silicon?</h3>
+<p>LTspice 17.2.4 for macOS is reported to be a universal build that runs natively. Version 26 for macOS is reported to be Intel-only and to need Rosetta 2, and Analog Devices staff say an Apple Silicon version is in progress with no date.</p>
+<h3>Can I open my LTspice files on a Mac?</h3>
+<p>Yes. File &gt; Import reads LTspice .asc schematics, and so does dropping one on the window. On LTspice&rsquo;s 61 example schematics the imported connections match LTspice&rsquo;s own netlists.</p>
+<h3>Is it free, and where is the download?</h3>
+<p>It is free to use, also at work, and open source. The 1.1.0 Mac installers are in the download section of bspicesim.com, and the browser demo at /try needs no install.</p>
+<h3>Why does macOS block the first start?</h3>
+<p>The app is not code-signed yet. Allow the first start in System Settings > Privacy &amp; Security &gt; Open Anyway.</p>
+<h3>Do vendor SPICE models work on a Mac?</h3>
+<p>Yes, in ngspice 47. The one exception is Texas Instruments models encrypted by Cadence, which need PSpice for TI. That is not available on macOS, so fitted behavioural models are used.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/best-spice-simulator">Best SPICE simulators in 2026</a>: nine tools compared</li><li><a href="/spice-simulator-windows">SPICE simulator for Windows</a></li><li><a href="/pspice-alternative">PSpice alternative</a>: PSpice has no Mac version I could find</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

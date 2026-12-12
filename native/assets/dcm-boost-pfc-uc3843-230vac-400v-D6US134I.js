@@ -1,0 +1,1484 @@
+var e=`{
+  "bsc": 1,
+  "name": "Fixed on-time boost PFC, 230 V AC to 420 V 120 W, UC3843 as a fixed on-time controller",
+  "category": "Vendor-chip regulators",
+  "description": "A single-switch boost PFC with the simplest control that gives a good power factor: the on-time is constant over the line cycle and the inductor runs in discontinuous conduction, so the input current follows the input voltage by itself. The UC3843 (vendor model) is used without current feedback: CS sees only a ramp from the oscillator, so COMP sets the on-time (voltage mode). The slow voltage loop (CCP, 4.7 µF) aims at 400 V, but at this light load the shortest pulse that the CS ramp allows already gives 424 V (the notes show why). The bulk capacitor starts charged (ic) so that a few line cycles are enough to measure the power factor and the harmonics.",
+  "sim": {
+    "dt": 5e-8,
+    "speed": 0.003,
+    "vRange": 450,
+    "simulate": {
+      "stop": 0.06,
+      "maxStep": 2e-7,
+      "method": "gear",
+      "uic": true,
+      "options": "reltol=3e-3 abstol=1e-9 vntol=1e-4"
+    }
+  },
+  "parts": [
+    {
+      "id": "VAC",
+      "type": "vsin",
+      "pins": [
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          19
+        ]
+      ],
+      "p": {
+        "amp": 325.3,
+        "freq": 50
+      }
+    },
+    {
+      "id": "RIN",
+      "type": "res",
+      "pins": [
+        [
+          10,
+          11
+        ],
+        [
+          14,
+          11
+        ]
+      ],
+      "p": {
+        "r": 2.2
+      }
+    },
+    {
+      "id": "CX",
+      "type": "cap",
+      "pins": [
+        [
+          12,
+          17
+        ],
+        [
+          12,
+          21
+        ]
+      ],
+      "p": {
+        "c": 1e-7
+      }
+    },
+    {
+      "id": "RN",
+      "type": "res",
+      "pins": [
+        [
+          8,
+          23
+        ],
+        [
+          8,
+          27
+        ]
+      ],
+      "p": {
+        "r": 10000000
+      }
+    },
+    {
+      "id": "D1",
+      "type": "diode",
+      "pins": [
+        [
+          18,
+          11
+        ],
+        [
+          22,
+          11
+        ]
+      ],
+      "p": {
+        "is": 7e-9,
+        "n": 1.98,
+        "rs": 0.042,
+        "bv": 1000,
+        "cj0": 2.6e-11
+      }
+    },
+    {
+      "id": "D2",
+      "type": "diode",
+      "pins": [
+        [
+          18,
+          15
+        ],
+        [
+          22,
+          15
+        ]
+      ],
+      "p": {
+        "is": 7e-9,
+        "n": 1.98,
+        "rs": 0.042,
+        "bv": 1000,
+        "cj0": 2.6e-11
+      }
+    },
+    {
+      "id": "D3",
+      "type": "diode",
+      "pins": [
+        [
+          18,
+          19
+        ],
+        [
+          22,
+          19
+        ]
+      ],
+      "p": {
+        "is": 7e-9,
+        "n": 1.98,
+        "rs": 0.042,
+        "bv": 1000,
+        "cj0": 2.6e-11
+      }
+    },
+    {
+      "id": "D4",
+      "type": "diode",
+      "pins": [
+        [
+          18,
+          25
+        ],
+        [
+          22,
+          25
+        ]
+      ],
+      "p": {
+        "is": 7e-9,
+        "n": 1.98,
+        "rs": 0.042,
+        "bv": 1000,
+        "cj0": 2.6e-11
+      }
+    },
+    {
+      "id": "CF",
+      "type": "cap",
+      "pins": [
+        [
+          26,
+          17
+        ],
+        [
+          26,
+          21
+        ]
+      ],
+      "p": {
+        "c": 2.2e-7,
+        "esr": 0.05
+      }
+    },
+    {
+      "id": "L1",
+      "type": "ind",
+      "pins": [
+        [
+          26,
+          11
+        ],
+        [
+          30,
+          11
+        ]
+      ],
+      "p": {
+        "l": 0.0005,
+        "dcr": 0.2
+      }
+    },
+    {
+      "id": "M1",
+      "type": "nmos",
+      "variant": "power",
+      "pins": [
+        [
+          36,
+          17
+        ],
+        [
+          33,
+          19
+        ],
+        [
+          36,
+          21
+        ]
+      ],
+      "p": {
+        "vto": 3.5,
+        "kp": 0.15,
+        "lambda": 0.005,
+        "bodyDiode": 1,
+        "cgs": 1.2e-9,
+        "cgd": 8e-12
+      }
+    },
+    {
+      "id": "RG",
+      "type": "res",
+      "pins": [
+        [
+          26,
+          27
+        ],
+        [
+          30,
+          27
+        ]
+      ],
+      "p": {
+        "r": 10
+      }
+    },
+    {
+      "id": "RGS",
+      "type": "res",
+      "pins": [
+        [
+          35,
+          25
+        ],
+        [
+          35,
+          29
+        ]
+      ],
+      "p": {
+        "r": 10000
+      }
+    },
+    {
+      "id": "RCS",
+      "type": "res",
+      "pins": [
+        [
+          43,
+          25
+        ],
+        [
+          43,
+          29
+        ]
+      ],
+      "p": {
+        "r": 0.05
+      }
+    },
+    {
+      "id": "DB",
+      "type": "diode",
+      "pins": [
+        [
+          41,
+          11
+        ],
+        [
+          45,
+          11
+        ]
+      ],
+      "p": {
+        "is": 2e-9,
+        "n": 1.3,
+        "rs": 0.4,
+        "bv": 800,
+        "cj0": 1e-11,
+        "tt": 5e-8
+      }
+    },
+    {
+      "id": "CO",
+      "type": "cap",
+      "pins": [
+        [
+          43,
+          17
+        ],
+        [
+          43,
+          21
+        ]
+      ],
+      "p": {
+        "c": 0.0001,
+        "esr": 0.2,
+        "ic": 400
+      }
+    },
+    {
+      "id": "RL",
+      "type": "res",
+      "pins": [
+        [
+          47,
+          17
+        ],
+        [
+          47,
+          21
+        ]
+      ],
+      "p": {
+        "r": 1500
+      }
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "pins": [
+        [
+          51,
+          9
+        ],
+        [
+          51,
+          13
+        ]
+      ],
+      "p": {
+        "r": 1600000
+      }
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "pins": [
+        [
+          51,
+          17
+        ],
+        [
+          51,
+          21
+        ]
+      ],
+      "p": {
+        "r": 10000
+      }
+    },
+    {
+      "id": "VB",
+      "type": "vdc",
+      "pins": [
+        [
+          8,
+          31
+        ],
+        [
+          8,
+          35
+        ]
+      ],
+      "p": {
+        "v": 15
+      }
+    },
+    {
+      "id": "U1",
+      "type": "subckt",
+      "pins": [
+        [
+          23,
+          35
+        ],
+        [
+          23,
+          37
+        ],
+        [
+          23,
+          39
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          26,
+          45
+        ],
+        [
+          29,
+          37
+        ],
+        [
+          26,
+          31
+        ],
+        [
+          29,
+          39
+        ]
+      ],
+      "p": {
+        "title": "uc3843",
+        "model": "uc3843",
+        "lib": "bordodynov/lib/lib/sub/UC3843.sub",
+        "libSource": "raw",
+        "modelId": "bc1e037781d538d5",
+        "pinout": "Err:l Vfb:l Ifb:l Osc:l Com:b Out:r Vcc:t Ref:r"
+      }
+    },
+    {
+      "id": "RT",
+      "type": "res",
+      "pins": [
+        [
+          12,
+          49
+        ],
+        [
+          12,
+          53
+        ]
+      ],
+      "p": {
+        "r": 10000
+      }
+    },
+    {
+      "id": "CT",
+      "type": "cap",
+      "pins": [
+        [
+          20,
+          49
+        ],
+        [
+          20,
+          53
+        ]
+      ],
+      "p": {
+        "c": 1.5e-9,
+        "esr": 0.02
+      }
+    },
+    {
+      "id": "CR",
+      "type": "cap",
+      "pins": [
+        [
+          26,
+          49
+        ],
+        [
+          26,
+          53
+        ]
+      ],
+      "p": {
+        "c": 1e-7,
+        "esr": 0.05
+      }
+    },
+    {
+      "id": "RCP",
+      "type": "res",
+      "pins": [
+        [
+          33,
+          38
+        ],
+        [
+          37,
+          38
+        ]
+      ],
+      "p": {
+        "r": 100000
+      }
+    },
+    {
+      "id": "CCP",
+      "type": "cap",
+      "pins": [
+        [
+          41,
+          38
+        ],
+        [
+          45,
+          38
+        ]
+      ],
+      "p": {
+        "c": 0.0000047,
+        "esr": 0.05,
+        "ic": -0.8
+      }
+    },
+    {
+      "id": "RSL",
+      "type": "res",
+      "pins": [
+        [
+          41,
+          51
+        ],
+        [
+          45,
+          51
+        ]
+      ],
+      "p": {
+        "r": 1000
+      }
+    },
+    {
+      "id": "CSL",
+      "type": "cap",
+      "pins": [
+        [
+          41,
+          55
+        ],
+        [
+          45,
+          55
+        ]
+      ],
+      "p": {
+        "c": 2.2e-9,
+        "esr": 0.05
+      }
+    },
+    {
+      "id": "RF",
+      "type": "res",
+      "pins": [
+        [
+          41,
+          42
+        ],
+        [
+          45,
+          42
+        ]
+      ],
+      "p": {
+        "r": 1000
+      }
+    },
+    {
+      "id": "CF2",
+      "type": "cap",
+      "pins": [
+        [
+          49,
+          49
+        ],
+        [
+          49,
+          53
+        ]
+      ],
+      "p": {
+        "c": 2.2e-10,
+        "esr": 0.05
+      }
+    },
+    {
+      "id": "GND1",
+      "type": "gnd",
+      "pins": [
+        [
+          8,
+          27
+        ]
+      ]
+    },
+    {
+      "id": "GND2",
+      "type": "gnd",
+      "pins": [
+        [
+          18,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "GND3",
+      "type": "gnd",
+      "pins": [
+        [
+          18,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "GND4",
+      "type": "gnd",
+      "pins": [
+        [
+          26,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "GND5",
+      "type": "gnd",
+      "pins": [
+        [
+          43,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "GND6",
+      "type": "gnd",
+      "pins": [
+        [
+          43,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "GND7",
+      "type": "gnd",
+      "pins": [
+        [
+          47,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "GND8",
+      "type": "gnd",
+      "pins": [
+        [
+          51,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "GND9",
+      "type": "gnd",
+      "pins": [
+        [
+          8,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "GND10",
+      "type": "gnd",
+      "pins": [
+        [
+          26,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "GND11",
+      "type": "gnd",
+      "pins": [
+        [
+          20,
+          53
+        ]
+      ]
+    },
+    {
+      "id": "GND12",
+      "type": "gnd",
+      "pins": [
+        [
+          26,
+          53
+        ]
+      ]
+    },
+    {
+      "id": "GND13",
+      "type": "gnd",
+      "pins": [
+        [
+          49,
+          53
+        ]
+      ]
+    }
+  ],
+  "wires": [
+    [
+      22,
+      11,
+      23,
+      11
+    ],
+    [
+      22,
+      15,
+      23,
+      15
+    ],
+    [
+      26,
+      16,
+      26,
+      17
+    ],
+    [
+      26,
+      11,
+      26,
+      13
+    ],
+    [
+      25,
+      27,
+      26,
+      27
+    ],
+    [
+      29,
+      37,
+      30,
+      37
+    ],
+    [
+      51,
+      13,
+      51,
+      14
+    ],
+    [
+      51,
+      16,
+      51,
+      17
+    ],
+    [
+      22,
+      37,
+      23,
+      37
+    ],
+    [
+      45,
+      38,
+      46,
+      38
+    ],
+    [
+      8,
+      30,
+      8,
+      31
+    ],
+    [
+      26,
+      30,
+      26,
+      31
+    ],
+    [
+      22,
+      35,
+      23,
+      35
+    ],
+    [
+      32,
+      38,
+      33,
+      38
+    ],
+    [
+      22,
+      39,
+      23,
+      39
+    ],
+    [
+      45,
+      55,
+      46,
+      55
+    ],
+    [
+      45,
+      42,
+      46,
+      42
+    ],
+    [
+      49,
+      48,
+      49,
+      49
+    ],
+    [
+      22,
+      41,
+      23,
+      41
+    ],
+    [
+      12,
+      53,
+      12,
+      54
+    ],
+    [
+      20,
+      48,
+      20,
+      49
+    ],
+    [
+      40,
+      51,
+      41,
+      51
+    ],
+    [
+      29,
+      39,
+      30,
+      39
+    ],
+    [
+      12,
+      48,
+      12,
+      49
+    ],
+    [
+      26,
+      48,
+      26,
+      49
+    ],
+    [
+      37,
+      38,
+      41,
+      38
+    ],
+    [
+      8,
+      15,
+      10,
+      15
+    ],
+    [
+      10,
+      11,
+      10,
+      15
+    ],
+    [
+      45,
+      51,
+      45,
+      53
+    ],
+    [
+      41,
+      53,
+      45,
+      53
+    ],
+    [
+      41,
+      53,
+      41,
+      55
+    ],
+    [
+      32,
+      19,
+      33,
+      19
+    ],
+    [
+      32,
+      19,
+      32,
+      25
+    ],
+    [
+      32,
+      25,
+      35,
+      25
+    ],
+    [
+      32,
+      25,
+      32,
+      27
+    ],
+    [
+      30,
+      27,
+      32,
+      27
+    ],
+    [
+      45,
+      11,
+      45,
+      17
+    ],
+    [
+      43,
+      17,
+      45,
+      17
+    ],
+    [
+      45,
+      17,
+      47,
+      17
+    ],
+    [
+      45,
+      9,
+      45,
+      11
+    ],
+    [
+      45,
+      9,
+      51,
+      9
+    ],
+    [
+      30,
+      11,
+      36,
+      11
+    ],
+    [
+      36,
+      11,
+      41,
+      11
+    ],
+    [
+      36,
+      11,
+      36,
+      17
+    ],
+    [
+      14,
+      11,
+      18,
+      11
+    ],
+    [
+      14,
+      11,
+      14,
+      17
+    ],
+    [
+      12,
+      17,
+      14,
+      17
+    ],
+    [
+      14,
+      17,
+      22,
+      17
+    ],
+    [
+      22,
+      17,
+      22,
+      19
+    ],
+    [
+      8,
+      19,
+      8,
+      21
+    ],
+    [
+      8,
+      21,
+      8,
+      23
+    ],
+    [
+      8,
+      21,
+      12,
+      21
+    ],
+    [
+      12,
+      21,
+      15,
+      21
+    ],
+    [
+      15,
+      15,
+      15,
+      21
+    ],
+    [
+      15,
+      15,
+      18,
+      15
+    ],
+    [
+      15,
+      21,
+      15,
+      22
+    ],
+    [
+      15,
+      22,
+      22,
+      22
+    ],
+    [
+      22,
+      22,
+      22,
+      25
+    ],
+    [
+      36,
+      21,
+      36,
+      22
+    ],
+    [
+      36,
+      22,
+      37,
+      22
+    ],
+    [
+      37,
+      22,
+      37,
+      25
+    ],
+    [
+      37,
+      25,
+      37,
+      29
+    ],
+    [
+      35,
+      29,
+      37,
+      29
+    ],
+    [
+      37,
+      25,
+      43,
+      25
+    ],
+    [
+      43,
+      25,
+      51,
+      25
+    ],
+    [
+      51,
+      25,
+      51,
+      40
+    ],
+    [
+      41,
+      40,
+      51,
+      40
+    ],
+    [
+      41,
+      40,
+      41,
+      42
+    ],
+    [
+      30,
+      11,
+      30,
+      12
+    ],
+    [
+      45,
+      11,
+      46,
+      11
+    ],
+    [
+      26,
+      27,
+      26,
+      29
+    ],
+    [
+      22,
+      11,
+      22,
+      12
+    ],
+    [
+      46,
+      42,
+      49,
+      42
+    ],
+    [
+      49,
+      42,
+      49,
+      48
+    ],
+    [
+      51,
+      14,
+      51,
+      16
+    ],
+    [
+      30,
+      37,
+      30,
+      29
+    ],
+    [
+      30,
+      29,
+      26,
+      29
+    ],
+    [
+      26,
+      16,
+      26,
+      13
+    ],
+    [
+      23,
+      11,
+      23,
+      15
+    ],
+    [
+      23,
+      11,
+      24,
+      11
+    ],
+    [
+      24,
+      11,
+      24,
+      16
+    ],
+    [
+      24,
+      16,
+      26,
+      16
+    ],
+    [
+      22,
+      41,
+      20,
+      41
+    ],
+    [
+      20,
+      41,
+      20,
+      48
+    ]
+  ],
+  "labels": [
+    {
+      "name": "REC",
+      "at": [
+        23,
+        11
+      ]
+    },
+    {
+      "name": "GATE",
+      "at": [
+        25,
+        27
+      ]
+    },
+    {
+      "name": "GATE",
+      "at": [
+        30,
+        37
+      ]
+    },
+    {
+      "name": "FB",
+      "at": [
+        51,
+        14
+      ]
+    },
+    {
+      "name": "FB",
+      "at": [
+        22,
+        37
+      ]
+    },
+    {
+      "name": "FB",
+      "at": [
+        46,
+        38
+      ]
+    },
+    {
+      "name": "VCC",
+      "at": [
+        8,
+        30
+      ]
+    },
+    {
+      "name": "VCC",
+      "at": [
+        26,
+        30
+      ]
+    },
+    {
+      "name": "COMP",
+      "at": [
+        22,
+        35
+      ]
+    },
+    {
+      "name": "COMP",
+      "at": [
+        32,
+        38
+      ]
+    },
+    {
+      "name": "CS",
+      "at": [
+        22,
+        39
+      ]
+    },
+    {
+      "name": "CS",
+      "at": [
+        46,
+        55
+      ]
+    },
+    {
+      "name": "CS",
+      "at": [
+        46,
+        42
+      ]
+    },
+    {
+      "name": "RTCT",
+      "at": [
+        22,
+        41
+      ]
+    },
+    {
+      "name": "RTCT",
+      "at": [
+        12,
+        54
+      ]
+    },
+    {
+      "name": "RTCT",
+      "at": [
+        40,
+        51
+      ]
+    },
+    {
+      "name": "VREF",
+      "at": [
+        30,
+        39
+      ]
+    },
+    {
+      "name": "VREF",
+      "at": [
+        12,
+        48
+      ]
+    },
+    {
+      "name": "VREF",
+      "at": [
+        26,
+        48
+      ]
+    },
+    {
+      "name": "SW",
+      "at": [
+        30,
+        12
+      ]
+    },
+    {
+      "name": "OUT",
+      "at": [
+        46,
+        11
+      ]
+    },
+    {
+      "name": "REC",
+      "at": [
+        22,
+        12
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "label": "V out",
+      "kind": "v",
+      "at": [
+        45,
+        11
+      ]
+    },
+    {
+      "label": "V gate",
+      "kind": "v",
+      "at": [
+        26,
+        27
+      ]
+    },
+    {
+      "label": "V COMP",
+      "kind": "v",
+      "at": [
+        23,
+        35
+      ]
+    },
+    {
+      "label": "V rect",
+      "kind": "v",
+      "at": [
+        22,
+        11
+      ]
+    },
+    {
+      "label": "V sw",
+      "kind": "v",
+      "at": [
+        30,
+        11
+      ]
+    },
+    {
+      "label": "I in",
+      "kind": "i",
+      "part": "VAC"
+    },
+    {
+      "label": "I L1",
+      "kind": "i",
+      "part": "L1"
+    }
+  ],
+  "graphics": [
+    {
+      "kind": "text",
+      "at": [
+        61,
+        9
+      ],
+      "text": "WHAT IT DOES: A single-switch boost PFC for 230 V AC: a rectifier,\\nan inductor, a MOSFET and a diode charge a 100 µF bulk capacitor\\nto about 420 V for a 1.5 kΩ load (120 W). The chip is the real\\nUC3843 model, used in an unusual way: it has no current feedback\\nhere, CS sees only a ramp from the oscillator, so COMP sets the\\non-time (voltage mode). The line current is 0.67 A rms with a\\npower factor of 0.81 (0.955 for the 50 Hz band alone), where the\\nmains flyback of this category (no PFC) has 0.47.\\n\\nHOW IT WORKS: With a constant on-time and an inductor that empties\\nbefore the next tick (discontinuous conduction) the average input\\ncurrent of a boost is nearly proportional to the input voltage, so\\nthe current follows the line without a multiplier. M1 conducts for\\nabout 2.9 µs of every 9.8 µs. L1 charges from the rectified line,\\nthen D1 passes the energy to CO. R1 and R2 divide the output to\\n2.5 V at FB. RCP and CCP (4.7 µF) make the voltage loop far slower\\nthan the line, so the on-time does not follow the 100 Hz ripple.\\nThe bulk capacitor and CCP start charged (ic) so that a few line\\ncycles are enough. VB is a 15 V bias supply for the chip, in a\\nreal supply it comes from an auxiliary winding on L1.",
+      "explain": true
+    },
+    {
+      "kind": "text",
+      "at": [
+        61,
+        23.4
+      ],
+      "text": "DESIGN. At 230 V AC the peak is 325 V. The on-time is 2.9 µs (2.7\\nto 3.3 µs over the last line cycle, 20 ms, 27 % duty), set by the\\nramp on CS as WATCH explains. At the line peak the inductor\\ncurrent reaches 325 V × 2.9 µs / 500 µH = 1.9 A and needs 500 µH ×\\n1.9 A / (424 V - 325 V) = 9.6 µs to fall, so on plus off is 12.5\\nµs against the 9.8 µs period: near the peaks the converter is in\\ncontinuous conduction and the current is no longer proportional to\\nthe voltage. That bends the 50 Hz envelope and is why the 50 Hz\\nband reaches 0.955 and not 1. The rest of the gap to 0.81 is the\\nswitching ripple of the line current: there is no EMI filter, so\\nthe 2 A pulses of the inductor reach the source (0.35 A rms of\\nripple). RCS is 0.05 Ω, a token value, because the chip must not\\ncut the pulse on current.",
+      "explain": true
+    },
+    {
+      "kind": "text",
+      "at": [
+        61,
+        33.5
+      ],
+      "text": "WATCH: Over the last line cycle (20 ms) the input takes 124.0 W\\nfor 119.9 W out (96.7 %). The line current is 0.666 A rms with\\n0.541 A in the fundamental, the power factor is 0.809 and the\\ncurrent THD of harmonics 2 to 21 is 30.3 %. Counting only the 50\\nHz band (0.565 A rms) the power factor is 0.954, and the 0.35 A\\nrms of switching ripple makes up the rest. The output is 424.1 V,\\nabove the 402.5 V that R1 and R2 ask for (2.5 V × (1 + 1.6M /\\n10k)). The error amplifier sits at its low clamp (COMP 0.694 V, FB\\n2.54 V instead of 2.5 V), so the loop has stopped regulating. With\\nCOMP that low the current-sense threshold of the chip is 0 V. CS\\nsees only the ramp from the oscillator through CSL, and that ramp\\nis AC coupled: every cycle starts with CS at -0.57 V, and the\\npulse ends about 0.22 µs after CS crosses 0 V. That is the 2.7 to\\n3.3 µs on-time, and it delivers 120 W at 424 V into this load. The\\nchip itself ends a pulse 150 ns after its threshold (datasheet),\\nso the ramp, not the chip, sets this shortest pulse. A real design\\nneeds a heavier minimum load or a CS ramp that starts at 0 V. The\\ndrain peaks at 432 V.",
+      "explain": true
+    },
+    {
+      "kind": "text",
+      "at": [
+        61,
+        46.6
+      ],
+      "text": "TRY: set L1 to 150 µH and RL to 3 kΩ. COMP stays at its 0.694 V\\nclamp, so the on-time cannot get shorter (2.2 to 3.3 µs), and the\\nsmaller inductor draws more power from the line: 179 W over the\\nlast line cycle instead of 124 W. The 3 kΩ load takes only 94 W of\\nit, so CO keeps charging. The output averages 532 V there and is\\nstill rising (524 V in the first half of that cycle, 539 V in the\\nsecond, peak 548 V, drain peak 550 V). L1 still empties in every\\nswitching period (peaks of 4.9 A), so the 50 Hz band of the line\\ncurrent stays nearly sinusoidal (power factor 0.996 for that band\\nalone). The current pulses are larger, though, and with no EMI\\nfilter they reach the source: the line current is 1.23 A rms, of\\nwhich 0.78 A is the 50 Hz band, and the power factor falls to\\n0.64. A boost PFC for 230 V needs a current loop (or transition\\nmode), a multiplier and an EMI filter.",
+      "explain": true
+    }
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "Flyback with leakage inductance and RCD clamp",
+  "category": "Switching converters",
+  "description": "The transformer has 3 % leakage (k = 0.97): when M1 turns off the leakage energy drives the drain up in a spike. D2, C2 and R2 (the RCD clamp) absorb it and limit the drain to about Vin + reflected output + clamp voltage instead of a destructive overshoot.",
+  "sim": {"dt":5e-8,"speed":0.00008,"vRange":80,"simulate":{"stop":0.0008,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[0,4],[0,8]],"p":{"v":24}},
+    {"id":"T1","type":"xfmr","pins":[[20,10],[20,14],[24,10],[24,14]],"p":{"lp":0.00005,"ratio":0.5,"k":0.97}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[8,14],[5,16],[8,18]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[0,16],[0,20]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D2","type":"diode","pins":[[12,14],[12,10]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C2","type":"cap","pins":[[14,10],[14,6]],"p":{"c":1e-8}},
+    {"id":"R2","type":"res","pins":[[10,10],[10,6]],"p":{"r":1500}},
+    {"id":"D1","type":"diode","pins":[[28,14],[32,14]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[36,14],[36,18]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[40,14],[40,18]],"p":{"r":10}},
+    {"id":"GND1","type":"gnd","pins":[[0,8]]},
+    {"id":"GND2","type":"gnd","pins":[[24,10]]},
+    {"id":"GND3","type":"gnd","pins":[[8,18]]},
+    {"id":"GND4","type":"gnd","pins":[[0,20]]},
+    {"id":"GND5","type":"gnd","pins":[[36,18]]},
+    {"id":"GND6","type":"gnd","pins":[[40,18]]}
+  ],
+  "wires": [
+    [0,4,10,4], [10,4,14,4], [14,4,20,4], [20,4,20,10], [20,14,12,14], [12,14,8,14],
+    [10,10,12,10], [12,10,14,10], [10,6,10,4], [14,6,14,4], [0,16,5,16], [24,14,28,14],
+    [32,14,36,14], [36,14,40,14]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[20,14]},
+    {"name":"CLAMP","at":[12,10]},
+    {"name":"OUT","at":[32,14]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[20,14]},
+    {"label":"V clamp","kind":"v","at":[12,10]},
+    {"label":"V out","kind":"v","at":[32,14]},
+    {"label":"I M1","kind":"i","part":"M1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[46,4],"text":"WHAT IT DOES: a flyback converter (a switching supply built\\naround a coil with two windings) that turns 24 V into about\\n9.4 V, with a clamp that keeps the voltage spike from the\\ntransformer's leakage under control.\\n\\nHOW IT WORKS: while M1 is on (4 µs of every 10 µs), the 24 V\\nsupply is across T1's primary, whose current ramps from zero\\nup to 1.94 A and stores energy in the core. The secondary\\nwinding is wired the opposite way, so D1 is blocked and C1\\nalone feeds the load. When M1 turns off, the stored energy has\\nto leave through the secondary: D1 conducts and refills C1.\\nBut T1 is not perfect. About 3 % of its field (the leakage\\ninductance) does not link to the secondary, so that part of\\nthe current has nowhere to go, and it drives the drain up\\nfast. D2 turns on and sends that current into C2, which takes\\nthe drain no higher than C2's own voltage: it rises from 51 V\\nto 76 V in about 0.2 µs, instead of an uncontrolled spike. R2\\nthen bleeds C2 down between pulses, which keeps C2 from\\nratcheting up. C2 and R2 are wired to the 24 V rail, so the\\ndrain tops out near 24 V + the clamp voltage. The price is the\\nleakage energy, about 1 W, which R2 burns.","explain":true},
+    {"kind":"text","at":[46,24],"text":"WATCH: V drain sits at 0 while M1 is on, then rises to 76 V at\\nturn-off. V clamp swings between 51 V and 76 V. I M1 ramps to\\n1.94 A. After the spike the drain trace jitters at a few MHz,\\nwhich is the leakage inductance and the diode capacitances\\nringing (this solver exaggerates it). V out is falling slowly\\nfrom a start-up overshoot: 10.3 V at 0.2 ms, 9.35 V at 0.8 ms.\\n\\nTRY: set R2 to 6k. C2 is no longer bled enough: V clamp rises\\nto about 89 V and V drain peaks at 95 V. With C2 at 1 nF\\ninstead (R2 back at 1.5k), the spike reaches 134 V.","explain":true},
+    {"kind":"text","at":[8,24],"text":"D2, C2 and R2 are the clamp. D2\\nsends the leakage current into C2\\nwhen the drain goes up, so the\\ndrain cannot run away. R2 slowly\\nlets C2 discharge. They connect to\\nthe 24 V rail.","explain":true},
+    {"kind":"text","at":[36,24],"text":"D1 passes the\\nsecondary's current to\\nC1 and RL (10 Ω) while\\nM1 is off.","explain":true},
+    {"kind":"text","at":[2,34],"text":"VG turns M1 on for 4 µs of every 10 µs. T1 has a\\n50 µH primary and a secondary with half the turns:\\nwhile M1 is on, energy builds up in the primary,\\nand when M1 turns off it comes out of the\\nsecondary. k = 0.97 means 3 % of the primary's\\nfield misses the secondary.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Temperature-controlled fan with PWM",
+  "category": "Control systems",
+  "description": "A controller reads an LM35-style temperature sensor (10 mV per degree, simulated here by a ramp from 25 to 60 degrees) and sets a 25 kHz PWM duty from 20 % at 30 degrees up to 100 % at 50 degrees. A low-side MOSFET with a flyback diode drives the 12 V fan: it speeds up as the temperature climbs.",
+  "sim": {"dt":0.000002,"speed":0.01,"vRange":5,"simulate":{"stop":0.1,"maxStep":0.0000049999999999999996}},
+  "parts": [
+    {"id":"VT","type":"vpwl","pins":[[12,12],[12,16]],"p":{"points":[[0,0.25],[0.1,0.6]]}},
+    {"id":"V12","type":"vdc","pins":[[12,21],[12,25]],"p":{"v":12}},
+    {"id":"U1","type":"ctrl","pins":[[18,20],[26,20],[22,23]],"p":{"inputs":1,"outputs":1,"fs":2000,"vhi":5,"vref":5,"code":"fn init(s) { s.duty = 0.2; }\\nfn step(s, t, ain) {\\n  let d = (ain[0] - 0.30) / 0.20;\\n  s.duty = clamp(0.2 + 0.8 * d, 0.2, 1.0);\\n  pwm(0, 25000, s.duty);\\n}"}},
+    {"id":"Q1","type":"nmos","variant":"power","pins":[[35,26],[32,28],[35,30]],"p":{"vto":2,"kp":5,"lambda":0.01}},
+    {"id":"M1","type":"dcmotor","variant":"fan","pins":[[38,12],[38,18]],"p":{"v_rated":12,"rpm_noload":3000,"i_stall":1,"tau_mech":0.01}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[44,12],[44,18]]},
+    {"id":"GND1","type":"gnd","pins":[[12,17]]},
+    {"id":"GND2","type":"gnd","pins":[[12,26]]},
+    {"id":"GND3","type":"gnd","pins":[[22,24]]},
+    {"id":"GND4","type":"gnd","pins":[[35,31]]}
+  ],
+  "wires": [
+    [12,16,12,17], [12,25,12,26], [22,23,22,24], [35,30,35,31], [12,19,12,21], [38,10,38,12],
+    [44,18,44,20], [12,11,12,12], [12,11,13,11], [13,11,13,20], [13,20,18,20], [26,20,27,20],
+    [27,20,27,28], [27,28,32,28], [35,25,35,26], [35,25,38,25], [38,18,38,19], [38,19,38,25],
+    [38,19,39,19], [39,11,39,19], [39,11,44,11], [44,11,44,12]
+  ],
+  "labels": [
+    {"name":"V12","at":[12,19]},
+    {"name":"V12","at":[38,10]},
+    {"name":"V12","at":[44,20]},
+    {"name":"TEMP","at":[12,12]},
+    {"name":"PWM","at":[26,20]}
+  ],
+  "probes": [
+    {"label":"I fan","kind":"i","part":"M1"},
+    {"label":"TEMP","kind":"v","at":[12,12]},
+    {"label":"PWM","kind":"v","at":[26,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[11,-3],"text":"WHAT IT DOES: speeds up a 12 V fan as it gets hotter: 20 % drive up to 30 degrees, rising\\nto full speed at 50 degrees.\\n\\nHOW IT WORKS: sensor VT gives 10 mV per degree (0.30 V is 30 degrees). U1 reads TEMP 2000\\ntimes a second and sets the duty of a 25 kHz PWM signal, a square wave whose high time per\\nperiod is varied: 20 % at 30 degrees, a straight line up to 100 % at 50. PWM switches\\nMOSFET Q1, which connects the fan to ground and so puts the full 12 V across it for that\\nshare of each period. 25 kHz is too fast for the fan to follow, so it feels the average,\\n12 V times the duty. When Q1 turns off, the fan winding keeps pushing current, and D1\\ngives it a path back to 12 V instead of letting the drain voltage spike.\\n\\nWATCH: the duty is 20 % at the start, 55 % at 40 ms (39 degrees), 83 % at 60 ms and 100 %\\nfrom 71 ms (50 degrees). Q1's drain never exceeds 12.8 V because of D1.\\n\\nTRY: end the VT ramp at 0.40 V (40 degrees). The duty climbs only to about 57 % and the\\nfan never reaches full speed.","explain":true},
+    {"kind":"text","at":[15,10.8],"text":"VT stands in for the\\ntemperature sensor: a ramp\\nfrom 25 to 60 degrees at 10\\nmV per degree.","explain":true},
+    {"kind":"text","at":[13.5,25.8],"text":"U1 turns temperature into a PWM\\nduty.","explain":true},
+    {"kind":"text","at":[36.5,26.4],"text":"Q1 is the switch: while PWM is\\nhigh the fan gets the full 12 V.","explain":true},
+    {"kind":"text","at":[45.5,13.2],"text":"D1 catches the fan's\\ncurrent when Q1 turns\\noff.","explain":true}
+  ]
+}
+`;export{e as default};

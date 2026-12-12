@@ -1,0 +1,39 @@
+var e=`{
+  "bsc": 1,
+  "name": "Boost converter, 5 V to 12 V",
+  "category": "Switching converters",
+  "description": "While M1 is on, L1 stores energy from 5 V. When it turns off the inductor voltage adds to the input and D1 delivers it to C1. 60 % duty gives Vout = Vin / (1 − D) = 12.5 V ideal, 12.4 V settled (the switch and inductor losses), at about 250 mA.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":14,"simulate":{"stop":0.01,"maxStep":5e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,6],[2,10]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[5,2],[9,2]],"p":{"l":0.000022,"dcr":0.02}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[12,4],[9,6],[12,8]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[6,6],[6,10]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000006,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[13,2],[17,2]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"C1","type":"cap","pins":[[18,6],[18,10]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[22,6],[22,10]],"p":{"r":48}},
+    {"id":"GND1","type":"gnd","pins":[[16,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,5,2], [9,2,12,2], [12,2,12,4], [12,8,12,14],
+    [6,6,9,6], [6,10,6,14], [12,2,13,2], [17,2,18,2], [18,2,18,6], [18,10,18,14],
+    [18,2,22,2], [22,2,22,6], [22,10,22,14], [2,14,6,14], [6,14,12,14], [12,14,16,14],
+    [16,14,18,14], [18,14,22,14]
+  ],
+  "labels": [
+    {"name":"SW","at":[12,2]},
+    {"name":"VOUT","at":[22,2]}
+  ],
+  "probes": [
+    {"label":"V SW","kind":"v","at":[12,2]},
+    {"label":"V out","kind":"v","at":[22,2]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I D1","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14.5],"text":"WHAT IT DOES: turns 5 V into about 12.5 V, a higher voltage than the source, and feeds\\nit to a 48 Ω load (0.26 A).\\n\\nHOW IT WORKS: M1 is a switch that closes for 6 µs of every 10 µs. While it is closed, SW\\nis tied to ground, so all 5 V falls across L1 and the current in L1 ramps up from about\\n0 to 1.35 A (22 µH, 5 V: 0.23 A per us). D1 is blocked, because SW is below Vout, so C1\\nalone keeps the load fed. When M1 opens, L1's current cannot stop at once, so it pushes\\nSW up until D1 conducts (SW reaches 12.9 V). Now L1 sits between the 5 V source and\\nVout, with only the 7.5 V difference across it, so its current ramps back down (0.34 A\\nper us) into C1 and the load, adding L1's stored energy to what the source delivers. The\\nramp up and the ramp down must cancel over one cycle, so 5 V × 6 µs = (Vout - 5 V) × 4\\nµs, which gives Vout = 5 V / (1 - duty) = 12.5 V. There is no feedback: the 60 % duty\\nalone sets the output.\\n\\nWATCH: V SW alternates between about 0 V (M1 closed) and 12.9 V (D1 conducting). I L1 is\\na triangle from 0 to 1.35 A and I D1 is the falling half of it. V out starts from 0,\\novershoots to 16.8 V at 0.3 ms, then falls back and reaches 12.5 V at 10 ms with 0.05 V\\nof ripple.\\n\\nTRY: set VG1 width to 4 µs (40 %). The ideal 5 V / 0.6 would give 8.3 V, but the run\\nends at 9.4 V at 10 ms because L1 current falls to zero before M1 closes again.","explain":true},
+    {"kind":"text","at":[2,15],"text":"VG1 is the gate drive: M1 is on for 6\\nµs, off for 4 µs, and nothing measures\\nthe output. When M1 is on, L1 is across\\nthe 5 V source and stores energy in its\\ncurrent.","explain":true},
+    {"kind":"text","at":[18,15],"text":"D1 lets current go only from L1 to the output,\\nso C1 cannot discharge back into SW while M1\\nis on. C1 holds Vout steady between pulses. RL\\n(48 Ω) draws 12.5 V / 48 = 0.26 A.","explain":true}
+  ]
+}
+`;export{e as default};

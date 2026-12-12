@@ -1,0 +1,53 @@
+{
+  "bsc": 1,
+  "name": "Shift register as an 8-clock delay line",
+  "category": "Counters and registers",
+  "description": "A 74HC164 delays a serial bit stream by one clock per stage: the QH output is the input pattern 8 clocks later. A short pulse pattern IN appears again on QH after exactly 8 clock periods, a digital delay line used for timing alignment and echo effects.",
+  "sim": {"dt":0.000005,"speed":0.002,"vRange":5,"simulate":{"stop":0.03,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[21,13],[21,17]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VS","type":"vdc","pins":[[21,22],[21,26]],"p":{"v":5}},
+    {"id":"VI","type":"vpwl","pins":[[21,31],[21,35]],"p":{"points":[[0,0],[0.0024,0],[0.00241,5],[0.0034,5],[0.00341,0],[0.0054,0],[0.00541,5],[0.0064,5],[0.00641,0],[0.03,0]]}},
+    {"id":"U1","type":"logic","variant":"164","pins":[[27,21],[27,23],[33,17],[33,19],[33,21],[33,23],[30,35],[27,25],[27,27],[33,25],[33,27],[33,29],[33,31],[30,13]]},
+    {"id":"RD1","type":"res","pins":[[38,31],[41,31]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[41,31],[45,31]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[21,18]]},
+    {"id":"GND2","type":"gnd","pins":[[21,27]]},
+    {"id":"GND3","type":"gnd","pins":[[21,36]]},
+    {"id":"GND4","type":"gnd","pins":[[30,36]]},
+    {"id":"GND5","type":"gnd","pins":[[46,32]]}
+  ],
+  "wires": [
+    [21,17,21,18], [21,26,21,27], [21,35,21,36], [30,35,30,36], [45,31,46,31], [46,31,46,32],
+    [21,20,21,22], [25,23,27,23], [25,27,27,27], [30,11,30,13], [33,17,35,17], [33,19,35,19],
+    [33,21,35,21], [33,23,35,23], [33,25,35,25], [33,27,35,27], [33,29,35,29], [33,31,38,31],
+    [21,30,21,31], [21,30,22,30], [22,21,22,30], [22,21,27,21], [21,12,21,13], [21,12,23,12],
+    [23,12,23,25], [23,25,27,25]
+  ],
+  "labels": [
+    {"name":"VCC","at":[21,20]},
+    {"name":"VCC","at":[25,23]},
+    {"name":"VCC","at":[25,27]},
+    {"name":"VCC","at":[30,11]},
+    {"name":"Q0","at":[35,17]},
+    {"name":"Q1","at":[35,19]},
+    {"name":"Q2","at":[35,21]},
+    {"name":"Q3","at":[35,23]},
+    {"name":"Q4","at":[35,25]},
+    {"name":"Q5","at":[35,27]},
+    {"name":"Q6","at":[35,29]},
+    {"name":"OUT","at":[33,31]},
+    {"name":"IN","at":[21,31]},
+    {"name":"CLK","at":[21,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[21,13]},
+    {"label":"IN","kind":"v","at":[21,31]},
+    {"label":"OUT","kind":"v","at":[33,31]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[43,6],"text":"WHAT IT DOES: delays a digital signal by exactly 8 clock periods. A\npulse that enters at IN comes out unchanged at OUT 8 ms later (the\nclock is 1 kHz). Digital delay like this is used to line up signals in\ntime or to make echoes.\n\nHOW IT WORKS: the 74HC164 is a chain of eight flip-flops, and each\nrising clock edge moves every bit one place along the chain. A bit\nthat enters the first stage at one edge is in the second stage after\nthe next edge, and so on. It reaches the last stage, QH, seven edges\nafter it entered, and is visible at OUT from then until the next edge.\nIN is only looked at at the clock edges, so what is delayed is its\nvalue at each edge, and the delay is set by the clock, not by any\ncomponent. Follow the first pulse: IN is high from 2.41 ms to 3.4 ms,\nso the edge at 3.0 ms captures a 1. The edges at 4, 5 ... 10 ms move\nit along, and from 10.0 ms to 11.0 ms OUT is high.\n\nWATCH: IN is high at 2.5 ms and 5.5 ms. OUT is high at 10.5 ms and\n13.5 ms: the same two pulses, 8 ms later and with the same 3 ms gap.\nThe LED D1 follows OUT.","explain":true},
+    {"kind":"text","at":[43,20.58],"text":"TRY: set VC's freq to 2000. Each clock period halves, so the delay is\nnow 4 ms: OUT goes high at 6.25 ms for the first pulse instead of 10.5\nms.","explain":true},
+    {"kind":"text","at":[9,38],"text":"VI makes the test pulses IN.\nQ0 to Q6 are not used: only\nthe last output QH is the\ndelayed signal.","explain":true}
+  ]
+}

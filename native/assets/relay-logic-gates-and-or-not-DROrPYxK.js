@@ -1,0 +1,72 @@
+var e=`{
+  "bsc": 1,
+  "name": "Relay logic: AND, OR and NOT",
+  "category": "Electromechanical",
+  "description": "Before transistors, logic was built from relays. Contacts in series pass current only if both relays are on (AND), contacts in parallel if either is (OR), and a normally-closed contact inverts (NOT). Inputs A and B are 12 V levels stepping through all four combinations, the lamps show the three results.",
+  "sim": {"dt":0.00005,"speed":0.016,"vRange":12,"simulate":{"stop":0.16,"maxStep":0.000125}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[13,19],[13,23]],"p":{"vlo":0,"vhi":12,"freq":12.5}},
+    {"id":"VB","type":"vsquare","pins":[[13,28],[13,32]],"p":{"vlo":0,"vhi":12,"freq":6.25}},
+    {"id":"V12","type":"vdc","pins":[[13,37],[13,41]],"p":{"v":12}},
+    {"id":"K1","type":"relay","variant":"spst_no","pins":[[20,19],[20,25],[24,25],[24,19]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"K2","type":"relay","variant":"spst_no","pins":[[32,19],[32,25],[36,25],[36,19]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"K3","type":"relay","variant":"spst_no","pins":[[20,37],[20,43],[24,43],[24,37]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"K4","type":"relay","variant":"spst_no","pins":[[32,37],[32,43],[36,43],[36,37]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"K5","type":"relay","variant":"spst_nc","pins":[[20,49],[20,55],[24,55],[24,49]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"RD1","type":"res","pins":[[43,20],[46,20]],"p":{"r":470}},
+    {"id":"D1","type":"led","pins":[[46,20],[50,20]],"p":{"color":"green"}},
+    {"id":"RD2","type":"res","pins":[[43,38],[46,38]],"p":{"r":470}},
+    {"id":"D2","type":"led","pins":[[46,38],[50,38]],"p":{"color":"yellow"}},
+    {"id":"RD3","type":"res","pins":[[43,50],[46,50]],"p":{"r":470}},
+    {"id":"D3","type":"led","pins":[[46,50],[50,50]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[13,24]]},
+    {"id":"GND2","type":"gnd","pins":[[13,33]]},
+    {"id":"GND3","type":"gnd","pins":[[13,42]]},
+    {"id":"GND4","type":"gnd","pins":[[20,26]]},
+    {"id":"GND5","type":"gnd","pins":[[32,26]]},
+    {"id":"GND6","type":"gnd","pins":[[20,44]]},
+    {"id":"GND7","type":"gnd","pins":[[32,44]]},
+    {"id":"GND8","type":"gnd","pins":[[20,56]]},
+    {"id":"GND9","type":"gnd","pins":[[51,21]]},
+    {"id":"GND10","type":"gnd","pins":[[51,39]]},
+    {"id":"GND11","type":"gnd","pins":[[51,51]]}
+  ],
+  "wires": [
+    [13,23,13,24], [13,32,13,33], [13,41,13,42], [20,25,20,26], [32,25,32,26], [20,43,20,44],
+    [32,43,32,44], [20,55,20,56], [50,20,51,20], [51,20,51,21], [50,38,51,38], [51,38,51,39],
+    [50,50,51,50], [51,50,51,51], [13,35,13,37], [24,25,24,27], [24,43,24,45], [36,43,36,45],
+    [24,55,24,57], [36,18,36,19], [36,18,37,18], [37,18,37,20], [37,20,43,20], [24,18,24,19],
+    [24,18,26,18], [26,18,26,27], [26,27,36,27], [36,25,36,27], [24,48,24,49], [24,48,25,48],
+    [25,48,25,50], [25,50,43,50], [24,35,24,37], [24,35,36,35], [36,35,36,36], [36,36,36,37],
+    [36,36,37,36], [37,36,37,38], [37,38,43,38], [13,27,13,28], [13,27,14,27], [14,17,14,27],
+    [14,17,32,17], [32,17,32,19], [14,27,14,28], [14,28,32,28], [32,28,32,37], [13,18,13,19],
+    [13,18,20,18], [20,18,20,19], [12,18,13,18], [12,18,12,34], [12,34,18,34], [18,34,20,34],
+    [20,34,20,37], [18,34,18,45], [18,45,20,45], [20,45,20,49]
+  ],
+  "labels": [
+    {"name":"V12","at":[13,35]},
+    {"name":"V12","at":[24,27]},
+    {"name":"V12","at":[24,45]},
+    {"name":"V12","at":[36,45]},
+    {"name":"V12","at":[24,57]},
+    {"name":"AND","at":[36,19]},
+    {"name":"NOT","at":[24,49]},
+    {"name":"OR","at":[24,37]},
+    {"name":"B","at":[13,28]},
+    {"name":"A","at":[13,19]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[13,19]},
+    {"label":"B","kind":"v","at":[13,28]},
+    {"label":"AND","kind":"v","at":[36,19]},
+    {"label":"OR","kind":"v","at":[24,37]},
+    {"label":"NOT","kind":"v","at":[24,49]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[53.1,13],"text":"WHAT IT DOES: builds the three basic logic gates, AND, OR and NOT, out\\nof relays, as logic was done before transistors. The inputs A and B are\\n12 V or 0 V, and each lamp shows one result.\\n\\nHOW IT WORKS: a relay is a switch closed by an electromagnet: 12 V\\nacross its 400 Ω coil gives 30 mA, which pulls the contact closed. A\\ndrives K1, K3 and K5, and B drives K2 and K4. For AND, the contacts of\\nK1 and K2 are in series between 12 V and the lamp, so current only\\nreaches it if both are closed. For OR, K3 and K4 are in parallel, so\\neither one closing is enough. K5 has a normally closed contact, which\\nopens when A energises it, so the NOT lamp is on when A is off.\\n\\nWATCH: A runs at 12.5 Hz and B at 6.25 Hz, so together they step through\\nall four combinations, 40 ms each, starting with both high. The AND lamp\\nis lit only in the first 40 ms, the OR lamp until 120 ms, and the NOT\\nlamp while A is low (40 to 80 ms and 120 to 160 ms). A lit lamp's node\\nreads 12 V, a dark one about 1.2 V, and each lamp lags its inputs by the\\n2 to 3 ms the contacts take to move.\\n\\nTRY: set VA's high level to 8 V. That is below the coil's 9 V pull-in\\nvoltage (75 percent of 12 V), so K1, K3 and K5 never close: the AND lamp\\nnever lights and the NOT lamp stays on.","explain":true},
+    {"kind":"text","at":[24,13],"text":"K1 and K2 are the AND gate:\\nthe lamp is only fed when both\\ncontacts are closed.","explain":true},
+    {"kind":"text","at":[24,31],"text":"K3 and K4 are the OR gate:\\neither contact can feed the\\nlamp.","explain":true},
+    {"kind":"text","at":[36,53],"text":"K5's contact is closed at\\nrest, so the lamp is on\\nwhen A is off.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "Motor soft start with an RC on the MOSFET gate",
+  "category": "Motors",
+  "description": "Switching a motor on hard draws the full stall current while the rotor is still. A resistor and capacitor on the gate make the MOSFET turn on slowly: the gate follows 12 V × (1 − e^(−t / 22 ms)) and Q1 conducts only between 3 V and 3.7 V of gate (hand: ½ · kp · (Vgs − 3)² = 1 A at 3.7 V), so nothing happens for 6.3 ms (22 ms × ln(12 / 9)) and the current then ramps from 0 to 0.94 A in about 1.5 ms (0.5 ms without CG), softening the starting current instead of switching it on hard. The diode absorbs the turn-off spike.",
+  "sim": {"dt":0.00002,"speed":0.015,"vRange":12,"simulate":{"stop":0.15,"maxStep":0.00005}},
+  "parts": [
+    {"id":"V12","type":"vdc","pins":[[10,8],[10,12]],"p":{"v":12}},
+    {"id":"VE","type":"vpwl","pins":[[10,17],[10,21]],"p":{"points":[[0,0],[0.01,0],[0.010001,12],[0.1,12],[0.100001,0],[0.15,0]]}},
+    {"id":"RG","type":"res","pins":[[16,16],[24,16]],"p":{"r":10000}},
+    {"id":"CG","type":"cap","pins":[[22,20],[22,24]],"p":{"c":0.0000022}},
+    {"id":"M1","type":"dcmotor","variant":"brushed","pins":[[32,8],[32,16]],"p":{"v_rated":12,"rpm_noload":3000,"i_stall":1,"tau_mech":0.05}},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[40,8],[40,16]]},
+    {"id":"Q1","type":"nmos","variant":"power","pins":[[33,24],[30,26],[33,28]],"p":{"vto":3,"kp":5,"lambda":0.01}},
+    {"id":"GND1","type":"gnd","pins":[[10,13]]},
+    {"id":"GND2","type":"gnd","pins":[[10,22]]},
+    {"id":"GND3","type":"gnd","pins":[[22,25]]},
+    {"id":"GND4","type":"gnd","pins":[[33,29]]}
+  ],
+  "wires": [
+    [10,12,10,13], [10,21,10,22], [22,24,22,25], [33,28,33,29], [10,6,10,8], [32,6,32,8],
+    [40,16,40,18], [10,16,10,17], [10,16,16,16], [24,16,25,16], [25,16,25,17], [22,17,25,17],
+    [22,17,22,20], [25,17,26,17], [26,17,26,26], [26,26,30,26], [32,16,32,17], [32,17,33,17],
+    [33,17,33,24], [33,7,33,17], [33,7,40,7], [40,7,40,8]
+  ],
+  "labels": [
+    {"name":"V12","at":[10,6]},
+    {"name":"V12","at":[32,6]},
+    {"name":"V12","at":[40,18]},
+    {"name":"EN","at":[10,17]},
+    {"name":"GATE","at":[24,16]},
+    {"name":"DRAIN","at":[32,16]}
+  ],
+  "probes": [
+    {"label":"I motor","kind":"i","part":"M1"},
+    {"label":"EN","kind":"v","at":[10,17]},
+    {"label":"GATE","kind":"v","at":[24,16]},
+    {"label":"DRAIN","kind":"v","at":[32,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[44.6,6],"text":"WHAT IT DOES: starts a 12 V motor\\ngently instead of putting the full\\nvoltage on it at once, by making the\\nMOSFET switch turn on slowly.\\n\\nHOW IT WORKS: at 10 ms the enable VE\\njumps to 12 V. It charges CG (2.2\\nµF) through RG (10k), so the gate\\nvoltage climbs slowly, with a time\\nconstant of 22 ms. Q1 only starts to\\nconduct when the gate passes its 3 V\\nthreshold, at 16.3 ms, and is fully\\non by about 3.7 V. In between it\\nbehaves like a resistance falling\\nfrom infinity to almost nothing, so\\nthe motor's voltage and current ramp\\nup instead of jumping. Once the\\nmotor turns, its back-EMF (the\\nvoltage a spinning motor generates)\\npulls the current down to 0.23 A.","explain":true},
+    {"kind":"text","at":[44.6,21.4],"text":"WATCH: nothing happens until 16.3\\nms. Then I motor ramps from 0 to\\n0.94 A in 1.5 ms and falls as the\\nmotor speeds up. The ramp is short:\\nQ1 goes from off to on over only 0.7\\nV of gate swing (3.0 V to 3.7 V).\\n\\nTRY: set CG to 10 µF: the gate\\ncrosses 3 V at 39 ms and the current\\nramps up over about 6 ms instead of\\n1.5 ms.","explain":true},
+    {"kind":"text","at":[13,18],"text":"VE switches on at 10 ms. RG\\n(10k) and CG (2.2 µF) give the\\ngate a 22 ms time constant.","explain":true},
+    {"kind":"text","at":[14,27],"text":"Q1 conducts only while the gate is between\\nabout 3 V and 3.7 V on its way up, so the\\ndrain voltage falls over 1.5 ms, not over\\nthe whole 22 ms.","explain":true},
+    {"kind":"text","at":[22.5,7.4],"text":"M1 starts with a voltage that\\nramps, so its starting current\\nramps too (stall is 1 A). D1\\nabsorbs the turn-off spike.","explain":true}
+  ]
+}
+`;export{e as default};

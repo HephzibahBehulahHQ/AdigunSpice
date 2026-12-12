@@ -1,0 +1,62 @@
+var e=`{
+  "bsc": 1,
+  "name": "8-bit parity generator: a balanced tree of seven XOR gates",
+  "category": "Gate-level logic",
+  "description": "The XOR of all bits is 1 when an odd number of them are 1. Pairs, then pairs of pairs, then the last two combine in a tree three gates deep (a chain of seven would be seven deep), so the parity output is a fast even-parity check for a byte. Two counters present all 256 bytes. The output matches the count of ones modulo 2 each time.",
+  "sim": {"dt":0.000002,"speed":0.00025600000000000004,"vRange":5,"simulate":{"stop":0.0258,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":10000}},
+    {"id":"VCK2","type":"vsquare","pins":[[8,27],[8,31]],"p":{"vlo":0,"vhi":5,"freq":625}},
+    {"id":"VDD5","type":"vdc","pins":[[8,36],[8,40]],"p":{"v":5}},
+    {"id":"C1","type":"counter4","pins":[[12,20],[18,17],[18,19],[18,21],[18,23]]},
+    {"id":"C2","type":"counter4","pins":[[12,35],[18,32],[18,34],[18,36],[18,38]]},
+    {"id":"XA0","type":"gate","variant":"xor2","pins":[[22,10],[22,12],[28,11]]},
+    {"id":"XA1","type":"gate","variant":"xor2","pins":[[22,19],[22,21],[28,20]]},
+    {"id":"XA2","type":"gate","variant":"xor2","pins":[[22,28],[22,30],[28,29]]},
+    {"id":"XA3","type":"gate","variant":"xor2","pins":[[22,37],[22,39],[28,38]]},
+    {"id":"XB0","type":"gate","variant":"xor2","pins":[[32,10],[32,12],[38,11]]},
+    {"id":"XB1","type":"gate","variant":"xor2","pins":[[32,34],[32,36],[38,35]]},
+    {"id":"XC","type":"gate","variant":"xor2","pins":[[32,19],[32,21],[38,20]]},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[8,40]]}
+  ],
+  "wires": [
+    [8,35,8,36], [38,20,39,20], [18,36,22,36], [22,36,22,37], [18,38,19,38], [19,38,19,39],
+    [19,39,22,39], [28,11,29,11], [29,10,29,11], [29,10,32,10], [8,18,10,18], [10,18,10,20],
+    [10,20,12,20], [18,21,20,21], [20,19,20,21], [20,19,22,19], [18,23,22,23], [22,21,22,23],
+    [28,38,32,38], [32,36,32,38], [18,32,19,32], [19,28,19,32], [19,28,22,28], [18,34,22,34],
+    [22,30,22,34], [28,29,32,29], [32,29,32,34], [18,17,19,17], [19,10,19,17], [19,10,22,10],
+    [18,19,19,19], [19,18,19,19], [19,18,22,18], [22,12,22,18], [8,27,11,27], [11,27,11,35],
+    [11,35,12,35], [28,20,29,20], [29,12,29,20], [29,12,32,12], [38,11,39,11], [39,11,39,13],
+    [32,13,39,13], [32,13,32,19], [38,35,39,35], [39,28,39,35], [32,28,39,28], [32,21,32,28]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,35]},
+    {"name":"PAR","at":[39,20]},
+    {"name":"D0","at":[18,17]},
+    {"name":"D1","at":[18,19]},
+    {"name":"D2","at":[18,21]},
+    {"name":"D3","at":[18,23]},
+    {"name":"D4","at":[18,32]},
+    {"name":"D5","at":[18,34]},
+    {"name":"D6","at":[18,36]},
+    {"name":"D7","at":[18,38]}
+  ],
+  "probes": [
+    {"label":"D0","kind":"v","at":[18,17]},
+    {"label":"D1","kind":"v","at":[18,19]},
+    {"label":"D2","kind":"v","at":[18,21]},
+    {"label":"D3","kind":"v","at":[18,23]},
+    {"label":"D4","kind":"v","at":[18,32]},
+    {"label":"D5","kind":"v","at":[18,34]},
+    {"label":"D6","kind":"v","at":[18,36]},
+    {"label":"D7","kind":"v","at":[18,38]},
+    {"label":"PAR","kind":"v","at":[38,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[43,9],"text":"WHAT IT DOES: tells whether the 8-bit byte D7..D0 has an odd number of\\n1s. PAR is 1 for an odd count and 0 for an even count (this is the\\nparity bit that error checking adds to a byte).\\n\\nHOW IT WORKS: an XOR gate gives 1 when exactly one of its two inputs is\\n1, which is the same as adding two bits and keeping only the low bit.\\nXOR of a whole group of bits is therefore 1 when the group has an odd\\nnumber of 1s, and XORs can be combined in any order. Here they form a\\ntree: XA0 to XA3 each take two bits, XB0 and XB1 each take two of those\\nresults, and XC takes the last two, so a change at any input reaches PAR\\nafter three gates, where a chain of seven would take seven. Take D0=1,\\nD3=1, D4=1 and the rest 0 (three ones). XA0 sees 1 and 0 and gives 1.\\nXA1 sees 0 and 1 and gives 1. XA2 sees 1 and 0 and gives 1. XA3 sees 0\\nand 0 and gives 0. XB0 sees 1 and 1 and gives 0. XB1 sees 1 and 0 and\\ngives 1. XC sees 0 and 1: PAR=1, odd, as it should be.\\n\\nWATCH: two counters (C1 at 10 kHz and C2 at 625 Hz, one sixteenth as\\nfast) present D7..D0 as one 8-bit count, so every byte appears in turn,\\n0.1 ms each. At 0.65 ms D0, D1, D2 and D4 are 1 (four ones) and PAR is 0\\nV. At 0.85 ms D0, D3 and D4 are 1 (three ones) and PAR is 5 V. At 16.5\\nms five bits are high and PAR is 5 V.","explain":true},
+    {"kind":"text","at":[43,34],"text":"C1 and C2 are the counters that make the\\ntest bytes. XA0 to XA3 pair up the bits,\\nXB0 and XB1 pair the pairs, XC gives PAR.","explain":true}
+  ]
+}
+`;export{e as default};

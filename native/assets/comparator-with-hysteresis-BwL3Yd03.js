@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Comparator with hysteresis (noise immunity)",
+  "category": "Op-amp circuits",
+  "description": "R1/R2 feed part of the output back to the + input. The thresholds are ±0.45 V (5 V × R2 / (R1 + R2) = 5 V × 1 kΩ / 11 kΩ). A 1 kHz triangle with 0.3 V of 30 kHz noise switches the output once per edge instead of chattering at each noisy crossing.",
+  "sim": {"dt":0.000001,"speed":0.00025,"vRange":6,"simulate":{"stop":0.003,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[10,19],[10,23]],"p":{"wave":"triangle","freq":1000,"vpp":3,"levels":"centred"}},
+    {"id":"V2","type":"vsin","pins":[[10,9],[10,13]],"p":{"amp":0.3,"freq":30000}},
+    {"id":"VP","type":"vdc","pins":[[24,9],[24,13]],"p":{"v":5}},
+    {"id":"VN","type":"vdc","pins":[[24,19],[24,23]],"p":{"v":5}},
+    {"id":"U1","type":"comparator","pins":[[14,22],[14,20],[20,21],[17,19],[17,23]],"p":{"hyst":0,"tpd":1e-7}},
+    {"id":"R1","type":"res","pins":[[8,30],[12,30]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[10,36],[10,40]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[10,23]]},
+    {"id":"GND2","type":"gnd","pins":[[24,13]]},
+    {"id":"GND3","type":"gnd","pins":[[24,19]]},
+    {"id":"GND4","type":"gnd","pins":[[10,40]]}
+  ],
+  "wires": [
+    [24,8,24,9], [17,18,17,19], [24,23,24,24], [17,23,17,24], [10,13,10,19], [10,9,12,9],
+    [12,9,12,20], [12,20,14,20], [12,22,14,22], [12,22,12,30], [12,30,12,36], [10,36,12,36],
+    [20,21,22,21], [22,21,22,43], [8,43,22,43], [8,30,8,43]
+  ],
+  "labels": [
+    {"name":"VCC","at":[24,8]},
+    {"name":"VCC","at":[17,18]},
+    {"name":"VEE","at":[24,24]},
+    {"name":"VEE","at":[17,24]},
+    {"name":"IN","at":[10,9]},
+    {"name":"OUT","at":[20,21]},
+    {"name":"FB","at":[14,22]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,9]},
+    {"label":"V out","kind":"v","at":[20,21]},
+    {"label":"V fb","kind":"v","at":[14,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[27,8],"text":"WHAT IT DOES: lets a comparator ignore noise. A slow triangle\\nwith fuzz on it crosses any single threshold several times,\\nand a plain comparator would chatter on every crossing. This\\none switches exactly once per edge.\\n\\nHOW IT WORKS: R1 and R2 carry part of OUT back to the + input:\\n1/11 of it, so +0.45 V when OUT is +5 V and -0.45 V when OUT\\nis -5 V. So the comparator's threshold depends on its own\\nstate. IN goes to the - input, which makes the output\\ninverted. With OUT high, the threshold is +0.45 V, and IN must\\nclimb past it to flip OUT low. That moves the threshold to\\n-0.45 V, and IN must fall below that to flip it back. The two\\nthresholds are 0.9 V apart, wider than the 0.6 V peak to peak\\nof the 30 kHz noise, so the noise cannot flip it back.\\n\\nWATCH: V in is the 1 kHz triangle with 30 kHz noise on top. V\\nfb jumps between +0.45 V and -0.45 V each time V out flips. V\\nout switches 6 times in 3 ms, once per triangle edge.\\n\\nTRY: change R2 to 500 Ω. The thresholds shrink to +/-0.24 V,\\n0.48 V apart, which is narrower than the noise, and V out now\\nchatters 12 times in the same 3 ms.","explain":true},
+    {"kind":"text","at":[12.5,30],"text":"R1 and R2 feed 1/11 of OUT\\nback to the + input. That\\nmoves the threshold each\\ntime the output flips.","explain":true},
+    {"kind":"text","at":[20,16],"text":"The comparator, running\\nfrom +/-5 V. IN goes to\\nits - input, so OUT is the\\nopposite of IN.","explain":true}
+  ]
+}
+`;export{e as default};

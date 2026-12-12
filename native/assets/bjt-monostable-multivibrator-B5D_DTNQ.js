@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Transistor monostable (one-shot)",
+  "category": "Oscillators",
+  "description": "Q2 normally conducts through its 100 kΩ base resistor. A positive-going trigger (VT steps 0 to 5 V, through RT) turns Q1 on, its collector falls and C2 pulls Q2's base negative, and C2 holds Q2 off until it recharges (the trigger must end before the pulse does, here 150 ms against 76 ms): one output pulse per trigger of 0.1 s · ln((5 + 4.25) / (5 − 0.65)) ≈ 75 ms (76 ms measured, the ideal 0.69·R·C is 69 ms, but the base sits 4.25 V below ground at the start, not 5 V, and turns on at 0.65 V).",
+  "sim": {"dt":0.0001,"speed":0.05,"vRange":6,"simulate":{"stop":0.4,"maxStep":0.0002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":5}},
+    {"id":"VT","type":"vpulse","pins":[[8,29],[8,33]],"p":{"v1":0,"v2":5,"delay":0.05,"width":0.15,"period":0.3,"rise":0.0001,"fall":0.0001}},
+    {"id":"RT","type":"res","pins":[[12,31],[16,31]],"p":{"r":10000}},
+    {"id":"RC1","type":"res","pins":[[14,9],[14,13]],"p":{"r":1000}},
+    {"id":"RB1","type":"res","pins":[[14,37],[14,41]],"p":{"r":47000}},
+    {"id":"Q1","type":"npn","pins":[[15,19],[12,21],[15,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"C2","type":"cap","pins":[[18,11],[22,11]],"p":{"c":0.000001}},
+    {"id":"RB2","type":"res","pins":[[20,29],[20,33]],"p":{"r":100000}},
+    {"id":"Q2","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RC2","type":"res","pins":[[26,9],[26,13]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,33]]},
+    {"id":"GND3","type":"gnd","pins":[[14,41]]},
+    {"id":"GND4","type":"gnd","pins":[[15,23]]},
+    {"id":"GND5","type":"gnd","pins":[[23,23]]}
+  ],
+  "wires": [
+    [8,18,8,19], [14,8,14,9], [20,28,20,29], [26,8,26,9], [8,29,12,29], [12,29,12,31],
+    [23,19,26,19], [26,13,26,19], [14,13,15,13], [15,13,18,13], [18,11,18,13], [15,13,15,19],
+    [16,31,16,37], [14,37,16,37], [16,28,16,31], [11,28,16,28], [11,21,11,28], [11,21,12,21],
+    [22,11,22,13], [19,13,22,13], [19,13,19,21], [19,21,20,21], [18,21,19,21], [18,21,18,33],
+    [18,33,20,33]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,18]},
+    {"name":"VCC","at":[14,8]},
+    {"name":"VCC","at":[20,28]},
+    {"name":"VCC","at":[26,8]},
+    {"name":"TRIGGER","at":[8,29]},
+    {"name":"C1","at":[14,13]},
+    {"name":"OUT","at":[23,19]}
+  ],
+  "probes": [
+    {"label":"V trigger","kind":"v","at":[8,29]},
+    {"label":"V c1","kind":"v","at":[14,13]},
+    {"label":"V out","kind":"v","at":[23,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-21.9,7.91],"text":"WHAT IT DOES: when triggered, makes a single output pulse about 76 ms long, whatever the\\nlength of the trigger, and then goes back to waiting.\\n\\nHOW IT WORKS: at rest Q2 is on, held by base current from the supply through RB2 (100 k),\\nso OUT is low, and Q1 is off, because RB1 pulls its base to ground. C2 sits between Q1's\\ncollector and Q2's base. A rising edge on TRIGGER, through RT, turns Q1 on. Q1's collector\\nfalls from 5 V to nearly 0 V, and C2, which cannot change its voltage at once, drags Q2's\\nbase down with it, so Q2 turns off and OUT rises to 5 V. Now C2 starts to charge through\\nRB2, and Q2's base climbs back up from its negative value toward 5 V. When it reaches 0.65\\nV after 0.69 × RB2 × C2 or so, Q2 turns on again and OUT falls: the pulse is over. The\\npulse length depends only on RB2 and C2.\\n\\nWATCH: V trigger rises at 50 ms. V out goes high at the same instant and falls again at\\n126 ms, 76 ms later. V c1 drops low for the same time.\\n\\nTRY: set C2 to 1.5u. The pulse lengthens in proportion, to 114 ms: V out falls at 164 ms.\\n(The pulse must stay shorter than the 150 ms trigger.)","explain":true},
+    {"kind":"text","at":[6.87,34.8],"text":"Q1 is turned on by the\\ntrigger through RT. RB1\\nkeeps it off otherwise.","explain":true},
+    {"kind":"text","at":[17,33.66],"text":"C2 and RB2 are the\\ntimer. RB2 recharges C2\\nand the pulse ends when\\nthe base of Q2 reaches\\n0.65 V.","explain":true},
+    {"kind":"text","at":[26.8,15.3],"text":"Q2 is normally\\non. OUT is its\\ncollector.","explain":true}
+  ]
+}
+`;export{e as default};

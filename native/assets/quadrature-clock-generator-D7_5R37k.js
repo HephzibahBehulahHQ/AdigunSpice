@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Quadrature (I/Q) clock from two flip-flops",
+  "category": "PLL and clocking",
+  "description": "Two flip-flops in a twisted ring (Q1 feeds Q0 inverted) divide the 40 kHz master clock by four and give two 10 kHz square waves exactly 90 degrees apart: I and Q. Quadrature clocks drive mixers, phase detectors and image-reject receivers.",
+  "sim": {"dt":5e-8,"speed":0.00006,"vRange":5,"simulate":{"stop":0.0006,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[13,13],[13,17]],"p":{"vlo":0,"vhi":5,"freq":40000}},
+    {"id":"F0","type":"dff","pins":[[19,15],[19,17],[25,15],[25,17]]},
+    {"id":"F1","type":"dff","pins":[[31,15],[31,17],[37,15],[37,17]]},
+    {"id":"RD1","type":"res","pins":[[42,15],[45,15]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[45,15],[49,15]],"p":{"color":"green"}},
+    {"id":"RD2","type":"res","pins":[[42,19],[45,19]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[45,19],[49,19]],"p":{"color":"yellow"}},
+    {"id":"GND1","type":"gnd","pins":[[13,18]]},
+    {"id":"GND2","type":"gnd","pins":[[50,16]]},
+    {"id":"GND3","type":"gnd","pins":[[50,20]]}
+  ],
+  "wires": [
+    [13,17,13,18], [49,15,50,15], [50,15,50,16], [49,19,50,19], [50,19,50,20], [25,17,27,17],
+    [37,15,39,15], [39,15,39,19], [39,19,42,19], [17,15,19,15], [17,15,17,19], [17,19,38,19],
+    [38,17,38,19], [37,17,38,17], [25,15,30,15], [30,15,31,15], [30,13,30,15], [30,13,40,13],
+    [40,13,40,15], [40,15,42,15], [13,12,13,13], [13,12,14,12], [14,12,14,13], [14,13,14,17],
+    [14,17,19,17], [14,13,28,13], [28,13,28,17], [28,17,31,17]
+  ],
+  "labels": [
+    {"name":"NC_F0_qn","at":[27,17]},
+    {"name":"Q","at":[37,15]},
+    {"name":"I","at":[25,15]},
+    {"name":"CLK","at":[13,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[13,13]},
+    {"label":"I","kind":"v","at":[25,15]},
+    {"label":"Q","kind":"v","at":[37,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[12,0.1],"text":"WHAT IT DOES: makes two 10 kHz clocks, I and Q, from one 40 kHz clock, exactly a quarter\\nof a cycle (90 degrees) apart. Quadrature clocks drive mixers and image-reject receivers.\\n\\nHOW IT WORKS: a D flip-flop copies its D input to its output on each rising clock edge.\\nF0's D input is the inverted output of F1, and F1's D input is the output I of F0. Follow\\nI and Q through the clock edges: (0,0) becomes (1,0), then (1,1), then (0,1), then back to\\n(0,0). The inversion is the twist that keeps the ring from sticking. Four clock edges make\\none full pattern, so I and Q run at 40 kHz / 4 = 10 kHz. Q always copies what I was one\\nclock period earlier, and one clock period (25 µs) is a quarter of the 100 µs cycle.\\n\\nWATCH: I rises at 0 µs, Q at 25 µs, I falls at 50 µs and Q at 75 µs. Both are 10 kHz, high\\nhalf of the time.\\n\\nTRY: change VC to 80 kHz. I and Q run at 20 kHz and Q now follows I by 12.5 µs, which is\\nstill a quarter of a cycle.","explain":true},
+    {"kind":"text","at":[6,20.2],"text":"VC is the 40 kHz master\\nclock. Both flip-flops use\\nit.","explain":true},
+    {"kind":"text","at":[18,21.2],"text":"F0 makes I. Its D input is F1's\\ninverted output.","explain":true},
+    {"kind":"text","at":[30,21.2],"text":"F1 makes Q. It copies I on each\\nclock edge, so Q follows I by one\\nclock period.","explain":true}
+  ]
+}
+`;export{e as default};

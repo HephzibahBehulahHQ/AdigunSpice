@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Dual-supply level translator (74LVC1T45)",
+  "category": "Interface",
+  "description": "A 74LVC1T45 translates between two supply domains: side A runs from 3.3 V, side B from 5 V, and with DIR high the 3.3 V logic on A appears with full 5 V levels on B. Each side has its own supply pin, which is why the part works for any pair of voltages from 1.65 V to 5.5 V.",
+  "sim": {"dt":2e-8,"speed":0.000003,"vRange":5,"simulate":{"stop":0.00003,"maxStep":5e-8}},
+  "parts": [
+    {"id":"VA","type":"vdc","pins":[[21,17],[21,21]],"p":{"v":3.3}},
+    {"id":"VB","type":"vdc","pins":[[21,26],[21,30]],"p":{"v":5}},
+    {"id":"VI","type":"vsquare","pins":[[21,35],[21,39]],"p":{"vlo":0,"vhi":3.3,"freq":100000}},
+    {"id":"U1","type":"lvlshift","variant":"1t45","pins":[[29,17],[30,27],[27,21],[33,22],[27,23],[31,17]]},
+    {"id":"RD1","type":"res","pins":[[38,22],[41,22]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[41,22],[45,22]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[21,22]]},
+    {"id":"GND2","type":"gnd","pins":[[21,31]]},
+    {"id":"GND3","type":"gnd","pins":[[21,40]]},
+    {"id":"GND4","type":"gnd","pins":[[30,28]]},
+    {"id":"GND5","type":"gnd","pins":[[46,23]]}
+  ],
+  "wires": [
+    [21,21,21,22], [21,30,21,31], [21,39,21,40], [30,27,30,28], [45,22,46,22], [46,22,46,23],
+    [21,15,21,17], [29,15,29,17], [25,23,27,23], [21,24,21,26], [31,15,31,17], [33,22,38,22],
+    [21,34,21,35], [21,34,22,34], [22,21,22,34], [22,21,27,21]
+  ],
+  "labels": [
+    {"name":"VCCA","at":[21,15]},
+    {"name":"VCCA","at":[29,15]},
+    {"name":"VCCA","at":[25,23]},
+    {"name":"VCCB","at":[21,24]},
+    {"name":"VCCB","at":[31,15]},
+    {"name":"B","at":[33,22]},
+    {"name":"A","at":[21,35]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[21,35]},
+    {"label":"B","kind":"v","at":[33,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-3.9,14.96],"text":"WHAT IT DOES: translates logic between two supply voltages: 3.3 V logic in, full\\n5 V logic out.\\n\\nHOW IT WORKS: a 3.3 V chip's high is only 3.3 V, which a 5 V chip may not accept\\nas high. The 74LVC1T45 has two supply pins. VCCA (3.3 V) powers its A side, VCCB\\n(5 V) powers its B side. The DIR pin is tied to VCCA, which is high, and means\\nsend from A to B. The chip reads A against levels suited to 3.3 V logic and then\\ndrives B between 0 V and VCCB. So the 100 kHz 3.3 V square wave on A comes out\\non B at 5 V levels. The LED on B shows the output works as a real 5 V load: 1 kΩ\\nand the LED carry 2.9 mA.\\n\\nWATCH: A swings 0 to 3.3 V. B swings 0 to 4.96 V about 6 ns later, in the same\\nshape and not inverted.\\n\\nTRY: set VA and VI's high level to 1.8 V. B still swings to 4.96 V, because each\\nside's supply sets its own levels. Set VI's high level to 1 V and B never goes\\nhigh: 1 V is below what the A side reads as high.","explain":true},
+    {"kind":"text","at":[23.3,30],"text":"VA and VB are the two\\nsupplies, one for each side.\\nVI is the 3.3 V logic input on\\nside A.","explain":true},
+    {"kind":"text","at":[33.5,25],"text":"U1 takes A at VCCA levels\\nand drives B at VCCB\\nlevels. DIR is tied high,\\nso it sends from A to B.","explain":true},
+    {"kind":"text","at":[44.8,20],"text":"D1 and RD1 are a 5 V\\nload on B.","explain":true}
+  ]
+}
+`;export{e as default};

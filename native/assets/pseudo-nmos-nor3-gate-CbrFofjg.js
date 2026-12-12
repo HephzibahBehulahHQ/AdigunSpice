@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Pseudo-NMOS 3-input NOR: a grounded-gate PMOS load",
+  "category": "Gate-level logic",
+  "description": "Pseudo-NMOS logic keeps the compact pull-down network of NMOS logic but replaces the load by a PMOS whose gate is tied to ground, so it is always on. Three parallel N-channel transistors make a NOR3 with only four transistors instead of six, at the price of static current while the output is low and a low level above 0 V. A, B and C step through all eight combinations.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,27],[8,31]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[12,27],[12,31]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VC","type":"vsquare","pins":[[16,27],[16,31]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VDD5","type":"vdc","pins":[[20,27],[20,31]],"p":{"v":5}},
+    {"id":"MP","type":"pmos","pins":[[17,13],[14,11],[17,9]],"p":{"vto":-1,"kp":0.006,"lambda":0.01}},
+    {"id":"MA","type":"nmos","pins":[[17,18],[14,20],[17,22]],"p":{"vto":1,"kp":0.04,"lambda":0.01}},
+    {"id":"MB","type":"nmos","pins":[[24,18],[21,20],[24,22]],"p":{"vto":1,"kp":0.04,"lambda":0.01}},
+    {"id":"MC","type":"nmos","pins":[[31,18],[28,20],[31,22]],"p":{"vto":1,"kp":0.04,"lambda":0.01}},
+    {"id":"GND1","type":"gnd","pins":[[8,31]]},
+    {"id":"GND2","type":"gnd","pins":[[12,31]]},
+    {"id":"GND3","type":"gnd","pins":[[16,31]]},
+    {"id":"GND4","type":"gnd","pins":[[20,31]]},
+    {"id":"GND5","type":"gnd","pins":[[14,11]]},
+    {"id":"GND6","type":"gnd","pins":[[17,22]]},
+    {"id":"GND7","type":"gnd","pins":[[24,22]]},
+    {"id":"GND8","type":"gnd","pins":[[31,22]]}
+  ],
+  "wires": [
+    [20,26,20,27], [17,8,17,9], [8,20,8,27], [8,20,14,20], [12,25,12,27], [12,25,18,25],
+    [18,20,18,25], [18,20,21,20], [16,27,19,27], [19,25,19,27], [19,25,25,25], [25,20,25,25],
+    [25,20,28,20], [17,13,17,17], [17,17,17,18], [17,17,24,17], [24,17,24,18], [24,17,31,17],
+    [31,17,31,18]
+  ],
+  "labels": [
+    {"name":"VCC","at":[20,26]},
+    {"name":"VCC","at":[17,8]},
+    {"name":"A","at":[8,27]},
+    {"name":"B","at":[12,27]},
+    {"name":"C","at":[16,27]},
+    {"name":"NOR3","at":[17,13]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,27]},
+    {"label":"B","kind":"v","at":[12,27]},
+    {"label":"C","kind":"v","at":[16,27]},
+    {"label":"NOR3","kind":"v","at":[17,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[35,9],"text":"WHAT IT DOES: a 3-input NOR gate: the output is high only when A, B and C are\\nall 0. It needs only four transistors, where a CMOS NOR3 needs six.\\n\\nHOW IT WORKS: MA, MB and MC are in parallel, so any one of them with its input\\nat 1 pulls the output NOR3 down to ground. For the pull-up there is no switching\\nnetwork: MP has its gate tied to ground, so it is always on and acts like a\\nresistor to 5 V. With all inputs 0 nothing pulls down and MP lifts the output to\\n5 V. With any input at 1, MP and that NMOS both conduct, and because the NMOS is\\nmade stronger (kp 0.04 against 0.006 for MP) it wins, but the output only falls\\nto where the two currents balance, not to 0 V. The more inputs are high, the\\nmore parallel pull-downs there are, so the lower the output sits.\\n\\nWATCH: NOR3 is 5 V only at 3.75 ms, when A, B and C are all 0. With one input\\nhigh it sits at 0.33 V (1.75 ms), with two high at 0.16 V (0.75 ms), with all\\nthree at 0.11 V (0.25 ms). Current flows from the supply through MP whenever the\\noutput is low, which CMOS does not do.\\n\\nTRY: set MP's kp to 0.024, four times stronger. The pull-up now fights harder\\nand the low levels rise: 0.44 V with all three inputs high, 0.68 V with two,\\n1.48 V with one.","explain":true},
+    {"kind":"text","at":[24,10],"text":"MP is the load: its gate\\nis grounded, so it is\\nalways on and always pulls\\nNOR3 toward 5 V.","explain":true},
+    {"kind":"text","at":[28,27],"text":"MA, MB and MC are in parallel.\\nAny one of them at 1 pulls\\nNOR3 down.","explain":true}
+  ]
+}
+`;export{e as default};

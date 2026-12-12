@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adigun Spice tutorials: simulate real circuits step by step</title>
+<meta name="description" content="Five short Adigun Spice tutorials: a buck converter, op-amp basics, an MCU in an analog loop, Monte Carlo and worst case, and vendor SPICE models.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Adigun Spice tutorials: simulate real circuits step by step">
+<meta property="og:description" content="Five short Adigun Spice tutorials: a buck converter, op-amp basics, an MCU in an analog loop, Monte Carlo and worst case, and vendor SPICE models.">
+<meta property="og:url" content="https://bspicesim.com/tutorials">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adigun Spice tutorials: simulate real circuits step by step">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adigun Spice tutorials: simulate real circuits step by step">
+<meta name="twitter:description" content="Five short Adigun Spice tutorials: a buck converter, op-amp basics, an MCU in an analog loop, Monte Carlo and worst case, and vendor SPICE models.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<link rel="stylesheet" href="/assets/try.css?v=eb8fb5426e">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 12px}.art code{font-family:var(--mono);font-size:.92em;color:var(--text)}.tut-frame{height:clamp(420px,62vh,560px)!important}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Adigun Spice tutorials: simulate real circuits step by step", "description": "Five short Adigun Spice tutorials: a buck converter, op-amp basics, an MCU in an analog loop, Monte Carlo and worst case, and vendor SPICE models.", "url": "https://bspicesim.com/tutorials", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Simulate a buck converter: 12 V to 5 V", "url": "https://bspicesim.com/tutorial-buck-converter"}, {"@type": "ListItem", "position": 2, "name": "Inverting op-amp amplifier: gain −10", "url": "https://bspicesim.com/tutorial-op-amp-inverting-amplifier"}, {"@type": "ListItem", "position": 3, "name": "Simulate a microcontroller with its analog circuit", "url": "https://bspicesim.com/tutorial-mcu-analog-circuit"}, {"@type": "ListItem", "position": 4, "name": "Monte Carlo and worst-case analysis", "url": "https://bspicesim.com/tutorial-monte-carlo-worst-case"}, {"@type": "ListItem", "position": 5, "name": "Use a vendor SPICE model in your circuit", "url": "https://bspicesim.com/tutorial-vendor-spice-model"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Adigun Spice", "item": "https://bspicesim.com/"}, {"@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://bspicesim.com/tutorials"}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Tutorials</p>
+    <h1 class="h1-sm">Adigun Spice tutorials</h1>
+    <div class="art">
+      <p class="lede">Five short tutorials, each a real circuit you can open and change while it runs. Three have the live viewer built in, so the circuit runs right on the page. The other two show the analysis in the app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tut-wide">
+      <div class="tut-rows">
+<article class="tut-row"><a class="tut-pic" href="/tutorial-buck-converter" tabindex="-1" aria-hidden="true"><img src="/assets/img/try/buck-12v-to-5v.jpg?v=59639d63b8" width="800" height="600" loading="eager" alt=""></a><div><p class="tut-n">01</p><h2><a href="/tutorial-buck-converter">Simulate a buck converter: 12 V to 5 V</a></h2><p>Size a buck converter, then watch it run live: the switch node, the triangle inductor current and the 5 V output, with the numbers checked by hand.</p><p class="tut-meta"><span>Runs on the page</span><span>Switching converters</span></p></div></article>
+<article class="tut-row"><a class="tut-pic" href="/tutorial-op-amp-inverting-amplifier" tabindex="-1" aria-hidden="true"><img src="/assets/img/try/inverting-amplifier.jpg?v=3db5b8087b" width="800" height="600" loading="eager" alt=""></a><div><p class="tut-n">02</p><h2><a href="/tutorial-op-amp-inverting-amplifier">Inverting op-amp amplifier: gain −10</a></h2><p>Build and run an inverting op-amp amplifier with gain −10, see the virtual ground at the inverting input, and check the gain by hand.</p><p class="tut-meta"><span>Runs on the page</span><span>Op-amps</span></p></div></article>
+<article class="tut-row"><a class="tut-pic" href="/tutorial-mcu-analog-circuit" tabindex="-1" aria-hidden="true"><img src="/assets/img/try/mcu-blink.jpg?v=b2058fe5a7" width="800" height="600" loading="lazy" alt=""></a><div><p class="tut-n">03</p><h2><a href="/tutorial-mcu-analog-circuit">Simulate a microcontroller with its analog circuit</a></h2><p>Run a microcontroller program next to the analog circuit it drives: a blinking LED first, then a pot, an ADC and a PWM fan driver in one simulation.</p><p class="tut-meta"><span>Runs on the page</span><span>Microcontrollers</span></p></div></article>
+<article class="tut-row"><a class="tut-pic" href="/tutorial-monte-carlo-worst-case" tabindex="-1" aria-hidden="true"><img src="/assets/img/tolerance.jpg?v=8b3d8a98bb" width="800" height="600" loading="lazy" alt=""></a><div><p class="tut-n">04</p><h2><a href="/tutorial-monte-carlo-worst-case">Monte Carlo and worst-case analysis</a></h2><p>Run a Monte Carlo and a worst-case tolerance analysis on an RC low-pass filter and read the spread, the yield and which part matters most.</p><p class="tut-meta"><span>Screenshots from the app</span><span>Tolerance</span></p></div></article>
+<article class="tut-row"><a class="tut-pic" href="/tutorial-vendor-spice-model" tabindex="-1" aria-hidden="true"><img src="/assets/img/model-library.jpg?v=1144e9db75" width="800" height="600" loading="lazy" alt=""></a><div><p class="tut-n">05</p><h2><a href="/tutorial-vendor-spice-model">Use a vendor SPICE model in your circuit</a></h2><p>Search the model library, give a part a manufacturer’s SPICE model, and run it in ngspice with a regulator example. About ten minutes, desktop app.</p><p class="tut-meta"><span>Screenshots from the app</span><span>Vendor models</span></p></div></article>
+</div>
+      <p>More in the <a href="/manual/">user manual</a>, and a comparison of the main simulators in <a href="/best-spice-simulator">Best SPICE simulators in 2026</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

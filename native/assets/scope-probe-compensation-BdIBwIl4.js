@@ -1,0 +1,54 @@
+var e=`{
+  "bsc": 1,
+  "name": "Scope probe 10x compensation: over, under and correct",
+  "category": "Filters",
+  "description": "A 10x probe is a 9 MΩ / 1 MΩ divider. The scope input adds about 120 pF. Only when R1·C1 = R2·C2 (C1 = 13.3 pF) does the square wave arrive undistorted: 5 pF rounds the edge (under-compensated), 30 pF gives a spike (over-compensated).",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":1,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,6],[8,10]],"p":{"vlo":0,"vhi":10,"freq":500}},
+    {"id":"R1U","type":"res","pins":[[18,6],[18,10]],"p":{"r":9000000}},
+    {"id":"C1U","type":"cap","pins":[[22,6],[22,10]],"p":{"c":5e-12}},
+    {"id":"R2U","type":"res","pins":[[18,10],[18,14]],"p":{"r":1000000}},
+    {"id":"C2U","type":"cap","pins":[[22,10],[22,14]],"p":{"c":1.2e-10}},
+    {"id":"R1O","type":"res","pins":[[32,6],[32,10]],"p":{"r":9000000}},
+    {"id":"C1O","type":"cap","pins":[[36,6],[36,10]],"p":{"c":1.333e-11}},
+    {"id":"R2O","type":"res","pins":[[32,10],[32,14]],"p":{"r":1000000}},
+    {"id":"C2O","type":"cap","pins":[[36,10],[36,14]],"p":{"c":1.2e-10}},
+    {"id":"R1H","type":"res","pins":[[46,6],[46,10]],"p":{"r":9000000}},
+    {"id":"C1H","type":"cap","pins":[[50,6],[50,10]],"p":{"c":3e-11}},
+    {"id":"R2H","type":"res","pins":[[46,10],[46,14]],"p":{"r":1000000}},
+    {"id":"C2H","type":"cap","pins":[[50,10],[50,14]],"p":{"c":1.2e-10}},
+    {"id":"GND1","type":"gnd","pins":[[8,10]]},
+    {"id":"GND2","type":"gnd","pins":[[18,14]]},
+    {"id":"GND3","type":"gnd","pins":[[22,14]]},
+    {"id":"GND4","type":"gnd","pins":[[32,14]]},
+    {"id":"GND5","type":"gnd","pins":[[36,14]]},
+    {"id":"GND6","type":"gnd","pins":[[46,14]]},
+    {"id":"GND7","type":"gnd","pins":[[50,14]]}
+  ],
+  "wires": [
+    [22,10,25,10], [22,10,18,10], [36,10,39,10], [36,10,32,10], [46,10,50,10], [53,10,50,10], [18,6,8,6],
+    [18,6,22,6], [46,6,50,6], [46,6,36,6], [22,6,32,6], [32,6,36,6]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,6]},
+    {"name":"UNDER","at":[25,10]},
+    {"name":"OK","at":[39,10]},
+    {"name":"OVER","at":[53,10]}
+  ],
+  "probes": [
+    {"label":"V under","kind":"v","at":[18,10]},
+    {"label":"V ok","kind":"v","at":[32,10]},
+    {"label":"V over","kind":"v","at":[46,10]},
+    {"label":"V in","kind":"v","at":[8,6]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,26.36],"text":"WHAT IT DOES: shows why an oscilloscope 10x probe has an adjustment screw, and what the\\ndisplay looks like when it is set wrongly. The same 10 V, 500 Hz square wave (V1) drives\\nthree probes that differ only in C1 (5 pF, 13.3 pF, 30 pF). Each probe is meant to show\\nexactly one tenth of the signal, so a correct one displays a clean 1 V square wave.\\n\\nHOW IT WORKS: each probe has two dividers working at once. R1 (9 MΩ) and the scope's own\\ninput resistance R2 (1 MΩ) divide the signal by ten, but only for slow or steady signals.\\nThe scope input also has capacitance, C2=120 pF, and a capacitor passes a fast edge much\\nmore easily than a resistor does, so at the instant of an edge the capacitors take over\\nand the divider is C1 against C2: C1/(C1+C2). Only if that is also 1/10, which needs\\nC1=13.3 pF, does the edge jump straight to the right level and stay there. Too small a C1\\n(5 pF) makes the edge jump to only 0.4 V. Then the resistors slowly pull the voltage up to\\n1.0 V with a time constant of 0.11 ms, so the corners are rounded. Too big a C1 (30 pF)\\nmakes the edge jump to 2.0 V. Then the resistors pull it down to 1.0 V in the same way,\\nleaving a spike.","explain":true},
+    {"kind":"text","at":[4,40.16],"text":"WATCH: V ok jumps to 1.00 V at once and stays. V under starts at 0.40 V and creeps up,\\n0.90 V after 0.2 ms. V over starts at 2.0 V and falls, to 1.23 V after 0.2 ms. All three\\nend at 1.00 V, the tenth of 10 V that the resistors set.\\n\\nTRY: change C2O to 150 pF, as if the OK probe were plugged into a scope with more input\\ncapacitance. The edge on V ok now jumps to only 0.82 V and then creeps up to 1.00 V: the\\nprobe is under-compensated and has to be re-adjusted for the new scope.","explain":true},
+    {"kind":"text","at":[15.5,17],"text":"UNDER: C1 is too\\nsmall, so each edge\\njumps too little and\\nthen creeps up.","explain":true},
+    {"kind":"text","at":[29.5,17],"text":"OK: C1 is just right,\\nso the capacitors and\\nthe resistors both\\ndivide by 10 and the\\nedge is clean.","explain":true},
+    {"kind":"text","at":[43.5,17],"text":"OVER: C1 is too big,\\nso each edge jumps too\\nfar and then falls\\nback.","explain":true},
+    {"kind":"text","at":[2,17.5],"text":"R1 and C1 are the\\nprobe. R2 and C2 are\\nthe scope's input.","explain":true}
+  ]
+}
+`;export{e as default};

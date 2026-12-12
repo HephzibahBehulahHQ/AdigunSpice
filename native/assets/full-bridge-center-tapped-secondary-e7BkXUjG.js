@@ -1,0 +1,72 @@
+var e=`{
+  "bsc": 1,
+  "name": "Full-bridge converter with a centre-tapped secondary (48 V to 16 V)",
+  "category": "Transformers",
+  "description": "Four MOSFETs drive the 24-turn primary with +48 V (M1 and M4 on) and -48 V (M2 and M3 on), 4 µs each of every 5 µs half period, so the core swings ±0.16 T (48 V × 4 µs on 24 turns and 50 mm²). The 10 + 10 turn secondary has its centre tap on ground: 20 V per half, rectified by D1 / D2 and averaged by the 47 µH / 100 µF filter to 20 × 0.8 = 16 V before the drops (15.6 V in the simulation), 2 A into 8 Ω. A 2.2 µF capacitor in series with the primary blocks any DC. Each switch sees only the 48 V input (a push-pull switch sees 2 ×).",
+  "sim": {"dt":5e-8,"speed":0.00015,"vRange":70,"simulate":{"stop":0.0015,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,23],[8,27]],"p":{"v":48}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[15,9],[12,11],[15,13]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[8,9],[8,13]],"p":{"v1":0,"v2":12,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"M2","type":"nmos","variant":"power","pins":[[15,36],[12,38],[15,40]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG2","type":"vpulse","pins":[[8,36],[8,40]],"p":{"v1":0,"v2":12,"delay":0.000005,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"M3","type":"nmos","variant":"power","pins":[[28,9],[25,11],[28,13]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG3","type":"vpulse","pins":[[21,9],[21,13]],"p":{"v1":0,"v2":12,"delay":0.000005,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"M4","type":"nmos","variant":"power","pins":[[28,36],[25,38],[28,40]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG4","type":"vpulse","pins":[[21,36],[21,40]],"p":{"v1":0,"v2":12,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"T1","type":"xfmr_wdg","pins":[[33,25],[33,27],[39,25],[39,27],[39,29]],"p":{"windings":[{"name":"Pri","pins":["P1","P2"],"turns":[24],"side":"l","r":0.05,"llk":8e-7},{"name":"Sec","pins":["SA","SC","SB"],"turns":[10,10],"side":"r","r":0.02,"llk":3e-7}],"lp":0.001,"k":0.995,"ae":0.00005,"bsat":0.3,"lsat":0.03,"rc":20000,"calc_mode":"bipolar","calc_v":48,"calc_f":100000,"calc_d":0.8,"calc_i":0.1}},
+    {"id":"C2","type":"cap","pins":[[34,17],[38,17]],"p":{"c":0.0000022}},
+    {"id":"D1","type":"diode","pins":[[42,11],[46,11]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":150,"cj0":1e-10}},
+    {"id":"D2","type":"diode","pins":[[42,38],[46,38]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":150,"cj0":1e-10}},
+    {"id":"R3","type":"res","pins":[[42,17],[46,17]],"p":{"r":22}},
+    {"id":"C5","type":"cap","pins":[[50,17],[54,17]],"p":{"c":1e-9}},
+    {"id":"R4","type":"res","pins":[[42,44],[46,44]],"p":{"r":22}},
+    {"id":"C6","type":"cap","pins":[[50,44],[54,44]],"p":{"c":1e-9}},
+    {"id":"L1","type":"ind","pins":[[50,11],[54,11]],"p":{"l":0.000047,"dcr":0.02}},
+    {"id":"C1","type":"cap","pins":[[52,23],[52,27]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[56,23],[56,27]],"p":{"r":8}},
+    {"id":"GND1","type":"gnd","pins":[[8,27]]},
+    {"id":"GND2","type":"gnd","pins":[[15,40]]},
+    {"id":"GND3","type":"gnd","pins":[[8,40]]},
+    {"id":"GND4","type":"gnd","pins":[[28,40]]},
+    {"id":"GND5","type":"gnd","pins":[[21,40]]},
+    {"id":"GND6","type":"gnd","pins":[[39,27]]},
+    {"id":"GND7","type":"gnd","pins":[[52,27]]},
+    {"id":"GND8","type":"gnd","pins":[[56,27]]}
+  ],
+  "wires": [
+    [46,17,50,17], [46,44,50,44], [11,11,12,11], [11,9,11,11], [8,9,11,9], [11,38,12,38],
+    [11,36,11,38], [8,36,11,36], [24,11,25,11], [24,9,24,11], [21,9,24,9], [24,38,25,38],
+    [24,36,24,38], [21,36,24,36], [33,24,33,25], [33,24,38,24], [38,17,38,24], [54,11,56,11],
+    [56,11,56,19], [52,19,56,19], [52,19,52,23], [52,23,56,23], [39,25,42,25], [42,17,42,25],
+    [42,11,42,17], [39,29,39,38], [39,38,42,38], [42,38,42,44], [8,23,17,23], [17,8,17,23],
+    [15,8,17,8], [15,8,15,9], [17,7,17,8], [17,7,28,7], [28,7,28,9], [28,13,28,14],
+    [21,14,28,14], [21,13,21,14], [28,14,28,27], [28,27,33,27], [28,27,28,36], [46,11,50,11],
+    [50,11,50,13], [50,13,54,13], [54,13,54,17], [50,9,50,11], [50,9,58,9], [58,9,58,38],
+    [46,38,54,38], [54,38,58,38], [54,38,54,44], [15,13,15,14], [8,14,15,14], [8,13,8,14],
+    [6,14,8,14], [6,14,6,30], [6,30,15,30], [15,30,15,36], [6,6,6,14], [6,6,34,6],
+    [34,6,34,17]
+  ],
+  "labels": [
+    {"name":"BRIDGE_A","at":[15,13]},
+    {"name":"BRIDGE_B","at":[28,13]},
+    {"name":"OUT","at":[54,11]}
+  ],
+  "probes": [
+    {"label":"V bridge A","kind":"v","at":[15,13]},
+    {"label":"V bridge B","kind":"v","at":[28,13]},
+    {"label":"V out","kind":"v","at":[54,11]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I primary","kind":"i","part":"T1","pin":0}
+  ],
+  "graphics": [
+    {"kind":"text","at":[59.4,6.4],"text":"WHAT IT DOES: a full-bridge\\nconverter: 48 V in, 15.6 V out,\\nthrough a transformer driven in both\\ndirections by four switches.\\n\\nHOW IT WORKS: M1 and M4 are on for 4\\nµs: bridge A is at 48 V, bridge B at\\n0 V, so +48 V is across the 24-turn\\nprimary (C2 blocks DC). Each\\nsecondary half has 10 turns, so it\\nshows 20 V and D1 puts 20 V on L1.\\nAfter a 1 µs pause, M2 and M3 are on\\nfor 4 µs: the primary sees -48 V,\\nthe other half is positive, D2\\nconducts and L1 gets another 20 V\\npulse. L1 sees 20 V for 8 µs of\\nevery 10: Vout = 20 V × 0.8 = 16 V\\nideal, 15.6 V measured.","explain":true},
+    {"kind":"text","at":[59.4,20.4],"text":"WATCH: V bridge A and V bridge B are\\nsquare waves in opposite phase with\\na 1 µs gap. I primary swings -1.4 A\\nto +1.4 A and I L1 runs 1.8 A to 2.1\\nA. V out overshoots to 17.9 V at 0.5\\nms, then settles at 15.6 V.\\n\\nTRY: set the width of VG1 to VG4 to\\n4.4 µs: V out rises to 17.3 V (ideal\\n17.6 V).","explain":true},
+    {"kind":"text","at":[18.5,16.3],"text":"The four switches form a\\nbridge: M1 and M4 are on\\ntogether for 4 µs (+48 V\\nacross the primary), then\\nM2 and M3 for 4 µs (-48\\nV). VG1 to VG4 are the\\ngate drives, each floating\\non its own source.","explain":true},
+    {"kind":"text","at":[29,19.2],"text":"C2 (2.2 µF) blocks any\\nDC from the primary, so\\nthe core swings equally\\nboth ways: 192 uVs / (24\\nturns × 50 mm2) = 0.16\\nT.","explain":true},
+    {"kind":"text","at":[42,27.6],"text":"D1 and D2 each rectify one\\nhalf of the secondary, which\\nhas its centre tap on ground.\\nR3/C5 and R4/C6 (22 Ω, 1 nF)\\ndamp the ringing.","explain":true},
+    {"kind":"text","at":[45,19],"text":"L1 and C1 average the\\npulses: RL (8 Ω) draws\\n15.6 V / 8 = 1.96 A.","explain":true},
+    {"kind":"text","at":[39.5,31.5],"text":"The primary is one 24-turn winding\\nbetween the two bridge legs. The centre\\ntap of the 10 + 10 turn secondary is on\\nground. The dot is at the SWA end of the\\nprimary and at XA on the secondary.","explain":true}
+  ]
+}
+`;export{e as default};

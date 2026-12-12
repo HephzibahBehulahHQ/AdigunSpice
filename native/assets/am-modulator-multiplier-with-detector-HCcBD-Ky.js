@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "AM generation with an analog multiplier and diode detection",
+  "category": "RF",
+  "description": "W = X·Y/10 + Z: with the 100 kHz carrier on Y and Z and a 2 kHz, 5 V message on X, the output is the carrier × (1 + X/10), 50 % amplitude modulation. A diode, a 1 nF capacitor and a 20 kΩ resistor (τ = 20 µs, between carrier and message periods) recover the 2 kHz envelope.",
+  "sim": {"dt":1e-7,"speed":0.00015,"vRange":4,"simulate":{"stop":0.0015,"maxStep":2e-7}},
+  "parts": [
+    {"id":"VP","type":"vdc","pins":[[8,14],[8,18]],"p":{"v":15}},
+    {"id":"VN","type":"vdc","pins":[[8,24],[8,28]],"p":{"v":15}},
+    {"id":"VM","type":"vsin","pins":[[8,34],[8,38]],"p":{"amp":5,"freq":2000}},
+    {"id":"VC","type":"vsin","pins":[[12,34],[12,38]],"p":{"amp":2,"freq":100000}},
+    {"id":"U1","type":"mult","pins":[[12,13],[12,15],[12,17],[12,19],[18,15],[18,17],[15,9],[15,23]],"p":{"scale":10}},
+    {"id":"D1","type":"diode","pins":[[22,16],[26,16]],"p":{"is":2e-7,"n":1.05,"rs":5,"bv":30,"cj0":1e-12}},
+    {"id":"C1","type":"cap","pins":[[24,24],[24,28]],"p":{"c":1e-9}},
+    {"id":"R1","type":"res","pins":[[28,24],[28,28]],"p":{"r":20000}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]},
+    {"id":"GND2","type":"gnd","pins":[[8,24]]},
+    {"id":"GND3","type":"gnd","pins":[[8,38]]},
+    {"id":"GND4","type":"gnd","pins":[[12,38]]},
+    {"id":"GND5","type":"gnd","pins":[[12,15]]},
+    {"id":"GND6","type":"gnd","pins":[[12,19]]},
+    {"id":"GND7","type":"gnd","pins":[[24,28]]},
+    {"id":"GND8","type":"gnd","pins":[[28,28]]}
+  ],
+  "wires": [
+    [8,13,8,14], [15,8,15,9], [8,28,8,29], [15,23,15,24], [18,17,22,17], [22,16,22,17],
+    [26,16,26,24], [24,24,26,24], [26,24,28,24], [6,34,8,34], [6,12,6,34], [6,12,11,12],
+    [11,12,11,13], [11,13,12,13], [12,34,13,34], [13,28,13,34], [11,28,13,28], [11,17,11,25],
+    [11,25,11,28], [11,17,12,17], [11,25,20,25], [20,15,20,25], [18,15,20,15]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,13]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VEE","at":[8,29]},
+    {"name":"VEE","at":[15,24]},
+    {"name":"MESSAGE","at":[8,34]},
+    {"name":"AM_WAVE","at":[18,17]},
+    {"name":"DETECTED","at":[26,16]}
+  ],
+  "probes": [
+    {"label":"V message","kind":"v","at":[8,34]},
+    {"label":"V AM wave","kind":"v","at":[18,17]},
+    {"label":"V detected","kind":"v","at":[26,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,8],"text":"WHAT IT DOES: makes an amplitude-modulated (AM) wave and then recovers the message\\nfrom it. AM is how AM radio sends sound: a fast carrier wave (100 kHz here) is made\\nbigger and smaller in step with a slow message (2 kHz), and the message is the outline\\nof the carrier's peaks.\\n\\nHOW IT WORKS: U1 is an analog multiplier whose output is X × Y/10 + Z. The 2 kHz\\nmessage VM (5 V peak) is on X, and the carrier VC is on both Y and Z, so the output is\\ncarrier × X/10 + carrier = carrier × (1+X/10). The carrier is always present and the\\nmessage only scales it: 1.5 times when X is +5 V and 0.5 times when it is -5 V. To get\\nthe message back, D1 lets current into C1 only when the wave is higher than the\\nvoltage already on C1, so C1 charges up to each carrier peak, and between peaks R1\\ndrains it slowly. R1 × C1 = 20 µs is longer than the 10 µs carrier cycle, so C1 holds\\nits charge from peak to peak, but much shorter than the 500 µs message cycle, so C1\\ncan follow the outline down as well as up.\\n\\nWATCH: AM_WAVE is a 100 kHz wave whose peaks swell to 3.0 V and shrink to 1.0 V every\\n0.5 ms. DETECTED traces the outline, between 2.8 V and 0.55 V (D1 costs about 0.2 V),\\nwith a DC level of about 1.5 V that a later stage would remove.\\n\\nTRY: set the amplitude of VM to 10 V. The factor 1+X/10 now swings from 2 to 0, so the\\npeaks of AM_WAVE swell to 4.0 V and shrink to almost 0 V (full modulation).","explain":true},
+    {"kind":"text","at":[19.5,9],"text":"U1 multiplies the\\nmessage by the carrier\\nand adds the carrier\\nback. VP and VN (15 V\\neach) are the supply\\nthat U1 needs for its\\noutput to swing both\\nways.","explain":true},
+    {"kind":"text","at":[14,35.5],"text":"VM is the message, a 2 kHz tone. VC is\\nthe 100 kHz carrier that the message\\nrides on.","explain":true},
+    {"kind":"text","at":[21,30],"text":"D1, C1 and R1 are the detector: D1\\npasses only the peaks into C1, and\\nR1 slowly lets C1 follow them down.","explain":true}
+  ]
+}
+`;export{e as default};

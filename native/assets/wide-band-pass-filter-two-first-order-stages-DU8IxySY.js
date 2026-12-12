@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Wide band-pass filter: a first-order high-pass and low-pass in cascade",
+  "category": "Op-amp circuits",
+  "description": "When the pass band spans decades there is no need for a resonant filter: an inverting high-pass stage with its corner at 100 Hz followed by an inverting low-pass stage with its corner at 10 kHz (each of gain 1) gives a flat 40 dB-wide band between them with 20 dB per decade skirts. The AC analysis shows -3 dB at the two corners, -20 dB one decade outside.",
+  "sim": {"dt":0.000001,"speed":0.0004,"vRange":1.5,"simulate":{"stop":0.004,"maxStep":0.000002},"ac":{"source":"V1","fStart":1,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,20],[8,24]],"p":{"amp":0.5,"freq":1000}},
+    {"id":"C1","type":"cap","pins":[[12,22],[16,22]],"p":{"c":1.59e-7}},
+    {"id":"R1","type":"res","pins":[[20,22],[24,22]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[28,23],[28,21],[34,22]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R2","type":"res","pins":[[29,14],[33,14]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[38,22],[42,22]],"p":{"r":10000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[46,23],[46,21],[52,22]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R4","type":"res","pins":[[47,14],[51,14]],"p":{"r":10000}},
+    {"id":"C2","type":"cap","pins":[[47,9],[51,9]],"p":{"c":1.59e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[28,23]]},
+    {"id":"GND3","type":"gnd","pins":[[46,23]]}
+  ],
+  "wires": [
+    [16,22,20,22], [8,20,12,20], [12,20,12,22], [24,21,24,22], [24,21,27,21], [27,21,28,21],
+    [27,14,27,21], [27,14,29,14], [34,22,35,22], [35,22,38,22], [35,14,35,22], [33,14,35,14],
+    [52,22,53,22], [53,14,53,22], [51,14,53,14], [51,9,51,14], [42,21,42,22], [42,21,45,21],
+    [45,21,46,21], [45,14,45,21], [45,14,47,14], [47,9,47,14]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,20]},
+    {"name":"MID","at":[34,22]},
+    {"name":"OUT","at":[52,22]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,20]},
+    {"label":"V mid","kind":"v","at":[34,22]},
+    {"label":"V out","kind":"v","at":[52,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-8.5],"text":"WHAT IT DOES: passes signals between about 100 Hz and 10 kHz and attenuates those\\noutside, with a wide flat middle. When the pass band covers decades, two simple filters\\nin a row are enough, without a resonant filter.\\n\\nHOW IT WORKS: stage 1 (C1, R1, U1, R2) is a high-pass filter. C1 is in series with the\\ninput, and a capacitor's resistance to a signal falls as the frequency rises. At low\\nfrequency C1 passes little current to the op-amp, so little gets through. At high\\nfrequency C1 is nearly a wire, and the stage is a plain inverting amplifier with a gain\\nof -R2/R1 = -1. The change happens around 1/(2 pi R1 C1) = 100 Hz. Stage 2 (R3, R4, C2,\\nU2) is a low-pass filter. At low frequency C2 passes no current, so the gain is -R4/R3 =\\n-1. At high frequency C2 becomes a short across the feedback and shorts out R4, so the\\ngain falls toward 0. The change happens around 1/(2 pi R4 C2) = 10 kHz. Between 100 Hz\\nand 10 kHz both stages have a gain of 1, and the two inversions cancel, so the signal\\ncomes out the right way up.\\n\\nWATCH: in the Bode plot the gain is 0 dB from about 1 kHz to 10 kHz, 3 dB down at 100 Hz\\nand at 10 kHz, and 20 dB down a decade outside them (10 Hz and 100 kHz). V mid and V out\\nare both 0.5 V peak at 1 kHz.\\n\\nTRY: make C2 ten times bigger (15.9 nF). The low-pass corner moves down to 1 kHz, the\\npass band shrinks to 100 Hz to 1 kHz, and the gain at 1 kHz is already 3 dB down.","explain":true},
+    {"kind":"text","at":[14,16],"text":"Stage 1, the high-pass: C1 blocks\\nlow frequencies and lets higher\\nones through, so the circuit\\nignores DC and rumble below 100\\nHz.","explain":true},
+    {"kind":"text","at":[36,16],"text":"Stage 2, the low-pass: C2 across\\nR4 short-circuits the feedback at\\nhigh frequencies, so the gain\\nfalls above 10 kHz.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,35 @@
+var e=`{
+  "bsc": 1,
+  "name": "Non-inverting amplifier, gain 11",
+  "category": "Op-amp circuits",
+  "description": "Gain = 1 + RF/RG = 11. The input drives the high-impedance + input directly, so the source is not loaded. The output is in phase with the input.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":6,"simulate":{"stop":0.005,"maxStep":0.000001},"ac":{"source":"V1","fStart":10,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,9],[2,13]],"p":{"amp":0.4,"freq":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[14,6],[14,8],[20,7]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"RF","type":"res","pins":[[15,10],[19,10]],"p":{"r":10000}},
+    {"id":"RG","type":"res","pins":[[14,11],[14,15]],"p":{"r":1000}},
+    {"id":"RL","type":"res","pins":[[24,10],[24,14]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,16]]}
+  ],
+  "wires": [
+    [2,6,2,9], [2,13,2,16], [2,6,14,6], [14,8,14,10], [14,10,15,10], [19,10,20,10],
+    [20,7,20,10], [20,7,24,7], [14,10,14,11], [14,15,14,16], [24,7,24,10], [24,14,24,16],
+    [2,16,8,16], [8,16,14,16], [14,16,24,16]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[24,7]},
+    {"name":"IN","at":[2,6]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,6]},
+    {"label":"V out","kind":"v","at":[24,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-6],"text":"WHAT IT DOES: makes the input signal 11 times bigger, with the same\\nshape and not inverted, and draws almost no current from the source.\\n\\nHOW IT WORKS: an op-amp pushes its output up or down until its two\\ninputs are at the same voltage. IN goes straight to the + input. RF and\\nRG divide OUT down to 1/11 and feed that back to the - input. The two\\ninputs can only match when OUT is 11 times IN.\\n\\nWATCH: V out swings 4.4 V peak while V in swings 0.4 V peak, rising and\\nfalling together.\\n\\nTRY: change RF to 4.7k. The gain becomes 1 + 4.7k/1k = 5.7, and V out\\ndrops to about 2.3 V peak.","explain":true},
+    {"kind":"text","at":[4,10],"text":"V1 is the signal to amplify: a\\n0.4 V peak, 1 kHz sine.","explain":true},
+    {"kind":"text","at":[16,12],"text":"RF and RG set the gain:\\n1 + RF/RG = 1 + 10k/1k =\\n11.","explain":true},
+    {"kind":"text","at":[26,10],"text":"RL is the load. U1\\nsupplies its current,\\nnot the source.","explain":true}
+  ]
+}
+`;export{e as default};

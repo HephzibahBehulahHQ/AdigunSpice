@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPICE simulator for Windows: free, with a live view</title>
+<meta name="description" content="Free, open-source SPICE simulator for Windows 10 and 11 with a schematic editor that runs while you draw. Opens LTspice, KiCad and Multisim files.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="SPICE simulator for Windows: free, with a live view">
+<meta property="og:description" content="Free, open-source SPICE simulator for Windows 10 and 11 with a schematic editor that runs while you draw. Opens LTspice, KiCad and Multisim files.">
+<meta property="og:url" content="https://bspicesim.com/spice-simulator-windows">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SPICE simulator for Windows: free, with a live view">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SPICE simulator for Windows: free, with a live view">
+<meta name="twitter:description" content="Free, open-source SPICE simulator for Windows 10 and 11 with a schematic editor that runs while you draw. Opens LTspice, KiCad and Multisim files.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SPICE simulator for Windows: free, with a live view","description":"Free, open-source SPICE simulator for Windows 10 and 11 with a schematic editor that runs while you draw. Opens LTspice, KiCad and Multisim files.","datePublished":"2026-12-05","dateModified":"2026-12-05","url":"https://bspicesim.com/spice-simulator-windows","mainEntityOfPage":"https://bspicesim.com/spice-simulator-windows","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"SPICE simulator for Windows","item":"https://bspicesim.com/spice-simulator-windows"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free SPICE simulator for Windows?","acceptedAnswer":{"@type":"Answer","text":"Yes, several. LTspice, QSPICE, TINA-TI and PSpice for TI are free downloads, ngspice and Qucs-S are free open source, and Adigun Spice is free and open source with a schematic editor that runs while you draw. The table above lists them with their sources."}},{"@type":"Question","name":"Which Windows versions does Adigun Spice run on?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 and 11 on x64. LTspice also lists a Windows 11 ARM64 build, and Adigun Spice does not."}},{"@type":"Question","name":"Why does Windows SmartScreen warn about the installer?","acceptedAnswer":{"@type":"Answer","text":"The installers are not code-signed yet, so SmartScreen asks once before the first start."}},{"@type":"Question","name":"Do I need to install ngspice separately?","acceptedAnswer":{"@type":"Answer","text":"No. ngspice 47 comes with Adigun Spice. Circuits made of built-in parts run on its own engine, and circuits with vendor models run in ngspice."}},{"@type":"Question","name":"Can I open my LTspice or PSpice files on Windows?","acceptedAnswer":{"@type":"Answer","text":"LTspice .asc schematics import with their parts, wiring and the models they name. PSpice-dialect models are converted when they load. OrCAD Capture schematics are not on the import list, so export a netlist from OrCAD and import that."}},{"@type":"Question","name":"Can I try it on Windows without installing anything?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models, and the vendor library needs the desktop app."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">A free SPICE simulator for Windows, with a schematic editor that runs</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice is a free, open-source SPICE simulator for Windows 10 and 11 (x64) with a schematic editor that runs the circuit while you draw: wires take the colour of their voltage, current dots move through the parts, and you can change a value while it runs. It opens LTspice, KiCad, EasyEDA Pro, Altium and Multisim files and runs 160,784 vendor models in the desktop app. The installer is in the <a href="/#download">download section</a>.</p>
+      <p class="lede">The full app also runs in a browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, with about 600 open-licensed models and nothing to sign up for.</p>
+      <p class="art-date">Written on 5 December 2026 for Adigun Spice 1.0.0. Facts about other tools come from the sources at the bottom, each with the date it was read.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>SPICE simulators for Windows, side by side</h2>
+      <p>Windows has the most choice. This table uses the facts from <a href="/best-spice-simulator">the nine-tool comparison</a>, with the date each source was read.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="SPICE simulators for Windows compared, 5 December 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Price</th><th scope="col">Windows versions</th><th scope="col">Live while you draw</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adigun Spice</th><td data-label="Price">Free, also for work</td><td data-label="Windows versions">Windows 10 and 11, x64</td><td data-label="Live while you draw">Yes</td><td data-label="Notes">Opens KiCad, EasyEDA Pro, LTspice, Altium, Multisim. Version 1.1.0.</td></tr>
+          <tr><th scope="row">LTspice</th><td data-label="Price">Free [1]</td><td data-label="Windows versions">Windows 10/11 x64 and Windows 11 ARM64 [1]</td><td data-label="Live while you draw">No, you run, then plot</td><td data-label="Notes">The mature free default. <a href="/vs-ltspice">Compared here</a>.</td></tr>
+          <tr><th scope="row">QSPICE</th><td data-label="Price">Free, also for commercial use [2]</td><td data-label="Windows versions">64-bit Windows 10 or 11 [2]</td><td data-label="Live while you draw">No</td><td data-label="Notes">Compiles C++ and Verilog blocks to native code [2].</td></tr>
+          <tr><th scope="row">PSpice for TI</th><td data-label="Price">Free, needs a MyTI account [3]</td><td data-label="Windows versions">Windows [3]</td><td data-label="Live while you draw">No</td><td data-label="Notes">TI models. <a href="/pspice-alternative">PSpice alternatives</a>.</td></tr>
+          <tr><th scope="row">TINA-TI</th><td data-label="Price">Free from TI [4]</td><td data-label="Windows versions">Windows [4]</td><td data-label="Live while you draw">No</td><td data-label="Notes">A limited version of TINA, made for TI parts [4].</td></tr>
+          <tr><th scope="row">ngspice</th><td data-label="Price">Free, open source [5]</td><td data-label="Windows versions">Windows binaries [5]</td><td data-label="Live while you draw">No schematic</td><td data-label="Notes"><a href="/ngspice-gui">Front ends for ngspice</a>.</td></tr>
+          <tr><th scope="row">Multisim</th><td data-label="Price">Paid desktop editions, see vendor [6]</td><td data-label="Windows versions">Windows [6]</td><td data-label="Live while you draw">No</td><td data-label="Notes">NI Circuit Design Suite. <a href="/multisim-live-alternative">Multisim Live alternative</a>.</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What Adigun Spice gives you on Windows</h2>
+      <ul class="plus">
+        <li><b>A live schematic.</b> Change a part and the circuit answers. <kbd>F5</kbd> runs the full analysis on the same schematic: transient, AC, DC sweep, operating point, parameter step, FFT, noise, pole-zero, loop gain, Monte Carlo and worst case.</li>
+        <li><b>Your existing work.</b> File &gt; Import reads LTspice <code>.asc</code>, KiCad 6 to 10, EasyEDA Pro, Altium and Multisim schematics and SPICE netlists. Models in PSpice, LTspice and HSPICE dialects are converted on the way in.</li>
+        <li><b>Vendor models.</b> 160,784 models from more than 70 makers run in ngspice 47, which comes with the app.</li>
+        <li><b>Checked numbers.</b> 4,647 of 4,647 signals match ngspice on 455 test circuits in the 1.0.0 run of 28 November 2026.</li>
+        <li><b>More in the box.</b> A microcontroller part that runs code against the pin voltages, 17 design calculators, 1,000 example circuits, the <code>bspice</code> command line and an MCP server for AI agents.</li>
+      </ul>
+      <h2>What to know before you install</h2>
+      <ul class="plus">
+        <li>The installers are not code-signed yet. Windows SmartScreen asks once.</li>
+        <li>It is x64 Windows. LTspice also has a Windows 11 ARM64 build [1], and Adigun Spice does not list one.</li>
+        <li>It is new (1.1.0), where LTspice and ngspice have been used for years by many more people.</li>
+        <li>The browser version runs generic and open-licensed models only. The vendor library needs the desktop app.</li>
+      </ul>
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Analog Devices, <a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" rel="noopener">LTspice</a>, as archived on 17 September 2026.</li>
+        <li>Qorvo, QSPICE, read through search on 28 November 2026: free for commercial and educational use, 64-bit Windows 10 or 11.</li>
+        <li>Texas Instruments, <a href="https://www.ti.com/tool/PSPICE-FOR-TI" rel="noopener">PSpice for TI</a>, read through search on 28 November 2026, and the TI E2E forum thread on its operating system requirements, read on 5 December 2026.</li>
+        <li>Texas Instruments, TINA-TI, read through search on 28 November 2026.</li>
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io</a>, read on 18 November 2026.</li>
+        <li>Digilent, Multisim Live EOL Letter, as quoted in search results on 19 November 2026, and NI Circuit Design Suite.</li>
+        <li>Adigun Spice: <a href="/#download">downloads</a>, <a href="/manual/s01">chapter 1, getting started</a>, <a href="/manual/s76">chapter 76, verification</a>.</li>
+      </ol>
+      <p class="fine">LTspice is a registered trademark of Analog Devices, Inc. Windows is a trademark of Microsoft. Multisim is a trademark of National Instruments. Adigun Spice is not affiliated with any of them.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See the live view first</h2><p>Run the full app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, with nothing to install and no sign-up.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/best-spice-simulator">Best SPICE simulators in 2026</a>: nine tools compared, with sources</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a>: a free LTspice alternative, with sources</li><li><a href="/circuit-simulator-mac">Circuit simulator for Mac</a> and <a href="/spice-simulator-linux">for Linux</a></li><li><a href="/pspice-alternative">PSpice alternative</a>: reads PSpice-dialect models</li><li><a href="/try">Browser demo</a>: twelve circuits running live</li></ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Is there a free SPICE simulator for Windows?</h3>
+<p>Yes, several. LTspice, QSPICE, TINA-TI and PSpice for TI are free downloads, ngspice and Qucs-S are free open source, and Adigun Spice is free and open source with a schematic editor that runs while you draw. The table above lists them with their sources.</p>
+<h3>Which Windows versions does Adigun Spice run on?</h3>
+<p>Windows 10 and 11 on x64. LTspice also lists a Windows 11 ARM64 build, and Adigun Spice does not.</p>
+<h3>Why does Windows SmartScreen warn about the installer?</h3>
+<p>The installers are not code-signed yet, so SmartScreen asks once before the first start.</p>
+<h3>Do I need to install ngspice separately?</h3>
+<p>No. ngspice 47 comes with Adigun Spice. Circuits made of built-in parts run on its own engine, and circuits with vendor models run in ngspice.</p>
+<h3>Can I open my LTspice or PSpice files on Windows?</h3>
+<p>LTspice .asc schematics import with their parts, wiring and the models they name. PSpice-dialect models are converted when they load. OrCAD Capture schematics are not on the import list, so export a netlist from OrCAD and import that.</p>
+<h3>Can I try it on Windows without installing anything?</h3>
+<p>Yes. The full app runs in a browser at app.bspicesim.com, free and with no sign-up. It runs about 600 open-licensed models, and the vendor library needs the desktop app.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

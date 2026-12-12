@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Multiple-feedback high-pass, 1 kHz Butterworth",
+  "category": "Filters",
+  "description": "Inverting second-order high-pass (Deliyannis): three equal 10 nF capacitors (gain −C1/C2 = −1), R2 = 7.5 kΩ to ground and R1 = 33.8 kΩ in the feedback give f0 = 1 kHz, Q = 0.707. A 100 Hz hum on a 3 kHz signal is attenuated by about 40 dB. The output is inverted.",
+  "sim": {"dt":0.000002,"speed":0.003,"vRange":1.3,"simulate":{"stop":0.03,"maxStep":0.000004},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V2","type":"vsin","pins":[[8,29],[8,33]],"p":{"amp":0.5,"freq":100}},
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":0.5,"freq":3000}},
+    {"id":"C1","type":"cap","pins":[[12,21],[16,21]],"p":{"c":1e-8}},
+    {"id":"C3","type":"cap","pins":[[20,21],[24,21]],"p":{"c":1e-8}},
+    {"id":"R2","type":"res","pins":[[14,29],[14,33]],"p":{"r":7500}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[19,32],[19,30],[25,31]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[20,15],[24,15]],"p":{"r":33800}},
+    {"id":"C2","type":"cap","pins":[[20,9],[24,9]],"p":{"c":1e-8}},
+    {"id":"GND1","type":"gnd","pins":[[8,33]]},
+    {"id":"GND2","type":"gnd","pins":[[14,33]]},
+    {"id":"GND3","type":"gnd","pins":[[19,32]]}
+  ],
+  "wires": [
+    [8,23,8,29], [8,19,12,19], [12,19,12,21], [24,19,24,21], [20,19,24,19], [20,15,20,19],
+    [18,19,20,19], [18,19,18,30], [18,30,19,30], [25,31,26,31], [26,15,26,31], [24,15,26,15],
+    [24,9,24,15], [16,21,17,21], [17,21,20,21], [16,21,16,29], [14,29,16,29], [17,9,17,21],
+    [17,9,20,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,19]},
+    {"name":"OUT","at":[25,31]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V out","kind":"v","at":[25,31]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[35,8],"text":"WHAT IT DOES: passes a 3 kHz signal (V1, 0.5 V) and removes a 100 Hz hum (V2, 0.5 V) in\\nseries with it, with a corner at 1 kHz and a steep fall below it (40 dB for each tenfold\\ndrop in frequency). It also turns the signal upside down (gain -1).\\n\\nHOW IT WORKS: the op-amp's + input is grounded, so it pushes OUT up or down until its -\\ninput is at 0 V too. Any current that reaches the - input must then leave through R1 to\\nOUT, so the stage inverts. The capacitors decide how much current arrives. A capacitor's\\nresistance to AC (1/(2*pi*f*C)) rises as the frequency falls. C1 and C3 are in series in\\nthe input path, and at 100 Hz each is 160 kΩ, so almost no current reaches the - input and\\nOUT stays near 0 V. At 3 kHz each is 5.3 kΩ, much less than R1 and R2, so the signal goes\\nthrough. Past the corner the gain is set by two capacitors: C1 (the input) against C2\\n(which feeds OUT back to the node between C1 and C3), so gain=-C1/C2=-1. R2 to ground and\\nR1 in the feedback fix where the corner falls, 1 kHz, and Q=0.71 (Q is the size of the\\nbump at the corner, this value has none).\\n\\nWATCH: V out holds the 3 kHz tone at 0.497 V, upside down against V in, and only 5 mV of\\nthe 100 Hz hum, 40 dB down from 0.5 V. In the AC sweep the gain is -3 dB at 1.0 kHz, -21\\ndB at 300 Hz and -40 dB at 100 Hz.\\n\\nTRY: change C1, C2 and C3 to 20 nF. Every capacitor is twice as resistive at a given\\nfrequency, so the corner halves to 500 Hz and the hum has less to be removed from: it\\nrises from 5 mV to 20 mV (-28 dB), while the 3 kHz tone still passes at 0.50 V.","explain":true},
+    {"kind":"text","at":[9,11],"text":"V1 (the 3 kHz signal) and V2\\n(the 100 Hz hum) are in\\nseries, so IN carries both.","explain":true},
+    {"kind":"text","at":[19.5,22.5],"text":"C1 and C3 are in the\\nsignal path, so slow\\nsignals are blocked\\nbefore they reach the\\nop-amp.","explain":true},
+    {"kind":"text","at":[27,10],"text":"R1 returns OUT to the -\\ninput and C2 returns it\\nto the node between C1\\nand C3. These two\\nfeedback paths shape the\\nresponse and set the\\ngain of -1.","explain":true},
+    {"kind":"text","at":[27,22],"text":"U1 holds its - input at\\n0 V and pushes OUT up or\\ndown to do it, so the\\nstage inverts.","explain":true},
+    {"kind":"text","at":[11,35],"text":"R2 holds the node between C1 and C3 to ground, at\\n0 V, when the capacitors let nothing through.","explain":true}
+  ]
+}
+`;export{e as default};

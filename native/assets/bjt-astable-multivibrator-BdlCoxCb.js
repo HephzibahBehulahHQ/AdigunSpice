@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Transistor astable multivibrator",
+  "category": "Oscillators",
+  "description": "Two cross-coupled NPN stages: each collector drives the other base through a 1 µF capacitor that recharges through 47 kΩ. The transistors take turns conducting for about 0.69·R·C ≈ 33 and 35 ms (the base resistors are 47 kΩ and 51 kΩ), so the two collectors give complementary square waves at about 15 Hz ideal, 14.2 Hz measured (the 0.65 V base-emitter drop at a 5 V supply lengthens each half-period).",
+  "sim": {"dt":0.00005,"speed":0.05,"vRange":6,"simulate":{"stop":0.4,"maxStep":0.0001,"method":"gear"}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":5}},
+    {"id":"RC1","type":"res","pins":[[8,9],[8,13]],"p":{"r":470}},
+    {"id":"RB1","type":"res","pins":[[8,29],[8,33]],"p":{"r":47000}},
+    {"id":"Q1","type":"npn","pins":[[15,19],[12,21],[15,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12,"rb":100}},
+    {"id":"CA","type":"cap","pins":[[12,11],[16,11]],"p":{"c":0.000001}},
+    {"id":"CB","type":"cap","pins":[[12,31],[16,31]],"p":{"c":0.000001}},
+    {"id":"Q2","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12,"rb":100}},
+    {"id":"RC2","type":"res","pins":[[22,9],[22,13]],"p":{"r":470}},
+    {"id":"RB2","type":"res","pins":[[20,29],[20,33]],"p":{"r":51000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[15,23]]},
+    {"id":"GND3","type":"gnd","pins":[[23,23]]}
+  ],
+  "wires": [
+    [8,18,8,19], [8,8,8,9], [8,28,8,29], [22,8,22,9], [20,28,20,29], [8,13,12,13],
+    [12,11,12,13], [12,13,15,13], [15,13,15,19], [8,33,16,33], [16,31,16,33], [16,27,16,31],
+    [11,27,16,27], [11,21,11,27], [11,21,12,21], [16,11,16,21], [16,21,18,21], [18,21,20,21],
+    [18,21,18,33], [18,33,20,33], [12,31,12,35], [12,35,25,35], [25,19,25,35], [23,19,25,19],
+    [23,13,23,19], [22,13,23,13]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,18]},
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[8,28]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"VCC","at":[20,28]},
+    {"name":"C1","at":[8,13]},
+    {"name":"C2","at":[12,31]},
+    {"name":"B1","at":[8,33]},
+    {"name":"B2","at":[16,11]}
+  ],
+  "probes": [
+    {"label":"V c1","kind":"v","at":[8,13]},
+    {"label":"V c2","kind":"v","at":[12,31]},
+    {"label":"V b1","kind":"v","at":[8,33]},
+    {"label":"V b2","kind":"v","at":[16,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.22,7.91],"text":"WHAT IT DOES: two transistors switch on and off in turn, forever. The two collectors give\\nopposite square waves at about 14 Hz. It can drive two LEDs to make a flasher.\\n\\nHOW IT WORKS: Q1 and Q2 are each connected to the other's base through a capacitor, CA\\nfrom the collector of Q1 to the base of Q2 and CB from the collector of Q2 to the base of\\nQ1. Suppose Q1 has just turned on. Its collector falls to nearly 0 V, and CA passes that\\nfall to Q2's base, pushing it far below 0 V (V b2 goes to -4.2 V), so Q2 is firmly off.\\nQ2's collector sits at 5 V and charges CB. Meanwhile CA's charge drains out through RB2\\n(51 k) toward the supply, so the base of Q2 rises slowly. After about 0.69 × RB2 × CA, 35\\nms, the base reaches 0.65 V and Q2 starts to conduct. Q2's collector falls, CB passes the\\nfall to Q1's base, and Q1 is switched off. Then the roles swap and RB1 and CB set the\\nother half. Each transistor spends most of its life waiting for its capacitor to recharge.\\n\\nWATCH: V c1 and V c2 are square waves between 0 V and 5 V, in opposite phase. Their halves\\nlast about 33 ms and 37 ms, so they are not exactly equal (RB1 is 47 k and RB2 is 51 k):\\n14 Hz. V b1 and V b2 dip down to -4.2 V at each turn-off.\\n\\nTRY: change CA and CB to 2.2u. The capacitors take 2.2 times as long to recharge, so each\\nhalf lasts about 77 ms and the frequency falls to about 6.5 Hz.","explain":true},
+    {"kind":"text","at":[3.62,22.64],"text":"Q1 and its\\nresistors. RB1\\nrecharges CB\\nand RC1 is the\\ncollector\\nload.","explain":true},
+    {"kind":"text","at":[23.4,16.8],"text":"Q2 and its\\nresistors. RB2\\nrecharges CA.","explain":true},
+    {"kind":"text","at":[10.64,35.51],"text":"Each capacitor passes one\\ntransistor's collector swing\\nto the other's base. They\\nalso set the time.","explain":true}
+  ]
+}
+`;export{e as default};

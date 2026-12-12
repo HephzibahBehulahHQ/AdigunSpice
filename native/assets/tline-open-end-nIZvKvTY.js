@@ -1,0 +1,54 @@
+var e=`{
+  "bsc": 1,
+  "name": "Open-ended line: the step doubles",
+  "category": "Transmission lines",
+  "description": "Same 50 Ω line, far end open. The 1 V wave reflects with the same sign, so the far end jumps straight to 2 V and the reflection reaches the near end after 10 ns, lifting it from 1 V to 2 V. A long PCB trace into a CMOS input behaves like this.",
+  "sim": {"dt":1e-11,"speed":2e-9,"vRange":2,"simulate":{"stop":4e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":1.5e-8,"period":4e-8}},
+    {"id":"RS","type":"res","pins":[[5,4],[9,4]],"p":{"r":50}},
+    {"id":"L1","type":"ind","pins":[[10,4],[14,4]],"p":{"l":2.5e-8}},
+    {"id":"C1","type":"cap","pins":[[14,4],[14,7]],"p":{"c":1e-11}},
+    {"id":"L2","type":"ind","pins":[[14,4],[18,4]],"p":{"l":2.5e-8}},
+    {"id":"C2","type":"cap","pins":[[18,4],[18,7]],"p":{"c":1e-11}},
+    {"id":"L3","type":"ind","pins":[[18,4],[22,4]],"p":{"l":2.5e-8}},
+    {"id":"C3","type":"cap","pins":[[22,4],[22,7]],"p":{"c":1e-11}},
+    {"id":"L4","type":"ind","pins":[[22,4],[26,4]],"p":{"l":2.5e-8}},
+    {"id":"C4","type":"cap","pins":[[26,4],[26,7]],"p":{"c":1e-11}},
+    {"id":"L5","type":"ind","pins":[[26,4],[30,4]],"p":{"l":2.5e-8}},
+    {"id":"C5","type":"cap","pins":[[30,4],[30,7]],"p":{"c":1e-11}},
+    {"id":"L6","type":"ind","pins":[[30,4],[34,4]],"p":{"l":2.5e-8}},
+    {"id":"C6","type":"cap","pins":[[34,4],[34,7]],"p":{"c":1e-11}},
+    {"id":"L7","type":"ind","pins":[[34,4],[38,4]],"p":{"l":2.5e-8}},
+    {"id":"C7","type":"cap","pins":[[38,4],[38,7]],"p":{"c":1e-11}},
+    {"id":"L8","type":"ind","pins":[[38,4],[42,4]],"p":{"l":2.5e-8}},
+    {"id":"C8","type":"cap","pins":[[42,4],[42,7]],"p":{"c":1e-11}},
+    {"id":"L9","type":"ind","pins":[[42,4],[46,4]],"p":{"l":2.5e-8}},
+    {"id":"C9","type":"cap","pins":[[46,4],[46,7]],"p":{"c":1e-11}},
+    {"id":"L10","type":"ind","pins":[[46,4],[50,4]],"p":{"l":2.5e-8}},
+    {"id":"C10","type":"cap","pins":[[50,4],[50,7]],"p":{"c":1e-11}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [4,4,5,4], [9,4,10,4], [14,7,14,12],
+    [18,7,18,12], [22,7,22,12], [26,7,26,12], [30,7,30,12], [34,7,34,12], [38,7,38,12],
+    [42,7,42,12], [46,7,46,12], [50,7,50,12], [2,12,6,12], [6,12,14,12], [14,12,18,12],
+    [18,12,22,12], [22,12,26,12], [26,12,30,12], [30,12,34,12], [34,12,38,12], [38,12,42,12],
+    [42,12,46,12], [46,12,50,12]
+  ],
+  "labels": [
+    {"name":"NEAR","at":[10,4]},
+    {"name":"FAR","at":[50,4]}
+  ],
+  "probes": [
+    {"label":"Near end","kind":"v","at":[10,4]},
+    {"label":"Far end","kind":"v","at":[50,4]},
+    {"label":"I source","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14],"text":"WHAT IT DOES: shows what an open end does to a line: the step bounces back with the\\nsame sign, so the far end ends up at twice the incoming voltage.\\n\\nHOW IT WORKS: the line is the same ten coil-and-capacitor sections as in the matched\\ncase (50 Ω, 5 ns), so RS and the line share the 2 V and a 1 V step travels down it,\\ncarrying 20 mA. At the open end the current has nowhere to go, but it cannot just\\nstop: the last capacitor charges higher and the wave is pushed back toward the source\\nwith the same sign. The voltage there is the sum of the incoming and returning waves,\\n1 V + 1 V = 2 V. The echo takes another 5 ns to return and lifts NEAR from 1 V to 2 V.\\nRS (50 Ω) equals the line, so it absorbs the echo and no second reflection follows.\\n\\nWATCH: NEAR is 1.0 V from about 1 ns, FAR goes to 2.0 V at about 6 ns (the ripple of\\nthe lumped sections gives a peak of 2.2 V), and NEAR goes to 2.0 V at about 11 ns. I\\nsource falls from 20 mA to 0 mA as the echo arrives, because nothing is left to\\ncharge.\\n\\nTRY: set RS to 10 Ω. NEAR starts at 1.67 V instead of 1 V, and FAR jumps to about 3.3\\nV (3.8 V at the peak of the ripple).","explain":true},
+    {"kind":"text","at":[10,14],"text":"RS (50 Ω) is equal to the line's\\nimpedance, so the echo is absorbed when\\nit arrives back.","explain":true},
+    {"kind":"text","at":[44,14],"text":"The far end has no load. This is\\nwhat a long trace into a gate\\ninput looks like.","explain":true}
+  ]
+}
+`;export{e as default};

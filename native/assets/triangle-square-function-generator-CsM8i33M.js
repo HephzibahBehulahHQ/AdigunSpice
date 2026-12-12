@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "Op-amp triangle and square wave generator",
+  "category": "Oscillators",
+  "description": "A Schmitt-trigger op-amp (output ±15 V) drives an integrator. The integrator output feeds back through R2 to the trigger, which flips whenever the triangle reaches ±(R2/R1)·Vsat = ±5 V. Frequency = R1/(4·R2·R3·C) ≈ 1.6 kHz (1.57 kHz in the simulation). An ideal circuit sits exactly at 0 V and never starts, so C1 begins with 0.5 V of charge. A real one starts from noise.",
+  "sim": {"dt":0.000001,"speed":0.0005,"vRange":16,"simulate":{"stop":0.004,"maxStep":0.000002}},
+  "parts": [
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[8,19],[8,17],[14,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[9,9],[13,9]],"p":{"r":30000}},
+    {"id":"R2","type":"res","pins":[[13,27],[9,27]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[18,18],[22,18]],"p":{"r":10000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[26,19],[26,17],[32,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"C1","type":"cap","pins":[[27,9],[31,9]],"p":{"c":4.7e-8,"ic":0.5}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[26,19]]}
+  ],
+  "wires": [
+    [22,17,22,18], [22,17,25,17], [25,17,26,17], [25,9,25,17], [25,9,27,9], [14,18,15,18],
+    [15,18,18,18], [15,15,15,18], [9,15,15,15], [9,9,9,15], [7,19,8,19], [7,19,7,27],
+    [7,27,9,27], [7,7,7,19], [7,7,13,7], [13,7,13,9], [13,27,33,27], [33,18,33,27],
+    [32,18,33,18], [33,9,33,18], [31,9,33,9]
+  ],
+  "labels": [
+    {"name":"SQUARE","at":[14,18]},
+    {"name":"TRIANGLE","at":[13,27]}
+  ],
+  "probes": [
+    {"label":"V square","kind":"v","at":[14,18]},
+    {"label":"V triangle","kind":"v","at":[13,27]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-12.19,6.91],"text":"WHAT IT DOES: makes a square wave and a triangle wave at the same\\nfrequency, about 1.6 kHz, from two op-amps.\\n\\nHOW IT WORKS: U2 is an integrator: an op-amp with a capacitor C1 in\\nits feedback, which turns a constant input into a steadily rising or\\nfalling output. U1 is a comparator that flips its output between about\\n+15 V and -15 V when its input crosses zero. Its input is a mix of the\\ntwo signals. U1 adds a share of SQUARE (through R1) and a share of\\nTRIANGLE (through R2), and flips when the sum crosses zero. When\\nSQUARE is +15 V, R3 feeds the integrator, which makes TRIANGLE ramp\\ndownward at a steady rate. The sum reaches zero when TRIANGLE is at\\n-R2/R1 × 15 V = -5 V. Then U1 flips: SQUARE goes to -15 V and TRIANGLE\\nramps up until it reaches +5 V, where U1 flips again. R1 and R2 set\\nthe turning points. The speed of the ramp, set by R3 and C1, then sets\\nthe frequency.\\n\\nWATCH: V square swings +/-15 V and V triangle swings +/-5 V, at 1575\\nHz. The square wave flips each time the triangle reaches one of its\\npeaks.\\n\\nTRY: change R3 to 20k. The integrator ramps at half the speed, so it\\nneeds twice as long to go from one threshold to the other: 792 Hz.","explain":true},
+    {"kind":"text","at":[22,20.66],"text":"The integrator: R3 and C1\\nturn the square wave into\\na steady ramp.","explain":true},
+    {"kind":"text","at":[7.62,28.16],"text":"The Schmitt trigger flips\\nwhen the ramp reaches +/-5\\nV. R1 and R2 set that\\nlevel.","explain":true}
+  ]
+}
+`;export{e as default};

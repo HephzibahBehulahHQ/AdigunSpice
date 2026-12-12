@@ -1,0 +1,72 @@
+var e=`{
+  "bsc": 1,
+  "name": "BJT bias stability: fixed bias versus divider bias",
+  "category": "Transistor amplifiers",
+  "description": "Top row: base resistor from the rail (fixed bias). Bottom row: divider plus emitter resistor. Left column uses β = 100, right column β = 300. When β triples the fixed-bias collector voltage falls from about 6 V into saturation, while the divider-biased collector moves by only about 0.1 V.",
+  "sim": {"dt":0.0001,"speed":0.001,"vRange":13,"simulate":{"stop":0.005,"maxStep":0.0002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[10,17],[10,21]],"p":{"v":12}},
+    {"id":"RB0","type":"res","pins":[[8,11],[12,11]],"p":{"r":470000}},
+    {"id":"RC0","type":"res","pins":[[16,9],[16,13]],"p":{"r":2200}},
+    {"id":"QF0","type":"npn","pins":[[23,17],[20,19],[23,21]],"p":{"is":6.734e-15,"bf":100,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"R10","type":"res","pins":[[10,27],[10,31]],"p":{"r":33000}},
+    {"id":"R20","type":"res","pins":[[10,37],[10,41]],"p":{"r":6800}},
+    {"id":"RCD0","type":"res","pins":[[16,27],[16,31]],"p":{"r":2200}},
+    {"id":"QD0","type":"npn","pins":[[23,27],[20,29],[23,31]],"p":{"is":6.734e-15,"bf":100,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE0","type":"res","pins":[[22,37],[22,41]],"p":{"r":1000}},
+    {"id":"RB1","type":"res","pins":[[26,11],[30,11]],"p":{"r":470000}},
+    {"id":"RC1","type":"res","pins":[[34,9],[34,13]],"p":{"r":2200}},
+    {"id":"QF1","type":"npn","pins":[[41,17],[38,19],[41,21]],"p":{"is":6.734e-15,"bf":300,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"R11","type":"res","pins":[[28,27],[28,31]],"p":{"r":33000}},
+    {"id":"R21","type":"res","pins":[[28,37],[28,41]],"p":{"r":6800}},
+    {"id":"RCD1","type":"res","pins":[[34,27],[34,31]],"p":{"r":2200}},
+    {"id":"QD1","type":"npn","pins":[[41,27],[38,29],[41,31]],"p":{"is":6.734e-15,"bf":300,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE1","type":"res","pins":[[40,37],[40,41]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[10,21]]},
+    {"id":"GND2","type":"gnd","pins":[[23,21]]},
+    {"id":"GND3","type":"gnd","pins":[[10,41]]},
+    {"id":"GND4","type":"gnd","pins":[[22,41]]},
+    {"id":"GND5","type":"gnd","pins":[[41,21]]},
+    {"id":"GND6","type":"gnd","pins":[[28,41]]},
+    {"id":"GND7","type":"gnd","pins":[[40,41]]}
+  ],
+  "wires": [
+    [10,16,10,17], [7,11,8,11], [16,8,16,9], [10,26,10,27], [16,26,16,27], [25,11,26,11],
+    [34,8,34,9], [28,26,28,27], [34,26,34,27], [23,31,23,37], [22,37,23,37], [41,31,41,37],
+    [40,37,41,37], [16,13,23,13], [23,13,23,17], [14,31,16,31], [14,27,14,31], [14,27,15,27],
+    [15,25,15,27], [15,25,23,25], [23,25,23,27], [34,13,41,13], [41,13,41,17], [32,31,34,31],
+    [32,27,32,31], [32,27,33,27], [33,25,33,27], [33,25,41,25], [41,25,41,27], [12,11,12,13],
+    [12,13,15,13], [15,13,15,19], [15,19,20,19], [30,11,30,19], [30,19,38,19], [10,31,10,33],
+    [10,33,10,37], [10,33,18,33], [18,29,18,33], [18,29,20,29], [28,31,28,33], [28,33,28,37],
+    [28,33,36,33], [36,29,36,33], [36,29,38,29]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,16]},
+    {"name":"VCC","at":[7,11]},
+    {"name":"VCC","at":[16,8]},
+    {"name":"VCC","at":[10,26]},
+    {"name":"VCC","at":[16,26]},
+    {"name":"VCC","at":[25,11]},
+    {"name":"VCC","at":[34,8]},
+    {"name":"VCC","at":[28,26]},
+    {"name":"VCC","at":[34,26]},
+    {"name":"FIXED_100","at":[16,13]},
+    {"name":"DIVIDER_100","at":[16,31]},
+    {"name":"FIXED_300","at":[34,13]},
+    {"name":"DIVIDER_300","at":[34,31]}
+  ],
+  "probes": [
+    {"label":"V fixed β=100","kind":"v","at":[16,13]},
+    {"label":"V divider β=100","kind":"v","at":[16,31]},
+    {"label":"V fixed β=300","kind":"v","at":[34,13]},
+    {"label":"V divider β=300","kind":"v","at":[34,31]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-14.93,7.91],"text":"WHAT IT DOES: compares two ways of setting a transistor's DC operating\\npoint, and shows that fixed bias falls apart when the transistor's gain\\nchanges while divider bias does not.\\n\\nHOW IT WORKS: each of the four circuits has a 12 V supply, a 2.2 k\\ncollector resistor and an NPN transistor. In the top row, RB feeds a fixed\\ncurrent into the base: (12 V - 0.65 V) / 470 k = 24 µA, and the collector\\ncurrent is that times the transistor's gain beta: 2.4 mA for beta = 100.\\nThe 2.2 k resistor drops about 5.5 V and the collector sits at about 6.3 V,\\nnear the middle. But if beta is 300 the collector current would want to be\\n3 times bigger, 7 mA, which needs 16 V across the resistor, so the\\ntransistor saturates (it is fully on) and the collector sits at 0.18 V. In\\nthe bottom row, R10 and R20 hold the base at a fixed 2.1 V and RE puts the\\nemitter one V_BE lower, so the emitter current is set by RE: (2.1 V - 0.65\\nV) / 1 k = 1.4 mA, almost whatever beta is. The collector then sits near\\n9.1 V in both columns.","explain":true},
+    {"kind":"text","at":[-14.93,20.43],"text":"WATCH: V fixed beta=100 is 6.30 V and V fixed beta=300 is only 0.18 V, in\\nsaturation. V divider beta=100 is 9.14 V and V divider beta=300 is 9.03 V:\\nonly 0.1 V apart.\\n\\nTRY: set RE0 and RE1 to 10. Without a real emitter resistor, the divider no\\nlonger controls the current: the bias current becomes huge, and both\\ndivider collectors fall to 0.15 V, saturated.","explain":true},
+    {"kind":"text","at":[12.83,20.96],"text":"Fixed bias: RB0 sets a\\nfixed base current, so the\\ncollector current depends\\ndirectly on the\\ntransistor's gain.","explain":true},
+    {"kind":"text","at":[13.16,40.46],"text":"Divider bias: the divider\\nholds the base steady and\\nRE sets the emitter\\ncurrent, which does not\\ndepend on the gain.","explain":true},
+    {"kind":"text","at":[36.48,32.16],"text":"The right-hand\\ncolumn uses\\ntransistors with\\nthree times the\\ngain: beta = 300.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Two-way intersection traffic lights",
+  "category": "State machines",
+  "description": "Six timed states run a crossing: north-south green, yellow, all red, then east-west green, yellow, all red. The all-red gaps clear the junction so the two directions are never green together. Outputs are the six lamps NS red / yellow / green and EW red / yellow / green.",
+  "sim": {"dt":0.00002,"speed":0.002,"vRange":5,"simulate":{"stop":0.024,"maxStep":0.00004}},
+  "parts": [
+    {"id":"U1","type":"fsm","pins":[[21,20],[27,15],[27,17],[27,19],[27,21],[27,23],[27,25],[24,29]],"p":{"vhi":5,"initial":"nsg","clk":0,"inputs":1,"states":[{"name":"nsg","out":"001100"},{"name":"nsy","out":"010100"},{"name":"ar1","out":"100100"},{"name":"ewg","out":"100001"},{"name":"ewy","out":"100010"},{"name":"ar2","out":"100100"}],"transitions":[{"from":"nsg","to":"nsy","after":0.005},{"from":"nsy","to":"ar1","after":0.0015},{"from":"ar1","to":"ewg","after":0.001},{"from":"ewg","to":"ewy","after":0.005},{"from":"ewy","to":"ar2","after":0.0015},{"from":"ar2","to":"nsg","after":0.001}],"outputs":6}},
+    {"id":"RD1","type":"res","pins":[[33,10],[36,10]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[36,10],[40,10]],"p":{"color":"red"}},
+    {"id":"RD2","type":"res","pins":[[33,14],[36,14]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[36,14],[40,14]],"p":{"color":"yellow"}},
+    {"id":"RD3","type":"res","pins":[[33,18],[36,18]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[36,18],[40,18]],"p":{"color":"green"}},
+    {"id":"RD4","type":"res","pins":[[33,22],[36,22]],"p":{"r":330}},
+    {"id":"D4","type":"led","pins":[[36,22],[40,22]],"p":{"color":"red"}},
+    {"id":"RD5","type":"res","pins":[[33,26],[36,26]],"p":{"r":330}},
+    {"id":"D5","type":"led","pins":[[36,26],[40,26]],"p":{"color":"yellow"}},
+    {"id":"RD6","type":"res","pins":[[33,30],[36,30]],"p":{"r":330}},
+    {"id":"D6","type":"led","pins":[[36,30],[40,30]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[20,21]]},
+    {"id":"GND2","type":"gnd","pins":[[24,30]]},
+    {"id":"GND3","type":"gnd","pins":[[41,11]]},
+    {"id":"GND4","type":"gnd","pins":[[41,15]]},
+    {"id":"GND5","type":"gnd","pins":[[41,19]]},
+    {"id":"GND6","type":"gnd","pins":[[41,23]]},
+    {"id":"GND7","type":"gnd","pins":[[41,27]]},
+    {"id":"GND8","type":"gnd","pins":[[41,31]]}
+  ],
+  "wires": [
+    [20,20,21,20], [20,20,20,21], [24,29,24,30], [40,10,41,10], [41,10,41,11], [40,14,41,14],
+    [41,14,41,15], [40,18,41,18], [41,18,41,19], [40,22,41,22], [41,22,41,23], [40,26,41,26],
+    [41,26,41,27], [40,30,41,30], [41,30,41,31], [27,19,28,19], [28,18,28,19], [28,18,33,18],
+    [27,21,28,21], [28,21,28,22], [28,22,33,22], [27,17,29,17], [29,14,29,17], [29,14,33,14],
+    [27,23,29,23], [29,23,29,26], [29,26,33,26], [27,15,28,15], [28,10,28,15], [28,10,33,10],
+    [27,25,28,25], [28,25,28,30], [28,30,33,30]
+  ],
+  "labels": [
+    {"name":"NSG","at":[27,19]},
+    {"name":"EWR","at":[27,21]},
+    {"name":"NSY","at":[27,17]},
+    {"name":"EWY","at":[27,23]},
+    {"name":"NSR","at":[27,15]},
+    {"name":"EWG","at":[27,25]}
+  ],
+  "probes": [
+    {"label":"NSR","kind":"v","at":[27,15]},
+    {"label":"NSY","kind":"v","at":[27,17]},
+    {"label":"NSG","kind":"v","at":[27,19]},
+    {"label":"EWR","kind":"v","at":[27,21]},
+    {"label":"EWY","kind":"v","at":[27,23]},
+    {"label":"EWG","kind":"v","at":[27,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[43,6],"text":"WHAT IT DOES: runs the signals at a crossing of two roads.\\nNorth-south (NS) and east-west (EW) get green in turn, with a\\npause when both are red.\\n\\nHOW IT WORKS: U1 goes round six states in a fixed loop and takes\\nno input: each state ends when its time is up. NS green 5 ms, NS\\nyellow 1.5 ms, all red 1 ms, EW green 5 ms, EW yellow 1.5 ms,\\nall red 1 ms, and then NS green again. Every state sets all six\\nlamps: while NS has green, EW is red. While EW has green, NS is\\nred. The all-red states let cars still in the junction clear\\nbefore the other road is let in, and no state has both greens\\non, so the two roads are never green together. A full cycle\\ntakes 15 ms.\\nWalk-through: at 2.5 ms NSG and EWR are high. At 5.5 ms NSY and\\nEWR. At 7 ms both reds, NSR and EWR. At 10 ms NSR and EWG. At 13\\nms NSR and EWY. At 14.5 ms both reds again, and from 15 ms NSG\\nreturns.\\n\\nTRY: lengthen the nsg to nsy delay from 5 ms to 8 ms. NSG now\\nstays high until 8 ms, NSY follows (8.5 ms), EWG starts at 11 ms\\nand the cycle is 18 ms long.","explain":true},
+    {"kind":"text","at":[43,24],"text":"D1 to D3 are NS red, yellow and\\ngreen. D4 to D6 are EW red, yellow\\nand green.","explain":true}
+  ]
+}
+`;export{e as default};

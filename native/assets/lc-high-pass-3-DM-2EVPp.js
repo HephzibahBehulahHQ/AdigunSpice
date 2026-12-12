@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "LC high-pass, 3rd order, 1 MHz",
+  "category": "Filters",
+  "description": "The Butterworth low-pass turned inside out: shunt inductors (7.96 µH) and a series capacitor (1.59 nF) between 50 Ω ends. 100 kHz is blocked, 5 MHz goes through.",
+  "sim": {"dt":1e-9,"speed":0.0000016666666666666669,"vRange":1,"simulate":{"stop":0.00002,"maxStep":2e-9},"ac":{"source":"V1","fStart":10000,"fStop":100000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":5000000}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.5,"freq":100000}},
+    {"id":"RS","type":"res","pins":[[12,21],[16,21]],"p":{"r":50}},
+    {"id":"L1","type":"ind","pins":[[14,27],[14,31]],"p":{"l":0.000007957747154594767}},
+    {"id":"C2","type":"cap","pins":[[20,21],[24,21]],"p":{"c":1.5915494309189535e-9}},
+    {"id":"L3","type":"ind","pins":[[22,27],[22,31]],"p":{"l":0.000007957747154594767}},
+    {"id":"RL","type":"res","pins":[[26,27],[26,31]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[14,31]]},
+    {"id":"GND3","type":"gnd","pins":[[22,31]]},
+    {"id":"GND4","type":"gnd","pins":[[26,31]]}
+  ],
+  "wires": [
+    [8,13,8,19], [24,21,24,27], [22,27,24,27], [24,27,26,27], [16,21,20,21], [16,21,16,27],
+    [14,27,16,27], [8,9,12,9], [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[16,21]},
+    {"name":"OUT","at":[24,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[16,21]},
+    {"label":"V out","kind":"v","at":[24,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[31,8],"text":"WHAT IT DOES: passes a 5 MHz signal (V1, 1 V) and blocks a 100\\nkHz one (V2, 0.5 V) mixed with it, between a 50 Ω source and a\\n50 Ω load. It is the low-pass LC filter turned inside out, with\\nits corner at 1 MHz and a steep fall, 60 dB per tenfold drop in\\nfrequency, below it.\\n\\nHOW IT WORKS: the roles are swapped. A capacitor's resistance to\\nAC falls as the frequency rises (1/(2*pi*f*C)) and a coil's\\nrises (2*pi*f*L). C2 is in the signal path, so it passes fast\\nsignals and resists slow ones. L1 and L3 go to ground, so they\\nare almost a short for slow signals and a high resistance for\\nfast ones. At 5 MHz C2 is only 20 Ω, so the signal passes, and\\nL1 and L3 are 250 Ω each, so they take little. At 100 kHz C2 is\\n1 kΩ, 20 times the source and load, so it blocks the signal, and\\nL1 and L3 are only 5 Ω, so they short to ground what trickles\\nthrough. The three parts together fall 60 dB per tenfold drop.\\nButterworth is the choice of values (L1=L3=7.96 µH, C2=1.59 nF)\\nthat makes the passband flattest.","explain":true},
+    {"kind":"text","at":[31,21.5],"text":"WATCH: with RS and RL both 50 Ω only half of the source reaches\\nthe load even where the filter does nothing, which is the -6 dB\\nin the sweep. OUT shows the 5 MHz tone at 0.50 V (-6 dB) and the\\n100 kHz tone at only 0.23 mV (-66 dB). At the 1 MHz corner the\\ngain is -9 dB.\\n\\nTRY: double L1, L3 and C2 (15.9 µH, 3.18 nF). Their reactances\\ndouble at a given frequency, so the corner moves down to 500\\nkHz. 100 kHz is closer to the passband and now reaches OUT at\\n2.0 mV (-48 dB) instead of 0.23 mV, while 5 MHz is still 0.50 V.","explain":true},
+    {"kind":"text","at":[13.5,11],"text":"V1 and V2 in series are the input. RS\\nis the 50 Ω source resistance and RL\\nthe 50 Ω load: they split the signal\\nin half, and the filter's values are\\nchosen with them in mind.","explain":true},
+    {"kind":"text","at":[19,15.5],"text":"C2 sits in the signal path.\\nIts resistance falls with\\nfrequency, so it passes fast\\nsignals and blocks slow ones.","explain":true},
+    {"kind":"text","at":[8,33.5],"text":"L1 and L3 go to ground. Their resistance rises with frequency,\\nso they short slow signals to ground and ignore fast ones.","explain":true}
+  ]
+}
+`;export{e as default};

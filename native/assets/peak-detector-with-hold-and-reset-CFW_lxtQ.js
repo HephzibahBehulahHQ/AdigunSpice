@@ -1,0 +1,63 @@
+var e=`{
+  "bsc": 1,
+  "name": "Precision peak detector with hold and reset",
+  "category": "Op-amp circuits",
+  "description": "The diode inside the loop of A1 charges the 100 nF capacitor to the input peak (1.021 V for a 1.000 V peak: the loop overshoots by about 2 %). At 5 ms the input is attenuated to 0.5 V but the held value stays at 1 V: that is the hold. A reset pulse at 8 ms (which also grounds the input) dumps the capacitor, and the detector then locks onto the new peak of 0.5 V.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":1.5,"simulate":{"stop":0.011,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,10],[8,14]],"p":{"amp":1,"freq":1000}},
+    {"id":"RS","type":"res","pins":[[12,12],[16,12]],"p":{"r":10000}},
+    {"id":"SA","type":"vswitch","pins":[[12,22],[16,22],[13,24],[15,24]],"p":{"von":2.5,"voff":2.5,"ron":0.01,"roff":1000000000}},
+    {"id":"RA","type":"res","pins":[[20,20],[20,24]],"p":{"r":10000}},
+    {"id":"VA","type":"vpwl","pins":[[8,20],[8,24]],"p":{"points":[[0,0],[0.005,0],[0.0050001,5],[1,5]]}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,13],[20,11],[26,12]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D1","type":"diode","pins":[[30,12],[34,12]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"CH","type":"cap","pins":[[32,20],[32,24]],"p":{"c":1e-7}},
+    {"id":"SR","type":"vswitch","pins":[[36,22],[40,22],[37,24],[39,24]],"p":{"von":2.5,"voff":2.5,"ron":50,"roff":1000000000000}},
+    {"id":"SG","type":"vswitch","pins":[[21,31],[25,31],[22,33],[24,33]],"p":{"von":2.5,"voff":2.5,"ron":0.01,"roff":1000000000000}},
+    {"id":"VRS","type":"vpulse","pins":[[8,29],[8,33]],"p":{"v1":0,"v2":5,"delay":0.008,"width":0.0004,"period":1,"rise":1e-7,"fall":1e-7}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[38,13],[38,11],[44,12]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]},
+    {"id":"GND2","type":"gnd","pins":[[15,24]]},
+    {"id":"GND3","type":"gnd","pins":[[20,24]]},
+    {"id":"GND4","type":"gnd","pins":[[8,24]]},
+    {"id":"GND5","type":"gnd","pins":[[32,24]]},
+    {"id":"GND6","type":"gnd","pins":[[40,22]]},
+    {"id":"GND7","type":"gnd","pins":[[39,24]]},
+    {"id":"GND8","type":"gnd","pins":[[25,31]]},
+    {"id":"GND9","type":"gnd","pins":[[24,33]]},
+    {"id":"GND10","type":"gnd","pins":[[8,33]]}
+  ],
+  "wires": [
+    [16,12,17,12], [11,22,12,22], [19,13,20,13], [20,31,21,31], [37,24,37,25], [22,33,22,34],
+    [8,28,8,29], [26,12,30,12], [8,10,12,10], [12,10,12,12], [16,22,17,22], [17,20,17,22],
+    [17,20,20,20], [37,11,38,11], [37,9,37,11], [37,9,45,9], [45,9,45,12], [44,12,45,12],
+    [13,24,13,27], [6,27,13,27], [6,20,6,27], [6,20,8,20], [19,11,20,11], [19,9,19,11],
+    [19,9,34,9], [34,9,34,12], [34,12,34,13], [34,13,38,13], [34,13,34,20], [32,20,34,20],
+    [34,20,34,22], [34,22,36,22], [17,12,19,12], [19,12,19,13]
+  ],
+  "labels": [
+    {"name":"IN","at":[17,12]},
+    {"name":"IN","at":[11,22]},
+    {"name":"IN","at":[20,31]},
+    {"name":"RST","at":[37,25]},
+    {"name":"RST","at":[22,34]},
+    {"name":"RST","at":[8,28]},
+    {"name":"PK","at":[20,11]},
+    {"name":"OUT","at":[38,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[16,12]},
+    {"label":"V PK","kind":"v","at":[20,11]},
+    {"label":"V out","kind":"v","at":[38,11]},
+    {"label":"V reset","kind":"v","at":[37,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[47,10],"text":"WHAT IT DOES: remembers the highest value a signal has reached, holds it\\nsteady at OUT, and forgets it when a reset pulse arrives so that it can\\nmeasure the next peak.\\n\\nHOW IT WORKS: U1 compares IN with PK, the voltage on the hold capacitor\\nCH. While IN is above PK, U1 charges CH through D1 until PK catches up.\\nWhen IN falls, D1 turns off and CH, with nowhere to discharge, keeps its\\nvoltage: the hold. D1 is inside U1's feedback loop, so U1 pays the 0.6 V\\ndiode drop itself. U2 copies PK to OUT without drawing current from CH.\\nThe reset pulse VRS closes SR, which empties CH, and SG grounds IN at\\nthe same time so U1 does not recharge CH meanwhile.\\n\\nWATCH: PK climbs to about 1.02 V and stays there while IN swings on,\\neven after IN halves at 5 ms. The reset at 8 ms drops PK to 0, then it\\nclimbs to about 0.49 V, the new peak.\\n\\nTRY: set SR ron to 5000 Ω. The 0.4 ms pulse can no longer empty CH (time\\nconstant 0.5 ms): PK only falls to about 0.46 V before the new peak\\ntakes over.","explain":true},
+    {"kind":"text","at":[17,15.7],"text":"U1 and D1 charge CH whenever\\nIN is above PK. D1 is inside\\nU1's feedback loop, so U1 pays\\nthe diode drop itself. When IN\\nfalls, D1 blocks and CH holds\\nthe peak.","explain":true},
+    {"kind":"text","at":[38,16.5],"text":"U2 copies PK to OUT without\\nloading CH, so a load cannot\\ndrain the held peak. SR is the\\nreset switch: while VRS is\\nhigh it empties CH.","explain":true},
+    {"kind":"text","at":[8.5,17],"text":"SA and RA halve IN once VA\\ngoes high at 5 ms, to show\\nthat PK keeps the old peak.","explain":true},
+    {"kind":"text","at":[27.5,30.5],"text":"SG grounds IN while the reset\\nlasts, so U1 does not fight SR by\\ncharging CH again.","explain":true}
+  ]
+}
+`;export{e as default};

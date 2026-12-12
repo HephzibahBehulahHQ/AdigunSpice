@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Schottky diode clamp termination",
+  "category": "Transmission lines",
+  "description": "Instead of matching the line, two Schottky diodes at the receiver clamp the far end to the rails: the overshoot of an unterminated line is limited to one diode drop above 3.3 V (and below ground), the ringing dies in a couple of round trips, and no static current flows once it has settled (the clamp passes about 40 mA at the first plateau and relaxes slowly: 3.40 V at 25 ns).",
+  "sim": {"dt":2e-11,"speed":1.9999999999999997e-9,"vRange":5,"simulate":{"stop":6e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[10,29],[10,33]],"p":{"v":3.3}},
+    {"id":"V1","type":"vpulse","pins":[[10,19],[10,23]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":2.5e-8,"period":5e-8}},
+    {"id":"RS","type":"res","pins":[[8,11],[12,11]],"p":{"r":10}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,20],[14,22],[20,20],[20,22]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"D1","type":"diode","pins":[[17,9],[17,13]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":40,"cj0":1e-11}},
+    {"id":"D2","type":"diode","pins":[[17,29],[17,33]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":40,"cj0":1e-11}},
+    {"id":"CIN","type":"cap","pins":[[24,19],[24,23]],"p":{"c":4e-12}},
+    {"id":"GND1","type":"gnd","pins":[[10,33]]},
+    {"id":"GND2","type":"gnd","pins":[[10,23]]},
+    {"id":"GND3","type":"gnd","pins":[[14,22]]},
+    {"id":"GND4","type":"gnd","pins":[[20,22]]},
+    {"id":"GND5","type":"gnd","pins":[[17,29]]},
+    {"id":"GND6","type":"gnd","pins":[[24,23]]}
+  ],
+  "wires": [
+    [10,28,10,29], [17,13,17,14], [8,19,10,19], [8,11,8,19], [12,11,14,11], [14,11,14,20],
+    [20,19,20,20], [20,19,21,19], [21,19,22,19], [22,19,24,19], [22,9,22,19], [17,9,22,9],
+    [21,19,21,33], [17,33,21,33]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,28]},
+    {"name":"VCC","at":[17,14]},
+    {"name":"NEAR","at":[12,11]},
+    {"name":"FAR","at":[20,20]}
+  ],
+  "probes": [
+    {"label":"V near","kind":"v","at":[12,11]},
+    {"label":"V far","kind":"v","at":[20,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[28,5],"text":"WHAT IT DOES: protects a receiver from the overshoot of an unterminated line, without\\na resistor that wastes current: two Schottky diodes at the far end clamp the voltage\\nthere to just above 3.3 V and just below 0 V.\\n\\nHOW IT WORKS: RS (10 Ω) and the line share the 3.3 V, so the edge leaves as a 2.75 V\\nwave. The 4 pF input (CIN) draws no current, so the end is almost open and the wave\\nwould reflect with the same sign and double toward 5.5 V. D1 is connected from FAR to\\nVCC (3.3 V). As soon as FAR goes about 0.2 V above 3.3 V, the diode starts to conduct\\nand sends the extra current into the supply, so the voltage cannot rise further. D2\\ndoes the same below ground. Schottky diodes are used because their forward drop is\\nsmall, so the clamp acts early, and they are fast.\\n\\nWATCH: FAR arrives at about 4.5 ns, rises in one step to 3.5 V, and stays there,\\nbecause D1 keeps passing current (40 mA at the start) and the voltage only relaxes\\nslowly toward 3.3 V (3.40 V at 25 ns). After the falling edge FAR dips to -0.23 V\\ninstead of ringing negative.\\n\\nTRY: set the saturation current IS of D1 and D2 to 1e-9, which makes them clamp later.\\nFAR now peaks at 3.82 V instead of 3.53 V.","explain":true},
+    {"kind":"text","at":[-8,12],"text":"V1 and RS send the edge. RS (10 Ω)\\nis lower than the line's 50 Ω, so\\nthe line sees a nearly open end\\nand needs the clamp.","explain":true},
+    {"kind":"text","at":[9.5,5],"text":"D1 passes current into\\nVCC if FAR rises above\\n3.3 V by one diode drop.","explain":true},
+    {"kind":"text","at":[15,34.5],"text":"D2 passes current from ground into\\nFAR if it drops below 0 V.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "State machine traffic light with pedestrian button",
+  "category": "Mixed-signal",
+  "description": "The FSM block cycles red (30 ms) to green to yellow (10 ms) to red. Green lasts 80 ms unless the pedestrian button (in0) is pressed after the 20 ms minimum green: the press at 100 ms cuts green short, so the second green phase (no press) runs its full 80 ms. Edit the states and transitions in the inspector to make your own sequence.",
+  "sim": {"dt":0.00001,"speed":0.05,"vRange":5,"simulate":{"stop":0.3,"maxStep":0.0001}},
+  "parts": [
+    {"id":"VBTN","type":"vpwl","pins":[[5,10],[5,14]],"p":{"points":[[0,0],[0.1,0],[0.1001,5],[0.105,5],[0.1051,0],[0.3,0]]}},
+    {"id":"U1","type":"fsm","pins":[[9,10],[15,8],[15,10],[15,12],[12,16]],"p":{"inputs":1,"outputs":3,"clk":0,"vhi":5,"initial":"red","states":[{"name":"red","out":[1,0,0]},{"name":"yellow","out":[0,1,0]},{"name":"green","out":[0,0,1]}],"transitions":[{"from":"red","to":"green","after":0.03},{"from":"green","to":"yellow","after":0.02,"when":"in0"},{"from":"green","to":"yellow","after":0.08},{"from":"yellow","to":"red","after":0.01}]}},
+    {"id":"R1","type":"res","pins":[[28,9],[28,13]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[28,16],[28,20]],"p":{"color":"red"}},
+    {"id":"R2","type":"res","pins":[[24,11],[24,15]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[24,17],[24,21]],"p":{"color":"yellow"}},
+    {"id":"R3","type":"res","pins":[[20,13],[20,17]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[20,18],[20,22]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[16,22]]}
+  ],
+  "wires": [
+    [5,10,9,10], [5,14,5,22], [15,8,28,8], [28,8,28,9], [28,13,28,16], [28,20,28,22],
+    [15,10,24,10], [24,10,24,11], [24,15,24,17], [24,21,24,22], [15,12,20,12], [20,12,20,13],
+    [20,17,20,18], [12,16,12,22], [5,22,12,22], [12,22,16,22], [16,22,20,22], [20,22,24,22],
+    [24,22,28,22]
+  ],
+  "labels": [
+    {"name":"BTN","at":[9,10]},
+    {"name":"RED","at":[15,8]},
+    {"name":"YELLOW","at":[15,10]},
+    {"name":"GREEN","at":[15,12]}
+  ],
+  "probes": [
+    {"label":"Button","kind":"v","at":[9,10]},
+    {"label":"Red","kind":"v","at":[15,8]},
+    {"label":"Yellow","kind":"v","at":[15,10]},
+    {"label":"Green","kind":"v","at":[15,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-9.4],"text":"WHAT IT DOES: runs a traffic light: red for 30 ms, then green, then yellow for 10 ms, then\\nred again. A pedestrian button can end the green early.\\n\\nHOW IT WORKS: U1 is a finite state machine: a block that is always in exactly one state\\n(red, yellow or green) and moves to another when a rule becomes true. Each state switches\\non one output, and each output lights an LED through 330 Ω. The rules are: red goes to\\ngreen after 30 ms. Green goes to yellow after 20 ms if the button input is high, or after\\n80 ms whatever the button does. Yellow goes to red after 10 ms. The 20 ms is a minimum\\ngreen: the button is only looked at once the light has been green that long, and it has to\\nbe held down at that moment. Whichever of the two green rules comes true first ends the\\ngreen.\\n\\nWATCH: red until 30 ms, then green. The button is pressed at 100 ms, so green ends at 100\\nms, yellow lasts to 110 ms, red to 140 ms. The next green gets no press and runs its full\\n80 ms, to 220 ms, then yellow to 230 ms and red to 260 ms.\\n\\nTRY: hold the button from 40 ms to 65 ms (edit VBTN's points). Green ends at 50 ms, as\\nsoon as the 20 ms minimum is over. A short tap from 40 ms to 45 ms is missed: green runs\\non to 110 ms.","explain":true},
+    {"kind":"text","at":[-1.3,13.8],"text":"VBTN is the pedestrian\\nbutton: 5 V while\\npressed.","explain":true},
+    {"kind":"text","at":[9,23.9],"text":"U1 holds the states and the rules for\\nmoving between them. You can edit them\\nin the inspector.","explain":true},
+    {"kind":"text","at":[31.5,12],"text":"D1 (red), D2 (yellow)\\nand D3 (green) show the\\nstate.","explain":true}
+  ]
+}
+`;export{e as default};

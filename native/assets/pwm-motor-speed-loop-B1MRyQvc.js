@@ -1,0 +1,69 @@
+var e=`{
+  "bsc": 1,
+  "name": "PWM motor speed loop (PI)",
+  "category": "Digital control",
+  "description": "The DC motor is RA + LA + back-EMF E1. Its mechanics are an RC: E2 turns the current (via RS) into torque/B, RM-CM give the inertia time constant J/B = 0.1 s, and the SPEED node reads ω/100 (the 100 k divider leg makes TACH = SPEED / 4). U1 is a microcontroller whose pins are named in its code. It runs a PI loop on TACH and drives GATE, a 5 kHz PWM, and steps the speed target between 400 and 800 rad/s every second.",
+  "sim": {"dt":0.00001,"speed":0.2,"vRange":12,"simulate":{"stop":3,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,10],[2,14]],"p":{"v":12}},
+    {"id":"RA","type":"res","pins":[[16,2],[16,5]],"p":{"r":1}},
+    {"id":"LA","type":"ind","pins":[[16,5],[16,8]],"p":{"l":0.001}},
+    {"id":"E1","type":"vcvs","pins":[[16,8],[16,12],[14,9],[14,11]],"p":{"gain":1}},
+    {"id":"GND1","type":"gnd","pins":[[12,11]]},
+    {"id":"RSN","type":"res","pins":[[10,13],[10,17]],"p":{"r":10}},
+    {"id":"CSN","type":"cap","pins":[[10,18],[10,22]],"p":{"c":1e-7}},
+    {"id":"DF","type":"diode","variant":"schottky","pins":[[16,14],[20,14]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[16,14],[13,16],[16,18]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RS","type":"res","pins":[[16,18],[16,22]],"p":{"r":0.1}},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"E2","type":"vcvs","pins":[[30,4],[30,8],[28,5],[28,7]],"p":{"gain":500}},
+    {"id":"GND3","type":"gnd","pins":[[26,9]]},
+    {"id":"GND4","type":"gnd","pins":[[30,10]]},
+    {"id":"RM","type":"res","pins":[[33,4],[37,4]],"p":{"r":10000}},
+    {"id":"CM","type":"cap","pins":[[38,5],[38,9]],"p":{"c":0.00001}},
+    {"id":"GND5","type":"gnd","pins":[[38,10]]},
+    {"id":"RT","type":"res","pins":[[42,4],[42,8]],"p":{"r":300000}},
+    {"id":"RB","type":"res","pins":[[42,8],[42,12]],"p":{"r":100000}},
+    {"id":"GND6","type":"gnd","pins":[[42,12]]},
+    {"id":"U1","type":"mcu","pins":[[34,18],[34,26],[30,22],[38,22]],"p":{"code":"// PI speed loop. TACH = SPEED / 4 (RT 300 k, RB 100 k). SPEED volts = rad/s / 100.\\n// GATE is a 5 kHz PWM to the low-side switch M1.\\nconst DIVIDER = 4.0\\npin TACH = PA0 analog 12bit\\npin GATE = PA8 pwm 5kHz\\n\\nlet kp = 0.05           // duty per (rad/s / 100) of error\\nlet ki = 0.8            // duty per (rad/s / 100) per second\\nlet integ = 0.0\\nlet n = 0\\n\\nevery(1ms) {            // the 1 kHz control loop\\n  let target = 4.0                                   // 400 rad/s\\n  if (time % 2.0 >= 1.0) { target = 8.0 }            // 800 rad/s in the second half of every 2 s\\n  let speed = volts(TACH) * DIVIDER\\n  let err = target - speed\\n  integ = constrain(integ + ki * err * dt, 0, 1.0)\\n  let d = constrain(integ + kp * err, 0, 0.98)\\n  duty(GATE, d)\\n  n++\\n  if (n >= 100) { n = 0; Serial.println(\\"target\\", target * 100, \\"rad/s  speed\\", speed * 100, \\"rad/s  duty\\", d) }   // every 0.1 s\\n}\\n"}},
+    {"id":"GND7","type":"gnd","pins":[[34,28]]},
+    {"id":"V5","type":"vdc","pins":[[44,22],[44,26]],"p":{"v":5}},
+    {"id":"GND8","type":"gnd","pins":[[44,27]]}
+  ],
+  "wires": [
+    [2,2,2,10], [2,14,2,22], [2,2,16,2], [12,9,14,9], [12,11,14,11], [16,12,16,13],
+    [16,13,16,14], [10,13,16,13], [10,17,10,18], [20,2,20,14], [16,2,20,2], [11,16,13,16],
+    [16,18,18,18], [2,22,8,22], [8,22,10,22], [10,22,16,22], [26,5,28,5], [26,7,28,7],
+    [26,7,26,9], [30,8,30,10], [30,4,32,4], [32,4,33,4], [37,4,38,4], [38,4,42,4],
+    [38,4,38,5], [38,9,38,10], [42,8,44,8], [34,16,34,18], [34,26,34,28], [28,22,30,22],
+    [38,22,40,22], [44,21,44,22], [44,26,44,27]
+  ],
+  "labels": [
+    {"name":"SPEED","at":[12,9]},
+    {"name":"PWM","at":[11,16]},
+    {"name":"IM","at":[18,18]},
+    {"name":"IM","at":[26,5]},
+    {"name":"SPEED","at":[42,4]},
+    {"name":"TACH","at":[44,8]},
+    {"name":"VCC","at":[34,16]},
+    {"name":"TACH","at":[28,22]},
+    {"name":"PWM","at":[40,22]},
+    {"name":"VCC","at":[44,21]}
+  ],
+  "probes": [
+    {"label":"Speed (rad/s ÷ 100)","kind":"v","at":[42,4]},
+    {"label":"I motor","kind":"i","part":"RA"},
+    {"label":"PWM","kind":"v","at":[40,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.1,-8.3],"text":"WHAT IT DOES: holds a DC motor at a\\ntarget speed, 400 rad/s for one\\nsecond and 800 rad/s for the next,\\nby adjusting the on-time of a switch\\nthat feeds the motor.","explain":true},
+    {"kind":"text","at":[11.7,-8.3],"text":"HOW IT WORKS: the motor is modelled with parts. RA and LA are its winding, and E1 is its\\nback-EMF, the voltage a spinning motor generates against the supply, equal to the speed\\nnode SPEED (1 V is 100 rad/s). The motor current through RS is turned into torque by E2,\\nand RM and CM stand in for the load's inertia with a time constant of 0.1 s, so SPEED\\nrises and falls slowly. M1 switches the motor on and off 5,000 times a second, and DF\\ncarries the current when M1 is off. U1 reads SPEED through the RT/RB divider 1,000 times a\\nsecond and compares it with the target. A PI controller sets the duty: a proportional part\\n(0.05 per volt of error) that reacts at once, and an integral part that adds 0.8 x error x\\n1 ms to a running total, which keeps rising until the speed is right. Example: when the\\ntarget jumps from 400 to 800 rad/s at 1 s, the error is large, so the duty jumps up and\\nthe speed climbs: 603 rad/s at 1.05 s, 722 rad/s at 1.2 s, 799 rad/s at 2 s.","explain":true},
+    {"kind":"text","at":[36.1,-8.3],"text":"WATCH: SPEED rises from 0 to 4.00 V (400 rad/s) in the first second,\\nthen 8.00 V (800 rad/s) in the second, then back down to 4.00 V at 3 s.\\nThe duty is 33.8 % at the 400 target and 68.8 % at the 800 target. SPEED\\nsits exactly on the target because RB (111.1 k) in parallel with U1's 1\\nMΩ input is 100 k, so the divider really divides by 4.\\n\\nTRY: change s.ki = 0.8 to s.ki = 3.2 in the code. After the step at 1 s\\nSPEED is already 7.79 V at 1.1 s, instead of 6.57 V, and reaches its\\nfinal 8.00 V by 1.3 s instead of about 2 s.","explain":true},
+    {"kind":"text","at":[3,4],"text":"RA and LA: the motor\\nwinding. E1: back-EMF\\nequal to SPEED.","explain":true},
+    {"kind":"text","at":[24,12],"text":"E2, RM and CM: the motor's mechanics.\\nCurrent gives torque, and RM and CM (10k x\\n10 µF = 0.1 s) are the inertia.","explain":true},
+    {"kind":"text","at":[44,1],"text":"RT and RB divide SPEED\\nby 4 for U1 (TACH).","explain":true},
+    {"kind":"text","at":[20,19.5],"text":"M1 switches the motor\\ncurrent, RS senses it, DF\\nfreewheels. RSN and CSN\\nsoften the spike when M1\\nturns off.","explain":true},
+    {"kind":"text","at":[36,21.5],"text":"U1 runs the PI loop and\\nmakes the 5 kHz PWM.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,57 @@
+var e=`{
+  "bsc": 1,
+  "name": "Open-collector outputs and wired-AND",
+  "category": "Logic families",
+  "description": "Two open-drain NAND gates share one output line with a single 1 kΩ pull-up. Either gate can pull the line low but neither can pull it high, so the line is the AND of the two gate outputs: the wired-AND used on buses such as I²C and for shared interrupt lines.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[23,12],[23,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[23,21],[23,25]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VC","type":"vsquare","pins":[[23,30],[23,34]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VD","type":"vsquare","pins":[[23,39],[23,43]],"p":{"vlo":0,"vhi":5,"freq":125}},
+    {"id":"VS","type":"vdc","pins":[[23,48],[23,52]],"p":{"v":5}},
+    {"id":"G1","type":"gate","variant":"nand2","pins":[[29,15],[29,17],[35,16]],"p":{"od":1}},
+    {"id":"G2","type":"gate","variant":"nand2","pins":[[29,25],[29,27],[35,26]],"p":{"od":1}},
+    {"id":"RP","type":"res","pins":[[41,12],[41,16]],"p":{"r":1000}},
+    {"id":"RD1","type":"res","pins":[[47,20],[50,20]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[50,20],[54,20]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[23,17]]},
+    {"id":"GND2","type":"gnd","pins":[[23,26]]},
+    {"id":"GND3","type":"gnd","pins":[[23,35]]},
+    {"id":"GND4","type":"gnd","pins":[[23,44]]},
+    {"id":"GND5","type":"gnd","pins":[[23,53]]},
+    {"id":"GND6","type":"gnd","pins":[[55,21]]}
+  ],
+  "wires": [
+    [23,16,23,17], [23,25,23,26], [23,34,23,35], [23,43,23,44], [23,52,23,53], [54,20,55,20],
+    [55,20,55,21], [23,46,23,48], [41,10,41,12], [23,11,23,12], [23,11,24,11], [24,11,24,15],
+    [24,15,29,15], [23,20,23,21], [23,20,24,20], [24,17,24,20], [24,17,29,17], [23,29,23,30],
+    [23,29,24,29], [24,25,24,29], [24,25,29,25], [23,38,23,39], [23,38,25,38], [25,27,25,38],
+    [25,27,29,27], [35,16,36,16], [36,16,36,17], [36,17,41,17], [41,16,41,17], [41,17,41,20],
+    [41,20,47,20], [36,17,36,26], [35,26,36,26]
+  ],
+  "labels": [
+    {"name":"VCC","at":[23,46]},
+    {"name":"VCC","at":[41,10]},
+    {"name":"A","at":[23,12]},
+    {"name":"B","at":[23,21]},
+    {"name":"C","at":[23,30]},
+    {"name":"D","at":[23,39]},
+    {"name":"BUS","at":[35,16]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[23,12]},
+    {"label":"B","kind":"v","at":[23,21]},
+    {"label":"C","kind":"v","at":[23,30]},
+    {"label":"D","kind":"v","at":[23,39]},
+    {"label":"BUS","kind":"v","at":[35,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[58,8],"text":"WHAT IT DOES: lets two gates share one wire (BUS). Either gate can\\npull the wire low, neither can pull it high, so BUS is high only\\nwhen both gates let go. This wired-AND is how I2C buses and shared\\ninterrupt lines work.\\n\\nHOW IT WORKS: G1 and G2 are open-drain NAND gates: their output is\\na switch to ground that closes when the NAND result is low, and is\\notherwise open, not connected to anything. RP (1 kΩ) is the only\\nthing that pulls BUS up to 5 V. When a gate's inputs are both\\nhigh, its output switch closes and pulls BUS to about 0.1 V\\nagainst RP. When neither gate is pulling, RP raises BUS. Two\\npush-pull gates joined like this would fight each other with a\\nshort circuit between them when one went high and the other low.\\nOpen-drain gates cannot, since they never drive high.\\nExample: with A=1 and B=1, G1 pulls BUS low. With C=0 and D=1, G2\\nis open, but that does not matter: the BUS stays low because G1 is\\npulling. Only when G1 has A=1, B=0 and G2 has C=0, D=1 do both let\\ngo, and BUS rises to 2.8 V.","explain":true},
+    {"kind":"text","at":[58,21.86],"text":"WATCH: at 0.25 ms (all four inputs 1) both gates pull and BUS is\\n0.098 V. At 0.75 ms (A=0, C=D=1) only G2 pulls, 0.192 V. At 3.25\\nms (A=1, B=0, C=0, D=1) neither pulls and BUS is 2.8 V, less than\\n5 V because the LED and its 330 Ω resistor load it. BUS = (A NAND\\nB) AND (C NAND D).\\n\\nTRY: set RP to 100 Ω. The pull-up is ten times stiffer, so a\\nreleased BUS now reaches 4.3 V instead of 2.8 V, but the gates\\nhave to fight it: with both pulling, 42 mA flows through RP and\\nBUS is 0.83 V instead of 0.10 V, a worse low.","explain":true},
+    {"kind":"text","at":[30,29.5],"text":"G1 (above) and G2: open-drain\\nNANDs. Each can only pull BUS\\nlow.","explain":true},
+    {"kind":"text","at":[42,8],"text":"RP is the only\\npull-up: no gate can\\ndrive BUS high, so BUS\\nrises only when both\\ngates let go.","explain":true},
+    {"kind":"text","at":[47,24],"text":"The LED on BUS (D1 with RD1)\\nshows the level: it loads a\\nhigh BUS down to 2.8 V.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,50 @@
+var e=`{
+  "bsc": 1,
+  "name": "LM386 audio amplifier into an 8 Ω speaker",
+  "category": "Audio",
+  "description": "A 15 mV, 1 kHz signal enters the LM386 through C1. CG (10 µF) across the gain pins raises the gain from 20 to 200, so (measured gain about 180 into the 8 Ω speaker) the speaker swings about ±2.7 V around half the 9 V supply. COUT blocks that DC from the 8 Ω speaker. RZ/CZ (Zobel) keep the amplifier stable. Remove CG to see the gain drop to 20. The AC sweep shows the gain and the COUT low-cut.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":9,"simulate":{"stop":0.03,"maxStep":0.000005},"ac":{"source":"VIN","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"VIN","type":"vsin","pins":[[3,11],[3,15]],"p":{"amp":0.015,"freq":1000}},
+    {"id":"C1","type":"cap","pins":[[4,11],[8,11]],"p":{"c":0.000001}},
+    {"id":"RIN","type":"res","pins":[[8,14],[8,18]],"p":{"r":10000}},
+    {"id":"U1","type":"audioamp","variant":"lm386","pins":[[12,5],[10,9],[10,11],[13,15],[18,10],[14,5],[15,15],[16,5]]},
+    {"id":"GND1","type":"gnd","pins":[[9,7]]},
+    {"id":"CG","type":"cap","pins":[[12,3],[16,3]],"p":{"c":0.00001}},
+    {"id":"CBYP","type":"cap","pins":[[15,16],[15,20]],"p":{"c":0.00001}},
+    {"id":"COUT","type":"cap","pins":[[19,10],[23,10]],"p":{"c":0.00022}},
+    {"id":"RZ","type":"res","pins":[[18,13],[18,16]],"p":{"r":10}},
+    {"id":"CZ","type":"cap","pins":[[18,16],[18,20]],"p":{"c":4.7e-8}},
+    {"id":"LS1","type":"speaker","pins":[[27,13],[27,17]]},
+    {"id":"VCC","type":"vdc","pins":[[31,10],[31,14]],"p":{"v":9}},
+    {"id":"GND2","type":"gnd","pins":[[6,20]]}
+  ],
+  "wires": [
+    [3,15,3,20], [3,11,4,11], [8,11,10,11], [8,11,8,14], [8,18,8,20], [9,9,10,9],
+    [9,7,9,9], [12,3,12,5], [16,3,16,5], [14,4,14,5], [13,15,13,20], [15,15,15,16],
+    [18,10,19,10], [23,10,24,10], [18,10,18,13], [24,10,27,10], [27,10,27,13], [27,17,27,20],
+    [31,4,31,10], [31,14,31,20], [3,20,6,20], [6,20,8,20], [8,20,13,20], [13,20,15,20],
+    [15,20,18,20], [18,20,27,20], [27,20,31,20]
+  ],
+  "labels": [
+    {"name":"V9","at":[14,4]},
+    {"name":"V9","at":[31,4]},
+    {"name":"AMPOUT","at":[18,10]},
+    {"name":"SPK","at":[27,10]},
+    {"name":"IN","at":[3,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[3,11]},
+    {"label":"Amplifier out","kind":"v","at":[18,10]},
+    {"label":"Speaker","kind":"v","at":[27,10]},
+    {"label":"I speaker","kind":"i","part":"LS1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[3,-11.8],"text":"WHAT IT DOES: boosts a tiny 15 mV signal about 180 times, enough to drive an 8 Ω speaker\\nwith ±2.7 V from a 9 V supply.\\n\\nHOW IT WORKS: the LM386 is a power amplifier chip with a built-in gain of 20. CG\\nconnects the two gain pins and so, for audio, bypasses part of the chip's internal\\nfeedback, which raises the gain to 200. C1 passes the signal in and blocks DC, and RIN\\nholds the input at 0 V. The output rests at half the supply, 4.5 V, so it can swing up\\nand down equally. COUT lets only the swing reach the speaker, because a steady 4.5 V\\nwould only waste power in it. RZ and CZ load the output at high frequencies, where a\\nspeaker coil looks like an inductor and can make an amplifier oscillate.\\n\\nWATCH: V in is 15 mV peak and the speaker gets 2.73 V peak, a gain of about 180. In the\\nAC analysis the gain is about 45 dB around 1 kHz and falls off below about 100 Hz, where\\nCOUT and the 8 Ω speaker start to block the signal.\\n\\nTRY: change CG to 1p, which removes it. The gain falls to the chip's own 20 and the\\nspeaker gets only 0.275 V peak.","explain":true},
+    {"kind":"text","at":[3,21.8],"text":"VIN is the 15 mV, 1 kHz signal. C1\\ncouples it in and blocks DC. RIN\\ngives the input a path to ground.","explain":true},
+    {"kind":"text","at":[14,21.8],"text":"RZ and CZ keep U1 stable at high\\nfrequencies. CBYP smooths the chip's\\ninternal bias voltage.","explain":true},
+    {"kind":"text","at":[19,1.2],"text":"CG joins the gain pins and\\nraises the gain from 20 to\\n200.","explain":true},
+    {"kind":"text","at":[19,5],"text":"COUT passes the swing to the\\nspeaker and blocks the 4.5 V\\nDC at AMPOUT.","explain":true}
+  ]
+}
+`;export{e as default};

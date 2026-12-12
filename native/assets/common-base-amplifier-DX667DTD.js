@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Common-base amplifier",
+  "category": "Transistor amplifiers",
+  "description": "The signal enters at the emitter and leaves at the collector while the base is held at AC ground by C2. The stage has high voltage gain (mid-band gm·RC‖RL ≈ 115, non-inverting), a low input resistance (1/gm ≈ 27 Ω) and wide bandwidth: at 1 kHz the 10 µF input capacitor (16 Ω) in series with that 27 Ω costs 14 %, so 5 mV in gives about 0.49 V out (gain about 98).",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":12,"simulate":{"stop":0.004,"maxStep":0.000004},"ac":{"source":"V1","fStart":100,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,29],[8,33]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.005,"freq":1000}},
+    {"id":"CIN","type":"cap","pins":[[12,11],[16,11]],"p":{"c":0.00001}},
+    {"id":"RE","type":"res","pins":[[14,29],[14,33]],"p":{"r":2200}},
+    {"id":"R1","type":"res","pins":[[20,9],[20,13]],"p":{"r":33000}},
+    {"id":"R2","type":"res","pins":[[20,29],[20,33]],"p":{"r":10000}},
+    {"id":"C2","type":"cap","pins":[[24,29],[24,33]],"p":{"c":0.00001}},
+    {"id":"Q1","type":"npn","pins":[[25,19],[22,21],[25,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RC","type":"res","pins":[[24,9],[24,13]],"p":{"r":4700}},
+    {"id":"COUT","type":"cap","pins":[[30,21],[34,21]],"p":{"c":0.00001}},
+    {"id":"RL","type":"res","pins":[[32,29],[32,33]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,33]]},
+    {"id":"GND2","type":"gnd","pins":[[8,13]]},
+    {"id":"GND3","type":"gnd","pins":[[14,33]]},
+    {"id":"GND4","type":"gnd","pins":[[20,33]]},
+    {"id":"GND5","type":"gnd","pins":[[24,33]]},
+    {"id":"GND6","type":"gnd","pins":[[32,33]]}
+  ],
+  "wires": [
+    [8,28,8,29], [20,8,20,9], [24,8,24,9], [8,9,12,9], [12,9,12,11], [34,21,34,29],
+    [32,29,34,29], [25,13,25,19], [24,13,25,13], [25,19,30,19], [30,19,30,21], [20,13,20,21],
+    [20,21,22,21], [20,21,20,29], [20,29,24,29], [16,11,16,29], [14,29,16,29], [16,29,16,36],
+    [16,36,26,36], [26,23,26,36], [25,23,26,23]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,28]},
+    {"name":"VCC","at":[20,8]},
+    {"name":"VCC","at":[24,8]},
+    {"name":"IN","at":[8,9]},
+    {"name":"EMITTER","at":[16,11]},
+    {"name":"OUT","at":[34,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V emitter","kind":"v","at":[16,11]},
+    {"label":"V out","kind":"v","at":[34,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-15.49,7.91],"text":"WHAT IT DOES: amplifies a small signal about 100 times without inverting it. It\\nhas a very low input resistance and works well at high frequencies.\\n\\nHOW IT WORKS: the signal goes into the emitter, through CIN. The base is held at\\na steady 2.76 V by R1 and R2, with C2 making it steady for AC, so the base is at\\nAC ground. RE sets the DC current to 0.95 mA. When the input pushes the emitter\\nup, the base-emitter voltage falls and the transistor passes less current. When\\nit pulls the emitter down, it passes more. Since the collector current is almost\\nthe same as the emitter current, a small voltage change at the emitter makes a\\nlarge change of collector current, and RC turns it into a large voltage change.\\nA rising input gives a falling collector current, and so a rising collector\\nvoltage: the stage does not invert. The price is a low input resistance (about\\n27 Ω, 1 over the transconductance), so it needs a source that can supply\\ncurrent.\\n\\nWATCH: V in is 5 mV peak. V emitter moves a tiny amount, 9 mV peak to peak,\\naround 2.09 V. V out is 0.49 V peak, in phase: a gain of about 98.\\n\\nTRY: change RC to 2.2k. The gain falls in proportion to the load resistance and\\nV out is only 0.28 V peak.","explain":true},
+    {"kind":"text","at":[9.52,20.3],"text":"R1 and R2 hold the base\\nat 2.76 V. C2 makes it\\nsteady at AC.","explain":true},
+    {"kind":"text","at":[9.2,34.86],"text":"The signal enters at the\\nemitter through CIN. RE\\nsets the DC current.","explain":true},
+    {"kind":"text","at":[32.8,14.86],"text":"RC turns the\\ncollector current\\ninto the output\\nvoltage. COUT\\npasses it to RL.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Long cable: 50 m of RG-58 coax",
+  "category": "Transmission lines",
+  "description": "50 m of RG-58 (0.81 mm core, 2.95 mm PE dielectric: Z0 ≈ 52 Ω, velocity factor 0.67, 250 ns delay). A 5 V, 2 ns edge through 50 Ω: matched at the far end (top) the step arrives 250 ns later, smaller and rounded by the skin-effect loss. Open (bottom) it doubles and comes back after 500 ns. The DC level at the end is exact (conductor resistance).",
+  "sim": {"dt":1e-9,"speed":2e-7,"vRange":6,"simulate":{"stop":0.0000012,"maxStep":1e-9}},
+  "parts": [
+    {"id":"V0","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":5,"delay":1e-8,"rise":2e-9,"fall":2e-9,"width":0.000001,"period":0.000002}},
+    {"id":"RS0","type":"res","pins":[[4,4],[8,4]],"p":{"r":50}},
+    {"id":"T0","type":"tline","variant":"coax","pins":[[13,4],[13,6],[19,4],[19,6]],"p":{"len":50}},
+    {"id":"RL0","type":"res","pins":[[23,6],[23,10]],"p":{"r":52}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]},
+    {"id":"V1","type":"vpulse","pins":[[2,18],[2,22]],"p":{"v1":0,"v2":5,"delay":1e-8,"rise":2e-9,"fall":2e-9,"width":0.000001,"period":0.000002}},
+    {"id":"RS1","type":"res","pins":[[4,16],[8,16]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"coax","pins":[[13,16],[13,18],[19,16],[19,18]],"p":{"len":50}},
+    {"id":"GND2","type":"gnd","pins":[[6,24]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [8,4,10,4], [10,4,13,4], [13,6,13,12],
+    [19,6,19,12], [19,4,23,4], [23,4,23,6], [23,10,23,12], [2,12,6,12], [6,12,13,12],
+    [13,12,19,12], [19,12,23,12], [10,2,10,4], [2,16,2,18], [2,22,2,24], [2,16,4,16],
+    [8,16,10,16], [10,16,13,16], [13,18,13,24], [19,18,19,24], [19,16,21,16], [2,24,6,24],
+    [6,24,13,24], [13,24,19,24], [10,14,10,16]
+  ],
+  "labels": [
+    {"name":"SEND_MATCHED","at":[10,2]},
+    {"name":"END_MATCHED","at":[19,4]},
+    {"name":"SEND_OPEN","at":[10,14]},
+    {"name":"END_OPEN","at":[21,16]}
+  ],
+  "probes": [
+    {"label":"Send matched","kind":"v","at":[10,4]},
+    {"label":"End matched","kind":"v","at":[19,4]},
+    {"label":"Send open","kind":"v","at":[10,16]},
+    {"label":"End open","kind":"v","at":[21,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,2],"text":"WHAT IT DOES: sends the same 5 V step down 50 m of RG-58 coax twice, once into a\\nmatching 52 Ω load (top) and once into an open end (bottom). It shows that a long\\ncable is a delay line and that the far end decides what comes back.\\n\\nHOW IT WORKS: the step needs 250 ns to run down the cable, and until it arrives the\\nsource cannot know what is at the far end, so it sees only the cable's characteristic\\nimpedance, 52 Ω (the voltage-to-current ratio of a wave on the cable). RS0 and that 52\\nΩ share the 5 V, so about 2.6 V is launched. A 52 Ω load takes exactly the current the\\nwave carries, so the wave is absorbed and the end settles at 2.49 V. An open end has\\nnowhere to put that current, so the wave is thrown back with the same sign: the end\\ndoubles to 5 V and, 250 ns later, the reflection lifts the send end to 5 V too.\\n\\nWATCH: both far ends stay at 0 until about 260 ns, then rise over about 11 ns (the\\ncable loses the fastest part of the 2 ns edge) to 2.49 V and 5.0 V. SEND_OPEN steps\\nfrom 2.6 V to 5.0 V at about 510 ns.\\n\\nTRY: set RL0 to 25 Ω. END_MATCHED settles at 1.61 V, and an inverted reflection pulls\\nSEND_MATCHED from 2.6 V down to 1.77 V at about 510 ns.","explain":true},
+    {"kind":"text","at":[26,8],"text":"RL0 has the same value as the\\ncable impedance, so it uses up the\\nwhole wave and nothing returns.","explain":true},
+    {"kind":"text","at":[26,17],"text":"T1 is left open: the end reflects\\nall of the wave, as a long wire\\ninto a high-impedance input would.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Emitter follower (common collector)",
+  "category": "Transistor amplifiers",
+  "description": "The emitter follows the base one V_BE lower with a gain just under 1, but the source now only supplies the base current: the 1 kΩ load is driven from a 47 kΩ-impedance source with almost no loss. With the 2 V peak input of this run the 2.4 mA bias cannot supply the 2.9 mA that the 2.2 kΩ || 1 kΩ load needs on the negative half, so those peaks flatten at about -1.6 V (the positive peaks reach +1.97 V).",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":12,"simulate":{"stop":0.01,"maxStep":0.000001},"ac":{"source":"V1","fStart":10,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,8],[2,12]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[6,12],[6,16]],"p":{"amp":2,"freq":1000}},
+    {"id":"CIN","type":"cap","pins":[[7,10],[11,10]],"p":{"c":0.00001}},
+    {"id":"R1","type":"res","pins":[[12,2],[12,10]],"p":{"r":47000}},
+    {"id":"R2","type":"res","pins":[[12,10],[12,18]],"p":{"r":47000}},
+    {"id":"Q1","type":"npn","pins":[[18,8],[15,10],[18,12]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[18,12],[18,18]],"p":{"r":2200}},
+    {"id":"COUT","type":"cap","pins":[[21,12],[25,12]],"p":{"c":0.000047}},
+    {"id":"RL","type":"res","pins":[[26,12],[26,18]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[9,18]]}
+  ],
+  "wires": [
+    [2,2,12,2], [12,2,18,2], [2,18,6,18], [6,18,9,18], [9,18,12,18], [12,18,18,18],
+    [18,18,26,18], [2,2,2,8], [2,12,2,18], [6,10,6,12], [6,16,6,18], [6,10,7,10],
+    [11,10,12,10], [12,10,15,10], [18,2,18,8], [18,12,20,12], [20,12,21,12], [25,12,26,12]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[26,12]},
+    {"name":"IN","at":[6,10]},
+    {"name":"EMITTER","at":[18,12]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[6,10]},
+    {"label":"V emitter","kind":"v","at":[18,12]},
+    {"label":"V out","kind":"v","at":[26,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-20.32,2.36],"text":"WHAT IT DOES: copies a signal with a gain just below 1 but lets a weak source\\ndrive a heavy load: it works as a buffer. The output is the input less one diode\\ndrop.\\n\\nHOW IT WORKS: R1 and R2 bias Q1's base at half the supply. The emitter sits one\\nV_BE (0.65 V) below the base, so the voltage across RE (2.2 k) is fixed and the\\nDC current is about 2 mA. If the input moves up by a volt, the emitter has to\\nfollow, or the transistor would pass more and more current until it does, so the\\noutput moves with the input. The current for the load comes from the collector,\\nand the base only has to supply 1/beta of it: the source sees a high resistance\\nand the load sees a low one. COUT passes the signal to the 1 kΩ load. The\\ntransistor can only push current into the output, not pull it out, so it cannot\\npull the output down faster than RE and the load allow.\\n\\nWATCH: V in is 2 V peak. V emitter swings from 3.5 V to 7.0 V around 5.1 V. V\\nout is +1.97 V on the positive peaks but only -1.59 V on the negative peaks: the\\nfollower cuts off there, when the current in the load takes all of RE's current\\nand more.\\n\\nTRY: change RL to 100. The load now takes ten times as much current and V out\\nonly swings from -0.25 V to +1.49 V: a low-resistance load cannot be driven by\\nthis stage's small 2 mA.","explain":true},
+    {"kind":"text","at":[6.53,5.3],"text":"R1 and R2 bias the\\nbase at half the\\nsupply.","explain":true},
+    {"kind":"text","at":[14.55,18.86],"text":"Q1's emitter follows its\\nbase. RE sets the DC\\ncurrent.","explain":true},
+    {"kind":"text","at":[28.8,12.95],"text":"COUT passes\\nthe signal to\\nthe load.","explain":true}
+  ]
+}
+`;export{e as default};

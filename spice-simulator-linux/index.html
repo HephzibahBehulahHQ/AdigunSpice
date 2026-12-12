@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free SPICE simulator for Linux, a PSpice alternative</title>
+<meta name="description" content="Free, open-source SPICE simulator for Linux with a schematic editor and live view. Native, no Wine, ngspice 47 inside. .deb, Arch, NixOS, AppImage.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Free SPICE simulator for Linux, a PSpice alternative">
+<meta property="og:description" content="Free, open-source SPICE simulator for Linux with a schematic editor and live view. Native, no Wine, ngspice 47 inside. .deb, Arch, NixOS, AppImage.">
+<meta property="og:url" content="https://bspicesim.com/spice-simulator-linux">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free SPICE simulator for Linux, a PSpice alternative">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free SPICE simulator for Linux, a PSpice alternative">
+<meta name="twitter:description" content="Free, open-source SPICE simulator for Linux with a schematic editor and live view. Native, no Wine, ngspice 47 inside. .deb, Arch, NixOS, AppImage.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free SPICE simulator for Linux, a PSpice alternative","description":"Free, open-source SPICE simulator for Linux with a schematic editor and live view. Native, no Wine, ngspice 47 inside. .deb, Arch, NixOS, AppImage.","datePublished":"2026-11-19","dateModified":"2026-12-05","url":"https://bspicesim.com/spice-simulator-linux","mainEntityOfPage":"https://bspicesim.com/spice-simulator-linux","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice","operatingSystem":"Linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Free SPICE simulator for Linux","item":"https://bspicesim.com/spice-simulator-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there PSpice for Linux?","acceptedAnswer":{"@type":"Answer","text":"PSpice is a Windows program: Texas Instruments’ forum describes PSpice for TI as Windows only, and I found no Linux version of PSpice from Cadence (read on 5 December 2026). People run it in a Windows virtual machine. Adigun Spice is a native Linux simulator that reads PSpice-dialect models."}},{"@type":"Question","name":"What is a free PSpice alternative for Linux?","acceptedAnswer":{"@type":"Answer","text":"Adigun Spice is a free, open-source SPICE simulator with a schematic editor that runs on Ubuntu, Debian, Arch, NixOS and other x86-64 Linux systems, without Wine. Qucs-S and ngspice are other free options, and KiCad has an ngspice front end built in."}},{"@type":"Question","name":"Can Adigun Spice use my PSpice models?","acceptedAnswer":{"@type":"Answer","text":"Yes, in most cases. PSpice, LTspice and HSPICE model dialects are converted when the model loads, and vendor models then run in ngspice 47. Models that Cadence has encrypted for PSpice for TI need PSpice for TI itself. Without it Adigun Spice uses fitted models and names them in the run’s warnings."}},{"@type":"Question","name":"Can I try it on Linux without installing it?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full app runs in your browser at app.bspicesim.com with nothing to install. It has about 600 open-licensed models. The 160,784 vendor models and ngspice are in the desktop app."}},{"@type":"Question","name":"Is there a free SPICE simulator for Linux with a schematic editor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adigun Spice is free and has a schematic editor that simulates while you draw. Packages exist for Ubuntu and Debian, Arch, NixOS and an AppImage for other x86-64 distributions. It is new (1.1.0). Qucs-S is another option, and KiCad has a built-in ngspice front end."}},{"@type":"Question","name":"Do I need Wine?","acceptedAnswer":{"@type":"Answer","text":"No. Adigun Spice is a native Linux program. Only Texas Instruments models that Cadence has encrypted need PSpice for TI, which runs under Wine. Without it, Adigun Spice uses fitted models and names them in the run’s warnings."}},{"@type":"Question","name":"Is LTspice available for Linux?","acceptedAnswer":{"@type":"Answer","text":"Analog Devices’ LTspice page, as archived on 17 September 2026, lists downloads for Windows and macOS and none for Linux."}},{"@type":"Question","name":"Which distributions are tested?","acceptedAnswer":{"@type":"Answer","text":"Ubuntu 24.04 and current Arch, on a virtual display. Other distributions, a real GPU and Wayland are not tested, so a different setup may need the graphics workarounds in the manual."}},{"@type":"Question","name":"Does it need ngspice installed?","acceptedAnswer":{"@type":"Answer","text":"The ngspice 47 library comes with Adigun Spice. The Nix package uses the one from nixpkgs. The status bar shows “ngspice 47 ready” when it is found. Without it, circuits made of built-in parts still run."}},{"@type":"Question","name":"Can I use it in a script or CI job?","acceptedAnswer":{"@type":"Answer","text":"Yes. The bspice command runs validate, op, tran, ac, dc, export-spice and verify without a window and prints JSON or CSV. Exit code 0 means success, 1 means errors were found and 2 means a usage error."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">A free SPICE simulator for Linux: a PSpice alternative with a schematic editor</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice is a free SPICE circuit simulator for Linux with a schematic editor that runs the circuit while you draw. It comes as a .deb for Ubuntu and Debian, a pacman package for Arch, a Nix flake for NixOS and an AppImage for other x86-64 systems, with ngspice 47 for vendor models and no Wine. Every package is in the <a href="/#download">download section</a>.</p>
+      <p class="lede">PSpice is a Windows program [4]. Adigun Spice runs natively on Linux and converts PSpice-dialect models when it loads them, so a model you used with PSpice can go into a circuit here. You can also try the full app in a browser on Linux at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> before you install anything.</p>
+      <p class="art-date">Checked on 28 November 2026 against Adigun Spice 1.0.0. Facts about other tools are from the sources at the bottom, each with the date it was read.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Packages for Linux</h2>
+      <p>Every package comes in two sizes: the program alone, and the program with the vendor model library, which can also be added later. The table links each file. The .deb, Arch, AppImage and Nix installers are all 1.1.0. Every file comes from the <a href="https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.1.0" rel="noopener">1.1.0 release on GitHub</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="Adigun Spice packages for Linux">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">For</th><th scope="col">App only</th><th scope="col">With the model library</th><th scope="col">Update</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ubuntu and Debian</th><td data-label="For">Ubuntu 24.04 and other Debian-based systems</td><td data-label="App only"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/BetterSPICE-1.1.0-Linux-amd64.deb" rel="noopener"><code>.deb</code>, 97 MB</a></td><td data-label="With the model library"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/BetterSPICE-1.1.0-Linux-Full-amd64.deb" rel="noopener"><code>.deb</code> with the library, 864 MB</a></td><td data-label="Update">Signed patch of the changed files, 98 MB</td></tr>
+          <tr><th scope="row">Arch Linux</th><td data-label="For">Arch and derivatives, <code>pacman -U</code></td><td data-label="App only"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/betterspice-1.1.0-1-x86_64.pkg.tar.zst" rel="noopener"><code>betterspice</code>, 90 MB</a></td><td data-label="With the model library"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/betterspice-models-1.1.0-1-x86_64.pkg.tar.zst" rel="noopener"><code>betterspice-models</code>, 612 MB</a>, install it with the app</td><td data-label="Update">Signed patch, <code>-Arch-Patch</code> file</td></tr>
+          <tr><th scope="row">NixOS and Nix</th><td data-label="For">Version 1.1.0</td><td data-label="App only"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/betterspice-flake-1.1.0.tar.gz" rel="noopener">Flake, builds on your machine, 72 MB</a></td><td data-label="With the model library"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/betterspice-full-closure-x86_64-linux.nar.zst" rel="noopener">Prebuilt closure, 924 MB</a></td><td data-label="Update">From the new flake, no in-app update</td></tr>
+          <tr><th scope="row">Any Linux</th><td data-label="For">AppImage, x86-64</td><td data-label="App only"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/BetterSPICE-1.1.0-Linux-x86_64.AppImage" rel="noopener">AppImage 1.1.0, 172 MB</a></td><td data-label="With the model library"><a href="https://github.com/arwidcool/BetterSPICE/releases/download/betterspice-v1.1.0/BetterSPICE-1.1.0-Linux-Full-x86_64.AppImage" rel="noopener">AppImage with the library, 490 MB</a></td><td data-label="Update">The AppImage is replaced as a whole</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <p class="fine">Sizes follow the site&rsquo;s download section for 1.1.0.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What you get</h2>
+      <ul class="plus">
+        <li><b>A schematic editor that runs.</b> The circuit simulates while you draw: wire colours follow the voltage and dots show the current. <kbd>F5</kbd> runs the full analysis: transient, AC, DC sweep, operating point, parameter step, FFT, noise, pole-zero, loop gain, Monte Carlo and worst case.</li>
+        <li><b>No Wine.</b> It is a native Linux program. The single exception is Texas Instruments models that Cadence has encrypted: they need PSpice for TI, which runs under Wine on Linux. Without it Adigun Spice uses fitted models and names them in the run’s warnings.</li>
+        <li><b>ngspice 47 for vendor models.</b> The built-in engine runs the live view and the analyses, and ngspice 47 runs the 160,784 catalog models. The Nix package builds against the ngspice in nixpkgs.</li>
+        <li><b>Imports.</b> KiCad 6 to 10, EasyEDA Pro, LTspice <code>.asc</code>, Altium and Multisim schematics. See <a href="/kicad-simulation">simulating a KiCad schematic</a>.</li>
+        <li><b>Checked.</b> The release compares 455 test circuits with ngspice: 4,647 of 4,647 signals pass, and 1,120 more are checked against a closed form or a datasheet window. A TI TLV9062 follower with 1 V in reads 1.00011272134857 V on Windows, Ubuntu and Arch.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>If you came from PSpice, LTspice or KiCad on Linux</h2>
+      <ul class="plus">
+        <li><b>PSpice.</b> It is a Windows program [4], so on Linux people run it in a Windows virtual machine or look for another simulator. Adigun Spice is a native Linux program, and PSpice, LTspice and HSPICE model dialects are converted on the way in. Models that Cadence has encrypted for PSpice for TI are the one exception (see below).</li>
+        <li><b>LTspice.</b> No Linux download is listed [3]. Adigun Spice imports LTspice <code>.asc</code> schematics with their parts, wiring and the SPICE models they name. <a href="/vs-ltspice">Adigun Spice vs LTspice</a> compares the two.</li>
+        <li><b>KiCad.</b> KiCad&rsquo;s simulator is an ngspice front end. Adigun Spice opens KiCad 6 to 10 schematics and runs them live. <a href="/kicad-simulation">The KiCad guide</a> goes through it. The import goes one way: Adigun Spice reads the files and does not write KiCad schematics.</li>
+        <li><b>In a browser on Linux.</b> <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> runs the same app with about 600 open-licensed models. The 160,784 vendor models and ngspice need the desktop app.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>NixOS, AppImage and first start</h2>
+      <p>On NixOS, use the Nix package rather than the AppImage. It builds from source on the system&rsquo;s own WebKitGTK, Mesa and graphics drivers, with ngspice from nixpkgs and the <code>bspice</code> command line. Add the model library zip to the Nix store once, then run or install it:</p>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> nix run .#betterspice-full
+<span class="p">$</span> nix profile install .#betterspice-full</pre></div>
+      <p>The AppImage also runs on NixOS through <code>run-betterspice-nixos.sh</code>, which uses <code>appimage-run</code>. If the window stays blank or the start stops with an <code>EGL_NOT_INITIALIZED</code> error, check that <code>hardware.graphics.enable = true</code> is set, then try <code>WEBKIT_DISABLE_DMABUF_RENDERER=1</code> (Adigun Spice&rsquo;s default on Linux) or <code>=0</code> in front of the command. The details are in <a href="/manual/s01">manual chapter 1</a>.</p>
+      <h3>What is tested</h3>
+      <p>The Linux packages are built and tested on Ubuntu 24.04 and current Arch, on a virtual display. Other distributions, a real GPU and Wayland are not tested.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Use it from the command line</h2>
+      <p><code>bspice</code> runs the same engine without a window, on the same circuit files, so it fits a script or a CI job. It reads and writes plain files, prints JSON or CSV on standard output, and exits 0 on success, 1 when a check found errors and 2 for a usage error.</p>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> bspice validate examples
+<span class="p">$</span> bspice op examples/basics/voltage-divider.bsc
+<span class="p">$</span> bspice tran rc.bsc --stop 10m --max-step 10u --out run.csv
+<span class="p">$</span> bspice export-spice rc.bsc -o rc.cir
+<span class="p">$</span> bspice verify verification/circuits --failures</pre></div>
+      <p><code>export-spice</code> writes an ngspice netlist with every model parameter spelled out, so you can run the same circuit in plain ngspice. <code>verify</code> runs circuits in Adigun Spice and in ngspice and compares every signal. The list of commands is in <a href="/manual/s71">chapter 71</a>, and an AI agent can drive the same tools (<a href="/ai-agent-circuit-simulation">agent page</a>).</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="SPICE tools on Linux compared, 19 November 2026">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Adigun Spice</th><th scope="col">ngspice</th><th scope="col">Qucs-S</th><th scope="col">LTspice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td data-label="Adigun Spice">Schematic editor with its own live engine, and ngspice for vendor models</td><td data-label="ngspice">Simulator: netlist in, results out</td><td data-label="Qucs-S">Schematic GUI for outside simulators, ngspice among them</td><td data-label="LTspice">Free simulator from Analog Devices</td></tr>
+          <tr><th scope="row">Linux</th><td data-label="Adigun Spice">.deb, Arch package, Nix flake, AppImage</td><td data-label="ngspice">Builds and packages for Linux [1]</td><td data-label="Qucs-S">Packages for Linux [2]</td><td data-label="LTspice">No Linux download is listed [3]</td></tr>
+          <tr><th scope="row">Schematic editor</th><td data-label="Adigun Spice">Yes</td><td data-label="ngspice">No, third-party front ends [1]</td><td data-label="Qucs-S">Yes [2]</td><td data-label="LTspice">Yes</td></tr>
+          <tr><th scope="row">Runs while you draw</th><td data-label="Adigun Spice">Yes</td><td data-label="ngspice">No</td><td data-label="Qucs-S">No</td><td data-label="LTspice">No, you run a simulation</td></tr>
+          <tr><th scope="row">License</th><td data-label="Adigun Spice">AGPL v3.0 with the Commons Clause</td><td data-label="ngspice">Open source [1]</td><td data-label="Qucs-S">GPL-2.0 [2]</td><td data-label="LTspice">Free download from ADI [3]</td></tr>
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <p>These are different jobs, and they combine: Adigun Spice uses ngspice 47 inside, and Qucs-S can drive ngspice too. A fuller comparison with sources is on <a href="/vs-ltspice#ngspice-qucs">Adigun Spice vs LTspice</a>. On Linux, KiCad&rsquo;s own simulator is also an ngspice front end. <a href="/kicad-simulation">Adigun Spice opens its files</a>.</p>
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io</a>, read on 18 November 2026: open source, no schematic entry, operating systems.</li>
+        <li>Qucs-S, <a href="https://github.com/ra3xdh/qucs_s" rel="noopener">GitHub repository</a> and <a href="https://ra3xdh.github.io/" rel="noopener">project site</a>, read on 18 November 2026: GPL-2.0, Linux packages.</li>
+        <li>Analog Devices, <a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" rel="noopener">LTspice</a>, as archived on 17 September 2026: Windows and macOS downloads, no Linux download listed.</li>
+        <li>Texas Instruments E2E forum, <a href="https://e2e.ti.com/support/tools/simulation-hardware-system-design-tools-group/sim-hw-system-design/f/simulation-hardware-system-design-tools-forum/1176649/operating-system-requirements-for-pspice-for" rel="noopener">operating system requirements for PSpice for TI</a>, read through search on 5 December 2026: a Windows program. Cadence lists no Linux version of PSpice that I could find, so check its current requirements before you rely on this.</li>
+        <li>Adigun Spice: the <a href="/#download">download section</a>, <a href="/manual/s01">chapter 1</a>, <a href="/manual/s71">chapter 71</a>, <a href="/manual/s75">chapter 75</a>, <a href="/manual/s76">chapter 76</a>, <a href="/license">license</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See the live view first</h2><p>Run the full app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, or read <a href="/manual/s75">install details</a> in the manual.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/pspice-alternative">PSpice alternative</a>: free, reads PSpice-dialect models</li><li><a href="/ngspice-gui">ngspice GUI</a>: front ends for ngspice compared</li><li><a href="/spice-simulator-windows">SPICE simulator for Windows</a></li><li><a href="/kicad-simulation">Simulate a KiCad schematic</a>: import a KiCad 6 to 10 project, read the report and run it live</li><li><a href="/multisim-live-alternative">Multisim Live alternative</a>: free, in the browser or on the desktop, opens Multisim .ms11 to .ms14 files</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a>: what each one does, with sources</li><li><a href="/best-spice-simulator">Best SPICE simulators in 2026</a>: nine tools compared</li><li><a href="/try">Browser demo</a>: twelve circuits running live, nothing to install</li><li><a href="/features">All features</a>: every feature with its manual page</li></ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Is there PSpice for Linux?</h3>
+<p>PSpice is a Windows program: Texas Instruments&rsquo; forum describes PSpice for TI as Windows only, and I found no Linux version of PSpice from Cadence (read on 5 December 2026). People run it in a Windows virtual machine. Adigun Spice is a native Linux simulator that reads PSpice-dialect models.</p>
+<h3>What is a free PSpice alternative for Linux?</h3>
+<p>Adigun Spice is a free, open-source SPICE simulator with a schematic editor that runs on Ubuntu, Debian, Arch, NixOS and other x86-64 Linux systems, without Wine. Qucs-S and ngspice are other free options, and KiCad has an ngspice front end built in.</p>
+<h3>Can Adigun Spice use my PSpice models?</h3>
+<p>Yes, in most cases. PSpice, LTspice and HSPICE model dialects are converted when the model loads, and vendor models then run in ngspice 47. Models that Cadence has encrypted for PSpice for TI need PSpice for TI itself. Without it Adigun Spice uses fitted models and names them in the run’s warnings.</p>
+<h3>Can I try it on Linux without installing it?</h3>
+<p>Yes. The full app runs in your browser at app.bspicesim.com with nothing to install. It has about 600 open-licensed models. The 160,784 vendor models and ngspice are in the desktop app.</p>
+<h3>Is there a free SPICE simulator for Linux with a schematic editor?</h3>
+<p>Yes. Adigun Spice is free and has a schematic editor that simulates while you draw. Packages exist for Ubuntu and Debian, Arch, NixOS and an AppImage for other x86-64 distributions. It is new (1.1.0). Qucs-S is another option, and KiCad has a built-in ngspice front end.</p>
+<h3>Do I need Wine?</h3>
+<p>No. Adigun Spice is a native Linux program. Only Texas Instruments models that Cadence has encrypted need PSpice for TI, which runs under Wine. Without it, Adigun Spice uses fitted models and names them in the run’s warnings.</p>
+<h3>Is LTspice available for Linux?</h3>
+<p>Analog Devices&rsquo; LTspice page, as archived on 17 September 2026, lists downloads for Windows and macOS and none for Linux.</p>
+<h3>Which distributions are tested?</h3>
+<p>Ubuntu 24.04 and current Arch, on a virtual display. Other distributions, a real GPU and Wayland are not tested, so a different setup may need the graphics workarounds in the manual.</p>
+<h3>Does it need ngspice installed?</h3>
+<p>The ngspice 47 library comes with Adigun Spice. The Nix package uses the one from nixpkgs. The status bar shows &ldquo;ngspice 47 ready&rdquo; when it is found. Without it, circuits made of built-in parts still run.</p>
+<h3>Can I use it in a script or CI job?</h3>
+<p>Yes. The bspice command runs validate, op, tran, ac, dc, export-spice and verify without a window and prints JSON or CSV. Exit code 0 means success, 1 means errors were found and 2 means a usage error.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Combination lock (2-1-3)",
+  "category": "State machines",
+  "description": "Three keys K1, K2, K3 must be pressed in the order 2, 1, 3 to open the lock. Any wrong key sends the machine back to the start. When the code is right, UNLOCK stays on for 4 ms (the solenoid) and the lock re-arms. The stimulus tries a wrong code first (2, 3) and then the right one.",
+  "sim": {"dt":0.00002,"speed":0.004,"vRange":5,"simulate":{"stop":0.04,"maxStep":0.00004}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[19,13],[19,17]],"p":{"points":[[0,0],[0.018,0],[0.018001999999999997,5],[0.01805,5],[0.018052,0],[0.04,0]]}},
+    {"id":"V2","type":"vpwl","pins":[[19,22],[19,26]],"p":{"points":[[0,0],[0.003,0],[0.003002,5],[0.00305,5],[0.003052,0],[0.014,0],[0.014002,5],[0.01405,5],[0.014052,0],[0.04,0]]}},
+    {"id":"V3","type":"vpwl","pins":[[19,31],[19,35]],"p":{"points":[[0,0],[0.008,0],[0.008002,5],[0.00805,5],[0.008052,0],[0.022,0],[0.022001999999999997,5],[0.02205,5],[0.022052,0],[0.04,0]]}},
+    {"id":"U1","type":"fsm","pins":[[25,16],[25,18],[25,20],[31,17],[31,19],[28,24]],"p":{"vhi":5,"initial":"start","clk":0,"states":[{"name":"start","out":"00"},{"name":"s1","out":"10"},{"name":"s2","out":"10"},{"name":"open","out":"01"}],"transitions":[{"after":0.0001,"from":"start","to":"s1","when":"in1"},{"after":0.0001,"from":"s1","to":"s2","when":"in0"},{"after":0.0001,"from":"s1","to":"start","when":"in1 || in2"},{"after":0.0001,"from":"s2","to":"open","when":"in2"},{"after":0.0001,"from":"s2","to":"start","when":"in0 || in1"},{"after":0.004,"from":"open","to":"start"}],"inputs":3,"outputs":2}},
+    {"id":"RD1","type":"res","pins":[[37,16],[40,16]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[40,16],[44,16]],"p":{"color":"yellow"}},
+    {"id":"RD2","type":"res","pins":[[37,20],[40,20]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[40,20],[44,20]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[19,18]]},
+    {"id":"GND2","type":"gnd","pins":[[19,27]]},
+    {"id":"GND3","type":"gnd","pins":[[19,36]]},
+    {"id":"GND4","type":"gnd","pins":[[28,25]]},
+    {"id":"GND5","type":"gnd","pins":[[45,17]]},
+    {"id":"GND6","type":"gnd","pins":[[45,21]]}
+  ],
+  "wires": [
+    [19,17,19,18], [19,26,19,27], [19,35,19,36], [28,24,28,25], [44,16,45,16], [45,16,45,17],
+    [44,20,45,20], [45,20,45,21], [31,17,32,17], [32,16,32,17], [32,16,37,16], [31,19,32,19],
+    [32,19,32,20], [32,20,37,20], [19,12,19,13], [19,12,20,12], [20,12,20,16], [20,16,25,16],
+    [19,21,19,22], [19,21,20,21], [20,18,20,21], [20,18,25,18], [19,30,19,31], [19,30,21,30],
+    [21,20,21,30], [21,20,25,20]
+  ],
+  "labels": [
+    {"name":"PROGRESS","at":[31,17]},
+    {"name":"UNLOCK","at":[31,19]},
+    {"name":"K1","at":[19,13]},
+    {"name":"K2","at":[19,22]},
+    {"name":"K3","at":[19,31]}
+  ],
+  "probes": [
+    {"label":"K1","kind":"v","at":[19,13]},
+    {"label":"K2","kind":"v","at":[19,22]},
+    {"label":"K3","kind":"v","at":[19,31]},
+    {"label":"PROGRESS","kind":"v","at":[31,17]},
+    {"label":"UNLOCK","kind":"v","at":[31,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-9,11],"text":"WHAT IT DOES: a keypad lock with three keys. It opens only when the\\nkeys are pressed in the order K2, K1, K3, and any wrong key sends it\\nback to the start. The yellow lamp (PROGRESS) says \\"so far so good\\".\\nThe green lamp (UNLOCK) stands for the solenoid that frees the lock.\\n\\nHOW IT WORKS: U1 is a state machine: it remembers how far through the\\ncode you are by being in one of four states, start, s1, s2 and open.\\nEach key press is an input, and only the right key moves it forward.\\nIn start only K2 counts: it moves to s1 and PROGRESS goes high. In s1\\nonly K1 is right: it moves to s2, while K2 or K3 drops back to start.\\nIn s2 only K3 is right: it moves to open, while K1 or K2 drops back to\\nstart. In open, UNLOCK is high for 4 ms and the machine then returns\\nto start by itself, so the lock re-arms. Each state must last 0.1 ms\\nbefore it looks at the next key, so one short key pulse cannot be\\ncounted twice.\\nWrong try: K2 at 3 ms moves start to s1 and PROGRESS rises to 4.6 V.\\nK3 at 8 ms is not what s1 wants, so U1 falls back to start and\\nPROGRESS falls to 0 V. UNLOCK never rises.","explain":true},
+    {"kind":"text","at":[-9,24.86],"text":"WATCH: right try: K2 at 14 ms (PROGRESS high), K1 at 18 ms (still\\nhigh, now in s2), K3 at 22 ms: UNLOCK rises to 4.6 V and PROGRESS\\nfalls, because the open state lights only UNLOCK. UNLOCK falls again\\nat about 26 ms.\\n\\nTRY: in U1's transition table change the delay of the open to start\\ntransition from 4 ms to 8 ms. UNLOCK then stays high until about 30\\nms.","explain":true},
+    {"kind":"text","at":[8,36],"text":"V1, V2 and V3 are the three keys. Each\\npress is a 5 V pulse of 0.05 ms: K2 at 3\\nand 14 ms, K3 at 8 and 22 ms, K1 at 18\\nms.","explain":true},
+    {"kind":"text","at":[31,25],"text":"U1 is the state machine. Its inputs are\\nthe three keys. out0 is PROGRESS (high\\nin s1 and s2) and out1 is UNLOCK (high\\nin open).","explain":true},
+    {"kind":"text","at":[37,10.5],"text":"Each 330 Ω resistor limits the\\ncurrent of its lamp.","explain":true}
+  ]
+}
+`;export{e as default};

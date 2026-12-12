@@ -1,0 +1,56 @@
+var e=`{
+  "bsc": 1,
+  "name": "One-shot with 74HC123",
+  "category": "Latches and flip-flops",
+  "description": "The retriggerable monostable 74HC123 turns each rising edge on B into an output pulse of about 0.45·R·C = 1 ms (22 kΩ and 100 nF on the REXT/CEXT pins), independent of the trigger width. Q is high for the pulse, nQ low.",
+  "sim": {"dt":0.000005,"speed":0.002,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VT","type":"vpulse","pins":[[12,12],[12,16]],"p":{"v1":0,"v2":5,"delay":0.001,"width":0.0001,"period":0.004,"rise":1e-8,"fall":1e-8}},
+    {"id":"VS","type":"vdc","pins":[[12,21],[12,25]],"p":{"v":5}},
+    {"id":"U1","type":"logic","variant":"123","pins":[[18,19],[18,21],[18,23],[30,21],[30,23],[20,15],[22,15],[24,33],[18,25],[18,27],[18,29],[30,25],[30,27],[24,15],[26,15],[28,15]]},
+    {"id":"R1","type":"res","pins":[[36,12],[36,16]],"p":{"r":22000}},
+    {"id":"C1","type":"cap","pins":[[42,12],[42,16]],"p":{"c":1e-7}},
+    {"id":"RD1","type":"res","pins":[[36,24],[39,24]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[39,24],[43,24]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[12,17]]},
+    {"id":"GND2","type":"gnd","pins":[[12,26]]},
+    {"id":"GND3","type":"gnd","pins":[[17,20]]},
+    {"id":"GND4","type":"gnd","pins":[[24,34]]},
+    {"id":"GND5","type":"gnd","pins":[[17,28]]},
+    {"id":"GND6","type":"gnd","pins":[[17,30]]},
+    {"id":"GND7","type":"gnd","pins":[[44,25]]}
+  ],
+  "wires": [
+    [12,16,12,17], [12,25,12,26], [17,19,18,19], [17,19,17,20], [24,33,24,34], [17,27,18,27],
+    [17,27,17,28], [17,29,18,29], [17,29,17,30], [43,24,44,24], [44,24,44,25], [12,19,12,21],
+    [16,23,18,23], [16,25,18,25], [28,13,28,15], [36,10,36,12], [30,21,32,21], [30,27,31,27],
+    [31,24,31,27], [31,24,36,24], [12,11,12,12], [12,11,13,11], [13,11,13,21], [13,21,18,21],
+    [24,14,24,15], [24,14,25,14], [25,14,25,16], [25,16,30,16], [30,16,30,18], [30,18,42,18],
+    [42,16,42,18], [26,12,26,15], [26,12,31,12], [31,12,31,17], [31,17,36,17], [36,16,36,17],
+    [36,17,37,17], [37,11,37,17], [37,11,42,11], [42,11,42,12]
+  ],
+  "labels": [
+    {"name":"VCC","at":[12,19]},
+    {"name":"VCC","at":[16,23]},
+    {"name":"VCC","at":[16,25]},
+    {"name":"VCC","at":[28,13]},
+    {"name":"VCC","at":[36,10]},
+    {"name":"NQ","at":[32,21]},
+    {"name":"Q","at":[30,27]},
+    {"name":"TRIG","at":[12,12]},
+    {"name":"RX","at":[26,15]}
+  ],
+  "probes": [
+    {"label":"TRIG","kind":"v","at":[12,12]},
+    {"label":"Q","kind":"v","at":[30,27]},
+    {"label":"RX","kind":"v","at":[26,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[52.4,10],"text":"WHAT IT DOES: a one-shot: each\\nrising edge on the trigger input B\\nmakes the output Q go high for a\\nfixed time, about 1 ms here, and\\nthen drop again. The length is set\\nby R1 and C1, not by how long the\\ntrigger lasts.","explain":true},
+    {"kind":"text","at":[52.4,16],"text":"HOW IT WORKS: R1 and C1 are the\\ntimer. Before a trigger C1 is held\\ndischarged and Q is low. A rising\\nedge on B starts the pulse: Q goes\\nhigh and C1 is released, so R1\\ncharges it from VCC with a time\\nconstant R1 × C1 = 22 k x 100 nF =\\n2.2 ms. The chip watches the RX\\nnode, and when it has charged to\\nabout 1.9 V (a bit under 40 % of the\\nsupply) it ends the pulse: Q falls,\\nnQ rises, and C1 is discharged\\nagain, ready for the next trigger.\\nReaching that level takes about 0.45\\n× R1 × C1 = 0.99 ms. Making R1 or C1\\nlarger takes longer.","explain":true},
+    {"kind":"text","at":[52.4,28.5],"text":"WATCH: TRIG pulses for 0.1 ms at 1\\nms, 5 ms and 9 ms, but Q stays high\\nfor 0.988 ms each time. RX drops to\\n0.13 V at the trigger, then rises\\nthrough 1.0 V at 1.5 ms and 1.7 V at\\n1.9 ms, and Q falls at 2.0 ms.\\n\\nTRY: set C1 to 200 nF. The pulse\\nbecomes 1.98 ms: twice as long. A\\nwider trigger (VT width 0.3 ms)\\nchanges nothing: Q is still 0.988\\nms.","explain":true},
+    {"kind":"text","at":[44,10],"text":"R1 charges C1 from VCC. C1\\nsits between RX and the\\nchip's CEXT pin.","explain":true},
+    {"kind":"text","at":[20,36],"text":"U1 (74HC123): B is the trigger. Q is\\nhigh during the pulse, nQ is the\\nopposite. RD1 and D1 show Q.","explain":true}
+  ]
+}
+`;export{e as default};

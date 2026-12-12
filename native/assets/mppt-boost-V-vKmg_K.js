@@ -1,0 +1,69 @@
+var e=`{
+  "bsc": 1,
+  "name": "Perturb-and-observe MPPT boost into a 24 V battery",
+  "category": "Digital control",
+  "description": "The \\"solar panel\\" is 20 V behind 10 Ω, so it delivers most power (10 W) at 10 V. U1 is a microcontroller whose pins are named in its code. It measures panel voltage (VSENSE, through the 90 k / 10 k divider) and current (ISENSE), nudges the boost duty on GATE every millisecond and reverses when the power drops. Watch V panel walk from 15 V down to about 10 V and the power settle near 10 W.",
+  "sim": {"dt":5e-8,"speed":0.002,"vRange":26,"simulate":{"stop":0.1,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VPV","type":"vdc","pins":[[2,4],[2,8]],"p":{"v":20}},
+    {"id":"RPV","type":"res","pins":[[3,2],[7,2]],"p":{"r":10}},
+    {"id":"CIN","type":"cap","pins":[[10,6],[10,10]],"p":{"c":0.0001}},
+    {"id":"L1","type":"ind","pins":[[13,2],[17,2]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[18,4],[15,6],[18,8]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[19,2],[23,2]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"COUT","type":"cap","pins":[[26,6],[26,10]],"p":{"c":0.000047}},
+    {"id":"VB","type":"vdc","pins":[[30,6],[30,10]],"p":{"v":24}},
+    {"id":"RBAT","type":"res","pins":[[30,2],[30,6]],"p":{"r":0.1}},
+    {"id":"RS","type":"res","pins":[[2,10],[2,14]],"p":{"r":0.05}},
+    {"id":"GND1","type":"gnd","pins":[[20,14]]},
+    {"id":"RA","type":"res","pins":[[36,2],[36,6]],"p":{"r":90000}},
+    {"id":"RB","type":"res","pins":[[36,6],[36,10]],"p":{"r":10000}},
+    {"id":"GND2","type":"gnd","pins":[[36,12]]},
+    {"id":"E1","type":"vcvs","pins":[[46,14],[46,18],[44,15],[44,17]],"p":{"gain":20}},
+    {"id":"GND3","type":"gnd","pins":[[42,15]]},
+    {"id":"GND4","type":"gnd","pins":[[46,20]]},
+    {"id":"U1","type":"mcu","pins":[[56,21],[56,31],[52,25],[52,27],[60,26]],"p":{"code":"// Perturb-and-observe maximum power point tracking.\\n// VSENSE = V_PV / 10 (RA 90 k, RB 10 k). ISENSE = 20 * I_PV * 0.05 ohm (the E1 sense amplifier).\\n// GATE is the PWM to the boost switch M1. Boost: V_PV = V_BAT * (1 - duty), so more duty = lower panel voltage.\\nconst V_DIVIDER = 10.0\\nconst I_PER_VOLT = 1.0 / (20.0 * 0.05)  // amps per volt at ISENSE\\npin VSENSE = PA0 analog 12bit\\npin ISENSE = PA1 analog 12bit\\npin GATE   = PA8 pwm 100kHz\\n\\nlet d = 0.30             // duty: start with the panel near open circuit\\nlet p_last = 0\\nlet dir = 1              // +1 = increase duty\\nlet n = 0\\n\\nsetup { duty(GATE, d) }\\n\\nevery(1ms) {             // perturb every 1 ms so the converter settles first\\n  let v = volts(VSENSE) * V_DIVIDER\\n  let i = volts(ISENSE) * I_PER_VOLT\\n  let p = v * i\\n  if (p < p_last) { dir = -dir }            // power fell: go the other way\\n  p_last = p\\n  d = constrain(d + 0.01 * dir, 0.05, 0.90)\\n  duty(GATE, d)\\n  n++\\n  if (n >= 10) { n = 0; Serial.println(\\"P_PV\\", p, \\"W  V_PV\\", v, \\"V  duty\\", d) }   // every 10 ms\\n}\\n"}},
+    {"id":"GND5","type":"gnd","pins":[[56,33]]},
+    {"id":"V5","type":"vdc","pins":[[66,26],[66,30]],"p":{"v":5}},
+    {"id":"GND6","type":"gnd","pins":[[66,31]]}
+  ],
+  "wires": [
+    [2,2,2,4], [2,8,2,10], [2,2,3,2], [7,2,8,2], [8,2,10,2], [10,2,12,2],
+    [10,2,10,6], [10,10,10,14], [12,2,13,2], [17,2,18,2], [18,2,18,4], [18,8,18,14],
+    [13,6,15,6], [18,2,19,2], [23,2,24,2], [24,2,26,2], [26,2,30,2], [26,2,26,6],
+    [26,10,26,14], [30,10,30,14], [2,10,4,10], [2,14,10,14], [10,14,18,14], [18,14,20,14],
+    [20,14,26,14], [26,14,30,14], [34,2,36,2], [36,10,36,12], [36,6,38,6], [42,15,44,15],
+    [42,17,44,17], [42,17,42,19], [46,18,46,20], [46,14,48,14], [56,19,56,21], [56,31,56,33],
+    [50,25,52,25], [50,27,52,27], [60,26,62,26], [66,25,66,26], [66,30,66,31]
+  ],
+  "labels": [
+    {"name":"PWM","at":[13,6]},
+    {"name":"PVN","at":[4,10]},
+    {"name":"PV","at":[34,2]},
+    {"name":"VSENSE","at":[38,6]},
+    {"name":"PVN","at":[42,19]},
+    {"name":"ISENSE","at":[48,14]},
+    {"name":"PV","at":[10,2]},
+    {"name":"VCC","at":[56,19]},
+    {"name":"VSENSE","at":[50,25]},
+    {"name":"ISENSE","at":[50,27]},
+    {"name":"PWM","at":[62,26]},
+    {"name":"VCC","at":[66,25]}
+  ],
+  "probes": [
+    {"label":"V panel","kind":"v","at":[10,2]},
+    {"label":"I panel (sense)","kind":"v","at":[48,14]},
+    {"label":"I battery","kind":"i","part":"VB"},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.1,-12.3],"text":"WHAT IT DOES: takes as much power as it can from a \\"solar panel\\" and delivers it into a 24\\nV battery, even though it is not told the panel's best voltage. It finds it by trying.\\n\\nHOW IT WORKS: the panel is 20 V behind 10 Ω, so its power V × I is greatest at 10 V and 1\\nA, 10 W. Higher or lower voltages give less. A boost converter (M1, L1, D1, COUT) moves\\nthe panel's power up to the 24 V battery. The panel voltage is 24 V × (1 - duty), where\\nduty is the fraction of time M1 is on, so the duty decides the voltage the panel works at:\\nmore duty, lower voltage, more current. U1 uses perturb and observe. Every 1 ms it\\ncomputes power from the panel voltage (RA, RB divide it by 10) and the panel current (RS,\\n0.05 Ω, amplified by 20 in E1: 1 A reads 1.0 V). If the power is lower than last time it\\nreverses direction. Then it moves the duty by 0.01 in the current direction. Example: it\\nstarts at duty 0.30 with the panel at 15.2 V, 0.48 A, 7.3 W. Each step lowers the voltage\\nand raises the current, and the power rises, so it keeps going the same way. Around 10 V\\nthe power starts to fall, it reverses, and it keeps stepping back and forth across the\\npeak.","explain":true},
+    {"kind":"text","at":[25.2,-12.3],"text":"WATCH: V panel falls from 15.2 V to\\n12.6 V at 20 ms and 10.2 V at 30 ms,\\nthen wanders between 9.5 V and 10.3\\nV (mean 9.9 V) after 50 ms. I panel\\n(sense) rises from 0.47 V (0.47 A)\\nto about 1.0 V. On average V panel\\nis 9.94 V and I panel 1.00 A, so the\\npower is about 9.95 W, close to the\\n10 W peak.\\n\\nTRY: change VPV to 16 V. The best\\npoint moves to 8 V and 6.4 W. V\\npanel settles around 7.9 V (7.5 to\\n8.3 V), with 0.80 A, so about 6.4 W.","explain":true},
+    {"kind":"text","at":[2,15.5],"text":"VPV and RPV are the panel: 20\\nV behind 10 Ω. RS and E1 turn\\nthe panel current into a\\nvoltage: 1 A is 1.0 V.","explain":true},
+    {"kind":"text","at":[14,16],"text":"L1, M1, D1 and COUT are the boost\\nconverter. M1's duty sets the panel\\nvoltage.","explain":true},
+    {"kind":"text","at":[28,15.5],"text":"VB is the 24 V\\nbattery, RBAT its\\nresistance.","explain":true},
+    {"kind":"text","at":[35.7,15.5],"text":"RA and RB divide\\nthe panel voltage\\nby 10 for U1.","explain":true},
+    {"kind":"text","at":[51,4],"text":"U1 does the perturb and\\nobserve: measure power,\\nstep the duty, reverse if\\npower fell.","explain":true}
+  ]
+}
+`;export{e as default};

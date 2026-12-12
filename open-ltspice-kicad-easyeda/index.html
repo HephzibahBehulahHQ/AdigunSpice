@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open LTspice, KiCad and EasyEDA files in one free simulator</title>
+<meta name="description" content="Open LTspice .asc, KiCad 6 to 10, EasyEDA Pro, Altium and Multisim schematics in one free SPICE simulator, and run them live. What it reads, what it does not.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Open LTspice, KiCad and EasyEDA files in one free simulator">
+<meta property="og:description" content="Open LTspice .asc, KiCad 6 to 10, EasyEDA Pro, Altium and Multisim schematics in one free SPICE simulator, and run them live. What it reads, what it does not.">
+<meta property="og:url" content="https://bspicesim.com/open-ltspice-kicad-easyeda">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open LTspice, KiCad and EasyEDA files in one free simulator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open LTspice, KiCad and EasyEDA files in one free simulator">
+<meta name="twitter:description" content="Open LTspice .asc, KiCad 6 to 10, EasyEDA Pro, Altium and Multisim schematics in one free SPICE simulator, and run them live. What it reads, what it does not.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Open LTspice, KiCad and EasyEDA files","item":"https://bspicesim.com/open-ltspice-kicad-easyeda"}]}</script>
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert an LTspice schematic to KiCad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Adigun Spice is not a converter: it reads LTspice and KiCad schematics but writes neither format. It opens both, runs them, and exports a SPICE netlist."}}, {"@type": "Question", "name": "Can I simulate a KiCad schematic with an LTspice model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Import the KiCad schematic, select the part, press Ctrl+M and assign a model from the library, or a .lib or .sub file of your own. The same circuit then runs live and with F5."}}, {"@type": "Question", "name": "Which files does Adigun Spice open?", "acceptedAnswer": {"@type": "Answer", "text": "KiCad 6 to 10 (.kicad_sch, .kicad_pro or a zipped project), EasyEDA Pro, LTspice .asc schematics, Altium, Multisim .ms11 to .ms14, and SPICE netlists."}}, {"@type": "Question", "name": "Do I need LTspice, KiCad or EasyEDA installed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Adigun Spice reads the files itself."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and open source, on Windows, macOS and Linux. The full app also runs in a browser at app.bspicesim.com. Vendor models need the desktop app."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero"><div class="wrap"><p class="eyebrow">Guide</p>
+<h1 class="h1-sm">Open LTspice, KiCad and EasyEDA files in one simulator</h1>
+<div class="art"><p class="lede">LTspice, KiCad and EasyEDA don&rsquo;t read each other&rsquo;s schematics, so moving a circuit between them usually means drawing it again. Adigun Spice reads all three, plus Altium and Multisim files, and runs the circuit as soon as it opens: every wire coloured by its voltage, and <kbd>F5</kbd> for the full SPICE analysis.</p></div></div></section>
+<section class="art-sec"><div class="wrap"><div class="art"><h2>What it opens</h2>
+<div class="tbl-scroll" tabindex="0" role="region" aria-label="Files Adigun Spice opens"><table class="t vs-t"><thead><tr><th>Tool</th><th>Files</th><th>How</th><th>Notes</th></tr></thead><tbody><tr><td><b>LTspice</b></td><td><code>.asc</code> schematics, with the parts, wiring and the models they name</td><td>File &gt; Import, or drop it on the window</td><td>In 1.2.0: a <code>.zip</code> of an LTspice project, its <code>.lib</code> and <code>.inc</code> files carried into the circuit, and sub-sheet <code>.asc</code> files as real sub-sheets</td></tr><tr><td><b>KiCad 6 to 10</b></td><td><code>.kicad_sch</code>, <code>.kicad_pro</code> or a <code>.zip</code> of the project, with sub-sheets, labels and simulation fields</td><td>File &gt; Import, or drop it</td><td>Netlists identical to <code>kicad-cli</code> on every pin in a check of 33 projects (October 2026)</td></tr><tr><td><b>EasyEDA Pro</b></td><td>EasyEDA Pro schematics</td><td>File &gt; Import</td><td><a href="/manual/s67">Manual chapter 67</a></td></tr><tr><td><b>Altium</b></td><td>Altium schematics</td><td>File &gt; Import</td><td></td></tr><tr><td><b>Multisim</b></td><td><code>.ms11</code> to <code>.ms14</code> files</td><td>File &gt; Import</td><td><a href="/multisim-live-alternative">Multisim Live alternative</a></td></tr><tr><td><b>SPICE</b></td><td>Netlists, and <code>.lib</code> / <code>.sub</code> model files</td><td>File &gt; Open, or Assign model</td><td>Exports SPICE netlists too</td></tr></tbody></table></div>
+<p>Every import ends with an <b>Import report</b>: the parts it recognised, the ones it kept as boxes, and every net checked against the source file. <a href="/kicad-simulation">The KiCad guide</a> walks through one import step by step, with pictures.</p></div></div></section>
+<section class="art-sec"><div class="wrap"><div class="art"><h2>Moving a circuit between tools</h2><ul class="plus">
+<li><b>LTspice to KiCad, or KiCad to LTspice.</b> Adigun Spice isn&rsquo;t a converter: it doesn&rsquo;t write <code>.kicad_sch</code> or <code>.asc</code> files. What it does is open both, so the LTspice circuit and the KiCad design can run side by side, with the same models.</li>
+<li><b>An LTspice model in a KiCad design.</b> Import the KiCad schematic, select the part, press <kbd>Ctrl</kbd> <kbd>M</kbd> and assign the model from the library of 160,784 vendor models, or a <code>.lib</code> file of your own.</li>
+<li><b>Out to anything else.</b> Every circuit exports as a SPICE netlist.</li></ul></div>
+</div></section>
+<section class="art-sec"><div class="wrap"><div class="art"><h2>From the command line</h2>
+<div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> bspice import board.kicad_sch --out board.bsc --report report.json</pre></div>
+<p>The same command takes the other formats. More in the manual: <a href="/manual/s67">Importing KiCad and EasyEDA Pro</a>.</p></div></div></section>
+<section class="art-sec art-last"><div class="wrap"><div class="cx-note"><div><h2>Try it with your own file</h2><p><a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> runs the full app in a browser, and File &gt; Import takes the same files. Vendor models need the desktop app.</p></div>
+<div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div></div></div></section>
+<section class="art-sec"><div class="wrap"><div class="art"><h2>Related guides</h2><ul class="plus"><li><a href="/kicad-simulation">KiCad SPICE simulation</a>: one import step by step</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a></li><li><a href="/multisim-live-alternative">Multisim Live alternative</a></li><li><a href="/pspice-alternative">PSpice alternative</a></li></ul></div></div></section>
+<section class="art-sec"><div class="wrap"><div class="art faq"><h2>Questions people ask</h2><h3>Can I convert an LTspice schematic to KiCad?</h3><p>No. Adigun Spice is not a converter: it reads LTspice and KiCad schematics but writes neither format. It opens both, runs them, and exports a SPICE netlist.</p><h3>Can I simulate a KiCad schematic with an LTspice model?</h3><p>Yes. Import the KiCad schematic, select the part, press Ctrl+M and assign a model from the library, or a .lib or .sub file of your own. The same circuit then runs live and with F5.</p><h3>Which files does Adigun Spice open?</h3><p>KiCad 6 to 10 (.kicad_sch, .kicad_pro or a zipped project), EasyEDA Pro, LTspice .asc schematics, Altium, Multisim .ms11 to .ms14, and SPICE netlists.</p><h3>Do I need LTspice, KiCad or EasyEDA installed?</h3><p>No. Adigun Spice reads the files itself.</p><h3>Is it free?</h3><p>Yes, and open source, on Windows, macOS and Linux. The full app also runs in a browser at app.bspicesim.com. Vendor models need the desktop app.</p></div></div></section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Electronic fuse (eFuse): current limit and thermal shutdown",
+  "category": "Protection",
+  "description": "A TPS2595-class eFuse passes 12 V to a 10 Ω load (1.2 A) with R_ILIM = 50 kΩ setting a 2 A limit. At 6 ms a 1 Ω fault is switched in: the output current is clamped at 2 A, the voltage collapses, and after the fault timer (1 ms) the device latches off. Unlike a fuse it can be re-enabled.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":14,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,10],[8,14]],"p":{"v":12}},
+    {"id":"U1","type":"loadsw","variant":"efuse","pins":[[12,11],[18,11],[12,13],[18,13],[15,16]],"p":{"ron":0.03,"k_ilim":100000,"t_flt":0.001,"t_rise":0.0002}},
+    {"id":"RIL","type":"res","pins":[[15,32],[15,36]],"p":{"r":50000}},
+    {"id":"C1","type":"cap","pins":[[15,22],[15,26]],"p":{"c":0.000022}},
+    {"id":"RL","type":"res","pins":[[19,22],[19,26]],"p":{"r":10}},
+    {"id":"SW","type":"vswitch","pins":[[22,12],[26,12],[23,14],[25,14]],"p":{"von":2.5,"voff":2,"ron":0.01,"roff":1000000000}},
+    {"id":"RF","type":"res","pins":[[24,22],[24,26]],"p":{"r":1}},
+    {"id":"VF","type":"vpulse","pins":[[28,22],[28,26]],"p":{"v1":0,"v2":5,"delay":0.006,"width":0.008,"period":1,"rise":1e-7,"fall":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]},
+    {"id":"GND2","type":"gnd","pins":[[15,16]]},
+    {"id":"GND3","type":"gnd","pins":[[15,36]]},
+    {"id":"GND4","type":"gnd","pins":[[15,26]]},
+    {"id":"GND5","type":"gnd","pins":[[19,26]]},
+    {"id":"GND6","type":"gnd","pins":[[25,14]]},
+    {"id":"GND7","type":"gnd","pins":[[24,26]]},
+    {"id":"GND8","type":"gnd","pins":[[28,26]]}
+  ],
+  "wires": [
+    [8,10,10,10], [10,10,10,11], [10,11,11,11], [11,11,12,11], [11,11,11,13], [11,13,12,13],
+    [26,12,27,12], [27,12,27,22], [24,22,27,22], [23,14,23,15], [20,15,23,15], [20,10,20,15],
+    [20,10,28,10], [28,10,28,22], [18,11,19,11], [19,11,19,12], [19,12,21,12], [21,12,22,12],
+    [21,12,21,22], [19,22,21,22], [15,22,19,22], [18,13,19,13], [19,13,19,19], [13,19,19,19],
+    [13,19,13,32], [13,32,15,32]
+  ],
+  "labels": [
+    {"name":"OUT","at":[18,11]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[18,11]},
+    {"label":"I load","kind":"i","part":"RL"},
+    {"label":"I fault","kind":"i","part":"RF"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30.5,9.5],"text":"WHAT IT DOES: powers a 10 Ω load from 12 V through an electronic fuse that limits the\\ncurrent to 2 A, then switches itself off if a short lasts too long.\\n\\nHOW IT WORKS: U1 is a switch (30 mΩ) that passes the supply to OUT and measures the\\ncurrent through it. RIL sets the limit: 100000/50 kΩ = 2 A. Normally the load takes 1.2\\nA and OUT is 11.96 V. At 6 ms VF closes SW and puts RF (1 Ω) across the output, a short\\nthat would pull 13 A. U1 cannot allow that, so it stops OUT from supplying more than 2\\nA: it lets the output voltage collapse to 1.84 V, where the load takes 0.18 A and the\\nshort 1.82 A. The 10 V the switch now holds across itself at 2 A is 20 W, which would\\nheat it quickly, so a timer starts: after 1 ms (at 7.17 ms) U1 turns off completely and\\nOUT falls to 0. It stays off even when the short is removed at 14 ms, until the enable\\nis cycled. Unlike a fuse nothing needs replacing.\\n\\nWATCH: V out is 11.96 V, falls to 1.84 V at 6 ms, then to 0 V at 7.17 ms. I fault rises\\nfrom 0 to 1.82 A and I load drops from 1.2 A to 0.18 A, and then both are 0.\\n\\nTRY: set RIL to 25 kΩ. The limit doubles to 4 A: the fault takes 3.63 A and the load\\n0.37 A while the fault lasts.","explain":true},
+    {"kind":"text","at":[2,17],"text":"V1 is the 12 V supply.\\nThe eFuse sits between\\nV1 and the load and\\npasses everything up\\nto its limit.","explain":true},
+    {"kind":"text","at":[22,32],"text":"RIL (50 kΩ) sets the\\ncurrent limit: 2 A.\\nSmaller means a higher\\nlimit.","explain":true},
+    {"kind":"text","at":[22,7],"text":"RL (10 Ω) is the load, 1.2\\nA. VF closes SW at 6 ms to\\nadd RF (1 Ω), the fault.","explain":true}
+  ]
+}
+`;export{e as default};

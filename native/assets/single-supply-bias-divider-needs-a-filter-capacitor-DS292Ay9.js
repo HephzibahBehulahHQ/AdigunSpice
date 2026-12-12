@@ -1,0 +1,63 @@
+var e=`{
+  "bsc": 1,
+  "name": "Single-supply AC amplifier: an unfiltered bias divider passes supply ripple with the amplifier gain",
+  "category": "Op-amp circuits",
+  "description": "A gain-of-11 AC-coupled amplifier on a 9 V supply, fed from a 100 k source, is biased to half supply by a pair of 100 k resistors. The inverting input has a grounded capacitor, so for AC the gain from the bias point to the output is 11. When the divider drives the input directly, 100 mV of ripple at 1 kHz on the supply appears at the input at a third of its size (the 100 k signal source loads the divider) and leaves the amplifier amplified 11 times. The better circuit puts a 10 µF capacitor across the lower resistor and a 100 k resistor between the divider and the input, so the signal does not see the capacitor and the ripple is shunted before the input.",
+  "sim": {"dt":0.00001,"speed":0.01,"vRange":6,"simulate":{"stop":0.1,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VS","type":"vsin","pins":[[0,26],[0,30]],"p":{"amp":0.1,"freq":1000,"offset":0}},
+    {"id":"VD","type":"vdc","pins":[[0,30],[0,34]],"p":{"v":9}},
+    {"id":"VG","type":"vsin","pins":[[2,16],[2,20]],"p":{"amp":0.01,"freq":100}},
+    {"id":"RA1","type":"res","pins":[[20,12],[20,16]],"p":{"r":100000}},
+    {"id":"RB1","type":"res","pins":[[20,16],[20,20]],"p":{"r":100000}},
+    {"id":"RSG1","type":"res","pins":[[6,16],[10,16]],"p":{"r":100000}},
+    {"id":"CI1","type":"cap","pins":[[14,16],[18,16]],"p":{"c":0.000001}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[26,16],[26,14],[32,15],[29,13],[29,17]],"p":{"gain":100000,"gbw":1000000,"slew":10000000,"rail":0,"rout":50}},
+    {"id":"RF1","type":"res","pins":[[24,10],[28,10]],"p":{"r":10000}},
+    {"id":"RG1","type":"res","pins":[[24,18],[24,22]],"p":{"r":1000}},
+    {"id":"CG1","type":"cap","pins":[[24,22],[24,26]],"p":{"c":0.0001}},
+    {"id":"RA2","type":"res","pins":[[14,42],[18,42]],"p":{"r":100000}},
+    {"id":"RB2","type":"res","pins":[[20,44],[20,48]],"p":{"r":100000}},
+    {"id":"CB2","type":"cap","pins":[[16,44],[16,48]],"p":{"c":0.00001}},
+    {"id":"RI2","type":"res","pins":[[20,42],[20,38]],"p":{"r":100000}},
+    {"id":"RSG2","type":"res","pins":[[6,38],[10,38]],"p":{"r":100000}},
+    {"id":"CI2","type":"cap","pins":[[14,38],[18,38]],"p":{"c":0.000001}},
+    {"id":"U2","type":"opamp","variant":"5pin","pins":[[26,38],[26,36],[32,37],[29,35],[29,39]],"p":{"gain":100000,"gbw":1000000,"slew":10000000,"rail":0,"rout":50}},
+    {"id":"RF2","type":"res","pins":[[24,32],[28,32]],"p":{"r":10000}},
+    {"id":"RG2","type":"res","pins":[[24,40],[24,44]],"p":{"r":1000}},
+    {"id":"CG2","type":"cap","pins":[[24,44],[24,48]],"p":{"c":0.0001}},
+    {"id":"GND1","type":"gnd","pins":[[0,34]]},
+    {"id":"GND2","type":"gnd","pins":[[2,20]]},
+    {"id":"GND3","type":"gnd","pins":[[20,20]]},
+    {"id":"GND4","type":"gnd","pins":[[29,17]]},
+    {"id":"GND5","type":"gnd","pins":[[24,26]]},
+    {"id":"GND6","type":"gnd","pins":[[20,48]]},
+    {"id":"GND7","type":"gnd","pins":[[16,48]]},
+    {"id":"GND8","type":"gnd","pins":[[29,39]]},
+    {"id":"GND9","type":"gnd","pins":[[24,48]]}
+  ],
+  "wires": [
+    [10,16,14,16], [18,16,20,16], [20,16,26,16], [20,12,20,6], [26,14,24,14], [24,14,24,10],
+    [24,14,24,18], [32,15,34,15], [34,15,34,10], [34,10,28,10], [29,13,29,12], [10,38,14,38],
+    [18,38,20,38], [20,38,26,38], [18,42,20,42], [20,42,20,44], [16,44,20,44], [26,36,24,36],
+    [24,36,24,32], [24,36,24,40], [32,37,34,37], [34,37,34,32], [34,32,28,32], [29,35,29,34],
+    [2,16,4,16], [4,16,6,16], [4,16,4,38], [4,38,6,38]
+  ],
+  "labels": [
+    {"name":"VS1","at":[20,6]},
+    {"name":"VS1","at":[29,12]},
+    {"name":"OUT_UNFILTERED","at":[32,15]},
+    {"name":"VS1","at":[14,42]},
+    {"name":"VS1","at":[29,34]},
+    {"name":"OUT_FILTERED","at":[32,37]},
+    {"name":"VS1","at":[0,26]}
+  ],
+  "probes": [
+    {"label":"V out unfiltered","kind":"v","at":[32,15]},
+    {"label":"V out filtered","kind":"v","at":[32,37]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[40,6],"text":"WHAT IT DOES: amplifies a 10 mV, 100 Hz signal from a 100 k source with gain 11 in a\\nsingle-supply amplifier, with 100 mV of 1 kHz ripple on the 9 V supply.\\n\\nHOW IT WORKS: In the upper circuit the bias divider drives the input directly. In the\\nlower circuit a 10 µF capacitor shunts the divider and 100 k from the divider feeds the\\ninput. The gain for the bias point is the same as for the signal because the feedback\\nnetwork is grounded through a capacitor.\\n\\nWATCH: The ripple at the output of the upper circuit is 0.367 V at 1 kHz, ten times the\\n0.037 V signal. In the lower circuit the ripple is 0.00008 V and the signal is 0.055 V.\\n\\nTRY: Make the 10 µF capacitor 100 nF and the ripple at 1 kHz grows from 0.00008 V to\\n0.0087 V, a hundred times more, though still 40 times below the divider alone. The bias\\ndecoupling must be large for the lowest ripple frequency.","explain":true}
+  ]
+}
+`;export{e as default};

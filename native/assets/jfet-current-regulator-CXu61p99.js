@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "JFET constant-current regulator",
+  "category": "Transistor amplifiers",
+  "description": "A JFET with its gate tied to the source through RS (220 Ω) acts as a two-terminal current limiter: the current settles near 2.5 mA once the drain voltage exceeds the pinch-off region (about 2 V) and stays there while the supply sweeps from 0 to 15 V.",
+  "sim": {"dt":0.0001,"speed":0.002,"vRange":16,"simulate":{"stop":0.02,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[8,9],[8,13]],"p":{"wave":"triangle","freq":100,"vpp":15,"levels":"from0"}},
+    {"id":"RL","type":"res","pins":[[12,9],[12,13]],"p":{"r":1000}},
+    {"id":"J1","type":"njf","pins":[[19,9],[16,11],[19,13]],"p":{"vto":-2,"beta":0.0013,"lambda":0.002}},
+    {"id":"RS","type":"res","pins":[[18,19],[18,23]],"p":{"r":220}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[16,11]]},
+    {"id":"GND3","type":"gnd","pins":[[18,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [12,8,12,9], [19,13,19,19], [18,19,19,19], [12,13,12,16], [6,16,12,16],
+    [6,7,6,16], [6,7,19,7], [19,7,19,9]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[12,8]},
+    {"name":"DRAIN","at":[12,13]}
+  ],
+  "probes": [
+    {"label":"V supply","kind":"v","at":[8,9]},
+    {"label":"V drain","kind":"v","at":[12,13]},
+    {"label":"I load","kind":"i","part":"RL"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.33,7.36],"text":"WHAT IT DOES: delivers a nearly constant current of 2.6 mA to a load,\\nwhatever the supply voltage does above about 4 V.\\n\\nHOW IT WORKS: this JFET has its gate connected to ground and its\\nsource to ground through RS (220 Ω). A JFET passes its maximum current\\nwhen its gate-source voltage is 0 V, and less when the gate is\\nnegative relative to the source. Current through RS lifts the source\\nabove ground, which makes the gate negative relative to it. This is\\nnegative feedback: the more current, the more negative the gate, and\\nso the less current. The two settle where the current is about 2.7 mA.\\nBeyond the pinch-off voltage, a JFET's current hardly depends on the\\ndrain voltage: as long as V drain is above about 2 V, the supply can\\nchange a lot and the current stays flat. The load RL sits above it, in\\nseries.\\n\\nWATCH: V supply ramps from 0 V to 15 V and back. I load rises with it\\nuntil about 4 V (0.94 mA at 1.4 V, 2.37 mA at 3.8 V), and then stays\\nat 2.64 mA at 7.4 V and 2.66 mA at 15 V.\\n\\nTRY: change RS to 470. A larger RS makes the gate more negative at the\\nsame current, so the current is lower: 1.8 mA at 7.4 V.","explain":true},
+    {"kind":"text","at":[19.4,13.84],"text":"J1 is the\\nJFET, and RS\\ngives negative\\nfeedback that\\nholds the\\ncurrent.","explain":true},
+    {"kind":"text","at":[6.41,16.86],"text":"RL is the load. V1\\nsweeps the supply from 0\\nV to 15 V.","explain":true}
+  ]
+}
+`;export{e as default};

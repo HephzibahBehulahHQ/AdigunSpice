@@ -1,0 +1,68 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete Zeta regulator, 12 V to 5 V",
+  "category": "Discrete switching regulators",
+  "description": "The Zeta converter is the buck-boost with a high-side switch and a non-inverting output: while the P-channel switch is on, L1 charges and L2 carries current to the output through the coupling capacitor. When it opens the diode clamps the right plate to ground and both inductors freewheel. The loop is the same discrete op-amp / sawtooth / comparator. 5.0 V into 5 Ω from 12 V.",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":14,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,20],[8,24]],"p":{"v":12}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[16,22],[13,20],[16,18]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"L1","type":"ind","pins":[[19,24],[19,28]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"C1","type":"cap","pins":[[22,22],[26,22]],"p":{"c":0.00001,"esr":0.05}},
+    {"id":"D1","type":"diode","pins":[[28,28],[28,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"L2","type":"ind","pins":[[30,22],[34,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"C2","type":"cap","pins":[[38,24],[38,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[42,24],[42,28]],"p":{"r":5}},
+    {"id":"VREF","type":"vpwl","pins":[[49,32],[49,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[46,22],[46,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[46,28],[46,32]],"p":{"r":10000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[51,29],[51,27],[57,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[52,23],[56,23]],"p":{"c":6.8e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[59,32],[59,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[61,29],[61,27],[67,28],[64,26],[64,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[19,28]]},
+    {"id":"GND3","type":"gnd","pins":[[28,28]]},
+    {"id":"GND4","type":"gnd","pins":[[38,28]]},
+    {"id":"GND5","type":"gnd","pins":[[42,28]]},
+    {"id":"GND6","type":"gnd","pins":[[49,36]]},
+    {"id":"GND7","type":"gnd","pins":[[46,32]]},
+    {"id":"GND8","type":"gnd","pins":[[59,36]]},
+    {"id":"GND9","type":"gnd","pins":[[64,30]]}
+  ],
+  "wires": [
+    [8,19,8,20], [16,17,16,18], [64,25,64,26], [12,20,13,20], [67,28,68,28], [49,29,49,32],
+    [49,29,51,29], [59,29,59,32], [59,29,61,29], [26,22,28,22], [28,22,28,24], [28,22,30,22],
+    [16,22,16,24], [16,24,19,24], [19,22,19,24], [19,22,22,22], [57,28,58,28], [58,27,58,28],
+    [58,27,61,27], [58,23,58,27], [56,23,58,23], [46,26,46,27], [46,27,46,28], [46,27,50,27],
+    [50,27,51,27], [50,23,50,27], [50,23,52,23], [34,22,38,22], [38,22,38,24], [38,24,42,24],
+    [38,22,46,22]
+  ],
+  "labels": [
+    {"name":"VIN","at":[8,19]},
+    {"name":"VIN","at":[16,17]},
+    {"name":"VIN","at":[64,25]},
+    {"name":"GATE","at":[12,20]},
+    {"name":"GATE","at":[68,28]},
+    {"name":"OUT","at":[34,22]},
+    {"name":"X","at":[16,22]},
+    {"name":"Y","at":[26,22]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[34,22]},
+    {"label":"V x","kind":"v","at":[16,22]},
+    {"label":"V y","kind":"v","at":[26,22]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I L2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,3.3],"text":"WHAT IT DOES: makes a steady 5 V from 12 V with a high-side switch and a non-inverting\\noutput. A Zeta converter, like a SEPIC, can step the voltage up or down. Here it steps\\ndown. The coupling capacitor C1 carries the energy between its two inductors.\\n\\nHOW IT WORKS: while the P-channel switch M1 is on, X is at 12 V. L1 has the full 12 V\\nacross it and its current ramps up from 0.06 A to 0.85 A. C1 holds about 5 V (charged\\nearlier), so Y sits 5 V above X, at 17 V, and L2 has 17 V - 5 V = 12 V across it: its\\ncurrent ramps up too, from 0.61 A to 1.40 A, pushing current to the load. D1 is reversed.\\nWhen M1 turns off, both inductor currents must keep flowing. They pull X down to -5.3 V\\nand Y down to -0.4 V, where D1 turns on: D1 takes the current of both inductors (up to 2.4\\nA) from ground, the energy stored in L1 goes into C1 and the energy in L2 into C2 and the\\nload, and both currents fall. Because each inductor must lose as much current while M1 is\\noff as it gained while it was on, Vout = Vin × D/(1-D), D being the fraction of time M1 is\\non: 12 V × 0.309/0.691 = 5.4 V before losses, 5.0 V as measured. The loop finds D itself.\\nRFB1 and RFB2 halve OUT, and UEA, an integrator (an op-amp with a capacitor, CC, from its\\noutput back to its input), raises COMP while OUT is low. UPWM turns M1 on (gate low) while\\nthe 0 to 5 V sawtooth is below COMP, so M1 is on for COMP/5 V of each period.","explain":true},
+    {"kind":"text","at":[31.5,3.3],"text":"WATCH: V gate is low (M1 on) for 3.1\\nµs of each 10 µs and V comp rests at\\n1.55 V. V x swings between 12 V and\\n-5.4 V, V y between 17.1 V and -0.4\\nV. I L1 ramps 0.06 A to 0.85 A and I\\nL2 0.61 A to 1.40 A, always rising\\ntogether while M1 is on and falling\\ntogether while it is off. V out is\\n5.00 V.\\n\\nTRY: set V1 to 18 V. The same 5 V\\nnow needs a shorter on-time and the\\nloop finds it: V comp falls from\\n1.55 V to 1.13 V, M1's on-time from\\n3.1 µs to 2.2 µs, and V out stays at\\n5.00 V.","explain":true},
+    {"kind":"text","at":[9.5,26.5],"text":"M1 on: X is at 12 V and L1\\ncharges. M1 off: L1 keeps its\\ncurrent flowing, pulling X\\nbelow ground.","explain":true},
+    {"kind":"text","at":[20.5,30.2],"text":"C1 holds about 5 V and passes energy between\\nthe two sides. D1 clamps Y near ground when\\nM1 is off, so L1 and L2 both discharge.","explain":true},
+    {"kind":"text","at":[29.8,24.5],"text":"L2 feeds the output.\\nC2 smooths it.","explain":true},
+    {"kind":"text","at":[33,32.7],"text":"RFB1 and RFB2 halve OUT. UEA and\\nCC integrate its difference from\\nthe 2.5 V VREF into COMP, which\\nrises while OUT is low.","explain":true},
+    {"kind":"text","at":[50.5,38],"text":"UPWM turns M1 on while the 0 to 5 V sawtooth is below COMP:\\nthe on-time is COMP/5 V of each period.","explain":true}
+  ]
+}
+`;export{e as default};

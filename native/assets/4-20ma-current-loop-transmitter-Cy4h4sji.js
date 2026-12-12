@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-20 mA current-loop transmitter (0 V to 5 V in)",
+  "category": "Op-amp circuits",
+  "description": "An op-amp and a MOSFET make a current sink with a 100 Ω sense resistor: the op-amp forces V(SENSE) = 0.4 V + 0.32 × Vin, so the loop current is 4 mA at 0 V in and 20 mA at 5 V in, whatever the 24 V loop sees (here 250 Ω of receiver). Vin steps through 0, 2.5 and 5 V.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":2.2,"simulate":{"stop":0.012,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[8,10],[8,14]],"p":{"points":[[0,0],[0.003,0],[0.003001,2.5],[0.006,2.5],[0.006001,5],[1,5]]}},
+    {"id":"VR","type":"vdc","pins":[[8,20],[8,24]],"p":{"v":5}},
+    {"id":"RA","type":"res","pins":[[12,10],[16,10]],"p":{"r":10000}},
+    {"id":"RB","type":"res","pins":[[12,18],[16,18]],"p":{"r":40000}},
+    {"id":"RC","type":"res","pins":[[22,19],[22,23]],"p":{"r":5333.33}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[25,13],[25,15],[31,14]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"VL","type":"vdc","pins":[[43,7],[43,11]],"p":{"v":24}},
+    {"id":"RLD","type":"res","pins":[[37,6],[37,10]],"p":{"r":250}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[37,12],[34,14],[37,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RSN","type":"res","pins":[[37,18],[37,22]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]},
+    {"id":"GND2","type":"gnd","pins":[[8,24]]},
+    {"id":"GND3","type":"gnd","pins":[[22,23]]},
+    {"id":"GND4","type":"gnd","pins":[[43,11]]},
+    {"id":"GND5","type":"gnd","pins":[[37,22]]}
+  ],
+  "wires": [
+    [37,10,37,12], [31,14,34,14], [8,10,12,10], [8,20,12,20], [12,18,12,20], [43,6,43,7],
+    [37,6,43,6], [24,15,25,15], [24,15,24,17], [24,17,37,17], [37,16,37,17], [37,17,37,18],
+    [16,10,16,13], [16,13,16,18], [16,18,16,19], [16,19,22,19], [16,13,25,13]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,10]},
+    {"name":"SENSE","at":[25,15]},
+    {"name":"DRAIN","at":[37,10]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,10]},
+    {"label":"V sense","kind":"v","at":[25,15]},
+    {"label":"V drain","kind":"v","at":[37,10]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-7.5],"text":"WHAT IT DOES: turns a 0 to 5 V control voltage into a current of 4 to 20 mA\\nthat flows round a loop of wire. This is the standard way to send a\\nmeasurement down a long cable, because a current is not changed by the\\ncable's resistance. 4 mA means \\"zero\\" and 20 mA means \\"full scale\\", so a cut\\nwire (0 mA) can be told apart from a real zero.\\n\\nHOW IT WORKS: RA, RB and RC meet at the op-amp's + input and share out three\\nvoltages: the input, a fixed 5 V from VR, and ground. The result is 0.4 V\\nplus 0.32 times the input. The op-amp pushes M1's gate up or down until the\\nvoltage across RSN (100 Ω) matches that + input, because only then are its\\ntwo inputs equal. RSN carries the whole loop current, so loop current = (0.4\\nV + 0.32 × Vin)/100 Ω: 4 mA at 0 V in, 20 mA at 5 V in. If the receiver's\\nvoltage changes, M1 takes up the difference and the current stays put.\\n\\nWATCH: I RLD steps 4, 12 and 20 mA as V in steps 0, 2.5 and 5 V. V drain\\nfalls 23, 21 and 19 V as the 250 Ω receiver takes 1, 3 and 5 V out of the 24\\nV supply, and the current does not care.\\n\\nTRY: change RLD to 1k. At 5 V in the loop still carries 20 mA. Only V drain\\nchanges, dropping to 4 V because the receiver now takes 20 V.","explain":true},
+    {"kind":"text","at":[13,20],"text":"RA, RB and RC mix the three\\nvoltages that set the target:\\nV1 (0 to 5 V), a fixed 5 V\\nfrom VR, and ground. With 0 V\\nin the mix is already at 0.4\\nV, which is where the 4 mA\\nfloor comes from. Each volt of\\ninput adds 0.32 V.","explain":true},
+    {"kind":"text","at":[27,18.5],"text":"U1 holds RSN's voltage equal\\nto the mix by steering M1. M1\\nacts as a resistor the op-amp\\nkeeps adjusting, so the\\ncurrent stays fixed whatever\\nvoltage the loop needs.","explain":true},
+    {"kind":"text","at":[40,19],"text":"RSN turns the loop\\ncurrent into a voltage\\nthe op-amp can compare:\\n100 Ω gives 0.1 V per\\nmA.","explain":true},
+    {"kind":"text","at":[46,7.5],"text":"VL is the loop's supply.\\nRLD is the receiver: 250\\nΩ turns 4 to 20 mA back\\ninto 1 to 5 V.","explain":true}
+  ]
+}
+`;export{e as default};

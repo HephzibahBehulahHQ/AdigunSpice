@@ -1,0 +1,62 @@
+var e=`{
+  "bsc": 1,
+  "name": "UVLO and soft-start power sequencing",
+  "category": "Mixed-signal",
+  "description": "VIN ramps to 12 V in 10 ms and falls back at 30 ms to 40 ms. UVLO1 enables soft-start SS1 only above 9 V. SS1 ramps the 5 V rail’s reference over 4 ms (op-amp + Q1 follower). UVLO2 watches RAIL1 and releases SS2 when it passes 4.5 V, so the 3.3 V rail starts strictly after the 5 V rail. When VIN falls below 8 V (34 ms) UVLO1 drops EN1, RAIL1 collapses and UVLO2 takes the 3.3 V rail down with it.",
+  "sim": {"dt":0.00001,"speed":0.01,"vRange":12,"simulate":{"stop":0.045,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VIN","type":"vpwl","pins":[[2,10],[2,14]],"p":{"points":[[0,0],[0.01,12],[0.03,12],[0.04,0],[0.045,0]]}},
+    {"id":"U1","type":"uvlo","pins":[[5,6],[13,6],[9,9]],"p":{"von":9,"voff":8,"vhi":5}},
+    {"id":"GND1","type":"gnd","pins":[[9,9]]},
+    {"id":"U2","type":"softstart","pins":[[15,6],[23,6],[19,9]],"p":{"vset":5,"tss":0.004,"vhi":5}},
+    {"id":"GND2","type":"gnd","pins":[[19,9]]},
+    {"id":"U3","type":"opamp","variant":"5pin","pins":[[24,8],[24,6],[30,7],[27,5],[27,9]],"p":{"gain":100000,"gbw":1000000,"slew":1000000,"rail":0.1}},
+    {"id":"GND3","type":"gnd","pins":[[27,10]]},
+    {"id":"Q1","type":"npn","pins":[[35,5],[32,7],[35,9]],"p":{"bf":100}},
+    {"id":"R1L","type":"res","pins":[[38,14],[38,18]],"p":{"r":100}},
+    {"id":"U4","type":"uvlo","pins":[[5,14],[13,14],[9,17]],"p":{"von":4.5,"voff":4,"vhi":5}},
+    {"id":"GND4","type":"gnd","pins":[[9,17]]},
+    {"id":"U5","type":"softstart","pins":[[15,14],[23,14],[19,17]],"p":{"vset":3.3,"tss":0.003,"vhi":5}},
+    {"id":"GND5","type":"gnd","pins":[[19,17]]},
+    {"id":"U6","type":"opamp","variant":"5pin","pins":[[24,16],[24,14],[30,15],[27,13],[27,17]],"p":{"gain":100000,"gbw":1000000,"slew":1000000,"rail":0.1}},
+    {"id":"GND6","type":"gnd","pins":[[27,18]]},
+    {"id":"Q2","type":"npn","pins":[[35,13],[32,15],[35,17]],"p":{"bf":100}},
+    {"id":"R2L","type":"res","pins":[[35,18],[35,22]],"p":{"r":66}},
+    {"id":"GND7","type":"gnd","pins":[[14,22]]}
+  ],
+  "wires": [
+    [2,2,2,10], [2,14,2,22], [2,2,5,2], [5,2,27,2], [27,2,35,2], [5,2,5,6],
+    [13,6,15,6], [23,6,23,8], [23,8,24,8], [24,4,24,6], [27,2,27,5], [27,9,27,10],
+    [30,7,32,7], [35,2,35,5], [35,9,38,9], [38,9,38,14], [38,18,38,22], [4,14,5,14],
+    [13,14,15,14], [23,14,23,16], [23,16,24,16], [24,12,24,14], [27,12,27,13], [27,17,27,18],
+    [30,15,32,15], [35,12,35,13], [35,17,35,18], [2,22,14,22], [14,22,35,22], [35,22,38,22]
+  ],
+  "labels": [
+    {"name":"RAIL1","at":[24,4]},
+    {"name":"RAIL1","at":[38,9]},
+    {"name":"RAIL1","at":[4,14]},
+    {"name":"RAIL2","at":[24,12]},
+    {"name":"VIN","at":[27,12]},
+    {"name":"VIN","at":[35,12]},
+    {"name":"RAIL2","at":[35,18]},
+    {"name":"VIN","at":[2,2]},
+    {"name":"EN1","at":[13,6]},
+    {"name":"EN2","at":[13,14]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[2,2]},
+    {"label":"5 V rail","kind":"v","at":[38,9]},
+    {"label":"3.3 V rail","kind":"v","at":[35,18]},
+    {"label":"EN1","kind":"v","at":[13,6]},
+    {"label":"EN2","kind":"v","at":[13,14]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1,-12.6],"text":"WHAT IT DOES: powers two rails from a 12 V input safely: nothing starts until the input is\\nhigh enough, the 5 V rail ramps up gently, and the 3.3 V rail starts only once the 5 V\\nrail is up. Losing the input takes both rails down.\\n\\nHOW IT WORKS: a UVLO (under-voltage lockout) is a comparator with hysteresis on a supply:\\nits output goes high above an upper threshold and low only below a lower one. U1 watches\\nVIN (on at 9 V, off at 8 V) and raises EN1 only when the input is healthy. A soft-start\\nblock U2 then ramps its output to 5 V over 4 ms instead of jumping. U3 and Q1 copy that\\nramp to RAIL1 with current gain: the op-amp drives the base of Q1 until RAIL1 matches the\\nramp. U4 watches RAIL1 (on above 4.5 V, off below 4.0 V) and raises EN2, which starts U5's\\n3.3 V ramp, followed by U6 and Q2 into RAIL2.\\n\\nWATCH: VIN reaches 9 V at 7.5 ms and EN1 goes high. RAIL1 ramps up and passes 4.5 V at\\n10.7 ms. EN2 then goes high and RAIL2 reaches 3.3 V by about 13.5 ms. When VIN falls to\\n8.0 V at 33.3 ms, EN1 drops, RAIL1 collapses within 0.1 ms and EN2 and RAIL2 follow.\\n\\nTRY: set U2's tss to 8m. RAIL1 ramps twice as slowly, so EN2 comes at 13.9 ms instead of\\n10.7 ms and RAIL2 is up at 16.6 ms.","explain":true},
+    {"kind":"text","at":[6,2.9],"text":"U1 holds EN1 low until VIN is above\\n9 V, and drops it below 8 V.","explain":true},
+    {"kind":"text","at":[17.4,2.9],"text":"U2 ramps its output\\nto 5 V over 4 ms.","explain":true},
+    {"kind":"text","at":[39.8,10.2],"text":"U3 and Q1 turn the ramp\\ninto RAIL1, which can\\nsupply real current to\\nR1L.","explain":true},
+    {"kind":"text","at":[10.2,17.6],"text":"U4 only enables the 3.3 V rail\\nonce RAIL1 is above 4.5 V.","explain":true},
+    {"kind":"text","at":[24.5,20],"text":"U6 and Q2 make RAIL2 the\\nsame way, with a 3.3 V ramp\\nfrom U5.","explain":true}
+  ]
+}
+`;export{e as default};

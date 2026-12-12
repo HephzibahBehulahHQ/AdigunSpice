@@ -1,0 +1,55 @@
+var e=`{
+  "bsc": 1,
+  "name": "Full subtractor from gates (difference and borrow)",
+  "category": "Gate-level logic",
+  "description": "A - B - Bin: the difference is the three-way XOR, and a borrow is needed when B (plus an incoming borrow) is larger than A: Bout = NOT(A)·B + NOT(A xor B)·Bin. All eight combinations of A, B and Bin run in turn, from 0 − 0 − 0 = 0 up to 1 − 1 − 1 = 1 with borrow.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,9],[8,13]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VBIN","type":"vsquare","pins":[[8,27],[8,31]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VDD5","type":"vdc","pins":[[8,36],[8,40]],"p":{"v":5}},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[12,10],[12,12],[18,11]]},
+    {"id":"X2","type":"gate","variant":"xor2","pins":[[22,10],[22,12],[28,11]]},
+    {"id":"N1","type":"gate","variant":"inv","pins":[[12,20],[18,20]]},
+    {"id":"A1","type":"gate","variant":"and2","pins":[[22,19],[22,21],[28,20]]},
+    {"id":"N2","type":"gate","variant":"inv","pins":[[12,29],[18,29]]},
+    {"id":"A2","type":"gate","variant":"and2","pins":[[22,28],[22,30],[28,29]]},
+    {"id":"O1","type":"gate","variant":"or2","pins":[[32,28],[32,30],[38,29]]},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"GND3","type":"gnd","pins":[[8,31]]},
+    {"id":"GND4","type":"gnd","pins":[[8,40]]}
+  ],
+  "wires": [
+    [8,35,8,36], [28,11,29,11], [38,29,39,29], [18,20,19,20], [19,19,19,20], [19,19,22,19],
+    [18,29,19,29], [19,28,19,29], [19,28,22,28], [28,29,29,29], [29,29,29,30], [29,30,32,30],
+    [28,20,32,20], [32,20,32,28], [8,9,10,9], [10,9,12,9], [12,9,12,10], [10,9,10,20], [10,20,12,20],
+    [8,18,12,18], [12,12,12,18], [6,18,8,18], [6,18,6,25], [6,25,22,25], [22,21,22,25], [18,11,19,11],
+    [19,10,19,11], [19,10,22,10], [19,7,19,10], [5,7,19,7], [5,7,5,34], [5,34,10,34], [10,29,10,34],
+    [10,29,12,29], [17,30,17,27], [17,30,22,30], [23,27,17,27], [23,27,23,18], [21,12,22,12],
+    [21,12,21,18], [17,27,8,27], [21,18,23,18]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,35]},
+    {"name":"D","at":[29,11]},
+    {"name":"BOUT","at":[39,29]},
+    {"name":"A","at":[8,9]},
+    {"name":"B","at":[8,18]},
+    {"name":"BIN","at":[8,27]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,9]},
+    {"label":"B","kind":"v","at":[8,18]},
+    {"label":"BIN","kind":"v","at":[8,27]},
+    {"label":"D","kind":"v","at":[28,11]},
+    {"label":"BOUT","kind":"v","at":[38,29]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[43,9],"text":"WHAT IT DOES: subtracts one bit B and an incoming borrow Bin from one\\nbit A. D is the difference bit that belongs in this column, and Bout is\\nthe borrow passed to the next column. 0-1 gives D=1 with a borrow of 1,\\nas in 10-1=1.\\n\\nHOW IT WORKS: X1 and X2 are two XORs in a row, so D = A xor B xor Bin:\\nit is 1 when an odd number of the three are 1. A borrow happens in two\\ncases. First, A is 0 and B is 1: N1 turns A into NOT A and A1 checks\\nthat together with B. Second, A and B are equal, so X1's output is 0,\\nand Bin is 1: N2 inverts X1's output and A2 checks it together with Bin.\\nO1 ORs the two cases into Bout. Take A=0, B=1, Bin=1, which is 0-1-1 =\\n-2 = binary 10. X1 gives 0 xor 1 = 1 and X2 gives 1 xor 1 = 0, so D=0.\\nN1 gives 1, A1 sees 1 and B=1 and goes high, so O1 gives Bout=1.\\n\\nWATCH: at 0.75 ms (A=0, B=1, Bin=1) D is 0 V and Bout 5 V. At 0.25 ms\\n(1-1-1 = -1) both are 5 V. At 1.25 ms (1-0-1 = 0) both are 0 V. At 1.75\\nms (0-0-1 = -1) both are 5 V.\\n\\nTRY: set VBIN's vhi to 0 V so Bin is always 0. It becomes a half\\nsubtractor: D = A xor B, and Bout is 5 V only when A=0 and B=1 (0.75 and\\n2.75 ms).","explain":true},
+    {"kind":"text","at":[34,12],"text":"X1 + X2: D = A xor B xor\\nBin.","explain":true},
+    {"kind":"text","at":[34,19],"text":"N1 + A1: borrow when A=0\\nand B=1.","explain":true},
+    {"kind":"text","at":[34,35],"text":"N2 + A2: borrow passed on when\\nA and B are equal and Bin=1.\\nO1 merges the two borrows.","explain":true}
+  ]
+}
+`;export{e as default};

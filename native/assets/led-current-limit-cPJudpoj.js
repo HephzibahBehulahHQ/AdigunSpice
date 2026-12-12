@@ -1,0 +1,30 @@
+var e=`{
+  "bsc": 1,
+  "name": "LED with series resistor",
+  "category": "Basics",
+  "description": "R1 sets the LED current to (5 V − V_F) / R1 ≈ 14 mA. Change the source voltage or R1 and watch the LED brightness and current follow.",
+  "sim": {"dt":0.00001,"speed":0.001,"vRange":5},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[4,4],[4,8]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[8,2],[12,2]],"p":{"r":220}},
+    {"id":"D1","type":"led","pins":[[14,4],[14,8]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[9,10]]}
+  ],
+  "wires": [
+    [4,10,9,10], [9,10,14,10], [4,2,4,4], [4,8,4,10], [4,2,6,2], [6,2,8,2],
+    [12,2,14,2], [14,2,14,4], [14,8,14,10]
+  ],
+  "labels": [
+    {"name":"LED","at":[14,2]}
+  ],
+  "probes": [
+    {"label":"V LED","kind":"v","at":[14,2]},
+    {"label":"I LED","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-9.9],"text":"WHAT IT DOES: lights an LED at a safe brightness from a 5 V supply.\\n\\nHOW IT WORKS: once an LED turns on it behaves almost like a fixed voltage, about 1.86 V\\nfor this red one, and has hardly any resistance of its own. Connected straight to 5 V it\\nwould draw as much current as the supply could give, and burn out. R1 in series prevents\\nthat. It has to take whatever the LED does not: 5 V - 1.86 V = 3.14 V. By Ohm's law,\\n3.14 V across 220 Ω drives 3.14/220 = 14 mA, and that same current flows through the\\nLED. A bigger R1 gives less current and a dimmer LED.\\n\\nWATCH: V LED stays at 1.86 V and I LED is 14.3 mA. The other 3.14 V is across R1.\\n\\nTRY: change R1 to 1k. Now 3.1 V across 1 kΩ gives only 3.2 mA: a dimmer LED. Changing R1\\nto 100 Ω gives 31 mA, which is more than a small LED should take.","explain":true},
+    {"kind":"text","at":[17,2.5],"text":"R1 is the current limiter. The LED\\nholds about 1.86 V, so R1 gets the\\nremaining 3.14 V and sets the\\ncurrent at 3.14 V / 220 Ω.","explain":true},
+    {"kind":"text","at":[17,6.5],"text":"D1 is a red LED. Its brightness\\nfollows the current through it, so\\nit is the current that matters,\\nnot the voltage.","explain":true}
+  ]
+}
+`;export{e as default};

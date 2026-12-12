@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Proportional vs PI control: steady-state error",
+  "category": "Control systems",
+  "description": "Two identical heated bodies, one with a P-only controller (kp = 4) and one with PI. A proportional controller needs an error to produce any output, so it settles short of the 1.5 V setpoint (TP stops at 1.0 V, a one-third error for this plant). Adding the integral term makes TPI creep up until the error is exactly zero.",
+  "sim": {"dt":0.00002,"speed":0.01,"vRange":5,"simulate":{"stop":0.1,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[13,12],[13,16]],"p":{"v":1.5}},
+    {"id":"U1","type":"pid","pins":[[19,15],[19,17],[25,16],[22,21]],"p":{"kd":0,"fs":2000,"out_min":0,"out_max":5,"kp":4,"ki":0}},
+    {"id":"RUA","type":"res","pins":[[31,16],[37,16]],"p":{"r":1000}},
+    {"id":"CA","type":"cap","pins":[[39,16],[39,20]],"p":{"c":0.00001}},
+    {"id":"RLA","type":"res","pins":[[45,16],[45,20]],"p":{"r":1000}},
+    {"id":"U2","type":"pid","pins":[[19,30],[19,32],[25,31],[22,36]],"p":{"kd":0,"fs":2000,"out_min":0,"out_max":5,"kp":4,"ki":400}},
+    {"id":"RUB","type":"res","pins":[[31,31],[37,31]],"p":{"r":1000}},
+    {"id":"CB","type":"cap","pins":[[39,31],[39,35]],"p":{"c":0.00001}},
+    {"id":"RLB","type":"res","pins":[[45,31],[45,35]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[13,17]]},
+    {"id":"GND2","type":"gnd","pins":[[22,22]]},
+    {"id":"GND3","type":"gnd","pins":[[39,21]]},
+    {"id":"GND4","type":"gnd","pins":[[45,21]]},
+    {"id":"GND5","type":"gnd","pins":[[22,37]]},
+    {"id":"GND6","type":"gnd","pins":[[39,36]]},
+    {"id":"GND7","type":"gnd","pins":[[45,36]]}
+  ],
+  "wires": [
+    [13,16,13,17], [22,21,22,22], [39,20,39,21], [45,20,45,21], [22,36,22,37], [39,35,39,36],
+    [45,35,45,36], [25,16,31,16], [25,31,31,31], [13,11,13,12], [13,11,14,11], [14,11,14,17],
+    [14,17,17,17], [17,17,19,17], [17,17,17,32], [17,32,19,32], [18,15,19,15], [18,12,18,15],
+    [18,12,38,12], [38,12,38,15], [38,15,38,16], [37,16,38,16], [38,15,39,15], [39,15,39,16],
+    [39,15,45,15], [45,15,45,16], [18,30,19,30], [18,27,18,30], [18,27,38,27], [38,27,38,30],
+    [38,30,38,31], [37,31,38,31], [38,30,39,30], [39,30,39,31], [39,30,45,30], [45,30,45,31]
+  ],
+  "labels": [
+    {"name":"SP","at":[13,12]},
+    {"name":"TP","at":[19,15]},
+    {"name":"TI","at":[19,30]}
+  ],
+  "probes": [
+    {"label":"SP","kind":"v","at":[13,12]},
+    {"label":"TP","kind":"v","at":[19,15]},
+    {"label":"TI","kind":"v","at":[19,30]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-13,10],"text":"WHAT IT DOES: shows why a proportional controller alone can never quite reach its\\nsetpoint, and how adding an integral term fixes that. Both loops try to bring an identical\\nheated body to 1.5 V. The top one (TP) has a P-only controller, the bottom one (TI) has\\nPI.\\n\\nHOW IT WORKS: in each loop the controller output drives a heater through RU into the body\\nCA, which leaks heat away through RL, so T is always half the drive voltage U. To hold 1.5\\nV, U must be 3.0 V. A P-only controller makes U = 4 x error, and it can only produce an\\noutput while there is an error. The loop settles where the two meet: U = 2T and U =\\n4(1.5-T), so T = 1.0 V and the 0.5 V of error is permanent. The PI controller adds the\\nintegral: a running total of the error that keeps growing while any error is left. U keeps\\nrising until the error is exactly zero, which is when T = 1.5 V and U = 3.0 V.\\n\\nWATCH: both lines start at 1.00 V, where the proportional part alone balances the drag and\\nthe integral is zero. TP stays flat at 1.00 V, 0.5 V short of SP. TI climbs: 1.10 V at 5\\nms, 1.47 V at 40 ms and 1.50 V at 100 ms, and its heater drive ends at 3.0 V against 2.0 V\\nfor the P-only loop.\\n\\nTRY: raise U1's kp from 4 to 20. TP now settles at 1.36 V: more gain shrinks the error to\\n0.14 V but cannot remove it.","explain":true},
+    {"kind":"text","at":[10.5,8.6],"text":"VS is the 1.5 V target for both\\nloops.","explain":true},
+    {"kind":"text","at":[24.5,21.6],"text":"U1 is a P-only controller: its\\noutput is just 4 times the error.","explain":true},
+    {"kind":"text","at":[28,18.5],"text":"The heated body: RUA feeds heat\\nin, CA stores it, RLA lets it\\nleak.","explain":true},
+    {"kind":"text","at":[24.5,36.3],"text":"U2 adds the integral term (ki = 400), on\\nan identical body. This is the only\\ndifference.","explain":true}
+  ]
+}
+`;export{e as default};

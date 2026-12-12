@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Twin-T notch, 50 Hz hum filter",
+  "category": "Filters",
+  "description": "The twin-T (R = 10 kΩ, C = 318 nF) cancels 50 Hz: watch the hum on V in vanish at V out while the 1 kHz tone passes. U1 buffers the notch so the load does not detune it.",
+  "sim": {"dt":0.000005,"speed":0.01,"vRange":1.5,"simulate":{"stop":0.2,"maxStep":0.00001},"ac":{"source":"V1","fStart":1,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,6],[2,10]],"p":{"amp":1,"freq":50}},
+    {"id":"V2","type":"vsin","pins":[[2,10],[2,14]],"p":{"amp":0.2,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[6,2],[10,2]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[15,2],[19,2]],"p":{"r":10000}},
+    {"id":"C3","type":"cap","pins":[[12,2],[12,6]],"p":{"c":6.36e-7}},
+    {"id":"GND1","type":"gnd","pins":[[12,6]]},
+    {"id":"C1","type":"cap","pins":[[8,10],[12,10]],"p":{"c":3.18e-7}},
+    {"id":"C2","type":"cap","pins":[[17,10],[21,10]],"p":{"c":3.18e-7}},
+    {"id":"R3","type":"res","pins":[[16,11],[16,15]],"p":{"r":5000}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[26,6],[26,4],[32,5],[29,3],[29,7]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"GND2","type":"gnd","pins":[[9,16]]},
+    {"id":"VP","type":"vdc","pins":[[38,4],[38,8]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[38,8],[38,12]],"p":{"v":12}},
+    {"id":"GND3","type":"gnd","pins":[[40,8]]}
+  ],
+  "wires": [
+    [2,6,4,6], [4,2,4,6], [4,6,4,10], [4,2,6,2], [10,2,12,2], [12,2,15,2],
+    [19,2,22,2], [4,10,8,10], [12,10,16,10], [16,10,17,10], [21,10,22,10], [16,10,16,11],
+    [16,15,16,16], [22,2,22,6], [22,6,22,10], [22,6,26,6], [26,0,26,4], [26,0,32,0],
+    [32,0,32,5], [32,5,34,5], [29,2,29,3], [29,7,29,8], [2,14,2,16], [2,16,9,16],
+    [9,16,16,16], [38,8,40,8]
+  ],
+  "labels": [
+    {"name":"VCC","at":[29,2]},
+    {"name":"VEE","at":[29,8]},
+    {"name":"VCC","at":[38,4]},
+    {"name":"VEE","at":[38,12]},
+    {"name":"VOUT","at":[34,5]},
+    {"name":"IN","at":[4,6]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,6]},
+    {"label":"V out","kind":"v","at":[34,5]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-13.5],"text":"WHAT IT DOES: removes 50 Hz mains hum (V1, 1 V) from a 1 kHz tone (V2, 0.2 V) that it is\\nmixed with, so only the tone is left: the hum drops to 0.5 mV (66 dB down) while the tone\\ncomes through at 0.196 V. V1 and V2 are in series, so IN carries both.\\n\\nHOW IT WORKS: the signal takes two routes to the + input of U1 and they cancel each other\\nat exactly one frequency. The top route, R1 and R2 with C3 to ground, is a low-pass: a\\ncapacitor's resistance to AC (1/(2*pi*f*C)) falls as the frequency rises, so fast signals\\nare drained away and only slow ones arrive. The bottom route, C1 and C2 with R3 to ground,\\nis a high-pass: the same capacitors now sit in the signal path, so slow signals are\\nblocked and only fast ones arrive. At very low and very high frequencies only one route\\ndelivers anything and that signal goes through unharmed, which is why the notch sits in\\nthe middle. At 50 Hz both routes deliver signal of the same size, but the low-pass route\\nhas lagged the input and the high-pass route has led it, by amounts that put them exactly\\nopposite, so at the junction they add up to nothing. The balance needs C3=2C and R3=R/2\\nwith f=1/(2*pi*R*C)=50 Hz. U1 is a follower (its output goes to its - input), so OUT\\ncopies the notch without letting a load disturb the balance.","explain":true},
+    {"kind":"text","at":[27.62,-7],"text":"WATCH: V out is the 1 kHz tone at 0.196 V (-0.2 dB) with only 0.5 mV of the 50 Hz hum. The\\nnotch is wide at the top: in the AC sweep 20 Hz and 100 Hz are down 7 and 9 dB and only 50\\nHz is cancelled completely.\\n\\nTRY: change R1 and R2 to 8.33 kΩ and R3 to 4.17 kΩ. The balance condition now holds at 60\\nHz, so the notch moves there and the 50 Hz hum is no longer removed: it comes through at\\n92 mV (-21 dB), while the 1 kHz tone is 0.195 V.","explain":true},
+    {"kind":"text","at":[3,18],"text":"V1 is the 50 Hz hum and V2\\nthe 1 kHz tone to keep.","explain":true},
+    {"kind":"text","at":[17.5,12],"text":"The upper route (R1, R2, C3)\\nlets slow signals through.\\nThe lower route (C1, C2, R3)\\nlets fast signals through.\\nAt 50 Hz their outputs are\\nopposite and cancel.","explain":true},
+    {"kind":"text","at":[24,9],"text":"U1 copies the + input to OUT, so\\nwhat follows cannot unbalance\\nthe twin-T.","explain":true},
+    {"kind":"text","at":[33.5,14.5],"text":"VP and VN give U1 +12 V and\\n-12 V, so OUT can swing\\nabove and below 0 V.","explain":true}
+  ]
+}
+`;export{e as default};

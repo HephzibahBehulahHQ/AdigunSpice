@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "AC (RC) termination of a clock line",
+  "category": "Transmission lines",
+  "description": "A 3.3 V clock on a 50 Ω, 3 ns line is terminated with 50 Ω in series with 470 pF at the far end. The capacitor blocks DC, so no static current flows (unlike a parallel termination to ground), while the edges see 50 Ω and are absorbed without reflection.",
+  "sim": {"dt":2e-11,"speed":1.6666666666666665e-9,"vRange":4,"simulate":{"stop":5e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":3.3,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":1.2e-8,"period":2.4e-8}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":10}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,16],[14,18],[20,16],[20,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"RT","type":"res","pins":[[17,25],[17,29]],"p":{"r":50}},
+    {"id":"CT","type":"cap","pins":[[17,35],[17,39]],"p":{"c":4.7e-10}},
+    {"id":"CIN","type":"cap","pins":[[21,25],[21,29]],"p":{"c":4e-12}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,18]]},
+    {"id":"GND3","type":"gnd","pins":[[20,18]]},
+    {"id":"GND4","type":"gnd","pins":[[17,39]]},
+    {"id":"GND5","type":"gnd","pins":[[21,29]]}
+  ],
+  "wires": [
+    [17,29,17,35], [8,15,10,15], [8,9,8,15], [12,9,14,9], [14,9,14,16], [20,16,21,16],
+    [21,16,21,25], [17,25,21,25]
+  ],
+  "labels": [
+    {"name":"NEAR","at":[12,9]},
+    {"name":"FAR","at":[20,16]}
+  ],
+  "probes": [
+    {"label":"V near","kind":"v","at":[12,9]},
+    {"label":"V far","kind":"v","at":[20,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26,9],"text":"WHAT IT DOES: carries a 3.3 V clock edge down a 3 ns, 50 Ω line to a CMOS input,\\nending the line with a resistor in series with a capacitor so the edge is absorbed and\\ndoes not bounce, while no steady current flows.\\n\\nHOW IT WORKS: RS (10 Ω) and the line share the 3.3 V, so the edge leaves as a 2.75 V\\nwave. An edge is a very fast change, and a capacitor passes fast changes like a wire,\\nso at the far end the wave sees RT (50 Ω, equal to the line) and is absorbed: FAR gets\\none clean edge and nothing returns. Slow or constant levels cannot pass the capacitor,\\nso while the clock sits high or low RT draws no current (a plain 50 Ω resistor to\\nground would draw 3.3 V/60 Ω = 55 mA). The price is that CT charges through RT with a\\ntime constant of 50 Ω × 470 pF = 23 ns, so FAR creeps upward while the clock is high.\\n\\nWATCH: NEAR jumps to 2.75 V at about 1.3 ns. FAR follows 3 ns later (about 4.3 ns) at\\n2.75 V with no overshoot, then creeps up to 3.1 V. The one small bump (0.4 V, at 10\\nns) is the echo of the 4 pF CIN. After the fall FAR dips to -0.41 V because CT still\\nholds charge.\\n\\nTRY: set CT to 47 pF. Its time constant (2.4 ns) is now shorter than the wave's trip,\\nCT no longer behaves like a wire, and FAR overshoots to 5.2 V.","explain":true},
+    {"kind":"text","at":[-6,12],"text":"V1 and RS send the clock.\\nThe line T1 takes 3 ns end\\nto end.","explain":true},
+    {"kind":"text","at":[26,30],"text":"RT equals the line's 50 Ω so\\nit absorbs edges, and CT keeps\\nthe DC current out. CIN (4 pF)\\nis the receiver input.","explain":true}
+  ]
+}
+`;export{e as default};

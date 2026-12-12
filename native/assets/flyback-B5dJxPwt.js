@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "Flyback with transformer and RCD clamp",
+  "category": "Switching converters",
+  "description": "T1 stores energy while M1 is on and releases it into the secondary when M1 turns off (note the winding polarity: s1 is grounded). D2, C2 and R2 clamp the leakage spike on the drain. 33 % duty with a 1:1 ratio gives about 12 V from 24 V.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":50,"simulate":{"stop":0.01,"maxStep":5e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,6],[2,10]],"p":{"v":24}},
+    {"id":"T1","type":"xfmr","pins":[[14,2],[14,6],[18,2],[18,6]],"p":{"lp":0.0002,"ratio":1,"k":0.99}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[14,8],[11,10],[14,12]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[8,10],[8,14]],"p":{"v1":0,"v2":10,"delay":0,"width":0.0000033000000000000006,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D2","type":"diode","variant":"rectifier","pins":[[14,6],[10,6]],"p":{"is":1e-9,"n":1.8,"rs":0.05,"bv":200,"tt":5e-8}},
+    {"id":"C2","type":"cap","pins":[[10,2],[10,6]],"p":{"c":1e-7}},
+    {"id":"R2","type":"res","pins":[[6,2],[6,6]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[21,2]]},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[19,6],[23,6]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"C1","type":"cap","pins":[[24,8],[24,12]],"p":{"c":0.00022,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[28,8],[28,12]],"p":{"r":24}},
+    {"id":"GND2","type":"gnd","pins":[[20,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,6,2], [6,2,10,2], [10,2,14,2], [14,6,14,7],
+    [14,7,14,8], [14,12,14,14], [8,10,11,10], [6,6,10,6], [18,2,21,2], [18,6,19,6],
+    [23,6,24,6], [24,6,24,8], [24,12,24,14], [24,6,28,6], [28,6,28,8], [28,12,28,14],
+    [2,14,8,14], [8,14,14,14], [14,14,20,14], [20,14,24,14], [24,14,28,14]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[14,7]},
+    {"name":"VOUT","at":[28,6]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[14,7]},
+    {"label":"V out","kind":"v","at":[28,6]},
+    {"label":"I primary","kind":"i","part":"M1"},
+    {"label":"I D1","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[31,2],"text":"WHAT IT DOES: a flyback converter: it turns 24 V into 11.3 V,\\nusing a transformer as an energy store rather than as a plain\\nvoltage changer. The input and the output share no current\\npath in a single moment.\\n\\nHOW IT WORKS: while M1 is on (3.3 µs of every 10 µs), the 24 V\\nsupply is across T1's primary, so its current ramps up 0.12 A\\nper us (24 V / 200 µH), adding about 0.4 A and storing energy\\nin the core. The secondary is wound the other way, so D1 is\\nreverse biased and C1 alone feeds the load. When M1 turns off,\\nthe core's field has to be kept up: the primary current can't\\nflow any more, so the field makes the secondary push current\\nthrough D1 into C1 and the load, at the output voltage. The\\ndrain is then pushed above the supply by the output voltage\\nreflected back through the 1:1 turns ratio: 24 V + 11.4 V =\\n35.4 V on average. The leftover of the field that never\\nreaches the secondary (leakage) pushes the drain further up in\\na spike, and D2, C2 and R2 catch it. Vout settles where the\\nenergy stored per cycle matches the load: with 33 % duty and a\\n1:1 ratio the ideal is 24 V × 0.33 / 0.67 = 11.9 V, and losses\\nleave 11.3 V.","explain":true},
+    {"kind":"text","at":[31,18],"text":"WATCH: V drain is 0 V while M1 is on and about 36 V (average)\\nwhile it is off, with ringing up to 65 V. I M1 ramps from\\nabout 0.55 A to 0.95 A, and I D1 carries 0.4 A to 1.2 A while\\nM1 is off. The ringing on the drain, and the zig-zag in I M1\\nwhile it is off, is a few MHz ringing of the leakage\\ninductance that this solver exaggerates (see Diagnostics). V\\nout reaches 11.3 V after about 3 ms, overshooting to 14.5 V at\\n1 ms on the way.\\n\\nTRY: set VG1 width to 5 µs (50 %). V out rises to 22.4 V, the\\nideal 24 V less the same losses, and V drain peaks at 121 V.","explain":true},
+    {"kind":"text","at":[2,-3.5],"text":"D2, C2 and R2 catch the\\nleakage spike. D2 passes\\nit into C2 at turn-off,\\nand R2 (10k) slowly\\ndrains C2. C2 and R2\\nreturn to V1.","explain":true},
+    {"kind":"text","at":[12,-3.5],"text":"T1 (200 µH primary, 1:1) holds the\\nenergy between the two halves of the\\ncycle. The secondary is wound so that D1\\nonly conducts when M1 is off: a flyback.","explain":true},
+    {"kind":"text","at":[2,15.5],"text":"VG1 turns M1 on for 3.3 µs in every 10\\nµs (33 % duty) and nothing measures\\nthe output, so it is the duty that\\nsets V out.","explain":true},
+    {"kind":"text","at":[22,15.5],"text":"D1 and C1 turn the\\npulses on the secondary\\ninto 11.3 V for RL (24\\nΩ): 0.47 A.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "Class B push-pull stage: crossover distortion",
+  "category": "Transistor amplifiers",
+  "description": "A complementary emitter-follower pair with no bias: neither transistor conducts while |Vin| < 0.65 V, leaving a dead zone around each zero crossing. A 3 V sine into 100 Ω comes out with flat notches. The class AB circuit removes them.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":4,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VP","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[12,19],[12,23]],"p":{"amp":3,"freq":1000}},
+    {"id":"Q1","type":"npn","pins":[[15,9],[12,11],[15,13]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"Q2","type":"pnp","pins":[[15,29],[12,31],[15,33]],"p":{"is":1.41e-15,"bf":180,"br":4.977,"vaf":18.7,"cje":8.06e-12,"cjc":4.95e-12}},
+    {"id":"RL","type":"res","pins":[[16,19],[16,23]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,19]]},
+    {"id":"GND3","type":"gnd","pins":[[12,23]]},
+    {"id":"GND4","type":"gnd","pins":[[16,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [15,8,15,9], [8,23,8,24], [15,28,15,29], [11,19,12,19], [11,11,11,19],
+    [11,11,12,11], [12,19,14,19], [14,19,14,26], [11,26,14,26], [11,26,11,31], [11,31,12,31],
+    [15,13,16,13], [16,13,16,19], [16,19,20,19], [20,19,20,33], [15,33,20,33]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VEE","at":[8,24]},
+    {"name":"VEE","at":[15,28]},
+    {"name":"IN","at":[12,19]},
+    {"name":"OUT","at":[15,13]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[12,19]},
+    {"label":"V out","kind":"v","at":[15,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-16.97,7.91],"text":"WHAT IT DOES: shows why a push-pull output stage with no bias gives a distorted wave: a\\nflat gap, called crossover distortion, each time the signal passes through zero.\\n\\nHOW IT WORKS: Q1 (NPN) and Q2 (PNP) are emitter followers with their bases joined to the\\ninput and their emitters to the output. Q1 can only conduct when the input is more than\\nabout 0.65 V above the output, and Q2 only when it is more than about 0.65 V below. When\\nthe input is between -0.65 V and +0.65 V, neither is on, and the load voltage stays at\\nzero until the signal gets far enough away to turn one on. Then the output follows the\\ninput, less 0.65 V. The result is a dead zone, a flat notch, where the sine crosses zero.\\nClass AB circuits avoid it by biasing the two transistors slightly on at rest.\\n\\nWATCH: V in is a 3 V peak sine. V out is a sine with the part between -0.65 V and +0.65 V\\nmissing: it is 0.00005 V when V in is 0.42 V, and it only reaches +/-2.25 V at the peaks,\\n0.75 V less than the input.\\n\\nTRY: set V1's amp to 1. The notch is now a large part of the wave: a 1 V peak input gives\\nonly about 0.3 V peak at the output. Compare class-ab-push-pull, which has no notch.","explain":true},
+    {"kind":"text","at":[16.2,14.64],"text":"Q1 handles the\\npositive half and Q2\\nthe negative half.\\nWith no bias, each\\nneeds 0.65 V before\\nit starts to conduct.","explain":true},
+    {"kind":"text","at":[20.4,20.52],"text":"RL is the 100\\nΩ load. The\\ntwo\\ntransistors\\ntake turns\\ndriving it,\\nand neither\\nconducts while\\nthe input is\\ntoo small to\\nturn either\\non, which\\nmakes the flat\\ngap.","explain":true}
+  ]
+}
+`;export{e as default};

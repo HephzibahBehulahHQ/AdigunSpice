@@ -1,0 +1,38 @@
+{
+  "bsc": 1,
+  "name": "Manchester encoder from a single XOR gate",
+  "category": "Interface",
+  "description": "Manchester coding sends the data XOR the clock: every bit has a transition in its middle, so the receiver can recover the clock from the data stream itself. One XOR of the 10 kHz clock and the NRZ data does the encoding. In this circuit a 0 gives a low-to-high and a 1 a high-to-low transition in mid-bit (the opposite of the other common convention).",
+  "sim": {"dt":5e-7,"speed":0.00012,"vRange":5,"simulate":{"stop":0.0012,"maxStep":0.0000012499999999999999}},
+  "parts": [
+    {"id":"VC","type":"vpulse","pins":[[13,14],[13,18]],"p":{"v1":0,"v2":5,"delay":0,"width":0.00005,"period":0.0001,"rise":1e-9,"fall":1e-9}},
+    {"id":"VD","type":"vpwl","pins":[[13,23],[13,27]],"p":{"points":[[0,5],[0.000249999,5],[0.00025,0],[0.00034999900000000003,0],[0.00035000000000000005,5],[0.000449999,5],[0.00045000000000000004,0],[0.0006499990000000001,0],[0.0006500000000000001,5],[0.000749999,5],[0.00075,0],[0.000849999,0],[0.0008500000000000001,5],[0.001049999,5],[0.00105,0],[0.001149999,0],[0.00115,5],[0.001250001,5]]}},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[19,15],[19,17],[25,16]]},
+    {"id":"RD1","type":"res","pins":[[28,16],[31,16]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[31,16],[35,16]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[13,19]]},
+    {"id":"GND2","type":"gnd","pins":[[13,28]]},
+    {"id":"GND3","type":"gnd","pins":[[36,17]]}
+  ],
+  "wires": [
+    [13,18,13,19], [13,27,13,28], [35,16,36,16], [36,16,36,17], [25,16,28,16], [13,13,13,14],
+    [13,13,14,13], [14,13,14,15], [14,15,19,15], [13,22,13,23], [13,22,14,22], [14,17,14,22],
+    [14,17,19,17]
+  ],
+  "labels": [
+    {"name":"MAN","at":[25,16]},
+    {"name":"CLK","at":[13,14]},
+    {"name":"DATA","at":[13,23]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[13,14]},
+    {"label":"DATA","kind":"v","at":[13,23]},
+    {"label":"MAN","kind":"v","at":[25,16],"logic":true,"thr":2.5}
+  ],
+  "logic": {"decoders":[{"kind":"manchester","ch":{"line":"MAN"},"manchester":{"rate":10000,"convention":"thomas","bits":8,"msbFirst":true}}]},
+  "graphics": [
+    {"kind":"text","at":[10.9,-1.24],"text":"WHAT IT DOES: sends a clock and data on one wire so that the receiver can recover the\nclock from the data itself.\n\nHOW IT WORKS: plain data holds its level for the whole bit, so a long run of identical\nbits has no edges and the receiver cannot tell where one bit ends. Manchester coding\nfixes that with one XOR gate: its output is high when its two inputs differ. When DATA\nis 0, MAN is a copy of CLK. When DATA is 1, MAN is the opposite of CLK. The clock\nchanges in the middle of every bit, so MAN does too: a 0 gives a rising edge mid-bit and\na 1 a falling edge. Each bit lasts one clock period, 100 µs, and starts on a falling\nclock edge. The receiver sees a transition at least once every bit, and locks its clock\non those.\n\nWATCH: while the data bits stay the same, MAN has an edge every 50 µs. When DATA\nchanges, for example at 250 µs, MAN skips an edge and stays level for a full 100 µs. The\nlongest time between edges is one bit.\n\nTRY: change X1 to an XNOR gate. MAN flips: a 0 now gives a falling edge and a 1 a rising\nedge, which is the opposite convention.","explain":true},
+    {"kind":"text","at":[0.5,14.6],"text":"VC is the 10 kHz\nclock. VD is the data,\nwhich changes on\nfalling clock edges.","explain":true},
+    {"kind":"text","at":[17,21],"text":"X1 is an XOR gate: its output is\nhigh when CLK and DATA differ.\nThat is the Manchester code.","explain":true}
+  ]
+}

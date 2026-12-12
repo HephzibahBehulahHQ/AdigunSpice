@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiCad SPICE simulation: import a schematic, run it live</title>
+<meta name="description" content="Simulate a KiCad 6 to 10 schematic with SPICE: import it, assign SPICE models and watch it run live in Adigun Spice. Free and open source.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="KiCad SPICE simulation: import a schematic, run it live">
+<meta property="og:description" content="Simulate a KiCad 6 to 10 schematic with SPICE: import it, assign SPICE models and watch it run live in Adigun Spice. Free and open source.">
+<meta property="og:url" content="https://bspicesim.com/kicad-simulation">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KiCad SPICE simulation: import a schematic, run it live">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KiCad SPICE simulation: import a schematic, run it live">
+<meta name="twitter:description" content="Simulate a KiCad 6 to 10 schematic with SPICE: import it, assign SPICE models and watch it run live in Adigun Spice. Free and open source.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Simulate your KiCad schematic live","item":"https://bspicesim.com/kicad-simulation"}]}</script>
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I simulate a KiCad schematic with SPICE outside KiCad?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adigun Spice imports KiCad 6 to 10 schematics (.kicad_sch, .kicad_pro or a zipped project), checks every net against KiCad’s own, and runs the circuit live. Press F5 for the full analysis on the same schematic."}},{"@type":"Question","name":"How do I use a SPICE model with a KiCad schematic?","acceptedAnswer":{"@type":"Answer","text":"A part that names a vendor model in the KiCad project (Sim.Library and Sim.Name fields) keeps it. For other parts, select the part and press Ctrl+M to search the model library and assign one. The Import report lists every part that still needs a model."}},{"@type":"Question","name":"Can I move an LTspice circuit to KiCad?","acceptedAnswer":{"@type":"Answer","text":"Adigun Spice is not a converter to KiCad: it reads KiCad and LTspice schematics but does not write KiCad files. It can open an LTspice .asc beside a KiCad project, and it exports SPICE netlists."}},{"@type":"Question","name":"Does it need KiCad installed?","acceptedAnswer":{"@type":"Answer","text":"No. Adigun Spice reads the schematic files itself. The check that its netlists match KiCad’s was made with kicad-cli: on 33 KiCad projects in October 2026 the imported netlists were identical on every pin."}},{"@type":"Question","name":"Which KiCad versions work?","acceptedAnswer":{"@type":"Answer","text":"KiCad 6, 7, 8, 9 and 10. KiCad 5 .sch files are not read: open them in KiCad 6 or newer and save once."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and open source. It runs on Windows, macOS and Linux, and the full app also runs in a browser at app.bspicesim.com. Selling Adigun Spice itself is not allowed."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">KiCad SPICE simulation: run your schematic live</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice opens a KiCad 6, 7, 8, 9 or 10 schematic as it is: the parts, the wiring, the labels and the sheets, and runs it with every wire coloured by its voltage. KiCad has its own ngspice-based simulator. This is the other route, for when you want to see the circuit run while you change a value, or to use an LTspice, PSpice or vendor SPICE model with the same schematic. This guide goes through it step by step, with pictures from the real app.</p>
+      <p class="art-date">Checked on 5 December 2026 against Adigun Spice 1.0.0. The example is the small KiCad 8 test project in the Adigun Spice source: a 10 V source, a 10 k&Omega; divider and a 10 k&Omega; load on a sub-sheet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <ol class="steps">
+      <li id="step-1">
+        <div class="art">
+          <h2>Check the file</h2>
+          <p>Adigun Spice reads <code>.kicad_sch</code>, <code>.kicad_pro</code> and a <code>.zip</code> of the project folder, from KiCad 6 to KiCad 10. KiCad 5 <code>.sch</code> files are not read: open them in KiCad 6 or newer and save once.</p>
+          <p>If the design has sub-sheets, use a <code>.zip</code> of the project folder. A <code>.kicad_sch</code> dropped on its own cannot bring its sub-sheet files with it, and the report then says which file is missing (<code>E_IMPORT_MISSING</code>).</p>
+        </div>
+      </li>
+      <li id="step-2">
+        <div class="art">
+          <h2>Import it</h2>
+          <p>Choose <b>File &gt; Import KiCad / EasyEDA / LTspice&hellip;</b> (<kbd>Ctrl</kbd> <kbd>I</kbd>), or the Import button on the toolbar, and pick the file. Dropping the file on the window does the same. The circuit opens in a new tab and the <b>Import report</b> opens over it.</p>
+        </div>
+        <figure class="art-fig wide">
+          <div class="shot"><img data-zoom src="/assets/img/guides/kicad-import-report.jpg?v=ced6f791cb" width="1600" height="1000" loading="lazy" alt="The Import report after importing a zipped KiCad project: 4 components, 4 recognised, 100 percent, 3 nets, 11 pins checked, 0 warnings, 0 errors, and each part with its rule and pin map"></div>
+          <figcaption class="cap">The Import report of the example: 4 of 4 parts recognised, 2 sheets, 11 pins checked against KiCad’s nets, no warnings or errors.</figcaption>
+        </figure>
+      </li>
+      <li id="step-3">
+        <div class="art">
+          <h2>Read the report</h2>
+          <p>The report checks the import against the source: every net must keep the same pins as in KiCad. It lists:</p>
+          <ul class="plus">
+            <li><b>Recognised</b> parts, each with the device it became, its value, the confidence, the pin map and the rule that matched it.</li>
+            <li><b>Not recognised</b> parts, kept as boxes with all their pins so the drawing stays complete, each with an <b>Assign model&hellip;</b> button.</li>
+            <li><b>Skipped</b> parts that have no electrical meaning, such as logos and mounting holes.</li>
+            <li><b>Warnings</b> and <b>errors</b> with their codes and the fix.</li>
+          </ul>
+          <p>A row that names a part is a link: a click selects it and zooms to it. <b>File &gt; Import report&hellip;</b> opens the report again later.</p>
+        </div>
+      </li>
+      <li id="step-4">
+        <div class="art">
+          <h2>Give it a supply</h2>
+          <p>A schematic often shows its supplies only as power flags. The importer adds a DC source for each rail named like a voltage, such as <code>+5V</code>, <code>3V3</code> or <code>VCC_12V</code>, that nothing drives, and warns that it did. A circuit with no source at all runs at 0 V and gets the diagnostic <code>W_NO_SOURCE</code>: place a DC source on the supply net.</p>
+          <p>A source with KiCad simulation fields comes in as it is: the example’s <code>Simulation_SPICE:VDC</code> with <code>Sim.Params</code> <code>dc=10</code> became a 10 V source.</p>
+        </div>
+      </li>
+      <li id="step-5">
+        <div class="art">
+          <h2>Assign models where they matter</h2>
+          <p>Resistors, capacitors, inductors, diodes, transistors, op-amps, regulators and many other parts are matched by their library name, value and reference. An IC the importer does not know stays a box until you give it a model. Select the part and press <kbd>Ctrl</kbd> <kbd>M</kbd>, double-click it, or use <b>Assign model&hellip;</b> in the report. The dialog lists the models that fit the part. Click one, then <b>Assign</b>.</p>
+          <p>A part that names a vendor model in the KiCad project keeps it for Simulate.</p>
+        </div>
+        <figure class="art-fig wide">
+          <div class="shot"><img data-zoom src="/assets/img/guides/kicad-assign-model.jpg?v=240dca0c35" width="1600" height="1000" loading="lazy" alt="The Assign model dialog for diode D1 of an imported KiCad schematic, searched for 1N4148: a list of matching models and the key figures of the onsemi 1N4148"></div>
+          <figcaption class="cap">Assign model on the diode of another KiCad test schematic: the search lists the 1N4148 models in the library, with the key figures of the selected one.</figcaption>
+        </figure>
+      </li>
+      <li id="step-6">
+        <div class="art">
+          <h2>Watch it run</h2>
+          <p>The imported circuit runs in the live view: wire colours follow the voltage, and holding the pointer over a wire or a part shows its live voltage and current. The app suggests probes for the scope. Take them, or select a part and add it. The example’s output sits at 3.33 V, the 10 V divided by 10 k&Omega; over 10 k&Omega; in parallel with the 10 k&Omega; load.</p>
+          <p>Press <kbd>F5</kbd> for the full analysis on the same schematic. A KiCad <code>.tran</code> text directive comes in as the simulation settings.</p>
+        </div>
+        <figure class="art-fig wide">
+          <div class="shot"><img data-zoom src="/assets/img/guides/kicad-import-live.jpg?v=f446e69524" width="1600" height="1000" loading="lazy" alt="The imported KiCad divider running live in Adigun Spice: wires coloured by voltage, probes on the source and the output, the scope showing 10 V and 3.33 V, and the parts' volts, amps and watts on the right"></div>
+          <figcaption class="cap">The example running live: the load sub-sheet is the box on the right, the scope shows V1 at 10 V and the output at 3.33 V.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>What the importer maps</h2>
+      <ul class="plus">
+        <li><b>KiCad simulation fields</b>: <code>Sim.Device</code>, <code>Sim.Type</code>, <code>Sim.Pins</code>, <code>Sim.Params</code>, <code>Sim.Library</code> and <code>Sim.Name</code>, and the older <code>Spice_*</code> fields. Sources, R, C and L values, and diodes, BJTs, MOSFETs and JFETs with their pin order.</li>
+        <li><b>SPICE subcircuits</b> named in the project, with the library file and the pin order.</li>
+        <li><b>Parts by name and value</b>: passives, crystals, diodes, zeners, LEDs, transistors, op-amps, comparators, 555s, references, LDOs, gate drivers, optocouplers, relays, 74xx and 4000 logic, connectors and more.</li>
+        <li><b>Connectivity as KiCad has it</b>: wires, junctions, local, global and hierarchical labels, power symbols, sheets and buses, checked against <code>kicad-cli</code>.</li>
+        <li><b>The drawing</b>: text, lines, the page frame and the title block.</li>
+      </ul>
+    </div>
+    <div class="art">
+      <h2>What it doesn’t do yet</h2>
+      <ul class="limits">
+        <li>Large ICs come in as boxes ordered by the source’s sides, not drawn like the KiCad symbol.</li>
+        <li>A board import draws completely, but ICs without a model leave their nets undetermined. Assign models to the ICs that matter.</li>
+        <li>Adigun Spice’s symbols differ from KiCad’s. Pins that don’t line up get short stub wires or a pair of labels.</li>
+        <li>Differential-pair and net-class directives, text variables and alternate pin functions are ignored.</li>
+        <li>KiCad 5 <code>.sch</code> files are not read.</li>
+      </ul>
+      <p>In the October 2026 check on 33 KiCad projects, the imported netlists were identical to <code>kicad-cli sch export netlist</code> on every pin, and 96.6 % of the components were matched. The rest were MCUs, PHYs, memories and other ICs, imported as boxes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>KiCad, LTspice and SPICE models together</h2>
+      <ul class="plus">
+        <li><b>KiCad and LTspice side by side.</b> KiCad and LTspice do not read each other&rsquo;s schematics, so the circuit has to be redrawn. Adigun Spice reads both: a KiCad <code>.kicad_sch</code> or project <code>.zip</code>, and an LTspice <code>.asc</code> (<a href="/vs-ltspice">Adigun Spice vs LTspice</a>). The import goes one way: it reads these files and does not write KiCad schematics. It exports SPICE netlists.</li>
+        <li><b>SPICE models.</b> A part with a vendor model in the KiCad project keeps it. For any other part, the Assign model dialog searches the library of 160,784 vendor models in the desktop app. In the browser app, about 600 open-licensed models are available.</li>
+        <li><b>EasyEDA Pro too.</b> The same Import command opens EasyEDA Pro schematics (<a href="/manual/s67">manual chapter 67</a>).</li>
+        <li><b>Try it before you install.</b> <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a> runs the full app in a browser: File &gt; Import takes the same files.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>From the command line</h2>
+      <div class="term"><div class="bar">Terminal</div><pre><span class="p">$</span> bspice import board.kicad_sch --out board.bsc --report report.json</pre></div>
+      <p>prints the summary, the parts that were not recognised and any errors, then writes the circuit. <code>--flat</code> writes one flat sheet and <code>--no-supplies</code> adds no sources. The exit code is 1 when the import check found an error. More in the manual: <a href="/manual/s67">Importing KiCad and EasyEDA Pro</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>LTspice schematics</h2><p>LTspice <code>.asc</code> schematics import the same way. <a href="/vs-ltspice">Adigun Spice vs LTspice</a> compares the two.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/ngspice-gui">ngspice GUI</a>: KiCad is one of the front ends</li><li><a href="/pspice-alternative">PSpice alternative</a></li><li><a href="/spice-simulator-linux">SPICE simulator for Linux</a>: packages, no Wine, a PSpice alternative</li><li><a href="/multisim-live-alternative">Multisim Live alternative</a>: also opens Multisim .ms11 to .ms14 files</li><li><a href="/vs-ltspice">Adigun Spice vs LTspice</a>: the comparison with sources</li><li><a href="/try">Browser demo</a>: see the live view in seconds</li><li><a href="/features">All features</a>: every feature with its manual page</li></ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Can I simulate a KiCad schematic with SPICE outside KiCad?</h3>
+<p>Yes. Adigun Spice imports KiCad 6 to 10 schematics (.kicad_sch, .kicad_pro or a zipped project), checks every net against KiCad&rsquo;s own, and runs the circuit live. Press F5 for the full analysis on the same schematic.</p>
+<h3>How do I use a SPICE model with a KiCad schematic?</h3>
+<p>A part that names a vendor model in the KiCad project (Sim.Library and Sim.Name fields) keeps it. For other parts, select the part and press Ctrl+M to search the model library and assign one. The Import report lists every part that still needs a model.</p>
+<h3>Can I move an LTspice circuit to KiCad?</h3>
+<p>Adigun Spice is not a converter to KiCad: it reads KiCad and LTspice schematics but does not write KiCad files. It can open an LTspice .asc beside a KiCad project, and it exports SPICE netlists.</p>
+<h3>Does it need KiCad installed?</h3>
+<p>No. Adigun Spice reads the schematic files itself. The check that its netlists match KiCad&rsquo;s was made with kicad-cli: on 33 KiCad projects in October 2026 the imported netlists were identical on every pin.</p>
+<h3>Which KiCad versions work?</h3>
+<p>KiCad 6, 7, 8, 9 and 10. KiCad 5 .sch files are not read: open them in KiCad 6 or newer and save once.</p>
+<h3>Is it free?</h3>
+<p>Yes, and open source. It runs on Windows, macOS and Linux, and the full app also runs in a browser at app.bspicesim.com. Selling Adigun Spice itself is not allowed.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

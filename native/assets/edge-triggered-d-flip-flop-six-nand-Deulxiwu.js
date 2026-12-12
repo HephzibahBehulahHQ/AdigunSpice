@@ -1,0 +1,50 @@
+var e=`{
+  "bsc": 1,
+  "name": "Positive-edge D flip-flop from six NAND gates",
+  "category": "Gate-level logic",
+  "description": "The classic 7474 core: two cross-coupled NAND pairs and an output latch. While CLK is low the two inner nodes are held at 1 and 0 according to D. The rising edge of CLK lets one of them through and the output latch keeps the value, so Q takes the value D had at the edge and ignores D afterwards. D changes between the edges and the output only moves on rising edges.",
+  "sim": {"dt":0.000005,"speed":0.0004,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VD","type":"vpwl","pins":[[8,28],[8,32]],"p":{"points":[[0,0],[0.0008,0],[0.0008010000000000001,5],[0.0029,5],[0.002901,0],[0.0033,0],[0.003301,5],[0.0035,5],[0.003501,0],[0.0049,0],[0.004901,5],[1,5]]}},
+    {"id":"VDD5","type":"vdc","pins":[[8,38],[8,42]],"p":{"v":5}},
+    {"id":"N1","type":"gate","variant":"nand2","pins":[[12,10],[12,12],[18,11]]},
+    {"id":"N2","type":"gate","variant":"nand2","pins":[[12,19],[12,21],[18,20]]},
+    {"id":"N3","type":"gate","variant":"nand3","pins":[[12,28],[12,30],[12,32],[18,30]]},
+    {"id":"N4","type":"gate","variant":"nand2","pins":[[12,39],[12,41],[18,40]]},
+    {"id":"N5","type":"gate","variant":"nand2","pins":[[22,19],[22,21],[28,20]]},
+    {"id":"N6","type":"gate","variant":"nand2","pins":[[22,29],[22,31],[28,30]]},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,32]]},
+    {"id":"GND3","type":"gnd","pins":[[8,42]]}
+  ],
+  "wires": [
+    [8,37,8,38], [18,11,19,11], [19,11,19,13], [12,13,19,13], [12,13,12,19], [22,21,22,22],
+    [22,22,29,22], [29,22,29,30], [28,30,29,30], [28,20,29,20], [29,18,29,20], [20,18,29,18],
+    [20,18,20,29], [20,29,22,29], [8,18,10,18], [10,18,10,21], [10,21,12,21], [10,21,10,30],
+    [10,30,12,30], [6,28,8,28], [6,28,6,45], [6,45,12,45], [12,41,12,45], [18,30,19,30],
+    [19,30,19,31], [19,31,22,31], [19,31,19,38], [12,38,19,38], [12,38,12,39], [10,12,12,12],
+    [10,9,10,12], [10,9,20,9], [20,9,20,14], [19,14,20,14], [19,14,19,19], [19,19,19,20],
+    [18,20,19,20], [19,19,22,19], [19,20,19,22], [12,22,19,22], [12,22,12,28], [5,10,12,10],
+    [5,10,5,35], [5,35,12,35], [12,32,12,35], [5,35,5,46], [5,46,19,46], [19,40,19,46],
+    [18,40,19,40]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,37]},
+    {"name":"CLK","at":[8,18]},
+    {"name":"D","at":[8,28]},
+    {"name":"Q","at":[28,20]},
+    {"name":"QB","at":[22,21]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[8,18]},
+    {"label":"D","kind":"v","at":[8,28]},
+    {"label":"Q","kind":"v","at":[28,20]},
+    {"label":"QB","kind":"v","at":[22,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[32,9],"text":"WHAT IT DOES: a flip-flop: at each rising edge of CLK it copies D to Q and keeps\\nit until the next rising edge, ignoring D the rest of the time. QB is the opposite\\nof Q.\\n\\nHOW IT WORKS: N5 and N6 are a pair of cross-coupled NANDs that store the bit (Q\\nand QB). N1 to N4 decide, at the clock edge, which of them to change. While CLK is\\nlow, N2 and N3 are held high (a NAND with a 0 input gives 1), so the stored bit is\\nleft alone, and N4 and N1 just follow D: N4 outputs NOT D and N1 outputs D. When\\nCLK rises with D=1, N2 sees two 1s and falls to 0, which makes N5 push Q to 1 and\\nN6 pull QB to 0. N2 being low also blocks N3 and keeps N1 high, so D can now fall\\nwithout any effect. With D=0, N3 is the one that falls, which forces QB to 1 and Q\\nto 0, and its low output holds N4 high from then on, whatever D does.\\n\\nWATCH: D rises at 0.8 ms but Q stays 0 V until the clock edge at 2 ms. At 2.1 ms Q\\nis 5 V and QB 0 V. D falls at 2.9 ms while CLK is high, and Q stays 5 V. A short\\npulse on D at 3.3 to 3.5 ms, with CLK low, changes nothing. The edge at 4 ms finds\\nD=0, so Q is 0 V at 4.1 ms. D rises at 4.9 ms, yet Q is still 0 V at 5.5 ms and\\ngoes to 5 V at the 6 ms edge.","explain":true},
+    {"kind":"text","at":[32,32],"text":"N1 to N4 (left) are the input stage that looks at\\nD when CLK rises. N5 and N6 (right) are the output\\nlatch that remembers the result.","explain":true}
+  ]
+}
+`;export{e as default};

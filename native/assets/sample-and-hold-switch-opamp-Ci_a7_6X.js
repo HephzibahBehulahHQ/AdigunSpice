@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Sample and hold from a switch, capacitor and buffer",
+  "category": "Data converters",
+  "description": "The textbook circuit: a switch connects the input to a 1 nF hold capacitor while SAMPLE is high, and a voltage-follower op-amp reads the capacitor without loading it so the held voltage barely droops. When SAMPLE falls the capacitor keeps the value the input had at that moment.",
+  "sim": {"dt":0.000002,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VI","type":"vsin","pins":[[14,15],[14,19]],"p":{"amp":2,"freq":500,"offset":2.5}},
+    {"id":"VS","type":"vsquare","pins":[[14,24],[14,28]],"p":{"vlo":0,"vhi":5,"freq":5000,"duty":0.2}},
+    {"id":"S1","type":"vswitch","pins":[[20,18],[24,18],[21,20],[23,20]],"p":{"von":2.5,"voff":2.5,"ron":100,"roff":10000000000}},
+    {"id":"CH","type":"cap","pins":[[30,20],[30,24]],"p":{"c":1e-9}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[36,19],[36,17],[42,18]]},
+    {"id":"GND1","type":"gnd","pins":[[14,20]]},
+    {"id":"GND2","type":"gnd","pins":[[14,29]]},
+    {"id":"GND3","type":"gnd","pins":[[23,21]]},
+    {"id":"GND4","type":"gnd","pins":[[30,25]]}
+  ],
+  "wires": [
+    [14,19,14,20], [14,28,14,29], [23,20,23,21], [30,24,30,25], [35,17,36,17], [35,15,35,17],
+    [35,15,43,15], [43,15,43,18], [42,18,43,18], [14,14,14,15], [14,14,15,14], [15,14,15,18],
+    [15,18,20,18], [14,23,14,24], [14,23,21,23], [21,20,21,23], [24,18,30,18], [30,18,30,19],
+    [30,19,30,20], [30,19,36,19]
+  ],
+  "labels": [
+    {"name":"OUT","at":[36,17]},
+    {"name":"VIN","at":[14,15]},
+    {"name":"SAMPLE","at":[14,24]},
+    {"name":"HOLD","at":[24,18]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[14,15]},
+    {"label":"SAMPLE","kind":"v","at":[14,24]},
+    {"label":"HOLD","kind":"v","at":[24,18]},
+    {"label":"OUT","kind":"v","at":[36,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[14,0.2],"text":"WHAT IT DOES: the textbook sample-and-hold. It grabs the input voltage at one instant\\nand keeps it steady, so that a converter has a still voltage to measure. A 500 Hz sine\\nVIN is sampled by a 5 kHz pulse. OUT is a staircase of the sampled values.\\n\\nHOW IT WORKS: while SAMPLE is high (40 µs of every 200 µs), switch S1 connects VIN to\\nthe hold capacitor CH (1 nF). S1 has 100 Ω when closed, so CH charges to VIN in well\\nunder a microsecond and HOLD follows the sine. When SAMPLE falls, S1 opens, and CH has\\nnowhere to discharge, so its voltage stays at the value VIN had at that moment. The\\nfollower U1 (an op-amp whose output copies its + input) reads CH without drawing current\\nfrom it and drives OUT, so the held value does not leak away into a load.\\n\\nWATCH: during each pulse HOLD tracks VIN. Between pulses HOLD and OUT are flat and sag\\nless than 1 mV: 4.31 V, then 3.46 V, 2.25 V, 1.13 V, 0.54 V.\\n\\nTRY: set S1's ron to 10k. CH now needs about 10 µs to catch up, and since VIN is moving,\\nHOLD ends at 3.529 V where VIN was 3.464 V: a 65 mV error.","explain":true},
+    {"kind":"text","at":[20.5,12.8],"text":"S1 is closed only while\\nSAMPLE is high. It decides\\nwhen CH may follow VIN and\\nwhen it must hold.","explain":true},
+    {"kind":"text","at":[31.5,24.3],"text":"CH stores the voltage as\\ncharge. With S1 open nothing\\ncan discharge it, so it keeps\\nthe sampled value.","explain":true},
+    {"kind":"text","at":[31.5,28.6],"text":"U1 is a voltage follower: it\\ncopies HOLD to OUT without taking\\nany current from CH, so OUT barely\\ndroops.","explain":true}
+  ]
+}
+`;export{e as default};

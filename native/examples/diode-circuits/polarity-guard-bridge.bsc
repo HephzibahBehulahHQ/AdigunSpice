@@ -1,0 +1,37 @@
+{
+  "bsc": 1,
+  "name": "Polarity-guard diode bridge",
+  "category": "Diode circuits",
+  "description": "A bridge between the connector and the circuit makes it work either way round. The supply polarity flips every 10 ms. The load always sees the positive voltage, two diode drops below the input.",
+  "sim": {"dt":0.000005,"speed":0.0033333333333333335,"vRange":14,"simulate":{"stop":0.04,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[10,15],[10,19]],"p":{"vlo":-9,"vhi":9,"freq":50}},
+    {"id":"D1","type":"diode","pins":[[8,9],[12,9]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D2","type":"diode","pins":[[16,9],[20,9]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D3","type":"diode","pins":[[8,25],[12,25]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D4","type":"diode","pins":[[16,25],[20,25]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"RL","type":"res","pins":[[18,15],[18,19]],"p":{"r":470}},
+    {"id":"GND1","type":"gnd","pins":[[8,25]]},
+    {"id":"GND2","type":"gnd","pins":[[16,25]]},
+    {"id":"GND3","type":"gnd","pins":[[18,19]]}
+  ],
+  "wires": [
+    [12,9,12,11], [12,11,18,11], [18,11,20,11], [20,9,20,11], [18,11,18,15], [8,15,10,15],
+    [8,9,8,15], [10,15,12,15], [12,15,12,25], [6,19,7,19], [7,19,10,19], [6,7,6,19],
+    [6,7,16,7], [16,7,16,9], [7,19,7,28], [7,28,20,28], [20,25,20,28]
+  ],
+  "labels": [
+    {"name":"IN","at":[10,15]},
+    {"name":"LOAD","at":[12,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,15]},
+    {"label":"V load","kind":"v","at":[12,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-12.95,7.11],"text":"WHAT IT DOES: lets a DC supply be connected either way round: the\ncircuit always gets the positive voltage, so a reversed battery or\nplug cannot damage it.\n\nHOW IT WORKS: the four diodes D1 to D4 form a bridge, and each\npolarity of the supply uses a different pair. With the supply\nconnected one way, +9 V arrives at IN: D1 conducts to the load and D4\nreturns the current to the other terminal. With the supply reversed,\nthe positive voltage arrives at the other terminal: D2 conducts to the\nload and D3 returns the current. In both cases the current goes\nthrough RL in the same direction, and the load sees only the positive\nvoltage. The price is two diode drops (about 0.75 V each) that are\nalways in the path.\n\nWATCH: the supply flips every 10 ms: V in is +8.25 V for the first\npolarity and -0.75 V for the other (measured against ground, the\nsupply floats). V load is 7.50 V in both cases, 9 V minus 1.5 V of\ndiode drops.\n\nTRY: change RL to 47. The load now takes 160 mA, and the diodes drop\nmore voltage: V load falls to 7.25 V.","explain":true},
+    {"kind":"text","at":[12.35,18.15],"text":"D1 and D3 carry\nthe current for\none polarity.","explain":true},
+    {"kind":"text","at":[18.75,12.93],"text":"D2 and D4\ncarry it for\nthe other\npolarity.","explain":true},
+    {"kind":"text","at":[21.2,16.58],"text":"RL is the circuit\nbeing protected. It\nalways receives a\npositive voltage.","explain":true}
+  ]
+}
