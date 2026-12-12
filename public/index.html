@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdigunSpice: free SPICE simulator that runs while you draw</title>
+<meta name="description" content="Free, open-source SPICE circuit simulator for Windows, Mac, Linux and your browser. Runs while you draw. 4,647 of 4,647 signals match ngspice.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdigunSpice">
+<meta property="og:url" content="https://bspicesim.com/">
+<meta property="og:title" content="AdigunSpice: free SPICE simulator that runs while you draw">
+<meta property="og:description" content="Free, open-source SPICE circuit simulator for Windows, Mac, Linux and your browser. Runs while you draw. 4,647 of 4,647 signals match ngspice.">
+<meta property="og:image" content="https://bspicesim.com/assets/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AdigunSpice: free SPICE simulator that runs while you draw">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AdigunSpice: free SPICE simulator that runs while you draw">
+<meta name="twitter:description" content="Free, open-source SPICE circuit simulator for Windows, Mac, Linux and your browser. Runs while you draw. 4,647 of 4,647 signals match ngspice.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/img/og-home.png">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<link rel="preload" as="image" href="assets/video/hp-cw-s.jpg?v=70155e4c95" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/video/hp-cw.jpg?v=a046dcf02a" media="(min-width: 761px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="assets/signup.css?v=7854c365fd">
+<link rel="stylesheet" href="assets/gallery.css?v=eb34ea7d83">
+<link rel="stylesheet" href="assets/try.css?v=eb8fb5426e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bspicesim.com/#org","name":"AdigunSpice","alternateName":["Better SPICE","Better Spice","AdigunSpice simulator"],"url":"https://bspicesim.com/","logo":"https://bspicesim.com/assets/icons/apple-touch-icon.png","founder":{"@type":"Person","name":"Arwid Vasilev"},"sameAs":["https://www.linkedin.com/in/arwid-vasilev-33064268/","https://github.com/arwidcool/AdigunSpice"]},{"@type":"WebSite","@id":"https://bspicesim.com/#site","name":"AdigunSpice","url":"https://bspicesim.com/","publisher":{"@id":"https://bspicesim.com/#org"},"inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://bspicesim.com/#app","name":"AdigunSpice","alternateName":["Better SPICE","Better Spice","AdigunSpice simulator"],"url":"https://bspicesim.com/","applicationCategory":["DesignApplication","EngineeringApplication"],"applicationSubCategory":"Circuit simulator","operatingSystem":"Windows, macOS, Linux","softwareVersion":"1.1.0","downloadUrl":"https://bspicesim.com/#download","sameAs":"https://github.com/arwidcool/AdigunSpice","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://bspicesim.com/#org"},"image":"https://bspicesim.com/assets/img/og-home.png","screenshot":"https://bspicesim.com/assets/video/hp-cw.jpg","featureList":["Live view: wires show voltage and current while you draw","Own Rust engine, ngspice 47 for vendor models","160,784 vendor models","Microcontroller simulation","AI agent control over MCP","KiCad and EasyEDA Pro import","17 design calculators"],"description":"A free circuit simulator that runs while you draw and is checked against ngspice."},{"@type":"FAQPage","@id":"https://bspicesim.com/#faq","mainEntity":[{"@type":"Question","name":"Is AdigunSpice free?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it is open source. You can use it for any purpose, also at work, and sell the products you design with it. Selling AdigunSpice itself is not allowed. The source code and the 1.1.0 downloads are on GitHub at github.com/arwidcool/AdigunSpice."}},{"@type":"Question","name":"Which systems does it run on?","acceptedAnswer":{"@type":"Answer","text":"Windows 10 and 11 on x64, macOS 11 or later on Apple Silicon, Ubuntu and Debian, Arch Linux, NixOS, and an AppImage for other Linux systems. The Linux packages are tested on Ubuntu 24.04 and current Arch."}},{"@type":"Question","name":"Does it open LTspice files and vendor SPICE models?","acceptedAnswer":{"@type":"Answer","text":"KiCad 6 to 10, EasyEDA Pro, LTspice .asc, Altium and Multisim schematics and SPICE netlists come in through File > Import. An LTspice schematic brings its parts, wiring and the SPICE models it names, and on LTspice's 61 example schematics the imported connections match LTspice's own netlists. The catalog holds 160,784 vendor models from more than 70 manufacturers. They run in ngspice 47, and LTspice, PSpice and HSPICE dialects are converted on the way in. Compared with other simulators: Best SPICE simulators in 2026."}},{"@type":"Question","name":"How accurate is it compared with ngspice?","acceptedAnswer":{"@type":"Answer","text":"In the 1.0.0 run of 28 November 2026, all 4,647 signals from 455 test circuits passed against ngspice, with both simulators at the suite's reltol of 1e-6. The median transient difference was 2 × 10⁻¹¹ of the signal's range. You can run the same check yourself with bspice verify."}},{"@type":"Question","name":"Can an AI agent use it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Claude Code connects through bspice mcp, and any other tool can use the WebSocket API. The agent edits the circuit you have open, and you see every change as it happens."}},{"@type":"Question","name":"Is there a browser version?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full app runs in your browser at app.bspicesim.com, free and with nothing to install: the editor, live view, Simulate on the built-in engine, microcontrollers, nearly all of the 1,000 examples and the 17 calculators. It has about 600 open-licensed models. The full vendor library (160,784 models) and ngspice need the desktop app."}},{"@type":"Question","name":"What is the best SPICE simulator?","acceptedAnswer":{"@type":"Answer","text":"There is no single best one. LTspice is the mature free default, ngspice and KiCad suit netlist and PCB work, and AdigunSpice suits seeing the circuit answer while you edit. Best SPICE simulators in 2026 compares nine tools with sources, and says where AdigunSpice is weaker."}},{"@type":"Question","name":"Is AdigunSpice an LTspice or PSpice alternative?","acceptedAnswer":{"@type":"Answer","text":"It can be. It imports LTspice schematics, converts PSpice-dialect models, and runs on Windows, macOS and Linux. AdigunSpice vs LTspice and the PSpice alternative page say where the other tool is the better choice."}},{"@type":"Question","name":"Does it work as an ngspice GUI?","acceptedAnswer":{"@type":"Answer","text":"It is a schematic editor with its own live engine, and ngspice 47 runs the vendor models and is the reference the engine is checked against. The ngspice GUI page compares the front ends."}}]}]}</script>
+<link rel="stylesheet" href="assets/company-chrome.css"><link rel="stylesheet" href="assets/adigun-shell.css"></head>
+<body class="home"><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="#home">AdigunSpice</a><a class="library-link" id="studio-link" href="#studio">Open Studio →</a><a class="library-link" id="home-link" href="#home" hidden>← Landing</a></header><div id="landing-content"><p class="fork-notice">AdigunSpice · HB Elektroniker. Based on BetterSPICE; upstream screenshots, release downloads and verification figures are reference material. Product hosting services are being configured.</p>
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>AdigunSpice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/AdigunSpice" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main>
+<section class="hero v2">
+  <div class="wrap hero-head">
+    <h1>A SPICE simulator that <em>runs while you draw.</em> <span class="free-word">Free.</span></h1>
+  </div>
+  <div class="wrap hero-copy hero-copy-top">
+    <p class="lede">AdigunSpice (Better SPICE) is a free, open-source SPICE circuit simulator for engineers who want to see a circuit work before they build it. Wires take the colour of their voltage as you edit, current moves through the parts, and a microcontroller runs your program against its real pin voltages. Press F5 and the same schematic gets a full transient, AC or DC analysis.</p>
+    <div class="cta">
+      <a class="btn app-cta" href="#studio" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5 3 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Open the app <small>in your browser</small></a>
+      <a class="btn" href="#download">Download AdigunSpice 1.1.0<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v9M3 7.5 7 11.5l4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></a>
+    </div>
+    <p class="note">Free and open source, also at work. Windows, macOS, Linux and your browser. Version 1.1.0, 6 December 2026, <a href="https://github.com/arwidcool/AdigunSpice" rel="noopener">source on GitHub</a>.</p>
+  </div>
+
+  <!-- hero player v3 (hp-*): markup; CSS at the end of assets/site.css, script assets/hero.js -->
+  <div class="hp-player" data-hp>
+    <div class="hp-stage">
+      <picture class="hp-still"><source media="(max-width: 760px)" srcset="assets/video/hp-cw-s.jpg?v=70155e4c95" width="1024" height="549"><img src="assets/video/hp-cw.jpg?v=a046dcf02a" width="1920" height="1030" fetchpriority="high" decoding="async" alt="AdigunSpice, a free SPICE circuit simulator, running a Cockcroft-Walton voltage multiplier live: wire colours follow the voltage, current dots move and the scope runs"></picture>
+      <div class="hp-scan" aria-hidden="true"></div>
+      <div class="hp-caption" aria-live="polite"><span class="hp-caption-in"><b>One colour scale, 1 mV to 1 kV</b><span>&plusmn;60 V drive, 6 stages, charging past 240 V</span></span></div>
+    </div>
+    <div class="hp-prog" role="group" aria-label="Clips"></div>
+  </div>
+</section>
+
+<div class="wrap figs-wrap">
+  <div class="figs figs3">
+    <div><div class="k">Signals pass</div><div class="v">5,767 <span>of 5,767</span></div><div class="d">455 test circuits, 4,647 signals against ngspice</div></div>
+    <div><div class="k">Vendor models</div><div class="v">160,784</div><div class="d">from more than 70 manufacturers, in the desktop app</div></div>
+    <div><div class="k">Examples</div><div class="v">1,000</div><div class="d">circuits that open and run</div></div>
+  </div>
+</div>
+
+<!-- the whole app in one picture, with tabs (assets/app-tour.js; styles at the end of assets/site.css) -->
+<section class="s app-tour" id="app" aria-labelledby="app-h" data-app-tour>
+  <div class="wrap">
+    <p class="eyebrow"><b>The app</b>The whole window</p>
+    <h2 id="app-h">The whole app in one window, in your browser</h2>
+    <p class="lede-s">Parts on the left, the circuit running in the middle, the part you click on the right, the scope underneath. Click the picture to see it full size.</p>
+    <div class="tour">
+      <div class="tour-img"><img data-zoom="assets/img/app/acdc-full.jpg?v=dc1101d77a" src="assets/img/app/acdc.jpg?v=9541110e48" width="1600" height="1000" loading="lazy" decoding="async" alt="AdigunSpice running an offline flyback power supply from 230 V AC to 12 V and 24 V with a microcontroller in the loop, the transformer selected in the inspector"><span class="co" style="left:9%;top:33%" aria-hidden="true"><i>1</i>Parts and 160,784 models</span><span class="co" style="left:44%;top:40%" aria-hidden="true"><i>2</i>The circuit, running live</span><span class="co" style="left:89%;top:27%" aria-hidden="true"><i>3</i>Inspector: the selected part</span><span class="co" style="left:30%;top:86%" aria-hidden="true"><i>4</i>Scope</span><span class="co" style="left:89%;top:76%" aria-hidden="true"><i>5</i>Every part measured</span></div>
+      <ul class="tour-legend"><li><i>1</i>Parts and 160,784 models</li><li><i>2</i>The circuit, running live</li><li><i>3</i>Inspector: the selected part</li><li><i>4</i>Scope</li><li><i>5</i>Every part measured</li></ul>
+      <p class="tour-cap" aria-live="polite">A 230 V AC to 12 V and 24 V supply, all discrete, with a microcontroller closing the loop through an optocoupler. The transformer is selected: primary, bias winding and a tapped secondary.</p>
+      <div class="tour-tabs" role="tablist" aria-label="Example circuits"><button type="button" role="tab" aria-selected="true" tabindex="0" class="on" data-src="assets/img/app/acdc.jpg?v=9541110e48" data-full="assets/img/app/acdc-full.jpg?v=dc1101d77a" data-alt="AdigunSpice running an offline flyback power supply from 230 V AC to 12 V and 24 V with a microcontroller in the loop, the transformer selected in the inspector" data-cap="A 230 V AC to 12 V and 24 V supply, all discrete, with a microcontroller closing the loop through an optocoupler. The transformer is selected: primary, bias winding and a tapped secondary.">230 V AC to 12 V / 24 V, MCU control</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="assets/img/app/flyback.jpg?v=bd08099e67" data-full="assets/img/app/flyback-full.jpg?v=557d743697" data-alt="AdigunSpice running a flyback with a four-winding transformer: part library on the left, the circuit live in the middle, the transformer's windings in the inspector, the scope below" data-cap="One flyback transformer, four windings: +12 V, −12 V and +5 V from a 24 V input. The transformer is selected, so the inspector lists its windings.">Multi-winding flyback</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="assets/img/app/mcu.jpg?v=eef2bafa65" data-full="assets/img/app/mcu-full.jpg?v=27dc63a561" data-alt="AdigunSpice running a microcontroller that drives a 7-segment display through a shift register, with its program in the inspector and the SPI bus decoded in the logic analyzer" data-cap="A microcontroller sends each digit to a 7-segment display through a 74HC595. Its program is open in the inspector, and the logic analyzer decodes the SPI bus.">Microcontroller and logic analyzer</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="assets/img/app/tapped.jpg?v=65bb2ac0ca" data-full="assets/img/app/tapped-full.jpg?v=4b78d164a8" data-alt="AdigunSpice running a push-pull converter with a tapped secondary, the winding sections and taps in the inspector" data-cap="A push-pull converter takes 18 V and 9 V from one tapped secondary. The inspector shows the winding sections and their taps.">Tapped transformer</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-src="assets/img/app/classd.jpg?v=98989351b0" data-full="assets/img/app/classd-full.jpg?v=c8d5dc4a11" data-alt="AdigunSpice running a class-D audio amplifier with a MOSFET selected and the PWM and audio on the scope" data-cap="A comparator and a MOSFET half-bridge turn a 1 kHz tone into 100 kHz pulses, and an LC filter turns them back into audio.">Class-D amplifier</button></div>
+      <div class="app-open"><p><b>Free, nothing to install.</b> Open it in your browser, or install the desktop app for the full vendor library.</p><a class="btn pri sm" href="#studio" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5 3 11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Open the app</a></div>
+    </div>
+  </div>
+</section>
+<!-- live view -->
+<section class="s" id="live">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b>Live view</p>
+    <h2>Live simulation: it runs while you draw</h2>
+    <div class="split">
+      <div>
+        <p class="intro">The circuit runs as soon as it has a source and a ground. Every part's volts, amps and watts update while you edit.</p>
+        <p>Change a value while it runs and the waveforms follow. A capacitor keeps its voltage and an inductor its current through the edit, so nothing restarts. Keys 1 to 4 set the speed, and a 50 Hz rectifier and a 1 MHz converter both run at a pace you can follow.</p>
+        <p>The wires use one colour scale from 1 mV to 1 kV, so the same voltage always has the same colour. Current dots grow into dashes as the current rises.</p>
+        <div class="vscale">
+          <div class="bar" tabindex="0" role="img" aria-label="Wire colour scale from minus 1 kV to plus 1 kV. Arrow keys read the voltage at a point."><span class="mark" aria-hidden="true"></span></div>
+          <span class="read" aria-live="polite"></span>
+          <div class="ticks"><span data-v="-1000" style="left:0">−1 kV</span><span data-v="-1" style="left:24%">−1 V</span><span data-v="0" style="left:50%">0 V</span><span data-v="1" style="left:66%">1 V</span><span data-v="48" style="left:84%">48 V</span><span data-v="1000" style="left:100%">1 kV</span></div>
+          <p class="hint">Point at the bar for the voltage of a colour. A wire you point at in the circuit is marked on it.</p>
+        </div>
+        <figure class="live-aside">
+          <div class="shot"><img data-zoom src="assets/img/exe-wien-live.jpg?v=9a16f8a549" width="1162" height="843" loading="lazy" alt="A Wien-bridge oscillator running live, with the output and the op-amp input on the scope"></div>
+          <figcaption class="cap">The same look in the app: the Wien-bridge oscillator example, output in yellow, the op-amp's + input in green.</figcaption>
+        </figure>
+      </div>
+      <figure style="margin:0" class="live-fig">
+        <div class="live" data-live-circuit>
+          <div class="lc-head">
+            <span class="lc-title"><i aria-hidden="true"></i>Live view, RC low-pass</span>
+            <button class="lc-run" type="button" aria-pressed="false"><svg class="ic-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2"/></svg><svg class="ic-run" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg><span>Pause</span></button>
+          </div>
+          <div class="lc-stage" tabindex="0" aria-describedby="lc-help">
+            <div class="bs-tip" role="status" aria-live="polite"></div>
+          </div>
+          <div class="lc-scope"><span class="ax" style="top:4px">+6 V</span><span class="ax" style="bottom:4px">&minus;6 V, 4 ms across</span></div>
+          <div class="lc-legend" aria-live="off">
+            <span><i class="sw" style="background:#FFE14D"></i>V(IN) <b data-ro="in">0 V</b></span>
+            <span><i class="sw" style="background:#22C55E"></i>V(OUT) <b data-ro="out">0 V</b></span>
+            <span class="t" data-ro="t">t = 0.00 ms</span>
+          </div>
+          <div class="lc-ctl">
+            <label for="lc-r1">R1</label>
+            <input id="lc-r1" class="lc-r1" type="range" min="0" max="48" step="1" value="24" aria-label="R1, E24 values from 100 ohms to 10 kilohms">
+            <output for="lc-r1" data-ro="r1">1 k&Omega;</output>
+            <span class="resp" data-ro="resp"></span>
+          </div>
+        </div>
+        <figcaption class="cap" id="lc-help">Point at a wire or a part, or tap it, for its live voltage and current. The values are worked out exactly in your browser and match <code>bspice tran</code> on the same circuit. One cycle of the 1 kHz source takes 2 seconds here.</figcaption>
+      </figure>
+    </div>
+    <div class="cols" style="margin-top:56px">
+      <div><h3>Big boards</h3><p>A circuit of 100 parts or more runs its live view on the native engine. On a 578-part board that is about 1.4 times as fast as WebAssembly, with the same frames bit for bit.</p></div>
+      <div><h3>The spread of your parts</h3><p>View &gt; Tolerance band shades the range each scope trace takes with the parts at the ends of their tolerance, while the circuit runs.</p></div>
+      <div><h3>When it can't keep up</h3><p>When a circuit is too heavy for the timebase you set, the toolbar shows how fast it really runs. Balanced and Fast keep the timebase at reduced accuracy, and a banner says what changed.</p></div>
+    </div>
+  </div>
+</section>
+<!-- accuracy -->
+<section class="s" id="accuracy">
+  <div class="wrap">
+    <div class="ab-tiles">
+      <a class="ab-tile" href="#accuracy"><span class="k">Live view against Simulate</span><span class="v">992 <small>of 1,000</small></span><span class="d">examples identical to the last digit at Simulate's step, up to the stop time. The other 8 are named.</span></a>
+      <a class="ab-tile" href="#accuracy"><span class="k">Operating points against ngspice</span><span class="v">1 <small>in</small> 10<sup>11</sup></span><span class="d">or closer on 95 % of 1,098 values. 603 of them are identical to the last bit.</span></a>
+      <a class="ab-tile" href="#accuracy"><span class="k">AC against ngspice</span><span class="v">6.3 <small>µdB</small></span><span class="d">or closer on 95 % of 717 signals, and within 8.22 mdB on all of them.</span></a>
+      <a class="ab-tile" href="#accuracy"><span class="k">Transient against ngspice</span><span class="v">2 <small>&times;</small> 10<sup>&minus;11</sup></span><span class="d">median difference, as a fraction of the signal's range. 4,647 of 4,647 ngspice signals pass.</span></a>
+    </div>
+    <p class="eyebrow"><b>02</b>Accuracy</p>
+    <h2>Accuracy: checked against ngspice, signal by signal</h2>
+    <p class="intro"><code>bspice verify</code> runs each test circuit through the AdigunSpice engine and through ngspice and compares them point by point. When the two disagree, the job is to find out which one is right.</p>
+    <div class="split rev">
+      <div class="tscroll">
+        <table class="t">
+          <caption class="eyebrow" style="text-align:left">Result of the 1.0.0 run, 28 November 2026</caption>
+          <thead><tr><th>Check</th><th class="n">Passed</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Test circuits</td><td class="n"><span class="fig">455</span> of 455</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>Analyses</td><td class="n"><span class="fig">858</span> of 858</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>Signals, against ngspice</td><td class="n"><span class="fig">4,647</span> of 4,647</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>Signals, against a closed form or a datasheet window</td><td class="n"><span class="fig">1,120</span> of 1,120</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>Examples compared point by point</td><td class="n"><span class="fig">238</span> of 238</td><td><span class="pass">PASS</span></td></tr>
+            <tr><td>Live view against Simulate, same step</td><td class="n"><span class="fig">992</span> of 1,000 identical</td><td></td></tr>
+          </tbody>
+        </table>
+        <table class="t meas" style="margin-top:36px">
+          <caption class="eyebrow" style="text-align:left">Simulate against ngspice, measured on 1.0.0</caption>
+          <thead><tr><th>Analysis</th><th class="n">Signals</th><th class="n">Median</th><th class="n">95 % within</th><th class="n">Largest</th></tr></thead>
+          <tbody>
+            <tr><td>Operating point, relative</td><td class="n">1,098</td><td class="n">0</td><td class="n">1.3 &times; 10<sup>&minus;12</sup></td><td class="n">2.1 ppm</td></tr>
+            <tr><td>DC sweep, relative</td><td class="n">852</td><td class="n">1.4 &times; 10<sup>&minus;16</sup></td><td class="n">0.92 ppm</td><td class="n">25 ppm</td></tr>
+            <tr><td>AC magnitude</td><td class="n">717</td><td class="n">0 dB</td><td class="n">6.3 µdB</td><td class="n">8.22 mdB</td></tr>
+            <tr><td>AC phase</td><td class="n">717</td><td class="n">0°</td><td class="n">0.0000084°</td><td class="n">0.044°</td></tr>
+            <tr><td>Transient, of the signal's range</td><td class="n">839</td><td class="n">2.0 &times; 10<sup>&minus;11</sup></td><td class="n">327 ppm</td><td class="n">867 ppm</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Both simulators at the suite's reltol of 1e-6, 455 test circuits, measured on 29 November 2026 (1.0.0). The transient row covers the 839 signals that are not flat. 85 signals with fast edges are compared by their charge between source corners (median 0, largest 270 ppm), and 19 cases where ngspice is wrong are bounded in the report. The suite's pass limits: 1e-6 or 1 µV for operating points, 10 mdB and 0.1° for AC, 0.1 % of the range for transients.</p>
+        <table class="t" style="margin-top:36px">
+          <caption class="eyebrow" style="text-align:left">Live quality against a run at a 4x finer step</caption>
+          <thead><tr><th>Live quality</th><th>Live step</th><th class="n">Median</th><th class="n">95 % within</th></tr></thead>
+          <tbody>
+            <tr><td>Exact, the default</td><td>The circuit's own step, at most Simulate's</td><td class="n">0.6 ppm</td><td class="n">0.22 %</td></tr>
+            <tr><td>Balanced</td><td>Up to a 200th of the timebase</td><td class="n">40 ppm</td><td class="n">0.53 %</td></tr>
+            <tr><td>Simulate, for comparison</td><td>Its default maximum step</td><td class="n">2.4 ppm</td><td class="n">0.30 %</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">Smooth node voltages on 118 example circuits, as a fraction of each signal's range, measured on 29 November 2026 (1.0.0). Halving the step cuts the error about four times. Balanced keeps the timebase at reduced accuracy and shows a banner that names it.</p>
+      </div>
+      <div>
+        <h3>The live view matches Simulate, and Simulate matches ngspice</h3>
+        <p>AdigunSpice has two engines on one core: the live view, which runs while you draw, and Simulate, the full transient, AC, DC and operating-point analysis. Both solve the circuit with modified nodal analysis and Newton iteration, using ngspice's device equations. At the same time step they give the same numbers: 992 of the 1,000 example circuits are identical to the last digit at Simulate's step. The other 8 are named in the test: 7 use the Gear method, which the live view runs as trapezoidal, and one result is too big to compare.</p>
+        <p>Every release is checked against ngspice on 455 test circuits. Operating points agree to better than 1 part in 100 billion on 95 % of values, AC responses within 6.3 µdB on 95 % of signals, and transients have a median difference of 20 parts per trillion of the signal's range. 4,647 of 4,647 signals pass.</p>
+        <p>A pass that needed more than the plain comparison is marked in the report. That includes the signals where ngspice was the one that was wrong, proved against an independent reference.</p>
+        <p>Parts that ngspice has no model for, such as the microcontroller, are checked against a closed form or a datasheet window and counted apart. They never count as an ngspice pass.</p>
+        <p>Vendor models get the same check across systems. A TI TLV9062 follower with 1 V in reads 1.00011272134857 V on Windows, Ubuntu and Arch.</p>
+        <div class="term" style="margin-top:22px">
+          <div class="bar">Run the suite yourself</div>
+          <pre><span class="p">$</span> <span class="o">bspice verify verification/circuits</span>
+<span class="p">$</span> <span class="o">bspice verify examples --all</span></pre>
+        </div>
+      </div>
+    </div>
+    <div class="stepx" data-stepx>
+      <div class="sx-head">
+        <h3 id="sx-h">Set the step, read the error</h3>
+        <p>The live engine at 1 to 20 times Simulate's maximum step, on six example circuits, against a run at a quarter of the step. Where the cap sets the step, the error grows with the step squared. Where the circuit's own step control keeps the step smaller, the curve flattens.</p>
+      </div>
+      <div class="sx-body">
+        <div class="sx-side">
+          <div class="sx-rows" role="radiogroup" aria-labelledby="sx-h"></div>
+          <div class="sx-ctl">
+            <label for="sx-k">Live step</label>
+            <input id="sx-k" type="range" min="0" max="4" step="1" value="3" aria-describedby="sx-read">
+            <output for="sx-k" class="sx-kout">10&times;</output>
+          </div>
+        </div>
+        <figure class="sx-fig">
+          <div class="sx-plot"><svg class="sx-svg" viewBox="0 0 560 300" role="img" aria-labelledby="sx-read"></svg></div>
+          <figcaption class="sx-read" id="sx-read" aria-live="polite">Inverting amplifier, V(VOUT), at 10 times Simulate's step (10 µs): 244 ppm of the signal's range.</figcaption>
+        </figure>
+      </div>
+      <p class="fine">Live engine, measured on 29 November 2026 (1.0.0). Largest pointwise difference over the run as a fraction of the signal's range. For the Wien bridge, the error of the period. Point at the chart, drag the slider or use the arrow keys.</p>
+    </div>
+  </div>
+</section>
+<!-- analyses -->
+<section class="s" id="analyses">
+  <div class="wrap">
+    <p class="eyebrow"><b>03</b>Analyses</p>
+    <h2>Transient, AC, DC and noise analysis with F5</h2>
+    <p class="intro">Simulate runs the accurate analysis on the schematic in front of you. Leave the maximum step on Auto and it picks one from the circuit's sources, edges and time constants, and tells you why.</p>
+    <div class="an-sw" data-an>
+      <div class="an-tabs" role="tablist" aria-label="Analysis">
+        <button type="button" role="tab" id="an-t0" aria-controls="an-p" aria-selected="true" tabindex="0" data-src="assets/img/an-tran.jpg?v=9ddf574f23" data-alt="The Analysis view with a 20 ms transient of the Sallen-Key high-pass example: V in and V out on one chart" data-cap="Transient of the Sallen-Key high-pass example over 20 ms, V in and V out on one chart, the parts' volts, amps and watts beside it.">Transient <kbd>F5</kbd></button>
+        <button type="button" role="tab" id="an-t1" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-ac.jpg?v=61b2caf613" data-alt="The Analysis view with an AC sweep of the Sallen-Key high-pass example from 10 Hz to 1 MHz: gain above and phase below" data-cap="AC sweep of the same filter from 10 Hz to 1 MHz, gain above and phase below.">AC sweep <kbd>F7</kbd></button>
+        <button type="button" role="tab" id="an-t2" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-dc.jpg?v=c5d2406d76" data-alt="The Analysis view with a DC sweep of the voltage divider with load example, V1 from 0 V to 20 V: the output voltage above and the currents below" data-cap="DC sweep of the voltage divider with load example, V1 from 0 V to 20 V. The output voltage gets its own chart, the currents in R1 and the load share one below.">DC sweep <span>Analysis menu</span></button>
+        <button type="button" role="tab" id="an-t3" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-op.jpg?v=c2999be508" data-alt="The Analysis view with an operating point of the BJT bias stability example: a filterable table of 32 node voltages and part currents, and each part's volts, amps and watts beside it" data-cap="Operating point of the BJT bias example, fixed bias against divider bias: at beta 300 the fixed-bias collector falls to 184 mV while the divider holds 9.03 V. Every node and part current in one table, also shown on the schematic with one tick.">Operating point <kbd>F9</kbd></button>
+        <button type="button" role="tab" id="an-t4" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-step.jpg?v=bff55c2b3c" data-alt="A parameter step of the RC charge and discharge example: R1 stepped through 1 k, 2.2 k, 4.7 k and 10 k, the capacitor voltage and current for each" data-cap="Parameter step of the RC charge and discharge example: R1 at 1 k, 2.2 k, 4.7 k and 10 k, one curve per value for the voltage and the current.">Parameter step</button>
+        <button type="button" role="tab" id="an-t5" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-fft.jpg?v=c68976e9da" data-alt="The Analysis view with an FFT of the Wien-bridge oscillator example: the 1 kHz fundamental and its harmonics in dBV" data-cap="FFT of the Wien-bridge oscillator example, 1 kHz with soft diode limiting: the fundamental and its harmonics in dBV.">FFT <span>Analysis menu</span></button>
+        <button type="button" role="tab" id="an-t6" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-mc.jpg?v=84353ce831" data-alt="Monte Carlo tolerance of an RC low-pass AC sweep: 200 runs over the nominal curve, a histogram of the minus 3 dB frequency, the yield and each part's share of the spread" data-cap="Monte Carlo, 200 runs of an RC low-pass with R1 at 1 % and C1 at 10 %: the −3 dB frequency spreads 1.47 to 1.73 kHz, 64 % land inside the limits, and C1 causes 99 % of the spread.">Monte Carlo <span>Shift F9</span></button>
+        <button type="button" role="tab" id="an-t7" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-worst.jpg?v=604febb645" data-alt="Worst-case tolerance of the same RC low-pass: every corner of the part tolerances, the minus 3 dB frequency of each and the parts that move it" data-cap="Worst case of the same filter: every tolerance corner, 4 runs. The −3 dB frequency reaches 1.43 kHz and 1.79 kHz, so all four corners fail the 1.5 to 1.7 kHz limits.">Worst case</button>
+        <button type="button" role="tab" id="an-t8" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-noise.jpg?v=94865505cd" data-alt="Noise analysis of the common-emitter amplifier example: output noise density by source from 1 Hz to 100 MHz, each source's share and a table of what each part adds" data-cap="Noise of the common-emitter amplifier example, 1 Hz to 100 MHz: 540.7 µV rms at the output, 35.41 µV referred to the input, and the source resistor makes 83.6 % of it.">Noise</button>
+        <button type="button" role="tab" id="an-t9" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-pz.jpg?v=78b1a18676" data-alt="Pole-zero analysis of the Sallen-Key low-pass example: poles and zeros on the s-plane and a table of each root's frequency and Q" data-cap="Pole-zero of the Sallen-Key low-pass example: the pole pair at 995.2 Hz with Q 0.708, and a check that the response rebuilt from the roots matches the AC solve.">Pole-zero</button>
+        <button type="button" role="tab" id="an-t10" aria-controls="an-p" aria-selected="false" tabindex="-1" data-src="assets/img/an-loop.jpg?v=a6dd13e698" data-alt="Loop gain of an op-amp driving a capacitive load: loop gain and phase against frequency with the crossover and the phase margin marked" data-cap="Loop gain of an op-amp driving a capacitive load, measured without breaking the loop: crossover at 177.9 kHz with only 20.9° of phase margin, so the step response rings.">Loop gain</button>
+      </div>
+      <figure class="an-fig" role="tabpanel" id="an-p" aria-labelledby="an-t0">
+        <div class="shot an-stage"><img data-zoom src="assets/img/an-tran.jpg?v=9ddf574f23" width="1600" height="1000" loading="lazy" decoding="async" alt="The Analysis view with a 20 ms transient of the Sallen-Key high-pass example: V in and V out on one chart"></div>
+        <figcaption class="cap">Transient of the Sallen-Key high-pass example over 20 ms, V in and V out on one chart, the parts' volts, amps and watts beside it.</figcaption>
+      </figure>
+    </div>
+    <p class="an-more">Tolerance runs vary each part inside its tolerance (by default resistors 1 %, capacitors 10 %, inductors 20 %) and report the yield against the limits you type, with each part's share of the spread. Named measurements such as rise time, overshoot, settling, ripple and phase margin take limits and report PASS or FAIL after every run.</p>
+  </div>
+</section>
+<!-- models -->
+<section class="s" id="library">
+  <div class="wrap">
+    <p class="eyebrow"><b>04</b>Vendor models</p>
+    <h2>Vendor models and part types</h2>
+    <div class="split rev">
+      <figure style="margin:0">
+        <div class="shot"><img data-zoom src="assets/img/model-library.jpg?v=1144e9db75" width="1600" height="1000" loading="lazy" alt="The Assign model dialog listing N-channel MOSFET models with their key figures"></div>
+        <figcaption class="cap">Assign model, with the key figures of the selected MOSFET beside the list.</figcaption>
+      </figure>
+      <div>
+        <p class="intro" style="margin-bottom:20px">Search the catalog from the library panel and assign a model with its parameters in view. <a href="https://bspicesim.com/parts">12,000 of the models, checked against or built from their datasheets, have a page of their own</a>.</p>
+        <p>The catalog covers Texas Instruments, Analog Devices, Infineon, Vishay, Murata, Würth Elektronik, Rohm, NXP and more than 60 other makers. The models run in ngspice 47, and LTspice, PSpice and HSPICE dialects are converted on the way in.</p>
+        <p>Gain-bandwidth, slew rate, dropout and Rds(on) show in the inspector. Each figure says where it came from: measured on the model, fitted, read from the model card or taken from the datasheet.</p>
+        <p>For a part that isn't in the catalog, the Part Wizard covers 132 part types with 1,310 fields. Its Curves step takes a datasheet graph as a pasted table or a digitized image and fits the model to the points.</p>
+        <ul class="chips" style="margin-top:22px">
+          <li>Full package: 208,493 files, about 3 GB</li>
+          <li>Library can be added later</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- part types -->
+<section class="s pg" id="parts">
+<div class="wrap">
+  <p class="eyebrow"><b>05</b>Part types</p>
+  <h2>446 part types, drawn as they are in the app</h2>
+  <p class="intro">Every symbol here is the one AdigunSpice puts on the schematic, grouped the way the parts library groups them. Orange marks the pins. Where a part type has vendor models in the catalog, the tile gives the count.</p>
+  <div class="pg-chips" role="group" aria-label="Show a group">
+    <button type="button" class="pg-chip" data-fam="all" aria-pressed="true">All <span>446</span></button>
+    <button type="button" class="pg-chip" data-fam="passives" aria-pressed="false">Passives <span>36</span></button>
+    <button type="button" class="pg-chip" data-fam="sources" aria-pressed="false">Sources <span>29</span></button>
+    <button type="button" class="pg-chip" data-fam="diodes" aria-pressed="false">Diodes and thyristors <span>15</span></button>
+    <button type="button" class="pg-chip" data-fam="transistors" aria-pressed="false">Transistors <span>17</span></button>
+    <button type="button" class="pg-chip" data-fam="analog" aria-pressed="false">Analog ICs <span>17</span></button>
+    <button type="button" class="pg-chip" data-fam="power" aria-pressed="false">Power management <span>47</span></button>
+    <button type="button" class="pg-chip" data-fam="electromech" aria-pressed="false">Electromechanical <span>36</span></button>
+    <button type="button" class="pg-chip" data-fam="protection" aria-pressed="false">Protection <span>16</span></button>
+    <button type="button" class="pg-chip" data-fam="opto" aria-pressed="false">Optoelectronics <span>22</span></button>
+    <button type="button" class="pg-chip" data-fam="sensors" aria-pressed="false">Sensors <span>23</span></button>
+    <button type="button" class="pg-chip" data-fam="logic" aria-pressed="false">Logic and digital <span>58</span></button>
+    <button type="button" class="pg-chip" data-fam="interface" aria-pressed="false">Interface <span>20</span></button>
+    <button type="button" class="pg-chip" data-fam="timing" aria-pressed="false">Timing <span>14</span></button>
+    <button type="button" class="pg-chip" data-fam="mixed" aria-pressed="false">Mixed-signal <span>10</span></button>
+    <button type="button" class="pg-chip" data-fam="mcu" aria-pressed="false">Microcontrollers and programmable <span>8</span></button>
+    <button type="button" class="pg-chip" data-fam="connectors" aria-pressed="false">Connectors and mechanical <span>24</span></button>
+    <button type="button" class="pg-chip" data-fam="rf" aria-pressed="false">RF <span>7</span></button>
+    <button type="button" class="pg-chip" data-fam="tlines" aria-pressed="false">Transmission lines <span>12</span></button>
+    <button type="button" class="pg-chip" data-fam="audio" aria-pressed="false">Audio <span>9</span></button>
+    <button type="button" class="pg-chip" data-fam="motors" aria-pressed="false">Motors and actuators <span>14</span></button>
+    <button type="button" class="pg-chip" data-fam="displays" aria-pressed="false">Displays <span>8</span></button>
+    <button type="button" class="pg-chip" data-fam="measure" aria-pressed="false">Measurement <span>4</span></button>
+  </div>
+  <div class="pg-fam" data-fam="passives">
+  <h3>Passives<span>36 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/res.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor</span></li>
+    <li class="pg-tile"><img src="assets/parts/rnet-iso4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor array, 4 isolated</span></li>
+    <li class="pg-tile"><img src="assets/parts/rnet-iso2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor array, 2 isolated</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/rnet-iso8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor array, 8 isolated</span></li>
+    <li class="pg-tile"><img src="assets/parts/rnet-bus4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor network, 4 bussed</span></li>
+    <li class="pg-tile c2"><img src="assets/parts/rnet-bus8.svg" width="332" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resistor network, 8 bussed</span></li>
+    <li class="pg-tile"><img src="assets/parts/pot.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Potentiometer</span><span class="pg-v">Log (audio, A), Slide</span></li>
+    <li class="pg-tile"><img src="assets/parts/pot-trimmer.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Trimmer potentiometer</span></li>
+    <li class="pg-tile"><img src="assets/parts/pot-rheostat.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rheostat</span></li>
+    <li class="pg-tile"><img src="assets/parts/pot-dual.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual potentiometer</span></li>
+    <li class="pg-tile"><img src="assets/parts/cap.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Capacitor</span><span class="pg-v">Ceramic (MLCC), Film, Safety X, Safety Y</span></li>
+    <li class="pg-tile"><img src="assets/parts/cap-polarized.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Electrolytic capacitor</span><span class="pg-v">Tantalum, Polymer</span></li>
+    <li class="pg-tile"><img src="assets/parts/cap-supercap.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Supercapacitor</span></li>
+    <li class="pg-tile"><img src="assets/parts/cap-trimmer.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Trimmer capacitor</span></li>
+    <li class="pg-tile"><img src="assets/parts/cap3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Feed-through capacitor</span></li>
+    <li class="pg-tile"><img src="assets/parts/ind.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Inductor</span><span class="pg-v">RF</span></li>
+    <li class="pg-tile"><img src="assets/parts/ind-power.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Power inductor</span></li>
+    <li class="pg-tile"><img src="assets/parts/ind-adjustable.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Adjustable inductor</span></li>
+    <li class="pg-tile"><img src="assets/parts/ferrite.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ferrite bead</span></li>
+    <li class="pg-tile"><img src="assets/parts/cmc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Common-mode choke</span></li>
+    <li class="pg-tile"><img src="assets/parts/wireseg.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Wire (length, gauge)</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-multi-ct.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Transformer, centre-tapped secondary</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-multi-ct-pri.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Transformer, centre-tapped primary</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-multi-dual.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Transformer, two secondaries</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-multi-flyback.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Flyback transformer, 3 winding</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-multi-current.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-two.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Transformer, windings and taps</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-flyback.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Flyback transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-forward.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Forward transformer, reset winding</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-pushpull.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Push-pull transformer, centre-tapped</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-halfbridge.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Half-bridge transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-fullbridge.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Full-bridge transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-ctout.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Centre-tapped output</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/xfmr-wdg-multi.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Multi-output transformer</span></li>
+    <li class="pg-tile"><img src="assets/parts/xfmr-wdg-tapped.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Tapped inductor</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="sources">
+  <h3>Sources<span>29 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/vdc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DC voltage</span></li>
+    <li class="pg-tile"><img src="assets/parts/vsin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Sine voltage</span></li>
+    <li class="pg-tile"><img src="assets/parts/vpulse.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Pulse / PWM voltage</span></li>
+    <li class="pg-tile"><img src="assets/parts/vpwl.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Piecewise linear voltage</span></li>
+    <li class="pg-tile"><img src="assets/parts/vsquare.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Square wave voltage</span></li>
+    <li class="pg-tile"><img src="assets/parts/vfunc-square.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Function generator, square</span></li>
+    <li class="pg-tile"><img src="assets/parts/vfunc-sine.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Function generator, sine</span></li>
+    <li class="pg-tile"><img src="assets/parts/vfunc-triangle.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Function generator, triangle</span></li>
+    <li class="pg-tile"><img src="assets/parts/vfunc-sawtooth.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Function generator, sawtooth</span></li>
+    <li class="pg-tile"><img src="assets/parts/ifunc-square.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current generator, square</span></li>
+    <li class="pg-tile"><img src="assets/parts/ifunc-sine.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current generator, sine</span></li>
+    <li class="pg-tile"><img src="assets/parts/ifunc-triangle.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current generator, triangle</span></li>
+    <li class="pg-tile"><img src="assets/parts/ifunc-sawtooth.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current generator, sawtooth</span></li>
+    <li class="pg-tile"><img src="assets/parts/idc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DC current</span></li>
+    <li class="pg-tile"><img src="assets/parts/isin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Sine current</span></li>
+    <li class="pg-tile"><img src="assets/parts/vcvs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">VCVS (E)</span></li>
+    <li class="pg-tile"><img src="assets/parts/vccs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">VCCS (G)</span></li>
+    <li class="pg-tile"><img src="assets/parts/ccvs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">CCVS (H)</span></li>
+    <li class="pg-tile"><img src="assets/parts/cccs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">CCCS (F)</span></li>
+    <li class="pg-tile"><img src="assets/parts/battery.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Battery</span><span class="pg-v">Li-ion 3.7 V, LiFePO4 3.2 V, NiMH 1.2 V, Alkaline 1.5 V, Coin CR2032 3 V, Lead-acid 2 V/cell</span></li>
+    <li class="pg-tile"><img src="assets/parts/solar.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solar cell</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-name.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Power flag</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-v5.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rail +5 V</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-v3v3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rail +3.3 V</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-v12.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rail +12 V</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-vm12.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rail −12 V</span></li>
+    <li class="pg-tile"><img src="assets/parts/power-vm5.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rail −5 V</span></li>
+    <li class="pg-tile"><img src="assets/parts/gnd.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ground</span></li>
+    <li class="pg-tile"><img src="assets/parts/gnd-iso.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Isolated ground</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="diodes">
+  <h3>Diodes and thyristors<span>15 part types · 22,394 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/diode-rectifier.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rectifier diode</span><span class="pg-v">Fast recovery</span><span class="pg-n">8,333 vendor models (rectifier and signal)</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-signal.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Signal diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-switching.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switching diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode2-cc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual diode, common cathode</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode2-ca.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual diode, common anode</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode2-series.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual diode, series</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode2-dual.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual diode, isolated</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-schottky.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Schottky diode</span><span class="pg-n">3,439 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-zener.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Zener diode</span><span class="pg-n">10,622 vendor models (with TVS and ESD)</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-varactor.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Varactor diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/bridge.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Bridge rectifier</span></li>
+    <li class="pg-tile"><img src="assets/parts/crd.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current-regulating diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/scr.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">SCR (thyristor)</span></li>
+    <li class="pg-tile"><img src="assets/parts/triac.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">TRIAC</span></li>
+    <li class="pg-tile"><img src="assets/parts/diac-diac.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DIAC</span><span class="pg-v">SIDAC</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="transistors">
+  <h3>Transistors<span>17 part types · 38,019 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/npn.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NPN transistor</span><span class="pg-n">7,336 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/pnp.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PNP transistor</span><span class="pg-n">4,904 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/npn-darlington.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NPN Darlington</span></li>
+    <li class="pg-tile"><img src="assets/parts/npn-prebias.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Pre-biased NPN</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-enh.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">N-channel MOSFET</span><span class="pg-n">19,919 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/pmos-enh.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">P-channel MOSFET</span><span class="pg-n">4,540 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-power.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Power N-MOSFET with body diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/pmos-power.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Power P-MOSFET with body diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-dep.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">N-channel depletion MOSFET</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-4pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">N-channel MOSFET, 4 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-gan.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">GaN FET</span></li>
+    <li class="pg-tile"><img src="assets/parts/nmos-sic.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">SiC MOSFET</span></li>
+    <li class="pg-tile"><img src="assets/parts/njf.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">N-channel JFET</span><span class="pg-n">1,320 vendor models (N and P)</span></li>
+    <li class="pg-tile"><img src="assets/parts/pjf.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">P-channel JFET</span></li>
+    <li class="pg-tile"><img src="assets/parts/igbt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">IGBT</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/darr-uln2003.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ULN2003 Darlington array</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/darr-uln2803.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ULN2803 Darlington array</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="analog">
+  <h3>Analog ICs<span>17 part types · 7,097 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/opamp-3pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Op-amp, ideal 3 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/opamp-5pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Op-amp, 5 pin</span><span class="pg-n">6,278 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/opamp-8pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Op-amp, 8 pin with offset null</span></li>
+    <li class="pg-tile"><img src="assets/parts/opamp-sd.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Op-amp with shutdown</span></li>
+    <li class="pg-tile"><img src="assets/parts/comparator.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Comparator</span><span class="pg-n">487 vendor models</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/inamp-rg.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Instrumentation amp, gain set by Rg</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/inamp-fixed.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Instrumentation amp, fixed gain</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/inamp-diff.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Difference amp</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/csa-uni.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Current-sense amp, unidirectional</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/csa-bidir.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Current-sense amp, bidirectional</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/csa-hs.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Current-sense amp, high side</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/mult.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Analog multiplier</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/ota.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">OTA</span></li>
+    <li class="pg-tile"><img src="assets/parts/vref.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Voltage reference</span><span class="pg-n">332 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/vref-shunt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Shunt reference (TL431)</span></li>
+    <li class="pg-tile"><img src="assets/parts/sh.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Sample and hold</span></li>
+    <li class="pg-tile"><img src="assets/parts/filter.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital filter</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="power">
+  <h3>Power management<span>47 part types · 1,992 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/reg-ldo.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-buck.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Buck, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-boost.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Boost, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-buckboost.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Buck-boost, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-chargepump.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Charge pump, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-iso.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Isolated DC/DC, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/reg-ref.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Reference, fast block</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-fixed3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO, fixed 3 pin</span><span class="pg-n">1,992 vendor models (LDO and DC/DC)</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-adj3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO, adjustable 3 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-en5.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO with enable</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-en-pg.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO with enable and power-good</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-neg3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Negative regulator (79xx)</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-ams1117.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">AMS1117 (SOT-223)</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldo-adj5.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LDO, adjustable 5 pin</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/buckic-async.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Buck converter, async</span><span class="pg-v">Averaged (fast) model</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/buckic-sync.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Buck converter, synchronous</span></li>
+    <li class="pg-tile"><img src="assets/parts/boostic-async.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Boost converter (MT3608)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/boostic-sync.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Boost converter, synchronous</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-vmode.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">PWM controller, voltage mode</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-cmode.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">PWM controller, current mode</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-hyst.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Hysteretic controller</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-cot.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Constant on-time controller</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/offline-buck.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Off-line buck</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/offline-flyback.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Off-line flyback</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-qr.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Quasi-resonant controller</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-llc.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">LLC controller</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/pwmctl-pfc-tm.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">PFC controller</span></li>
+    <li class="pg-tile"><img src="assets/parts/gatedrv-low.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gate driver, low side</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/gatedrv-high-boot.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Gate driver, bootstrap</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/gatedrv-half-bridge.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Half-bridge driver</span></li>
+    <li class="pg-tile"><img src="assets/parts/gatedrv-isolated.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gate driver, isolated</span></li>
+    <li class="pg-tile"><img src="assets/parts/ledctl-buck-cc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LED driver</span><span class="pg-v">Buck, boost</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/charger-tp4056.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">TP4056 charger</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/charger-mcp73831.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">MCP73831 charger</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chgctl-cccv.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Charge controller</span><span class="pg-v">CC/CV, float</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/batprot.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Battery protection IC</span></li>
+    <li class="pg-tile"><img src="assets/parts/loadsw-loadsw.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Load switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/loadsw-efuse.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">eFuse</span></li>
+    <li class="pg-tile"><img src="assets/parts/loadsw-ideal-diode.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ideal diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/loadsw-hiside.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">High-side switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/supervisor-reset.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Supervisor</span><span class="pg-v">Reset, undervoltage, window</span></li>
+    <li class="pg-tile"><img src="assets/parts/uvlo.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">UVLO block</span></li>
+    <li class="pg-tile"><img src="assets/parts/softstart.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Soft-start</span></li>
+    <li class="pg-tile"><img src="assets/parts/ocp.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current limit</span></li>
+    <li class="pg-tile"><img src="assets/parts/psu-module-dcdc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DC/DC module</span></li>
+    <li class="pg-tile"><img src="assets/parts/psu-module-dcdc-iso.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Isolated DC/DC module</span></li>
+    <li class="pg-tile"><img src="assets/parts/psu-module-acdc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">AC/DC module</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="electromech">
+  <h3>Electromechanical<span>36 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/relay-spdt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, SPDT</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-spst-no.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, SPST-NO</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-latch-single-coil.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Latching relay, single coil</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-spst-nc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, SPST-NC</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-dpst-no.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, DPST-NO</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-dpdt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, DPDT</span></li>
+    <li class="pg-tile c2"><img src="assets/parts/relay-4pdt.svg" width="332" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Relay, 4PDT</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-latch-single-coil-2p.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Latching relay, single coil DPDT</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-latch-dual-coil.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Latching relay, dual coil</span></li>
+    <li class="pg-tile c2"><img src="assets/parts/relay-latch-dual-coil-2p.svg" width="332" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Latching relay, dual coil DPDT</span></li>
+    <li class="pg-tile"><img src="assets/parts/relay-reed.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Reed relay</span></li>
+    <li class="pg-tile"><img src="assets/parts/ssr-dc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solid-state relay, DC</span></li>
+    <li class="pg-tile"><img src="assets/parts/ssr-ac.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solid-state relay, AC</span></li>
+    <li class="pg-tile"><img src="assets/parts/ssr-photomos.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PhotoMOS relay</span></li>
+    <li class="pg-tile"><img src="assets/parts/switch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-toggle.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switch, SPDT</span><span class="pg-v">Toggle, slide</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-push-no.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Push button, NO</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-spst.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switch, SPST</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dpst.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switch, DPST</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dpdt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Switch, DPDT</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-push-nc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Push button, NC</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-tact4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Tactile switch, 4 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dip1.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 1 way</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dip2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 2 ways</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dip3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 3 ways</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-dip4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 4 ways</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/sw-dip5.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 5 ways</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/sw-dip6.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 6 ways</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/sw-dip8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 8 ways</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/sw-dip10.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DIP switch, 10 ways</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/sw-rotary.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Rotary switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-micro.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Micro / limit switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/sw-reed.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Reed switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/encoder-3pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rotary encoder</span></li>
+    <li class="pg-tile"><img src="assets/parts/encoder-5pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rotary encoder with push switch</span></li>
+    <li class="pg-tile"><img src="assets/parts/vswitch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Voltage-controlled switch</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="protection">
+  <h3>Protection<span>16 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/fuse-fast.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Fuse</span><span class="pg-v">Fast, slow (time-lag)</span></li>
+    <li class="pg-tile"><img src="assets/parts/pptc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Resettable fuse (PPTC)</span></li>
+    <li class="pg-tile"><img src="assets/parts/fuse-breaker.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Circuit breaker</span></li>
+    <li class="pg-tile"><img src="assets/parts/fuse-thermal.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Thermal fuse</span><span class="pg-v">Thermostat</span></li>
+    <li class="pg-tile"><img src="assets/parts/diode-tvs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">TVS diode</span><span class="pg-v">Unidirectional, bidirectional</span></li>
+    <li class="pg-tile"><img src="assets/parts/esd-1ch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">ESD array, 1 channel</span></li>
+    <li class="pg-tile"><img src="assets/parts/esd-2ch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">ESD array, 2 channels</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/esd-4ch.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ESD array, 4 channels</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/esd-2ch-vbus.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ESD array, 2 channels + VBUS</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/esd-4ch-vbus.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ESD array, 4 channels + VBUS</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/esd-usblc6.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">USBLC6-2 ESD array</span></li>
+    <li class="pg-tile"><img src="assets/parts/mov.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Varistor (MOV)</span></li>
+    <li class="pg-tile"><img src="assets/parts/gdt-2pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gas discharge tube, 2 electrode</span></li>
+    <li class="pg-tile"><img src="assets/parts/gdt-3pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gas discharge tube, 3 electrode</span></li>
+    <li class="pg-tile"><img src="assets/parts/diac-tss.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Thyristor surge suppressor</span></li>
+    <li class="pg-tile"><img src="assets/parts/ntc-icl.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Inrush current limiter (NTC)</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="opto">
+  <h3>Optoelectronics<span>22 part types · 1,383 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/led.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LED</span><span class="pg-n">1,383 vendor models</span></li>
+    <li class="pg-tile"><img src="assets/parts/led-laser.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Laser diode</span></li>
+    <li class="pg-tile"><img src="assets/parts/led-rgb-cc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RGB LED, common cathode</span></li>
+    <li class="pg-tile"><img src="assets/parts/led-rgb-ca.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RGB LED, common anode</span></li>
+    <li class="pg-tile"><img src="assets/parts/ws2812-ws2812b.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">WS2812B addressable LED</span><span class="pg-v">SK6812 RGBW</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/led-bar-10.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">LED bar graph, 10</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/led-bar-8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">LED bar graph, 8</span></li>
+    <li class="pg-tile"><img src="assets/parts/led-bar-4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">LED bar graph, 4</span></li>
+    <li class="pg-tile"><img src="assets/parts/lamp-lamp.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Incandescent lamp</span></li>
+    <li class="pg-tile"><img src="assets/parts/lamp-neon.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Neon lamp</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-transistor.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, transistor out</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-transistor-b.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, transistor with base</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-darlington.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, Darlington out</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-triac.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, triac out</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-triac-zc.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, zero-cross triac</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-logic.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Optocoupler, logic out (6N137)</span></li>
+    <li class="pg-tile"><img src="assets/parts/photodiode-pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Photodiode</span><span class="pg-v">PIN, IR, UV</span></li>
+    <li class="pg-tile"><img src="assets/parts/phototr-2pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Phototransistor, 2 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/phototr-3pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Phototransistor with base</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-slot.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Photo-interrupter</span></li>
+    <li class="pg-tile"><img src="assets/parts/opto-reflective.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Reflective sensor</span></li>
+    <li class="pg-tile"><img src="assets/parts/irrx.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">IR receiver module</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="sensors">
+  <h3>Sensors<span>23 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/ntc-sensor.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NTC thermistor</span></li>
+    <li class="pg-tile"><img src="assets/parts/ptc-switching.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PTC thermistor</span><span class="pg-v">Ceramic, silicon (KTY)</span></li>
+    <li class="pg-tile"><img src="assets/parts/rtd-pt100.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RTD</span><span class="pg-v">Pt100, Pt1000</span></li>
+    <li class="pg-tile"><img src="assets/parts/tcouple-k.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Thermocouple, type K</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-temp.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Temperature sensor IC</span></li>
+    <li class="pg-tile"><img src="assets/parts/ldr.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Photoresistor (LDR)</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-light.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ambient light sensor</span></li>
+    <li class="pg-tile"><img src="assets/parts/hall-switch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Hall switch</span><span class="pg-v">Unipolar, bipolar latch, omnipolar</span></li>
+    <li class="pg-tile"><img src="assets/parts/hall-linear.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Hall sensor, linear</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/isense-hall.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Hall current sensor</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/bridge-sensor-loadcell.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Load cell</span><span class="pg-v">Pressure bridge</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-pressure.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Pressure sensor</span></li>
+    <li class="pg-tile"><img src="assets/parts/strain.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Strain gauge</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-accel.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Accelerometer axis</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-humidity.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Humidity sensor</span></li>
+    <li class="pg-tile"><img src="assets/parts/gas-mq2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gas sensor MQ-2</span></li>
+    <li class="pg-tile"><img src="assets/parts/gas-mq135.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gas sensor MQ-135</span></li>
+    <li class="pg-tile"><img src="assets/parts/gas-mq7.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Gas sensor MQ-7</span></li>
+    <li class="pg-tile"><img src="assets/parts/pir.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PIR motion module</span></li>
+    <li class="pg-tile"><img src="assets/parts/ultrasonic.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ultrasonic ranger</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/touch.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Touch sensor IC</span></li>
+    <li class="pg-tile"><img src="assets/parts/encoder.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Rotary encoder</span></li>
+    <li class="pg-tile"><img src="assets/parts/asensor-generic.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Generic analog sensor</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="logic">
+  <h3>Logic and digital<span>58 part types · 3,173 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/gate-nand2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NAND gate</span><span class="pg-n">3,173 vendor models (all logic)</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-and2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">AND gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-or2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">OR gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-nor2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NOR gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-xor2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">XOR gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-xnor2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">XNOR gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-inv.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Inverter</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-buf.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Buffer</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-inv-st.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Schmitt-trigger inverter</span></li>
+    <li class="pg-tile"><img src="assets/parts/not.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NOT gate</span></li>
+    <li class="pg-tile"><img src="assets/parts/and.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">AND gate, 2 input</span></li>
+    <li class="pg-tile"><img src="assets/parts/or.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">OR gate, 2 input</span></li>
+    <li class="pg-tile"><img src="assets/parts/nand.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NAND gate, 2 input</span></li>
+    <li class="pg-tile"><img src="assets/parts/nor.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">NOR gate, 2 input</span></li>
+    <li class="pg-tile"><img src="assets/parts/xor.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">XOR gate, 2 input</span></li>
+    <li class="pg-tile"><img src="assets/parts/gate-tri-buf.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Tri-state buffer</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-125.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x125</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-244.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x244</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-245.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x245</span></li>
+    <li class="pg-tile"><img src="assets/parts/dff.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">D flip-flop</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-74.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x74</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-573.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x573</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-574.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x574</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/jkff.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">JK flip-flop</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/tff.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">T flip-flop</span></li>
+    <li class="pg-tile"><img src="assets/parts/dlatch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">D latch</span></li>
+    <li class="pg-tile"><img src="assets/parts/srlatch.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">SR latch</span></li>
+    <li class="pg-tile"><img src="assets/parts/counter4.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">4-bit counter</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-161.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x161</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-4017.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">4017</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/logic-4040.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">4040</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/logic-4060.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">4060</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-595.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x595</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-164.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x164</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/logic-165.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">74x165</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-138.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x138</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/logic-151.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">74x151</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-157.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x157</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-4511.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">4511</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-123.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x123</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g00.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G00</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g04.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G04</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g08.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G08</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g14.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G14</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g32.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G32</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g86.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G86</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-1g125.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">1G125</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/lvlshift-txs2.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Level translator, auto-direction</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/lvlshift-txs8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">TXS0108 level translator</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/lvlshift-1t45.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">SN74LVC1T45 translator</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/lvlshift-2t45.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">SN74LVC2T45 translator</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-00.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x00</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-02.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x02</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-04.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x04</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-08.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x08</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-14.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x14</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-32.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x32</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/logic-86.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">74x86</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="interface">
+  <h3>Interface<span>20 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile r2"><img src="assets/parts/amux-1x8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">8:1 analog mux (4051)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-1x4.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">4:1 analog mux</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/amux-1x16.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">16:1 analog mux (4067)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-2x4.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual 4:1 analog mux (4052)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-3x2.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Triple 2:1 analog mux (4053)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-spst-quad.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Quad analog switch (4066)</span></li>
+    <li class="pg-tile"><img src="assets/parts/amux-spst.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Analog switch, SPST</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-spdt.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Analog switch, SPDT</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/amux-dual-spdt.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Analog switch, dual SPDT</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/rs485.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">RS-485 transceiver</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/can-5v.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">CAN transceiver, 5 V (TJA1050)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/can-3v3.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">CAN transceiver, 3.3 V</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/rs232-max232.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">MAX232 RS-232 transceiver</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/rs232-max3232.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">MAX3232 RS-232 transceiver</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/isolator-2ch.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital isolator, 2 channel</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/isolator-4ch.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital isolator, 4 channel</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/isolator-i2c.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">I2C isolator</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-usb-uart.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">USB-UART bridge (CH340C)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-i2c-dev.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">I2C device</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-spi-dev.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">SPI device</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="timing">
+  <h3>Timing<span>14 part types · 53 vendor models</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/xtal-2pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Crystal, 2 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/xtal-4pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Crystal, 4 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/resonator-3pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ceramic resonator, 3 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/resonator-2pin.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ceramic resonator, 2 pin</span></li>
+    <li class="pg-tile"><img src="assets/parts/xo-xo.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Crystal oscillator (XO)</span></li>
+    <li class="pg-tile"><img src="assets/parts/xo-tcxo.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">TCXO</span></li>
+    <li class="pg-tile"><img src="assets/parts/xo-vcxo.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">VCXO</span></li>
+    <li class="pg-tile"><img src="assets/parts/xo-mems.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">MEMS oscillator</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/timer555.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">555 timer</span><span class="pg-n">53 vendor models</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/timer556.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">556 dual timer</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-rtc.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Real-time clock (DS3231)</span></li>
+    <li class="pg-tile"><img src="assets/parts/vco.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">VCO</span></li>
+    <li class="pg-tile"><img src="assets/parts/pfd.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Phase detector</span></li>
+    <li class="pg-tile"><img src="assets/parts/divider.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Divider ÷N</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="mixed">
+  <h3>Mixed-signal<span>10 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile r2"><img src="assets/parts/adc.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ADC</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/dac.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DAC</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/digipot-updown.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital pot, up/down (X9C)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/digipot-spi.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital pot, SPI (MCP41xx)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/digipot-i2c.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Digital pot, I2C</span></li>
+    <li class="pg-tile"><img src="assets/parts/pid.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PID</span></li>
+    <li class="pg-tile"><img src="assets/parts/fsm.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">State machine</span></li>
+    <li class="pg-tile"><img src="assets/parts/lut.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Lookup table</span></li>
+    <li class="pg-tile"><img src="assets/parts/deadtime.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dead time</span></li>
+    <li class="pg-tile"><img src="assets/parts/pwmgen.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PWM generator</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="mcu">
+  <h3>Microcontrollers and programmable<span>8 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/ctrl.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Controller (code)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/mcu-generic.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Microcontroller, generic pinout</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/mcu-atmega328p-tqfp32.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">ATmega328P</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/mcu-attiny85-dip8.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">ATtiny85 (DIP-8)</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/mcu-stm32f103c8-lqfp48.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">STM32F103C8</span></li>
+    <li class="pg-tile"><img src="assets/parts/subckt.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Subcircuit / IC</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-eeprom.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">I2C EEPROM</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/chip-spi-flash.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">SPI flash</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="connectors">
+  <h3>Connectors and mechanical<span>24 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/conn-1xn.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Header, 1 row</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-2xn.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Header, 2 rows</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-usb-c.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">USB-C</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-usb-micro.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Micro-USB</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-usb-a.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">USB-A</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-barrel.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DC barrel jack</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-trs.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Audio jack, TRS</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-trs-sw.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Audio jack with switches</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-sma.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">SMA / U.FL connector</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-rj45.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">RJ45 jack</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/conn-microsd.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">microSD socket</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-bat-holder.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Battery holder</span></li>
+    <li class="pg-tile"><img src="assets/parts/conn-banana.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Banana / test jack</span></li>
+    <li class="pg-tile"><img src="assets/parts/jumper-open.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solder jumper, open</span></li>
+    <li class="pg-tile"><img src="assets/parts/jumper-closed.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solder jumper, closed</span></li>
+    <li class="pg-tile"><img src="assets/parts/jumper-3way.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solder jumper, 3 pad</span></li>
+    <li class="pg-tile"><img src="assets/parts/jumper-link0.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">0 Ω link</span></li>
+    <li class="pg-tile"><img src="assets/parts/net-tie-2.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Net tie, 2 pads</span></li>
+    <li class="pg-tile"><img src="assets/parts/net-tie-3.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Net tie, 3 pads</span></li>
+    <li class="pg-tile"><img src="assets/parts/tp-pad.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Test point, pad</span></li>
+    <li class="pg-tile"><img src="assets/parts/tp-loop.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Test point, loop</span></li>
+    <li class="pg-tile"><img src="assets/parts/mhole-pad.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Mounting hole, plated</span></li>
+    <li class="pg-tile"><img src="assets/parts/mhole-np.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Mounting hole, non-plated</span></li>
+    <li class="pg-tile"><img src="assets/parts/fiducial-global.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Fiducial</span><span class="pg-v">Global, local</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="rf">
+  <h3>RF<span>7 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/antenna-mono.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Monopole antenna</span></li>
+    <li class="pg-tile"><img src="assets/parts/antenna-dipole.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Dipole antenna</span></li>
+    <li class="pg-tile"><img src="assets/parts/antenna-chip.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Chip antenna</span><span class="pg-v">PCB antenna</span></li>
+    <li class="pg-tile"><img src="assets/parts/saw.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">SAW filter</span></li>
+    <li class="pg-tile"><img src="assets/parts/balun-1-1.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Balun</span><span class="pg-v">1:1, 1:2, 1:4</span></li>
+    <li class="pg-tile"><img src="assets/parts/rfamp.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RF amplifier</span></li>
+    <li class="pg-tile"><img src="assets/parts/attenuator.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RF attenuator</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="tlines">
+  <h3>Transmission lines<span>12 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/tline-ideal.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Ideal transmission line</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-microstrip.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PCB trace, microstrip</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-stripline.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PCB trace, stripline</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-cpwg.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">PCB coplanar waveguide</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-wire.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Wire over ground</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-pair.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Wire pair</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-coax.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Coax cable</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-twisted.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Twisted pair</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-diff-microstrip.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Differential pair, microstrip</span><span class="pg-v">Ideal coupled pair</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-diff-stripline.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Differential pair, stripline</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-diff-twisted.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Twisted pair over ground</span></li>
+    <li class="pg-tile"><img src="assets/parts/tline-diff-wires.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Parallel wires over ground</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="audio">
+  <h3>Audio<span>9 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/buzzer-magnetic.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Buzzer, passive</span><span class="pg-v">Magnetic, piezo</span></li>
+    <li class="pg-tile"><img src="assets/parts/buzzer-active.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Active buzzer</span><span class="pg-v">Magnetic, piezo</span></li>
+    <li class="pg-tile"><img src="assets/parts/speaker.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Speaker</span></li>
+    <li class="pg-tile"><img src="assets/parts/mic-electret.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Electret microphone</span></li>
+    <li class="pg-tile"><img src="assets/parts/mic-mems-analog.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">MEMS microphone, analog</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/mic-mems-pdm.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">MEMS microphone, PDM</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/audioamp-btl.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Audio amp, bridge-tied</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/audioamp-se.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Audio amp, single-ended</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/audioamp-lm386.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">LM386 audio amp</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="motors">
+  <h3>Motors and actuators<span>14 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/dcmotor-brushed.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">DC motor</span><span class="pg-v">Brushed, fan, vibration, gear</span></li>
+    <li class="pg-tile"><img src="assets/parts/stepper-bipolar.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Stepper, bipolar (4 wire)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/stepper-unipolar6.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Stepper, unipolar (6 wire)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/stepper-unipolar5.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Stepper, unipolar (5 wire)</span></li>
+    <li class="pg-tile"><img src="assets/parts/servo-analog.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">RC servo</span><span class="pg-v">Analog, digital, continuous rotation</span></li>
+    <li class="pg-tile"><img src="assets/parts/bldc-sensorless.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">BLDC motor, sensorless</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/bldc-hall.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">BLDC motor with Hall sensors</span></li>
+    <li class="pg-tile"><img src="assets/parts/solenoid-pull.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Solenoid</span><span class="pg-v">Pull, push, valve, lock</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/hbridge-pwm-dir.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">H-bridge</span><span class="pg-v">PWM + DIR, IN1 / IN2</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/hbridge2-in-in.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual H-bridge, IN / IN</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/hbridge2-pwm-dir.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">Dual H-bridge (TB6612)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/stepdrv-a4988.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">A4988 stepper driver</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/stepdrv-drv8825.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">DRV8825 stepper driver</span></li>
+    <li class="pg-tile"><img src="assets/parts/peltier.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Peltier (TEC)</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="displays">
+  <h3>Displays<span>8 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile r2"><img src="assets/parts/seg7-cc.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">7-segment display</span><span class="pg-v">Common cathode, common anode</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/seg7x4-cc.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">4-digit 7-segment</span><span class="pg-v">Common cathode, common anode</span></li>
+    <li class="pg-tile r2 c2"><img src="assets/parts/ledmatrix-row-anode.svg" width="332" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">LED dot matrix</span><span class="pg-v">Row anode, row cathode</span></li>
+    <li class="pg-tile r3"><img src="assets/parts/display-hd44780.svg" width="160" height="528" alt="" loading="lazy" decoding="async"><span class="pg-name">Character LCD (HD44780)</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/display-oled-i2c.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">OLED, I2C</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/display-oled-spi.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">OLED, SPI</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/display-tft-spi.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">TFT, SPI</span></li>
+    <li class="pg-tile r2"><img src="assets/parts/display-epaper.svg" width="160" height="328" alt="" loading="lazy" decoding="async"><span class="pg-name">E-paper</span></li>
+  </ul>
+</div>
+<div class="pg-fam" data-fam="measure">
+  <h3>Measurement<span>4 part types</span></h3>
+  <ul class="pg-grid">
+    <li class="pg-tile"><img src="assets/parts/probe-v.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Voltage probe</span></li>
+    <li class="pg-tile"><img src="assets/parts/probe-i.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Current probe</span></li>
+    <li class="pg-tile"><img src="assets/parts/probe-vd.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Differential probe</span></li>
+    <li class="pg-tile"><img src="assets/parts/label.svg" width="160" height="128" alt="" loading="lazy" decoding="async"><span class="pg-name">Net label</span></li>
+  </ul>
+</div>
+  <p class="pg-note">Counts are vendor models per catalog kind. A kind that feeds several groups is counted once, on its main part: diode models cover rectifier and signal diodes, zener models include TVS and ESD diodes, regulator models cover LDOs and DC/DC converters. Another 95,440 vendor subcircuits (capacitors, inductors, ferrite beads, transformers, thermistors, crystals and ICs the indexer could not place) are filed by part number in the library and are not counted on a tile.</p>
+</div>
+</section>
+<section class="s more" id="more"><div class="wrap"><p class="eyebrow"><b>More</b>Also in the app</p><h2>Microcontrollers, calculators and AI agents</h2><div class="more-grid"><div class="more-card"><img src="assets/img/mcu-buck.jpg?v=b6711b1316" alt="" loading="lazy"><h3>Your program runs inside the circuit</h3><p>A microcontroller runs your code against its real pin voltages: GPIO, ADC, PWM, timers, UART, I2C, SPI and CAN, with a debugger that steps through it.</p><a class="btn sm more-go" href="https://bspicesim.com/features#f-mcu-h">See the microcontroller<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div><div class="more-card"><img src="assets/img/calc-divider-adv.jpg?v=6d64ba770b" alt="" loading="lazy"><h3>17 design calculators</h3><p>Work out a divider, filter, buck or trace width, then place the circuit and run the analysis that checks it. The same calculators run on the website.</p><a class="btn sm more-go" href="https://bspicesim.com/calculators">Open the calculators<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div><div class="more-card"><img src="assets/img/ai-presence.jpg?v=5f8f488eff" alt="" loading="lazy"><h3>An AI agent on the same schematic</h3><p>Claude Code and other agents build and simulate circuits through the command line and MCP, and you watch every change as it happens.</p><a class="btn sm more-go" href="https://bspicesim.com/ai-agent-circuit-simulation">How agents use it<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div></div></div></section>
+<!-- import, share, examples -->
+<section class="s" id="import">
+  <div class="wrap">
+    <p class="eyebrow"><b>06</b>Import and share</p>
+    <h2>Import KiCad, EasyEDA, LTspice, Altium, Multisim and SPICE netlists</h2>
+    <div class="split">
+      <div>
+        <p class="intro" style="margin-bottom:20px">KiCad 6 to 10, EasyEDA Pro, LTspice <code>.asc</code>, Altium (<code>.SchDoc</code>, multi-sheet <code>.PrjPcb</code>), Multisim (<code>.ms11</code> to <code>.ms14</code>) and SPICE netlists come in through File &gt; Import, or by dropping the file on the window, as a drawn schematic with wires and an Import report that lists every part as matched, approximated or not imported. <a href="https://bspicesim.com/open-ltspice-kicad-easyeda">Every file type it opens</a></p>
+        <p>An LTspice schematic brings its parts, wiring, symbols and the SPICE models it names. On LTspice's 61 example schematics the imported connections match LTspice's own netlists, on 13 open-hardware Altium projects 2,528 pins match the boards' own nets, and on 237 real Multisim files 95.9 % of the parts are matched.</p>
+        <p>File &gt; Share link puts the circuit into a web address. Whoever opens it sees the circuit running in a browser viewer with the scope and sliders, and nothing is uploaded. Export interactive HTML writes the viewer, the engine and the circuit into one file of about 6 MB. Or open the whole app in your browser at <a href="#studio" target="_blank" rel="noopener">app.bspicesim.com</a>.</p>
+        <p>File &gt; Generate report writes one HTML page with the schematic, the parts against their ratings, every analysis you ran and the diagnostics.</p>
+      </div>
+      <figure style="margin:0">
+        <div class="shot"><img data-zoom src="assets/img/ltspice-import.jpg?v=83acbe32b2" width="1600" height="1000" loading="lazy" alt="LTspice's astable multivibrator imported: its symbols and wiring, two 2N3904 transistors, and a transient where the oscillation starts"></div>
+        <figcaption class="cap">LTspice's astable multivibrator, imported and simulated with its two 2N3904s.</figcaption>
+      </figure>
+    </div>
+    <div class="cols four" style="margin-top:56px">
+      <div><h3 class="fig" style="font-size:30px;margin-bottom:2px">1,000</h3><p>example circuits. Press <kbd>E</kbd>.</p></div>
+      <div><h3 class="fig" style="font-size:30px;margin-bottom:2px">40</h3><p>categories, from a voltage divider to PLLs, motor drives and gate-level logic.</p></div>
+      <div><h3 class="fig" style="font-size:30px;margin-bottom:2px">50</h3><p>circuits that are usually built wrong, with the right way and the common mistake side by side.</p></div>
+      <div><h3 class="fig" style="font-size:30px;margin-bottom:2px">8</h3><p>regulators built on real vendor chips.</p></div>
+    </div>
+  </div>
+</section>
+<!-- download -->
+<section class="s" id="download">
+  <div class="wrap">
+    <p class="eyebrow"><b>07</b>Download</p>
+    <h2>Download AdigunSpice 1.1.0</h2>
+    <p class="soon-note rel-note"><span class="notice-dot" aria-hidden="true"></span>Every file below comes from the <a href="https://github.com/arwidcool/AdigunSpice/releases/tag/betterspice-v1.1.0" rel="noopener">1.1.0 release on GitHub</a>, beside the source code.</p>
+    <p class="intro">Full includes the vendor model library. App only is the program, and the library can be added later with the Model Library Setup, the library .deb or the model zip. Every installer is 1.1.0 on every system.</p>
+    <p class="upd-note"><b>Install once, then it updates itself.</b> When a new version is out, an <b>Update</b> pill appears in the app's menu bar, and Help &gt; Check for updates asks at once. An update downloads only the files that changed and takes effect when AdigunSpice restarts. Your circuits, settings and model library stay as they are. On NixOS, update from the new flake.</p>
+    <p>Project news and support: <a href="https://github.com/HephzibahBehulahHQ/AdigunSpice">AdigunSpice on GitHub</a>.</p>
+      <p class="nf-msg" role="status" aria-live="polite"></p>
+      <p class="nf-priv">Your address is used only for release emails and is never shared. No tracking. Every email has an unsubscribe link.</p>
+    </div>
+    <div class="dl-compare"><div class="wa-lists">
+        <h3>Runs in the browser</h3><ul class="wa-ok"><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>The editor, live view, scope, logic analyzer and inspector</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Simulate on the built-in engine: transient, AC, DC, noise, pole-zero, loop gain, FFT</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Tolerance and Monte Carlo</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Microcontrollers and the MCU debugger</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Nearly all of the 1,000 examples, the 17 calculators and the Part Wizard</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Import KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics and SPICE netlists</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Autosave, open a file, save as a download, share a circuit as a link</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>AI agents: connect Claude to the open tab through the MCP server, to build, simulate and measure circuits</span></li></ul>
+        <h3>Desktop app only</h3><ul class="wa-no"><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>The full vendor library (160,784 models) and ngspice: the browser app has about 600 open-licensed models</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Save in place to your own folders</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>The full HTML report</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>The bspice command line, and agent tools that save files, make parts, write the report and check against ngspice</span></li><li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Full speed on large boards: up to about 1.4x faster than the browser</span></li></ul>
+      </div>
+    </div>
+    <div class="dl">
+      <div class="os web"><h3>In your browser <span class="tag">No install</span></h3><p class="req">Chrome, Edge, Firefox or Safari, any system</p><div class="row"><div><b>The full app, nothing to install</b><span>About 600 open-licensed models. The full vendor library needs the desktop app</span></div><a class="btn sm pri" href="#studio" target="_blank" rel="noopener">Open</a></div></div>
+      <div class="os" data-os="win">
+        <h3>Windows <span class="tag">Your system</span></h3>
+        <p class="req">Windows 10 and 11, x64</p>
+        <div class="row"><div><b>App only</b><span>Setup 1.1.0, 110 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Windows-Setup.exe" rel="noopener" aria-label="Download the Windows setup, 110 MB">Download</a></div>
+        <div class="row"><div><b>Full</b><span>Full Setup 1.1.0 with the library, 1,158 MB</span></div><a class="btn sm pri" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Windows-Full-Setup.exe" rel="noopener" aria-label="Download the Windows Full setup, 1,158 MB">Download</a></div>
+        <div class="row"><div><b>Library only</b><span>Model Library Setup 1.1.0, 903 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Model-Library-Setup.exe" rel="noopener" aria-label="Download the Windows Model Library setup, 903 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="mac">
+        <h3>macOS <span class="tag">Your system</span></h3>
+        <p class="req">macOS 11 or later, Apple Silicon. Version 1.1.0</p>
+        <div class="row"><div><b>App only</b><span>.dmg 1.1.0, 91 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-macOS-arm64.dmg" rel="noopener" aria-label="Download the Mac .dmg, 91 MB">Download</a></div>
+        <div class="row"><div><b>Full</b><span>Installer 1.1.0 with the library, 867 MB</span></div><a class="btn sm pri" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-macOS-arm64-Full.pkg" rel="noopener" aria-label="Download the Mac Full installer, 867 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="deb">
+        <h3>Ubuntu and Debian <span class="tag">Your system</span></h3>
+        <p class="req">Ubuntu 24.04 and other Debian-based systems</p>
+        <div class="row"><div><b>App only</b><span>.deb 1.1.0, 97 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Linux-amd64.deb" rel="noopener" aria-label="Download the .deb, 97 MB">Download</a></div>
+        <div class="row"><div><b>Full</b><span>.deb 1.1.0 with the library, 864 MB</span></div><a class="btn sm pri" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Linux-Full-amd64.deb" rel="noopener" aria-label="Download the Full .deb, 864 MB">Download</a></div>
+        <div class="row"><div><b>Library only</b><span>.deb 1.1.0, the library for an App only install, 511 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Model-Library-all.deb" rel="noopener" aria-label="Download the library .deb, 511 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="arch">
+        <h3>Arch Linux</h3>
+        <p class="req">Arch and derivatives, <code>pacman -U</code></p>
+        <div class="row"><div><b>App only</b><span>betterspice 1.1.0, 90 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/betterspice-1.1.0-1-x86_64.pkg.tar.zst" rel="noopener" aria-label="Download the Arch package, 90 MB">Download</a></div>
+        <div class="row"><div><b>Library</b><span>betterspice-models 1.1.0, 612 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/betterspice-models-1.1.0-1-x86_64.pkg.tar.zst" rel="noopener" aria-label="Download the Arch library package, 612 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="nix">
+        <h3>NixOS and Nix</h3>
+        <p class="req">Version 1.1.0, no in-app update. <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-NixOS-README.md" rel="noopener">NixOS notes</a></p>
+        <div class="row"><div><b>Flake</b><span>Builds on your machine, 72 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/betterspice-flake-1.1.0.tar.gz" rel="noopener" aria-label="Download the Nix flake, 72 MB">Download</a></div>
+        <div class="row"><div><b>Full</b><span>Prebuilt closure, 924 MB</span></div><a class="btn sm pri" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/betterspice-full-closure-x86_64-linux.nar.zst" rel="noopener" aria-label="Download the prebuilt Nix closure, 924 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="appimage">
+        <h3>Any Linux</h3>
+        <p class="req">AppImage, x86-64</p>
+        <div class="row"><div><b>App only</b><span>AppImage 1.1.0, 172 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Linux-x86_64.AppImage" rel="noopener" aria-label="Download the AppImage, 172 MB">Download</a></div>
+        <div class="row"><div><b>Full</b><span>AppImage 1.1.0 with the library, 490 MB</span></div><a class="btn sm pri" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Linux-Full-x86_64.AppImage" rel="noopener" aria-label="Download the Full AppImage, 490 MB">Download</a></div>
+      </div>
+      <div class="os" data-os="zip">
+        <h3>Model library <span class="tag">Any system</span></h3>
+        <p class="req">The vendor library on its own, to unpack into an App only install</p>
+        <div class="row"><div><b>Model zip</b><span>Model Library .zip 1.1.0, 903 MB</span></div><a class="btn sm" href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Model-Library.zip" rel="noopener" aria-label="Download the model library zip, 903 MB">Download</a></div>
+      </div>
+    </div>
+    <p class="upd-files" id="checksums"><b>Updating:</b> Help &gt; Check for updates brings any copy from 0.2.0 on to 1.1.0. The same update files are on the release page: <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Windows-Patch.exe" rel="noopener">Windows patch</a> (93 MB), <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-macOS-arm64.app.tar.gz" rel="noopener">Mac app</a> (91 MB), <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Linux-deb-Patch" rel="noopener">Debian patch</a> (98 MB) and <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/AdigunSpice-1.1.0-Arch-Patch" rel="noopener">Arch patch</a> (93 MB). Checksums: <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/SHA256SUMS.txt" rel="noopener">1.1.0 SHA256SUMS.txt</a> for the 1.1.0 files and <a href="https://github.com/arwidcool/AdigunSpice/releases/download/betterspice-v1.1.0/SHA256SUMS-NixOS.txt" rel="noopener">SHA256SUMS-NixOS.txt</a> for NixOS.</p>
+    <div class="facts">
+      <div><h4>Updates</h4><p>On Windows, Debian and Arch an update is a signed patch of only the files that changed. If anything fails the old files go back, and your circuits, settings and model library are left alone.</p></div>
+      <div><h4>Not code-signed yet</h4><p>Windows SmartScreen asks once. On a Mac, allow the first start in System Settings &gt; Privacy &amp; Security &gt; Open Anyway. Every file has a SHA-256 checksum beside it.</p></div>
+      <div><h4>License</h4><p>Use it for any purpose, also at work, and sell the products you design with it. Selling AdigunSpice itself is not allowed. Your circuits and results are yours.</p></div>
+    </div>
+  </div>
+</section>
+<!-- who built it (the beta sign-up was removed, owner 29 Nov) -->
+
+<section class="s beta" id="maker">
+  <div class="wrap">
+    <div class="maker-wrap"><h3 class="maker-h">Who built it</h3><div class="maker">
+      <img class="maker-pic" src="assets/img/team/arwid.jpg?v=0f00d203ee" srcset="assets/img/team/arwid-200.jpg 200w, assets/img/team/arwid.jpg 400w" sizes="112px" width="112" height="112" alt="Arwid Vasilev" loading="lazy">
+      <div class="maker-txt">
+        <p class="maker-name">Arwid Vasilev</p>
+        <p class="maker-role">Main designer</p>
+        <p class="maker-blurb">Full stack hardware engineer. Hardware development, testing, microcontroller firmware, software, board bring-up and assembly.</p>
+        <a class="btn sm maker-li" href="https://www.linkedin.com/in/arwid-vasilev-33064268/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>Connect on LinkedIn</a>
+      </div>
+    </div></div>
+  </div>
+</section>
+<!-- questions -->
+<section class="s" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="eyebrow"><b>08</b>Questions</p>
+    <h2 id="faq-h">Questions people ask</h2>
+    <div class="facts" style="margin-top:28px">
+      <div><h4>Is AdigunSpice free?</h4><p>Yes, and it is open source. You can use it for any purpose, also at work, and sell the products you design with it. Selling AdigunSpice itself is not allowed. The source code is <a href="https://github.com/arwidcool/AdigunSpice" rel="noopener">on GitHub</a>, and the 1.1.0 downloads are in <a href="#download">Download</a>.</p></div>
+      <div><h4>Which systems does it run on?</h4><p>Windows 10 and 11 on x64, macOS 11 or later on Apple Silicon, Ubuntu and Debian, Arch Linux, NixOS, and an AppImage for other Linux systems. The Linux packages are tested on Ubuntu 24.04 and current Arch.</p></div>
+      <div><h4>Does it open LTspice files and vendor SPICE models?</h4><p>KiCad 6 to 10, EasyEDA Pro, LTspice .asc, Altium and Multisim schematics and SPICE netlists come in through File &gt; Import. An LTspice schematic brings its parts, wiring and the SPICE models it names, and on LTspice's 61 example schematics the imported connections match LTspice's own netlists. The catalog holds 160,784 vendor models from more than 70 manufacturers. They run in ngspice 47, and LTspice, PSpice and HSPICE dialects are converted on the way in. Compared with other simulators: <a href="https://bspicesim.com/best-spice-simulator">Best SPICE simulators in 2026</a>.</p></div>
+      <div><h4>How accurate is it compared with ngspice?</h4><p>In the 1.0.0 run of 28 November 2026, all 4,647 signals from 455 test circuits passed against ngspice, with both simulators at the suite's reltol of 1e-6. The median transient difference was 2 × 10⁻¹¹ of the signal's range. You can run the same check yourself with bspice verify.</p></div>
+      <div><h4>Can an AI agent use it?</h4><p>Yes. Claude Code connects through bspice mcp, and any other tool can use the WebSocket API. The agent edits the circuit you have open, and you see every change as it happens.</p></div>
+      <div><h4>Is there a browser version?</h4><p>Yes. The full app runs in your browser at <a href="#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, free and with nothing to install: the editor, live view, Simulate on the built-in engine, microcontrollers, nearly all of the 1,000 examples and the 17 calculators. It has about 600 open-licensed models. The full vendor library (160,784 models) and ngspice need the desktop app.</p></div>
+      <div><h4>What is the best SPICE simulator?</h4><p>There is no single best one. LTspice is the mature free default, ngspice and KiCad suit netlist and PCB work, and AdigunSpice suits seeing the circuit answer while you edit. <a href="https://bspicesim.com/best-spice-simulator">Best SPICE simulators in 2026</a> compares nine tools with sources, and says where AdigunSpice is weaker.</p></div>
+      <div><h4>Is AdigunSpice an LTspice or PSpice alternative?</h4><p>It can be. It imports LTspice schematics, converts PSpice-dialect models, and runs on Windows, macOS and Linux. <a href="https://bspicesim.com/vs-ltspice">AdigunSpice vs LTspice</a> and the <a href="https://bspicesim.com/pspice-alternative">PSpice alternative page</a> say where the other tool is the better choice.</p></div>
+      <div><h4>Does it work as an ngspice GUI?</h4><p>It is a schematic editor with its own live engine, and ngspice 47 runs the vendor models and is the reference the engine is checked against. <a href="https://bspicesim.com/ngspice-gui">The ngspice GUI page</a> compares the front ends.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(() => {
+  const root = document.getElementById('parts');
+  if (!root) return;
+  const chips = root.querySelectorAll('.pg-chip'), fams = root.querySelectorAll('.pg-fam');
+  root.querySelector('.pg-chips').addEventListener('click', e => {
+    const b = e.target.closest('.pg-chip');
+    if (!b) return;
+    const f = b.dataset.fam;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    fams.forEach(g => { g.hidden = f !== 'all' && g.dataset.fam !== f; });
+  });
+  // the full list is very long: open with the first groups and a button for the rest
+  const keep = 1;
+  const more = document.createElement('button');
+  more.type = 'button'; more.className = 'btn pg-more';
+  more.textContent = 'Show all ' + fams.length + ' groups, 446 part types';
+  // closed: the first group, its first rows only; "Show all" or a group chip opens the rest
+  const collapse = () => { fams.forEach((g, k) => { g.hidden = k >= keep; }); root.classList.add('pg-closed'); more.hidden = false; };
+  more.addEventListener('click', () => { fams.forEach(g => { g.hidden = false; }); root.classList.remove('pg-closed'); more.hidden = true; });
+  fams[fams.length - 1].after(more);
+  root.querySelector('.pg-chips').addEventListener('click', () => { more.hidden = true; root.classList.remove('pg-closed'); });
+
+  // floating close (owner 2026-11-19): the open gallery is long, so a button follows you while you are inside it
+  const fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 'pg-fab'; fab.hidden = true;
+  fab.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Close<span class="pg-fab-long"> part types</span>';
+  fab.setAttribute('aria-label', 'Close the part types');
+  document.body.appendChild(fab);
+  const isOpen = () => !root.classList.contains('pg-closed');
+  const sync = () => { const r = root.getBoundingClientRect(); fab.hidden = !(isOpen() && r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.7); };
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync);
+  fab.addEventListener('click', () => { collapse(); fab.hidden = true; root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  more.addEventListener('click', () => setTimeout(sync, 50));
+  root.querySelector('.pg-chips').addEventListener('click', () => setTimeout(sync, 50));
+  collapse();
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+
+<section class="s" aria-label="Release emails" style="padding:0">
+  <!-- PREVIEW 2026-12-08: release signup moved to the download section -->
+</section>
+<section class="s ms-strip" aria-label="Coming from Multisim">
+  <div class="wrap"><p>Coming from Multisim or Multisim Live? AdigunSpice opens your <code>.ms11</code> to <code>.ms14</code> files. <a href="https://bspicesim.com/multisim-live-alternative">A free Multisim Live alternative</a></p></div>
+</section>
+
+
+<script src="assets/live.js?v=b64d829db4"></script>
+<script src="assets/zoom.js?v=be3c61ce39"></script>
+<script src="assets/site.js?v=5a66fc5242"></script>
+
+
+<script src="assets/hero.js?v=c95d4d0aa5" defer></script>
+<script src="assets/demo-pause.js?v=60e8c377ea" defer></script>
+<script src="assets/app-tour.js?v=42670883b6" defer></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="AdigunSpice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© Hephzibah Behulah · <a href="https://github.com/arwidcool/BetterSPICE">Based on BetterSPICE</a> · <a href="LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="assets/adigun-shell.js" type="module"></script></body>
+</html>

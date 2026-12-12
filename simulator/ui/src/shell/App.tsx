@@ -81,7 +81,7 @@ installLiveKick();
 // theme attributes change synchronously, before any canvas redraws
 effect(() => { const el = document.documentElement; el.dataset.ground = theme.value; el.dataset.theme = themeId.value; el.dataset.vcolor = voltageColours.value; });
 // window / taskbar title: the open file and an unsaved-changes dot (the desktop window follows document.title)
-effect(() => { document.title = `${docTitle.value}${docSaved.value ? '' : ' •'} - BetterSPICE`; });
+effect(() => { document.title = `${docTitle.value}${docSaved.value ? '' : ' •'} - AdigunSpice`; });
 installTestHooks();
 registerTaxonomyHotkeys();
 registerManual().catch(e => console.warn('Help > User manual not offered', e));

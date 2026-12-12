@@ -12,3 +12,9 @@ AdigunSpice derives from BetterSPICE by Arwid Vasilev and contributors.
 This is a derivative product, not an independent clean-room implementation. Preserve all original copyright and applicable conditions. The Commons Clause restricts selling the software and services substantially based on it. Raw vendor model files are separately distributed and keep their original terms. No full vendor-model package is included here.
 
 The original production accounts, databases, secrets, signing keys and hosted user data are not part of this repository. Configure independent services before enabling them.
+
+## Website capture
+
+The initial landing is adapted from the public HTML delivered by https://bspicesim.com/ on 12 December 2026. Its public dependencies and four genuine Studio recordings are copied locally, with source paths and SHA-256 receipts in landing-assets.json. Original marketing content, imagery, verification figures and upstream release links describe the upstream product; the visible fork notice distinguishes these from AdigunSpice release validation. Website asset-specific redistribution terms have not been independently established; review them before public deployment. No deployment is performed by this branch.
+
+Local modifications: corporate header/footer and entry route, AdigunSpice page/window identity, native web asset base /native/, and a product-local report endpoint. Upstream telemetry and signup script inclusion are removed; the original copyright/license files are unchanged.

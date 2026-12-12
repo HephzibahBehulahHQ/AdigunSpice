@@ -103,7 +103,7 @@ export function SuggestFeatureDialog() {
           {withShot && shot && <img class="rp-shot" src={`data:${shot.type};base64,${shot.data}`} alt="The picture of the schematic that will be sent" data-testid="sg-shot-img" />}
           {withShot && shotNote && <p class="muted">{shotNote}</p>}
           {circuit && <details class="rp-circuit"><summary>Show the circuit file that will be sent ({circuit.name})</summary><pre>{circuit.text.length > 200000 ? circuit.text.slice(0, 200000) + '\n…' : circuit.text}</pre></details>}
-          <p class="muted">Sent to the BetterSPICE report service (report.bspicesim.com), read only by the developer. <span class="sg-tip" title="Run on Cloudflare, and deleted from the service once it is on the developer's PC. docs/PRIVACY.md has the details.">Details</span></p>
+          <p class="muted">AdigunSpice report hosting is not configured. No report is sent to the upstream developer. Use the AdigunSpice GitHub issues page for support.</p>
         </div>
         {result && (result.ok
           ? <p class="rp-result ok" role="status" data-testid="sg-result">Sent. Thank you. The suggestion number is {result.id}.</p>

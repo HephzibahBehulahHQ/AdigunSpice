@@ -3,7 +3,7 @@
 // Nothing here runs unless the user presses Send; the preview text names every field and attachment of the body.
 
 /** The report Worker (docs/REPORTS.md). */
-export const REPORT_URL = 'https://report.bspicesim.com';
+export const REPORT_URL = '/api/report-service';
 /** The Worker's limits (web/report/worker.js LIMITS): the dialog checks them first, so a refusal is rare. */
 export const LIMITS = { description: 20000, contact: 200, circuit: 1000000, screenshot: 1400000, diagnostics: 200000,
   /** Pictures per suggestion and the base64 of one (the Worker's caps). */
