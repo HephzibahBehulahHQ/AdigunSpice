@@ -11,7 +11,8 @@
     "test:browser": "node scripts/browser-check.mjs",
     "build:site": "node scripts/assemble.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "test:public": "node scripts/public-browser-check.mjs"
+    "test:public": "node scripts/public-browser-check.mjs",
+    "release:pages": "node scripts/publish-pages.mjs"
   },
   "engines": {
     "node": ">=22"
