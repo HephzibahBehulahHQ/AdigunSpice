@@ -1,0 +1,28 @@
+name: Prepare compact dropdown artifact
+on:
+  push:
+    branches: [fix/visible-preference-dropdowns]
+    paths:
+      - public/assets/hb-controls.js
+      - public/assets/adigun-shell.css
+      - .github/workflows/prepare-choice-dropdowns.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/prepare-shell-release.mjs
+      - run: npm run check:site
+      - run: |
+          git add -u
+          git add assets native/assets
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Prepare compact dropdown Pages artifact'
+          git push origin HEAD:fix/visible-preference-dropdowns
