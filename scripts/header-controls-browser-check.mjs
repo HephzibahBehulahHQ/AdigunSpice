@@ -83,7 +83,7 @@ try {
   assert.ok(await frame.$$eval('.mbtn',nodes=>nodes.every(node=>{const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;})),'Localized native menus fit at 1280px');
   mkdirSync('.work',{recursive:true});await frame.evaluate(()=>document.fonts.ready);await page.screenshot({path:`.work/native-menu-${language}.png`});
   await frame.evaluate(()=>window.__bs.run('escape'));
-  for(const menu of ['Edit','Simulate','Help','View']){
+  for(const menu of ['Edit','Simulate','Help','View','Place','Analysis','Tools','Examples']){
    await frame.click(`[data-menu="${menu}"]`);
    const commands=await frame.evaluate(group=>window.__bs.commandObjects().filter(command=>command.menuPath?.startsWith(group+'/')).map(command=>({id:command.id,label:command.label,path:command.menuPath})),menu);
    const rendered=await frame.$$eval('.menu [data-cmd]',nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.cmd,node.querySelector('span:nth-child(2)').textContent])));
@@ -100,7 +100,7 @@ try {
      assert.equal(await frame.$eval(`[data-cmd="${command.id}"] span:nth-child(2)`,node=>node.textContent),expected);
     }
    }
-   if(menu==='View'){
+   if(['View','Place','Analysis'].includes(menu)){
     const groups=[...new Set(commands.filter(command=>command.path.split('/').length>2).map(command=>command.path.split('/')[1]))];
     for(const group of groups){
      assert.ok(vocabulary[group],`Uncatalogued View submenu: ${group}`);
@@ -108,17 +108,33 @@ try {
      const index=names.indexOf(vocabulary[group][language]);assert.ok(index>=0);await buttons[index].hover();
      await frame.waitForFunction(label=>[...document.querySelectorAll('.msub-drop')].some(node=>node.getAttribute('aria-label')===label),{},vocabulary[group][language]);
      for(const command of commands.filter(command=>command.path.split('/')[1]===group)){
-      const caption=command.path.split('/').at(-1);assert.ok(vocabulary[caption],`Uncatalogued View child: ${caption}`);
+      const parts=command.path.split('/');const caption=parts.length>3?parts[2]+': '+parts.at(-1):parts.at(-1);assert.ok(vocabulary[caption],`Uncatalogued View child: ${caption}`);
       assert.equal(await frame.$eval(`[data-cmd="${command.id}"] span:nth-child(2)`,node=>node.textContent),vocabulary[caption][language]);
      }
     }
    }
+   await frame.hover(`[data-menu="${menu}"]`);await frame.waitForFunction(()=>!document.querySelector('.menu .msub-drop'));
    assert.ok(await frame.$$eval('.menu [data-cmd]:not(:disabled)',nodes=>{
     const node=nodes.at(-1);node.scrollIntoView({block:'nearest'});const r=node.getBoundingClientRect();const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
     return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&(hit===node||node.contains(hit));
    }),`Last ${menu} target stays reachable`);
    await frame.evaluate(()=>window.__bs.run('escape'));
   }
+  await frame.click('[data-menu=Place]');await frame.click('[data-cmd="place.res"]');
+  await frame.waitForFunction(()=>window.__bsState.C.tool.peek().kind!=='select');
+  const canvas=await frame.$('.bs-editor canvas[tabindex]');const box=await canvas.boundingBox();
+  await canvas.click({offset:{x:box.width*.65,y:box.height*.65}});
+  await frame.waitForFunction(count=>window.__bsState.C.doc.peek().parts.length===count,{},divider.parts.length+1);
+  await frame.evaluate(()=>window.__bs.run('escape'));
+  const placed=await frame.evaluate(()=>JSON.stringify(window.__bsState.C.doc.peek()));
+  const part=JSON.parse(placed).parts.find(part=>!divider.parts.some(original=>original.id===part.id));
+  assert.equal(part.type,'res');assert.equal(part.p.r,1000);assert.match(part.id,/^R\d+$/);assert.equal(part.pins.length,2);
+  assert.equal(await frame.evaluate(()=>window.__bs.run('edit.undo')),true);
+  assert.deepEqual(await frame.evaluate(()=>JSON.parse(JSON.stringify(window.__bsState.C.doc.peek()))),JSON.parse(original));
+  assert.equal(await frame.evaluate(()=>window.__bs.run('edit.redo')),true);
+  assert.deepEqual(await frame.evaluate(()=>JSON.parse(JSON.stringify(window.__bsState.C.doc.peek()))),JSON.parse(placed));
+  assert.equal(await frame.evaluate(()=>window.__bs.run('edit.undo')),true);
+  assert.deepEqual(await frame.evaluate(()=>JSON.parse(JSON.stringify(window.__bsState.C.doc.peek()))),JSON.parse(original));
   await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('.pal input');
   assert.equal(await frame.evaluate(()=>window.__bs.run('file.exportNetlistHier')),false);
   await frame.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['This circuit has no sheets. Add a sheet first.'][language]);
@@ -174,6 +190,6 @@ try {
  await warningPage.waitForFunction(()=>window.__bsState&&window.__bs);
  await warningPage.evaluate(async doc=>{await window.__bs.openDocJson(doc,'localized-warning.bsc');window.__bsState.C.applyOps({op:'set',id:'R2',key:'r',value:2000});},divider);
  await warningPage.waitForFunction(value=>document.querySelector('.toasts').textContent.includes(value),{},vocabulary['Save your project before refreshing or closing this tab. Unsaved work is cleared when you leave.'].de);
- await warningContext.close();report.checks.push({allRenderedFileLabelsTranslated:true,editSimulateHelpLabelsTranslated:true,viewLabelsAndSubmenusTranslated:true,themeMetadataTranslated:true,threadCountsRetained:true,menuLastTargetsReachable:true,localizedDisabledCommandHint:true,localizedSaveWarning:true,literalQueryTokens:true});
+ await warningContext.close();report.checks.push({allRenderedFileLabelsTranslated:true,editSimulateHelpLabelsTranslated:true,viewLabelsAndSubmenusTranslated:true,registeredMainMenuLabelsTranslated:true,pointerPlacementUndoRedoGeometry:true,themeMetadataTranslated:true,threadCountsRetained:true,menuLastTargetsReachable:true,localizedDisabledCommandHint:true,localizedSaveWarning:true,literalQueryTokens:true});
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.failedResources,[]);console.log(JSON.stringify(report,null,2));
 } finally {await browser.close();mkdirSync('.work',{recursive:true});writeFileSync('.work/header-controls-browser.json',JSON.stringify(report,null,2));}

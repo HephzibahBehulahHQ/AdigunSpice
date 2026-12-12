@@ -1198,5 +1198,671 @@
     "de": "weiße Bedienfelder",
     "yo": "àwọn pánẹ́ẹ̀lì funfun",
     "pcm": "white panels"
+  },
+  "Select tool": {
+    "en": "Select tool",
+    "de": "Auswahlwerkzeug",
+    "yo": "Irinṣẹ́ yíyan",
+    "pcm": "Select tool"
+  },
+  "Wire": {
+    "en": "Wire",
+    "de": "Draht",
+    "yo": "Okun",
+    "pcm": "Wire"
+  },
+  "Bus": {
+    "en": "Bus",
+    "de": "Bus",
+    "yo": "Bus",
+    "pcm": "Bus"
+  },
+  "Bus entry": {
+    "en": "Bus entry",
+    "de": "Bus-Anschluss",
+    "yo": "Ìwọlé bus",
+    "pcm": "Bus entry"
+  },
+  "Net label": {
+    "en": "Net label",
+    "de": "Netzname",
+    "yo": "Àmì net",
+    "pcm": "Net label"
+  },
+  "Global label": {
+    "en": "Global label",
+    "de": "Globaler Netzname",
+    "yo": "Àmì gbogbogbò",
+    "pcm": "Global label"
+  },
+  "Sheet port": {
+    "en": "Sheet port",
+    "de": "Blattanschluss",
+    "yo": "Port ojú ìwé",
+    "pcm": "Sheet port"
+  },
+  "Power flag": {
+    "en": "Power flag",
+    "de": "Versorgungsmarkierung",
+    "yo": "Àmì agbára",
+    "pcm": "Power flag"
+  },
+  "Ground": {
+    "en": "Ground",
+    "de": "Masse",
+    "yo": "Ground",
+    "pcm": "Ground"
+  },
+  "Probe": {
+    "en": "Probe",
+    "de": "Messsonde",
+    "yo": "Probe",
+    "pcm": "Probe"
+  },
+  "Meter probe (shows its value on the schematic)": {
+    "en": "Meter probe (shows its value on the schematic)",
+    "de": "Messsonde (zeigt Wert im Schaltplan)",
+    "yo": "Probe ìwọ̀n (fi iye hàn lórí àwòrán)",
+    "pcm": "Meter probe (show value on the drawing)"
+  },
+  "Text": {
+    "en": "Text",
+    "de": "Text",
+    "yo": "Ọ̀rọ̀",
+    "pcm": "Text"
+  },
+  "Line": {
+    "en": "Line",
+    "de": "Linie",
+    "yo": "Ìlà",
+    "pcm": "Line"
+  },
+  "Rectangle": {
+    "en": "Rectangle",
+    "de": "Rechteck",
+    "yo": "Onígun mẹ́rin",
+    "pcm": "Rectangle"
+  },
+  "Circle": {
+    "en": "Circle",
+    "de": "Kreis",
+    "yo": "Òrùka",
+    "pcm": "Circle"
+  },
+  "Resistor": {
+    "en": "Resistor",
+    "de": "Widerstand",
+    "yo": "Resistor",
+    "pcm": "Resistor"
+  },
+  "Capacitor": {
+    "en": "Capacitor",
+    "de": "Kondensator",
+    "yo": "Capacitor",
+    "pcm": "Capacitor"
+  },
+  "Inductor": {
+    "en": "Inductor",
+    "de": "Spule",
+    "yo": "Inductor",
+    "pcm": "Inductor"
+  },
+  "Diode": {
+    "en": "Diode",
+    "de": "Diode",
+    "yo": "Diode",
+    "pcm": "Diode"
+  },
+  "LED": {
+    "en": "LED",
+    "de": "LED",
+    "yo": "LED",
+    "pcm": "LED"
+  },
+  "NPN transistor": {
+    "en": "NPN transistor",
+    "de": "NPN-Transistor",
+    "yo": "Transistor NPN",
+    "pcm": "NPN transistor"
+  },
+  "PNP transistor": {
+    "en": "PNP transistor",
+    "de": "PNP-Transistor",
+    "yo": "Transistor PNP",
+    "pcm": "PNP transistor"
+  },
+  "N-channel MOSFET": {
+    "en": "N-channel MOSFET",
+    "de": "N-Kanal-MOSFET",
+    "yo": "MOSFET ikanni N",
+    "pcm": "N-channel MOSFET"
+  },
+  "P-channel MOSFET": {
+    "en": "P-channel MOSFET",
+    "de": "P-Kanal-MOSFET",
+    "yo": "MOSFET ikanni P",
+    "pcm": "P-channel MOSFET"
+  },
+  "JFET": {
+    "en": "JFET",
+    "de": "JFET",
+    "yo": "JFET",
+    "pcm": "JFET"
+  },
+  "Op-amp": {
+    "en": "Op-amp",
+    "de": "Operationsverstärker",
+    "yo": "Op-amp",
+    "pcm": "Op-amp"
+  },
+  "Subcircuit / IC": {
+    "en": "Subcircuit / IC",
+    "de": "Unterschaltung / IC",
+    "yo": "Àyíká iná kékeré / IC",
+    "pcm": "Subcircuit / IC"
+  },
+  "Power block": {
+    "en": "Power block",
+    "de": "Versorgungsblock",
+    "yo": "Àkójọpọ̀ agbára",
+    "pcm": "Power block"
+  },
+  "Relay": {
+    "en": "Relay",
+    "de": "Relais",
+    "yo": "Relay",
+    "pcm": "Relay"
+  },
+  "Switch": {
+    "en": "Switch",
+    "de": "Schalter",
+    "yo": "Switch",
+    "pcm": "Switch"
+  },
+  "DC voltage source": {
+    "en": "DC voltage source",
+    "de": "Gleichspannungsquelle",
+    "yo": "Orísun fólítéèjì DC",
+    "pcm": "DC voltage source"
+  },
+  "AC (sine) source": {
+    "en": "AC (sine) source",
+    "de": "Wechselspannungsquelle (Sinus)",
+    "yo": "Orísun AC (sine)",
+    "pcm": "AC (sine) source"
+  },
+  "Pulse source": {
+    "en": "Pulse source",
+    "de": "Impulsquelle",
+    "yo": "Orísun pulse",
+    "pcm": "Pulse source"
+  },
+  "Wire (length, gauge): R + L, no ground": {
+    "en": "Wire (length, gauge): R + L, no ground",
+    "de": "Draht (Länge, Querschnitt): R + L, ohne Masse",
+    "yo": "Okun (gígùn, ìwọ̀n): R + L, kò ní ground",
+    "pcm": "Wire (length, gauge): R + L, no ground"
+  },
+  "Plain wire (length, mm² or AWG)": {
+    "en": "Plain wire (length, mm² or AWG)",
+    "de": "Einfacher Draht (Länge, mm² oder AWG)",
+    "yo": "Okun lásán (gígùn, mm² tàbí AWG)",
+    "pcm": "Plain wire (length, mm² or AWG)"
+  },
+  "Transmission line": {
+    "en": "Transmission line",
+    "de": "Übertragungsleitung",
+    "yo": "Ìlà gbígbé ìfihàn",
+    "pcm": "Transmission line"
+  },
+  "Differential pair": {
+    "en": "Differential pair",
+    "de": "Differenzielles Paar",
+    "yo": "Àwọn okun differential méjì",
+    "pcm": "Differential pair"
+  },
+  "Latching relay": {
+    "en": "Latching relay",
+    "de": "Rastendes Relais",
+    "yo": "Relay tí ń di ipò mú",
+    "pcm": "Latching relay"
+  },
+  "Fuse": {
+    "en": "Fuse",
+    "de": "Sicherung",
+    "yo": "Fuse",
+    "pcm": "Fuse"
+  },
+  "Current source": {
+    "en": "Current source",
+    "de": "Stromquelle",
+    "yo": "Orísun ìṣàn iná",
+    "pcm": "Current source"
+  },
+  "Transient (.tran)": {
+    "en": "Transient (.tran)",
+    "de": "Transientenanalyse (.tran)",
+    "yo": "Ìtúpalẹ̀ ìyípadà àkókò (.tran)",
+    "pcm": "Transient (.tran)"
+  },
+  "AC sweep (.ac)": {
+    "en": "AC sweep (.ac)",
+    "de": "AC-Durchlauf (.ac)",
+    "yo": "Ìṣàyẹ̀wò ìgbóhùnsáfẹ́fẹ́ AC (.ac)",
+    "pcm": "AC sweep (.ac)"
+  },
+  "DC sweep (.dc)": {
+    "en": "DC sweep (.dc)",
+    "de": "DC-Durchlauf (.dc)",
+    "yo": "Ìyípadà DC (.dc)",
+    "pcm": "DC sweep (.dc)"
+  },
+  "Operating point (.op)": {
+    "en": "Operating point (.op)",
+    "de": "Arbeitspunkt (.op)",
+    "yo": "Ibi iṣẹ́ (.op)",
+    "pcm": "Operating point (.op)"
+  },
+  "Parameter step (.step)": {
+    "en": "Parameter step (.step)",
+    "de": "Parameterschritte (.step)",
+    "yo": "Ìgbésẹ̀ parameter (.step)",
+    "pcm": "Parameter step (.step)"
+  },
+  "Tolerance (Monte Carlo, worst case)": {
+    "en": "Tolerance (Monte Carlo, worst case)",
+    "de": "Toleranz (Monte Carlo, ungünstigster Fall)",
+    "yo": "Ìyapa (Monte Carlo, ipò tó burú jù)",
+    "pcm": "Tolerance (Monte Carlo, worst case)"
+  },
+  "Noise (.noise)": {
+    "en": "Noise (.noise)",
+    "de": "Rauschen (.noise)",
+    "yo": "Ariwo (.noise)",
+    "pcm": "Noise (.noise)"
+  },
+  "Pole-zero (.pz)": {
+    "en": "Pole-zero (.pz)",
+    "de": "Pol-Nullstellen (.pz)",
+    "yo": "Pole àti zero (.pz)",
+    "pcm": "Pole-zero (.pz)"
+  },
+  "Loop gain (stability)": {
+    "en": "Loop gain (stability)",
+    "de": "Schleifenverstärkung (Stabilität)",
+    "yo": "Èrè loop (ìdúróṣinṣin)",
+    "pcm": "Loop gain (stability)"
+  },
+  "Show results (Analysis view)": {
+    "en": "Show results (Analysis view)",
+    "de": "Ergebnisse anzeigen (Analyseansicht)",
+    "yo": "Fi àwọn èsì hàn (ìwòye ìtúpalẹ̀)",
+    "pcm": "Show results (Analysis view)"
+  },
+  "Run last analysis again": {
+    "en": "Run last analysis again",
+    "de": "Letzte Analyse erneut ausführen",
+    "yo": "Tún ìtúpalẹ̀ tó kẹ́yìn ṣe",
+    "pcm": "Run last analysis again"
+  },
+  "Show tab": {
+    "en": "Show tab",
+    "de": "Tab anzeigen",
+    "yo": "Fi taabu hàn",
+    "pcm": "Show tab"
+  },
+  "AC sweep": {
+    "en": "AC sweep",
+    "de": "AC-Durchlauf",
+    "yo": "Ìṣàyẹ̀wò ìgbóhùnsáfẹ́fẹ́ AC",
+    "pcm": "AC sweep"
+  },
+  "DC sweep": {
+    "en": "DC sweep",
+    "de": "DC-Durchlauf",
+    "yo": "Ìyípadà DC",
+    "pcm": "DC sweep"
+  },
+  "Parameter step": {
+    "en": "Parameter step",
+    "de": "Parameterschritte",
+    "yo": "Ìgbésẹ̀ parameter",
+    "pcm": "Parameter step"
+  },
+  "Part Wizard…": {
+    "en": "Part Wizard…",
+    "de": "Bauteilassistent…",
+    "yo": "Olùrànlọ́wọ́ èròjà…",
+    "pcm": "Part Wizard…"
+  },
+  "Symbol editor…": {
+    "en": "Symbol editor…",
+    "de": "Symboleditor…",
+    "yo": "Olóòtú àmì…",
+    "pcm": "Symbol editor…"
+  },
+  "My parts (library)": {
+    "en": "My parts (library)",
+    "de": "Meine Bauteile (Bibliothek)",
+    "yo": "Àwọn èròjà mi (àkójọpọ̀)",
+    "pcm": "My parts (library)"
+  },
+  "Simulate an AI agent session (demo)": {
+    "en": "Simulate an AI agent session (demo)",
+    "de": "KI-Agentensitzung simulieren (Demo)",
+    "yo": "Ṣe àfọwọ́ṣe ìgbà iṣẹ́ aṣojú AI (àpẹẹrẹ)",
+    "pcm": "Simulate AI agent session (demo)"
+  },
+  "Clear activity log": {
+    "en": "Clear activity log",
+    "de": "Aktivitätsprotokoll leeren",
+    "yo": "Pa àkọsílẹ̀ ìṣe rẹ́",
+    "pcm": "Clear activity log"
+  },
+  "Clear console": {
+    "en": "Clear console",
+    "de": "Konsole leeren",
+    "yo": "Pa console rẹ́",
+    "pcm": "Clear console"
+  },
+  "Browse examples…": {
+    "en": "Browse examples…",
+    "de": "Beispiele durchsuchen…",
+    "yo": "Ṣàwárí àwọn àpẹẹrẹ…",
+    "pcm": "Browse examples…"
+  },
+  "Calculators…": {
+    "en": "Calculators…",
+    "de": "Rechner…",
+    "yo": "Àwọn ẹ̀rọ ìṣírò…",
+    "pcm": "Calculators…"
+  },
+  "Calculator window": {
+    "en": "Calculator window",
+    "de": "Rechnerfenster",
+    "yo": "Fèrèsé ẹ̀rọ ìṣírò",
+    "pcm": "Calculator window"
+  },
+  "Transformers": {
+    "en": "Transformers",
+    "de": "Transformatoren",
+    "yo": "Àwọn transformer",
+    "pcm": "Transformers"
+  },
+  "Optocouplers": {
+    "en": "Optocouplers",
+    "de": "Optokoppler",
+    "yo": "Àwọn optocoupler",
+    "pcm": "Optocouplers"
+  },
+  "Magnetic and Hall sensors": {
+    "en": "Magnetic and Hall sensors",
+    "de": "Magnet- und Hall-Sensoren",
+    "yo": "Àwọn sensor magnetic àti Hall",
+    "pcm": "Magnetic and Hall sensors"
+  },
+  "Generic analog sensor": {
+    "en": "Generic analog sensor",
+    "de": "Allgemeiner Analogsensor",
+    "yo": "Sensor analog gbogbogbò",
+    "pcm": "Generic analog sensor"
+  },
+  "Gates and inverters": {
+    "en": "Gates and inverters",
+    "de": "Gatter und Inverter",
+    "yo": "Àwọn gate àti inverter",
+    "pcm": "Gates and inverters"
+  },
+  "Classic 74xx / 4000 packages": {
+    "en": "Classic 74xx / 4000 packages",
+    "de": "Klassische 74xx-/4000-Bausteine",
+    "yo": "Àwọn IC 74xx / 4000 àtijọ́",
+    "pcm": "Classic 74xx / 4000 packages"
+  },
+  "Crystals": {
+    "en": "Crystals",
+    "de": "Quarze",
+    "yo": "Àwọn crystal",
+    "pcm": "Crystals"
+  },
+  "Oscillator modules (XO, TCXO, VCXO, MEMS)": {
+    "en": "Oscillator modules (XO, TCXO, VCXO, MEMS)",
+    "de": "Oszillatormodule (XO, TCXO, VCXO, MEMS)",
+    "yo": "Àwọn módùùlù oscillator (XO, TCXO, VCXO, MEMS)",
+    "pcm": "Oscillator modules (XO, TCXO, VCXO, MEMS)"
+  },
+  "Headers, terminals and board connectors": {
+    "en": "Headers, terminals and board connectors",
+    "de": "Stiftleisten, Klemmen und Platinenverbinder",
+    "yo": "Àwọn header, terminal àti asopọ̀ board",
+    "pcm": "Headers, terminals and board connectors"
+  },
+  "Test points": {
+    "en": "Test points",
+    "de": "Messpunkte",
+    "yo": "Àwọn ibi ìdánwò",
+    "pcm": "Test points"
+  },
+  "DC motors, fans, vibration motors": {
+    "en": "DC motors, fans, vibration motors",
+    "de": "DC-Motoren, Lüfter, Vibrationsmotoren",
+    "yo": "Àwọn mótò DC, fáànù àti mótò gbígbọn",
+    "pcm": "DC motors, fans, vibration motors"
+  },
+  "Power: +5V (rail flag, voltage source)": {
+    "en": "Power: +5V (rail flag, voltage source)",
+    "de": "Versorgung: +5V (Versorgungsmarkierung, Spannungsquelle)",
+    "yo": "Agbára: +5V (àmì agbára, orísun fólítéèjì)",
+    "pcm": "Power: +5V (rail flag, voltage source)"
+  },
+  "Power: +3.3V (rail flag, voltage source)": {
+    "en": "Power: +3.3V (rail flag, voltage source)",
+    "de": "Versorgung: +3.3V (Versorgungsmarkierung, Spannungsquelle)",
+    "yo": "Agbára: +3.3V (àmì agbára, orísun fólítéèjì)",
+    "pcm": "Power: +3.3V (rail flag, voltage source)"
+  },
+  "Power: +12V (rail flag, voltage source)": {
+    "en": "Power: +12V (rail flag, voltage source)",
+    "de": "Versorgung: +12V (Versorgungsmarkierung, Spannungsquelle)",
+    "yo": "Agbára: +12V (àmì agbára, orísun fólítéèjì)",
+    "pcm": "Power: +12V (rail flag, voltage source)"
+  },
+  "Power: -12V (rail flag, voltage source)": {
+    "en": "Power: -12V (rail flag, voltage source)",
+    "de": "Versorgung: -12V (Versorgungsmarkierung, Spannungsquelle)",
+    "yo": "Agbára: -12V (àmì agbára, orísun fólítéèjì)",
+    "pcm": "Power: -12V (rail flag, voltage source)"
+  },
+  "Power: -5V (rail flag, voltage source)": {
+    "en": "Power: -5V (rail flag, voltage source)",
+    "de": "Versorgung: -5V (Versorgungsmarkierung, Spannungsquelle)",
+    "yo": "Agbára: -5V (àmì agbára, orísun fólítéèjì)",
+    "pcm": "Power: -5V (rail flag, voltage source)"
+  },
+  "Analysis view: Transient tab": {
+    "en": "Analysis view: Transient tab",
+    "de": "Analyseansicht: Tab Transientenanalyse",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu Ìtúpalẹ̀ ìyípadà àkókò",
+    "pcm": "Analysis view: Transient tab"
+  },
+  "Analysis view: AC sweep tab": {
+    "en": "Analysis view: AC sweep tab",
+    "de": "Analyseansicht: Tab AC-Durchlauf",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu Ìṣàyẹ̀wò ìgbóhùnsáfẹ́fẹ́ AC",
+    "pcm": "Analysis view: AC sweep tab"
+  },
+  "Analysis view: DC sweep tab": {
+    "en": "Analysis view: DC sweep tab",
+    "de": "Analyseansicht: Tab DC-Durchlauf",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu Ìyípadà DC",
+    "pcm": "Analysis view: DC sweep tab"
+  },
+  "Analysis view: Operating point tab": {
+    "en": "Analysis view: Operating point tab",
+    "de": "Analyseansicht: Tab Arbeitspunkt",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu Ibi iṣẹ́",
+    "pcm": "Analysis view: Operating point tab"
+  },
+  "Analysis view: Parameter step tab": {
+    "en": "Analysis view: Parameter step tab",
+    "de": "Analyseansicht: Tab Parameterschritte",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu Ìgbésẹ̀ parameter",
+    "pcm": "Analysis view: Parameter step tab"
+  },
+  "Analysis view: FFT tab": {
+    "en": "Analysis view: FFT tab",
+    "de": "Analyseansicht: Tab FFT",
+    "yo": "Ìwòye ìtúpalẹ̀: taabu FFT",
+    "pcm": "Analysis view: FFT tab"
+  },
+  "Ideal line (Z0, delay)": {
+    "en": "Ideal line (Z0, delay)",
+    "de": "Ideale Leitung (Z0, Verzögerung)",
+    "yo": "Ìlà pípé (Z0, ìdádúró)",
+    "pcm": "Ideal line (Z0, delay)"
+  },
+  "Transmission line: Ideal line (Z0, delay)": {
+    "en": "Transmission line: Ideal line (Z0, delay)",
+    "de": "Übertragungsleitung: Ideale Leitung (Z0, Verzögerung)",
+    "yo": "Ìlà gbígbé ìfihàn: Ìlà pípé (Z0, ìdádúró)",
+    "pcm": "Transmission line: Ideal line (Z0, delay)"
+  },
+  "PCB trace (microstrip)": {
+    "en": "PCB trace (microstrip)",
+    "de": "PCB-Leiterbahn (Mikrostreifen)",
+    "yo": "Ìlà PCB (microstrip)",
+    "pcm": "PCB trace (microstrip)"
+  },
+  "Transmission line: PCB trace (microstrip)": {
+    "en": "Transmission line: PCB trace (microstrip)",
+    "de": "Übertragungsleitung: PCB-Leiterbahn (Mikrostreifen)",
+    "yo": "Ìlà gbígbé ìfihàn: Ìlà PCB (microstrip)",
+    "pcm": "Transmission line: PCB trace (microstrip)"
+  },
+  "PCB trace (stripline)": {
+    "en": "PCB trace (stripline)",
+    "de": "PCB-Leiterbahn (Streifenleitung)",
+    "yo": "Ìlà PCB (stripline)",
+    "pcm": "PCB trace (stripline)"
+  },
+  "Transmission line: PCB trace (stripline)": {
+    "en": "Transmission line: PCB trace (stripline)",
+    "de": "Übertragungsleitung: PCB-Leiterbahn (Streifenleitung)",
+    "yo": "Ìlà gbígbé ìfihàn: Ìlà PCB (stripline)",
+    "pcm": "Transmission line: PCB trace (stripline)"
+  },
+  "PCB coplanar waveguide": {
+    "en": "PCB coplanar waveguide",
+    "de": "Koplanarer PCB-Wellenleiter",
+    "yo": "Ọ̀nà ìgbì coplanar lórí PCB",
+    "pcm": "PCB coplanar waveguide"
+  },
+  "Transmission line: PCB coplanar waveguide": {
+    "en": "Transmission line: PCB coplanar waveguide",
+    "de": "Übertragungsleitung: Koplanarer PCB-Wellenleiter",
+    "yo": "Ìlà gbígbé ìfihàn: Ọ̀nà ìgbì coplanar lórí PCB",
+    "pcm": "Transmission line: PCB coplanar waveguide"
+  },
+  "Wire over ground": {
+    "en": "Wire over ground",
+    "de": "Draht über Masse",
+    "yo": "Okun lórí ground",
+    "pcm": "Wire over ground"
+  },
+  "Transmission line: Wire over ground": {
+    "en": "Transmission line: Wire over ground",
+    "de": "Übertragungsleitung: Draht über Masse",
+    "yo": "Ìlà gbígbé ìfihàn: Okun lórí ground",
+    "pcm": "Transmission line: Wire over ground"
+  },
+  "Wire pair": {
+    "en": "Wire pair",
+    "de": "Drahtpaar",
+    "yo": "Okun méjì",
+    "pcm": "Wire pair"
+  },
+  "Transmission line: Wire pair": {
+    "en": "Transmission line: Wire pair",
+    "de": "Übertragungsleitung: Drahtpaar",
+    "yo": "Ìlà gbígbé ìfihàn: Okun méjì",
+    "pcm": "Transmission line: Wire pair"
+  },
+  "Coax cable": {
+    "en": "Coax cable",
+    "de": "Koaxialkabel",
+    "yo": "Kéébù coax",
+    "pcm": "Coax cable"
+  },
+  "Transmission line: Coax cable": {
+    "en": "Transmission line: Coax cable",
+    "de": "Übertragungsleitung: Koaxialkabel",
+    "yo": "Ìlà gbígbé ìfihàn: Kéébù coax",
+    "pcm": "Transmission line: Coax cable"
+  },
+  "Twisted pair": {
+    "en": "Twisted pair",
+    "de": "Verdrilltes Paar",
+    "yo": "Okun méjì tí a yí pọ̀",
+    "pcm": "Twisted pair"
+  },
+  "Transmission line: Twisted pair": {
+    "en": "Transmission line: Twisted pair",
+    "de": "Übertragungsleitung: Verdrilltes Paar",
+    "yo": "Ìlà gbígbé ìfihàn: Okun méjì tí a yí pọ̀",
+    "pcm": "Transmission line: Twisted pair"
+  },
+  "PCB microstrip": {
+    "en": "PCB microstrip",
+    "de": "PCB-Mikrostreifen",
+    "yo": "Microstrip PCB",
+    "pcm": "PCB microstrip"
+  },
+  "Differential pair: PCB microstrip": {
+    "en": "Differential pair: PCB microstrip",
+    "de": "Differenzielles Paar: PCB-Mikrostreifen",
+    "yo": "Àwọn okun differential méjì: Microstrip PCB",
+    "pcm": "Differential pair: PCB microstrip"
+  },
+  "PCB stripline": {
+    "en": "PCB stripline",
+    "de": "PCB-Streifenleitung",
+    "yo": "Stripline PCB",
+    "pcm": "PCB stripline"
+  },
+  "Differential pair: PCB stripline": {
+    "en": "Differential pair: PCB stripline",
+    "de": "Differenzielles Paar: PCB-Streifenleitung",
+    "yo": "Àwọn okun differential méjì: Stripline PCB",
+    "pcm": "Differential pair: PCB stripline"
+  },
+  "Differential pair: Twisted pair": {
+    "en": "Differential pair: Twisted pair",
+    "de": "Differenzielles Paar: Verdrilltes Paar",
+    "yo": "Àwọn okun differential méjì: Okun méjì tí a yí pọ̀",
+    "pcm": "Differential pair: Twisted pair"
+  },
+  "Wires over ground": {
+    "en": "Wires over ground",
+    "de": "Drähte über Masse",
+    "yo": "Àwọn okun lórí ground",
+    "pcm": "Wires over ground"
+  },
+  "Differential pair: Wires over ground": {
+    "en": "Differential pair: Wires over ground",
+    "de": "Differenzielles Paar: Drähte über Masse",
+    "yo": "Àwọn okun differential méjì: Àwọn okun lórí ground",
+    "pcm": "Differential pair: Wires over ground"
+  },
+  "Ideal pair": {
+    "en": "Ideal pair",
+    "de": "Ideales Paar",
+    "yo": "Okun méjì pípé",
+    "pcm": "Ideal pair"
+  },
+  "Differential pair: Ideal pair": {
+    "en": "Differential pair: Ideal pair",
+    "de": "Differenzielles Paar: Ideales Paar",
+    "yo": "Àwọn okun differential méjì: Okun méjì pípé",
+    "pcm": "Differential pair: Ideal pair"
   }
 }
