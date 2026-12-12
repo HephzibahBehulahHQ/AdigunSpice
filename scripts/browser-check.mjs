@@ -1,4 +1,5 @@
-import puppeteer from '../simulator/ui/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js';
+import { createRequire } from 'node:module';
+const puppeteer = createRequire(new URL('../simulator/ui/package.json', import.meta.url))('puppeteer-core');
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const base = process.env.ADIGN_TEST_URL || 'http://127.0.0.1:3000';
@@ -18,7 +19,7 @@ try {
  let frame = await (await page.$('#native-studio')).contentFrame();
  await frame.goto(base + '/native/?e2e=1', {waitUntil:'networkidle2',timeout:60000});
  await frame.waitForFunction(() => window.__bs && window.__bsState, {timeout:30000});
- await frame.evaluate(async doc => { window.__bsState.U.dialog.value = null; await window.__bs.openDocJson(doc,'acceptance.bsc'); }, divider);
+ await frame.evaluate(async doc => { window.__bs.run('escape'); await window.__bs.openDocJson(doc,'acceptance.bsc'); }, divider);
  await frame.waitForFunction(() => window.__bsState.S.engineName.value === 'wasm', {timeout:30000});
  await frame.evaluate(() => window.__bs.runAnalysis('op'));
  const first = await frame.evaluate(() => ({result:window.__bs.A.analysisResult.value, error:window.__bs.A.analysisError.value}));

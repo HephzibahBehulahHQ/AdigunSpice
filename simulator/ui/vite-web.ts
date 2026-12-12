@@ -179,7 +179,7 @@ export function buildWebCatalog(srcDir: string, outDir: string, ledgerFile: stri
   // The page asks for params, equivalents and figures of every kind it loads (and the calculators and the user's own
   // models ask for any kind): a kind that has none left, or a catalog without that folder, gets an empty file of the same
   // shape, so the console shows no 404.
-  for (const dir of ['model-params', 'model-equiv', 'model-figures']) {
+  for (const dir of ['model-params', 'model-equiv', 'model-figures', 'fragment-params']) {
     for (const k of new Set([...Object.keys(byKind), ...allKinds])) {
       const f = join(outDir, dir, `${k}.json`);
       if (!existsSync(f)) writeJson(f, dir === 'model-figures' ? { kind: k, models: {}, total: 0 } : { kind: k, models: {}, ...(dir === 'model-equiv' ? { count: 0 } : { classes: {} }) });

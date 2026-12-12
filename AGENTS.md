@@ -7,3 +7,5 @@ Copy applicable company assets and guidance locally; the foundations repository 
 Retain upstream attribution, license, third-party notices and vendor-model terms. Never represent a paid service as licensed by the existing Commons Clause. Accounts, server-authorized trials, cloud saving and BOT capabilities remain disabled until implemented and validated.
 
 Work on a dedicated branch and PR. Do not merge or deploy without authorization. Keep PROJECT_STATUS.md as the one current status. Checkpoint useful changes to the work branch and verify the remote SHA before handoff. Report actual tests and limitations.
+
+The full owner-approved acceptance contract is docs/HB_ACCEPTANCE.md. Use it before extending integration. Preserve all original public site details; do not reduce acceptance to the landing/Studio shell. Four-language UI, real account/trial enforcement and Adigun BOT integration are required final acceptance, not optional features. Keep unavailable services disabled until real authorization exists.

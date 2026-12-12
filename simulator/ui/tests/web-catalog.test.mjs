@@ -43,6 +43,7 @@ test('the filter keeps allowed sources only, drops encrypted and unknown, rewrit
   const s = buildWebCatalog(tmp, out, path.join(tmp, 'ledger.json'));
   const rd = f => JSON.parse(fs.readFileSync(path.join(out, f), 'utf8'));
   // kept: a1, p1, a4 (a3 is encrypted by its status, a2 by its flag)
+  assert.deepEqual(rd('fragment-params/other.json').models, {}, 'retired non-part fits unavailable to the web build are empty rather than 404');
   assert.equal(s.kept, 3);
   assert.deepEqual(rd('models-nmos.json').map(e => e.id).sort(), ['a1', 'p1']);
   assert.deepEqual(rd('models-other-1.json').map(e => e.id), ['a4']);
