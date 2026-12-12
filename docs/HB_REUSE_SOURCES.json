@@ -63,6 +63,14 @@
       "target": "simulator/ui/src/i18n/shared-messages.json",
       "sourceSha256": "2d4ff0b7a5c762090d281196066b852473630438047bfa5d576554dda013d28d",
       "adaptation": "Literal four-language entries whose English text occurs in the native UI source; no product-domain model or user data copied."
+    },
+    {
+      "repository": "HephzibahBehulahHQ/AdigunPowerLab",
+      "revision": "70f5124748330b124efb39ac14798e45d865f007",
+      "source": "src/product-account.js",
+      "target": "simulator/ui/src/accounts/lifecycle.ts",
+      "sourceSha256": "a3623f5784749244e870ba095fa42483bd2d99ef6725535208359500d002dba4",
+      "notes": "Local adaptation of route/request lifecycle; explicit installation ID, validated server deadlines, monotonic expiry, signout fencing and completion guards added. No runtime import or service connection."
     }
   ]
 }
