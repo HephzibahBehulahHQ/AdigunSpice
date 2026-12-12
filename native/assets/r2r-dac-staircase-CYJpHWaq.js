@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "R-2R ladder DAC driven by a counter",
+  "category": "Digital and mixed",
+  "description": "The counter outputs (0 or 5 V) drive a 10 k / 20 k R-2R ladder. Each bit contributes half the weight of the one above, so the buffered output steps up in 16 equal steps of 5/16 V and then wraps: a 4-bit staircase.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":5,"simulate":{"stop":0.04,"maxStep":0.000002}},
+  "parts": [
+    {"id":"U1","type":"counter4","pins":[[9,10],[15,13],[15,11],[15,9],[15,7]],"p":{"vdd":5}},
+    {"id":"V1","type":"vpulse","pins":[[4,13],[4,17]],"p":{"v1":0,"v2":5,"width":0.0005,"period":0.001,"rise":1e-7,"fall":1e-7}},
+    {"id":"R2_3","type":"res","pins":[[18,7],[22,7]],"p":{"r":20000}},
+    {"id":"R2_2","type":"res","pins":[[18,9],[22,9]],"p":{"r":20000}},
+    {"id":"R2_1","type":"res","pins":[[18,11],[22,11]],"p":{"r":20000}},
+    {"id":"R2_0","type":"res","pins":[[18,13],[22,13]],"p":{"r":20000}},
+    {"id":"R_32","type":"res","pins":[[24,7],[24,9]],"p":{"r":10000}},
+    {"id":"R_21","type":"res","pins":[[24,9],[24,11]],"p":{"r":10000}},
+    {"id":"R_10","type":"res","pins":[[24,11],[24,13]],"p":{"r":10000}},
+    {"id":"RT","type":"res","pins":[[24,13],[24,17]],"p":{"r":20000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[28,5],[28,7],[34,6]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"GND1","type":"gnd","pins":[[14,20]]}
+  ],
+  "wires": [
+    [4,10,4,13], [4,17,4,20], [4,10,9,10], [15,7,18,7], [22,7,24,7], [15,9,18,9],
+    [22,9,24,9], [15,11,18,11], [22,11,24,11], [15,13,18,13], [22,13,24,13], [24,17,24,20],
+    [24,5,24,7], [24,5,28,5], [28,7,28,9], [28,9,35,9], [35,6,35,9], [34,6,35,6],
+    [35,6,37,6], [4,20,14,20], [14,20,24,20]
+  ],
+  "labels": [
+    {"name":"VDAC","at":[37,6]},
+    {"name":"MSB_Q3","at":[15,7]},
+    {"name":"LSB_Q0","at":[15,13]}
+  ],
+  "probes": [
+    {"label":"V DAC","kind":"v","at":[37,6]},
+    {"label":"MSB (Q3)","kind":"v","at":[15,7]},
+    {"label":"LSB (Q0)","kind":"v","at":[15,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[40.8,2.6],"text":"WHAT IT DOES: turns a 4-bit binary\\nnumber into a voltage. A counter\\nsupplies the number, and the voltage\\nVDAC climbs in 16 equal steps of\\n0.3125 V from 0 to 4.69 V, then\\nfalls back to 0 and starts again: a\\nstaircase. (A digital-to-analog\\nconverter, or DAC, does this job.)","explain":true},
+    {"kind":"text","at":[2,-6.7],"text":"HOW IT WORKS: U1 counts a 1 kHz clock, and each of its outputs Q0 to Q3\\nis either 0 V or 5 V. They feed a ladder of 20 kΩ and 10 kΩ resistors\\nwith the property that, seen from each rung looking toward the end, the\\nresistance is always 20 kΩ. Every time the signal passes a rung the\\nladder splits it in half, so Q3 reaches the output with weight 1/2, Q2\\nwith 1/4, Q1 with 1/8, Q0 with 1/16. The output voltage is therefore 5 V\\nx count/16. Buffer U2 is wired as a follower (its output goes back to\\nits - input), so it copies the ladder voltage without drawing current\\nfrom the ladder, which would change the weights.\\nExample: at count 5 (0101) Q2 and Q0 are high: 5 V × (1/4 + 1/16) =\\n1.5625 V.","explain":true},
+    {"kind":"text","at":[21.8,-6.7],"text":"WATCH: VDAC is 0.313 V after the first clock edge at 0 s and rises by\\n0.3125 V each millisecond: 0.625 V at 1.3 ms, 2.498 V at 7.3 ms when\\nonly MSB (Q3) is high (count 8), 3.123 V at 9.3 ms. After count 15 (4.69\\nV) it drops to 0 at 15.3 ms and the staircase repeats.\\n\\nTRY: change RT from 20 kΩ to 10 kΩ. The ladder is no longer closed by\\nthe right resistance, so the weights are wrong and the steps become\\nuneven: count 1 gives 0.234 V instead of 0.3125 V, count 7 gives 2.047 V\\nand count 8 gives 2.483 V, so the step from 7 to 8 is 0.44 V, much\\nbigger than the 0.3 V average.","explain":true},
+    {"kind":"text","at":[5,17.2],"text":"V1: 1 kHz clock\\nfor the counter.","explain":true},
+    {"kind":"text","at":[2,5],"text":"U1 counts. Q3\\n(MSB) to Q0\\n(LSB) are the\\nnumber.","explain":true},
+    {"kind":"text","at":[25.8,11.5],"text":"Ladder: each 2R (20 k)\\nresistor takes one bit, and\\n10 k resistors join the\\nnodes. RT (20 k) closes the\\nend. Bits lower down are\\nhalved at every rung.","explain":true},
+    {"kind":"text","at":[33,10],"text":"U2 is a voltage\\nfollower: it\\nbuffers the ladder\\noutput.","explain":true}
+  ]
+}
+`;export{e as default};

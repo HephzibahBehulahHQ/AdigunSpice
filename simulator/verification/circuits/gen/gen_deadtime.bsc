@@ -1,0 +1,237 @@
+{
+ "bsc": 1,
+ "name": "gen_deadtime",
+ "category": "Verification",
+ "description": "Dead-time generator, td 500 ns, on a 100 kHz 50 % square: each output is high for half a period less td, so both duties are 0.5 - td f = 0.45 and they never overlap. W1-05 (outB starting low, fixed by F3). The 10 ns output edges are resolved at a 0.1 ns step (at 10 ns the pointwise check measured the interpolation of the edges). The edges start at the interpolated input crossing: they started at the accepted point of the event, up to 1 ns late (0.40 ns at a 1 ns step). Exact edge, input crossing 2.55 V at 5.1 ns into its 10 ns ramp, then td and the smoothstep behind 50 ohm into 10 k: outA crosses 2.5 V 1510.1167 ns into the period; the engine gives 1510.1167 ns at 1 ns and 0.1 ns steps, ngspice 1509.972 ns at 1 ns and 1510.115 ns at 0.1 ns",
+ "parts": [
+  {
+   "id": "VI",
+   "type": "vpulse",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "v1": 0,
+    "v2": 5,
+    "width": 4.99e-06,
+    "period": 1e-05,
+    "delay": 1e-06,
+    "rise": 1e-08,
+    "fall": 1e-08
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     4,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "U1",
+   "type": "deadtime",
+   "pins": [
+    [
+     14,
+     5
+    ],
+    [
+     20,
+     4
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     17,
+     10
+    ]
+   ],
+   "p": {
+    "td": 5e-07
+   }
+  },
+  {
+   "id": "GND2",
+   "type": "gnd",
+   "pins": [
+    [
+     17,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "RA",
+   "type": "res",
+   "pins": [
+    [
+     30,
+     4
+    ],
+    [
+     34,
+     4
+    ]
+   ],
+   "p": {
+    "r": 10000
+   }
+  },
+  {
+   "id": "GND3",
+   "type": "gnd",
+   "pins": [
+    [
+     36,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "RB",
+   "type": "res",
+   "pins": [
+    [
+     44,
+     4
+    ],
+    [
+     48,
+     4
+    ]
+   ],
+   "p": {
+    "r": 10000
+   }
+  },
+  {
+   "id": "GND4",
+   "type": "gnd",
+   "pins": [
+    [
+     50,
+     4
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   4,
+   4,
+   2
+  ],
+  [
+   4,
+   8,
+   4,
+   10
+  ],
+  [
+   14,
+   5,
+   12,
+   5
+  ],
+  [
+   20,
+   4,
+   22,
+   4
+  ],
+  [
+   20,
+   6,
+   22,
+   6
+  ],
+  [
+   17,
+   10,
+   17,
+   12
+  ],
+  [
+   30,
+   4,
+   28,
+   4
+  ],
+  [
+   34,
+   4,
+   36,
+   4
+  ],
+  [
+   44,
+   4,
+   42,
+   4
+  ],
+  [
+   48,
+   4,
+   50,
+   4
+  ]
+ ],
+ "labels": [
+  {
+   "name": "IN",
+   "at": [
+    4,
+    2
+   ]
+  },
+  {
+   "name": "IN",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "name": "OA",
+   "at": [
+    22,
+    4
+   ]
+  },
+  {
+   "name": "OB",
+   "at": [
+    22,
+    6
+   ]
+  },
+  {
+   "name": "OA",
+   "at": [
+    28,
+    4
+   ]
+  },
+  {
+   "name": "OB",
+   "at": [
+    42,
+    4
+   ]
+  }
+ ],
+ "probes": []
+}

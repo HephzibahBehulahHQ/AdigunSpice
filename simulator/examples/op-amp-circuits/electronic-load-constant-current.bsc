@@ -1,0 +1,39 @@
+{
+  "bsc": 1,
+  "name": "Constant-current electronic load",
+  "category": "Op-amp circuits",
+  "description": "The op-amp drives a power MOSFET until the voltage across the 0.5 Ω sense resistor equals the set voltage, so the load draws Vset / 0.5 Ω whatever the source does. A source under test (8 to 16 V triangle behind 1 Ω) sweeps in voltage while the set voltage steps from 0.5 V to 1.0 V: the current holds 1 A and then 2 A.",
+  "sim": {"dt":0.000004,"speed":0.002,"vRange":18,"simulate":{"stop":0.02,"maxStep":0.000008}},
+  "parts": [
+    {"id":"VS","type":"vfunc","pins":[[11,14],[11,18]],"p":{"wave":"triangle","freq":100,"vpp":8,"levels":"custom","offset":12}},
+    {"id":"RSRC","type":"res","pins":[[9,9],[13,9]],"p":{"r":1}},
+    {"id":"VSET","type":"vpwl","pins":[[11,34],[11,38]],"p":{"points":[[0,0.5],[0.01,0.5],[0.010001,1],[1,1]]}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[8,27],[8,25],[14,26]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[19,14],[16,16],[19,18]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RSN","type":"res","pins":[[18,24],[18,28]],"p":{"r":0.5}},
+    {"id":"GND1","type":"gnd","pins":[[11,18]]},
+    {"id":"GND2","type":"gnd","pins":[[11,38]]},
+    {"id":"GND3","type":"gnd","pins":[[18,28]]}
+  ],
+  "wires": [
+    [9,14,11,14], [9,9,9,14], [7,34,11,34], [7,27,7,34], [7,27,8,27], [13,9,19,9],
+    [19,9,19,14], [14,26,15,26], [15,16,15,26], [15,16,16,16], [7,25,8,25], [7,23,7,25],
+    [7,23,18,23], [18,23,18,24], [18,23,19,23], [19,18,19,23]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[13,9]},
+    {"name":"SENSE","at":[8,25]},
+    {"name":"SET","at":[11,34]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[13,9]},
+    {"label":"V sense","kind":"v","at":[8,25]},
+    {"label":"V set","kind":"v","at":[11,34]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18,7],"text":"WHAT IT DOES: draws a fixed current from whatever source is connected, however\nits voltage changes. It tests power supplies and batteries. VSET picks the\ncurrent: 0.5 V gives 1 A, 1.0 V gives 2 A.\n\nHOW IT WORKS: the current that flows through M1 also flows through RSN (0.5 Ω),\nand RSN turns it into a voltage: 0.5 V per 1 A. The op-amp compares that voltage\n(SENSE) with VSET and moves M1's gate. If SENSE is below VSET, the output rises\nand M1 turns on harder. If above, M1 eases off. It settles only when SENSE\nequals VSET, so the current is VSET/0.5 Ω. M1 takes up whatever voltage is left,\nso the source can move freely.\n\nWATCH: VS sweeps 8 to 16 V and V drain follows (6 to 15 V), but V sense stays at\n0.5 V, so the current stays 1.0 A. At 10 ms VSET steps to 1.0 V and the current\nbecomes 2.0 A.\n\nTRY: change RSN to 1 Ω. Each volt on RSN is now only 1 A, so the load draws 0.5\nA and then 1.0 A.","explain":true},
+    {"kind":"text","at":[0,20],"text":"The source under test: a\n8 to 16 V triangle with\n1 Ω of its own\nresistance, so V drain\nis a little below it.","explain":true},
+    {"kind":"text","at":[21,22],"text":"RSN measures the current. U1\nsteers M1 until RSN's\nvoltage equals VSET.","explain":true},
+    {"kind":"text","at":[1,35],"text":"VSET is the dial. It\nsteps from 0.5 V to 1.0\nV.","explain":true}
+  ]
+}

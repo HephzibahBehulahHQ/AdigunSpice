@@ -1,0 +1,65 @@
+var e=`{
+  "bsc": 1,
+  "name": "Charlieplexing: 3 pins drive 6 LEDs",
+  "category": "Displays",
+  "description": "Charlieplexing uses three-state outputs to light n(n−1) LEDs from n pins: three lines carry six LEDs, one in each direction between every pair. For each step one line is driven high, one low and the third is switched to high impedance by its tri-state buffer, so exactly one LED conducts. The lines swing 3.3 V on purpose: the released line floats, and two LEDs in series through it (about 2 V each) would conduct a ghost current of 0.5 to 0.9 mA from 5 V, but not from 3.3 V (about 1 µA here). A controller steps through all six at 6 kHz (the eye sees them all lit).",
+  "sim": {"dt":5e-7,"speed":0.00012,"vRange":5,"simulate":{"stop":0.0012,"maxStep":0.0000012499999999999999}},
+  "parts": [
+    {"id":"U1","type":"ctrl","pins":[[17,24],[23,19],[23,21],[23,23],[23,25],[23,27],[23,29],[20,33]],"p":{"inputs":1,"outputs":6,"fs":6000,"vhi":3.3,"vref":3.3,"code":"fn init(s) { s.n = 0; s.hi = [0, 1, 0, 2, 1, 2]; s.lo = [1, 0, 2, 0, 2, 1]; }\\nfn step(s, t, ain) {\\n  let k = s.n % 6;\\n  let h = s.hi[k]; let l = s.lo[k];\\n  for i in 0..3 { dout(i, i == h); dout(3 + i, !(i == h || i == l)); }\\n  s.n += 1;\\n}"}},
+    {"id":"T0","type":"gate","variant":"tri_buf","pins":[[29,14],[32,12],[35,14]],"p":{"vcc":3.3}},
+    {"id":"T1","type":"gate","variant":"tri_buf","pins":[[29,26],[32,24],[35,26]],"p":{"vcc":3.3}},
+    {"id":"T2","type":"gate","variant":"tri_buf","pins":[[29,38],[32,36],[35,38]],"p":{"vcc":3.3}},
+    {"id":"R0","type":"res","pins":[[41,12],[44,12]],"p":{"r":330}},
+    {"id":"D01","type":"led","pins":[[44,12],[48,12]],"p":{"color":"red"}},
+    {"id":"R1","type":"res","pins":[[54,12],[57,12]],"p":{"r":330}},
+    {"id":"D10","type":"led","pins":[[57,12],[61,12]],"p":{"color":"green"}},
+    {"id":"R2","type":"res","pins":[[67,12],[70,12]],"p":{"r":330}},
+    {"id":"D02","type":"led","pins":[[70,12],[74,12]],"p":{"color":"red"}},
+    {"id":"R3","type":"res","pins":[[41,24],[44,24]],"p":{"r":330}},
+    {"id":"D20","type":"led","pins":[[44,24],[48,24]],"p":{"color":"green"}},
+    {"id":"R4","type":"res","pins":[[54,24],[57,24]],"p":{"r":330}},
+    {"id":"D12","type":"led","pins":[[57,24],[61,24]],"p":{"color":"red"}},
+    {"id":"R5","type":"res","pins":[[67,24],[70,24]],"p":{"r":330}},
+    {"id":"D21","type":"led","pins":[[70,24],[74,24]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[16,25]]},
+    {"id":"GND2","type":"gnd","pins":[[20,34]]}
+  ],
+  "wires": [
+    [16,24,17,24], [16,24,16,25], [20,33,20,34], [23,19,24,19], [24,14,24,19], [24,14,29,14],
+    [23,21,25,21], [25,21,25,26], [25,26,29,26], [30,24,30,27], [30,24,32,24], [30,27,23,27],
+    [23,29,32,29], [32,29,32,36], [23,23,24,23], [24,23,24,28], [24,28,28,28], [28,38,29,38],
+    [28,38,28,28], [32,11,32,12], [36,12,36,14], [62,12,67,12], [39,16,49,16], [39,16,39,12],
+    [62,12,62,16], [62,12,61,12], [49,16,62,16], [49,16,49,24], [36,12,39,12], [39,12,41,12],
+    [36,14,35,14], [49,24,48,24], [50,24,52,24], [76,24,76,19], [76,24,74,24], [54,12,52,12],
+    [50,26,35,26], [50,26,50,24], [76,19,52,19], [52,24,52,19], [52,24,54,24], [52,12,52,19],
+    [52,12,48,12], [68,28,77,28], [68,28,68,26], [68,28,68,35], [68,26,65,26], [36,24,36,35],
+    [36,24,41,24], [77,28,77,12], [77,12,74,12], [36,35,36,38], [36,35,68,35], [65,26,65,24],
+    [65,24,67,24], [65,24,61,24], [36,38,35,38]
+  ],
+  "labels": [
+    {"name":"E0","at":[32,11]},
+    {"name":"E0","at":[23,25]},
+    {"name":"L0","at":[35,14]},
+    {"name":"L1","at":[35,26]},
+    {"name":"L2","at":[35,38]}
+  ],
+  "probes": [
+    {"label":"I LED 01","kind":"i","part":"D01"},
+    {"label":"I LED 10","kind":"i","part":"D10"},
+    {"label":"I LED 02","kind":"i","part":"D02"},
+    {"label":"I LED 20","kind":"i","part":"D20"},
+    {"label":"I LED 12","kind":"i","part":"D12"},
+    {"label":"I LED 21","kind":"i","part":"D21"},
+    {"label":"L0","kind":"v","at":[35,14]},
+    {"label":"L1","kind":"v","at":[35,26]},
+    {"label":"L2","kind":"v","at":[35,38]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[37.3,26.96],"text":"WHAT IT DOES: lights six LEDs, one at a time, with only three controller lines. Direct\\nwiring would take six.\\n\\nHOW IT WORKS: each pair of lines, L0-L1, L0-L2 and L1-L2, has two LEDs between them,\\npointing in opposite directions (D01 and D10, and so on). An LED lights only when the line\\nat its anode is high and the line at its cathode is low. At each step, U1 makes one line\\nhigh and one line low, and tells the tri-state gate T of the third line to let go of it\\n(high impedance), so that line floats and neither pulls current in nor out. Only the one\\nLED that points from the high line to the low line then conducts. Each LED has its own 330\\nΩ resistor. U1 goes through all six LEDs at 6 kHz, 167 µs each, so each is on one sixth of\\nthe time and the eye sees them all lit.","explain":true},
+    {"kind":"text","at":[37.3,35.68],"text":"WATCH: in the first step L0 is high (3.1 V), L1 is low (0.15 V) and L2 floats\\nnear 1.8 V, and I LED 01 is 3.6 mA. The next steps light 10, 02, 20, 12 and 21\\nin turn, 2.9 to 3.6 mA each. The lines swing only 3.3 V, so the two LEDs in\\nseries through the floating line (about 3.8 V needed) do not conduct: every\\nother LED carries only microamps. From 5 V there was a ghost current of 0.5 to\\n0.9 mA.\\n\\nTRY: set R0 to 1k. D01 falls from 3.6 mA to 1.5 mA while the other five LEDs are\\nunchanged.","explain":true},
+    {"kind":"text","at":[20.7,36.06],"text":"U1 decides, for each\\nstep, which line is\\nhigh, which is low\\nand which is\\nreleased.","explain":true},
+    {"kind":"text","at":[34.05,18.84],"text":"Each tri-state gate\\neither passes its drive\\nlevel on to its line or\\ndisconnects it, so the\\ncontroller can release a\\nline.","explain":true},
+    {"kind":"text","at":[38.52,5.76],"text":"One resistor and LED for\\neach direction between a\\npair of lines. R0 and D01\\nlight when L0 is high and\\nL1 low.","explain":true}
+  ]
+}
+`;export{e as default};

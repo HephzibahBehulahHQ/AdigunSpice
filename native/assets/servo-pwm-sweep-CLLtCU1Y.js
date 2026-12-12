@@ -1,0 +1,35 @@
+var e=`{
+  "bsc": 1,
+  "name": "RC servo driven by a 50 Hz PWM",
+  "category": "Power and drives",
+  "description": "The PWM modulator turns V ctrl into 50 Hz pulses: 0.25 V gives 1 ms (0°), 0.5 V gives 2 ms (180°). V ctrl sweeps from 1 ms to 2 ms and back, and the servo horn follows at its 600 °/s slew rate. Watch the servo’s supply current jump while it moves and drop to its idle current when it arrives.",
+  "sim": {"dt":0.00001,"speed":0.2,"vRange":5,"simulate":{"stop":1.6,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VCTRL","type":"vpwl","pins":[[4,8],[4,12]],"p":{"points":[[0,0.25],[0.2,0.25],[0.7,0.5],[1,0.5],[1.2,0.25],[1.6,0.25]]}},
+    {"id":"U1","type":"pwmgen","pins":[[8,8],[16,8],[12,11]],"p":{"freq":50,"vramp_lo":0,"vramp_hi":5,"vhi":5,"tr":0.000001}},
+    {"id":"M1","type":"servo","variant":"analog","pins":[[20,8],[24,4],[24,12]],"p":{"range":180,"speed":600,"pw_min":0.001,"pw_max":0.002,"angle":0}},
+    {"id":"VS","type":"vdc","pins":[[30,7],[30,11]],"p":{"v":5}},
+    {"id":"GND1","type":"gnd","pins":[[18,16]]}
+  ],
+  "wires": [
+    [4,8,8,8], [4,12,4,16], [12,11,12,16], [16,8,20,8], [24,12,24,16], [24,2,24,4],
+    [24,2,30,2], [30,2,30,7], [30,11,30,16], [4,16,12,16], [12,16,18,16], [18,16,24,16],
+    [24,16,30,16]
+  ],
+  "labels": [
+    {"name":"CTRL","at":[8,8]},
+    {"name":"SIG","at":[20,8]}
+  ],
+  "probes": [
+    {"label":"V ctrl","kind":"v","at":[8,8]},
+    {"label":"Servo signal","kind":"v","at":[20,8]},
+    {"label":"I servo","kind":"i","part":"M1","pin":1}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-12.5],"text":"WHAT IT DOES: sweeps a hobby servo from 0 to 180 degrees and back, using a control\\nvoltage that is turned into pulses.\\n\\nHOW IT WORKS: an RC servo reads the width of a pulse that repeats every 20 ms: 1 ms\\nmeans 0 degrees, 2 ms means 180 degrees. U1 compares V ctrl with a 0 to 5 V ramp that\\nrestarts every 20 ms and holds its output at 5 V while the ramp is below V ctrl, so the\\npulse width is V ctrl / 5 V of the 20 ms: 0.25 V gives 1 ms, 0.5 V gives 2 ms. V ctrl\\nwaits at 0.25 V, rises to 0.5 V between 0.2 s and 0.7 s, holds, and returns between 1.0\\ns and 1.2 s. The servo's own electronics move the horn toward the commanded angle at up\\nto 600 degrees per second, and its motor draws current only while the horn moves.\\n\\nWATCH: the pulses grow from 1.000 ms to 2.000 ms as V ctrl rises. I servo is 6 mA at\\nrest and between 0.25 A and 0.81 A while the horn moves (mean 0.48 A).\\n\\nTRY: set M1's speed to 200 degrees per second: the command ends at 0.7 s, but the horn\\nneeds 0.9 s for 180 degrees, so the supply current is still 0.81 A at 1.0 s and drops to\\nrest only at about 1.1 s.","explain":true},
+    {"kind":"text","at":[4,2.6],"text":"U1 turns V ctrl into 50 Hz\\npulses of 1 ms to 2 ms.","explain":true},
+    {"kind":"text","at":[16,11.5],"text":"The servo reads the\\npulse width: 1 ms is 0\\ndegrees, 2 ms is 180\\ndegrees.","explain":true},
+    {"kind":"text","at":[17,2.2],"text":"VS supplies 5 V: 6 mA at\\nrest.","explain":true}
+  ]
+}
+`;export{e as default};

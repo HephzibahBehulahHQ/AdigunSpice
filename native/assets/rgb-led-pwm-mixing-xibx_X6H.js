@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "RGB LED colour mixing with PWM",
+  "category": "Displays",
+  "description": "Three 1 kHz PWM signals drive the red, green and blue dies of a common-cathode RGB LED at 80 %, 30 % and 10 % duty: the eye averages them to orange. Each die has its own resistor because the forward voltages differ (red about 2 V, green and blue about 3 V). Change a source’s width to mix another colour. I R / I G / I B show each die’s current pulses.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":5,"simulate":{"stop":0.005,"maxStep":0.000005}},
+  "parts": [
+    {"id":"VR","type":"vpulse","pins":[[4,8],[4,12]],"p":{"v1":0,"v2":5,"rise":1e-7,"fall":1e-7,"width":0.0008,"period":0.001}},
+    {"id":"VG","type":"vpulse","pins":[[8,10],[8,14]],"p":{"v1":0,"v2":5,"rise":1e-7,"fall":1e-7,"width":0.0003,"period":0.001}},
+    {"id":"VB","type":"vpulse","pins":[[12,12],[12,16]],"p":{"v1":0,"v2":5,"rise":1e-7,"fall":1e-7,"width":0.0001,"period":0.001}},
+    {"id":"RR","type":"res","pins":[[9,8],[13,8]],"p":{"r":150}},
+    {"id":"RG","type":"res","pins":[[11,10],[15,10]],"p":{"r":100}},
+    {"id":"RB","type":"res","pins":[[13,12],[17,12]],"p":{"r":100}},
+    {"id":"D1","type":"led_rgb","variant":"cc","pins":[[18,8],[18,10],[18,12],[22,10]]},
+    {"id":"GND1","type":"gnd","pins":[[16,18]]}
+  ],
+  "wires": [
+    [4,8,9,8], [13,8,18,8], [8,10,11,10], [15,10,18,10], [12,12,13,12], [17,12,18,12],
+    [4,12,4,18], [8,14,8,18], [12,16,12,18], [22,10,22,18], [4,18,8,18], [8,18,12,18],
+    [12,18,16,18], [16,18,22,18]
+  ],
+  "labels": [
+    {"name":"PWM_R","at":[4,8]},
+    {"name":"PWM_G","at":[8,10]},
+    {"name":"PWM_B","at":[12,12]}
+  ],
+  "probes": [
+    {"label":"PWM red","kind":"v","at":[4,8]},
+    {"label":"I R","kind":"i","part":"RR"},
+    {"label":"I G","kind":"i","part":"RG"},
+    {"label":"I B","kind":"i","part":"RB"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.54,6.06],"text":"WHAT IT DOES: mixes red, green and blue light in set proportions to\\nmake orange, by switching each colour on for a different share of the\\ntime.\\n\\nHOW IT WORKS: an RGB LED holds three small LEDs, red, green and blue,\\nin one package with their cathodes joined to ground. Each has a 1 kHz\\npulse source of 0 to 5 V. While a pulse is high, current flows through\\nits resistor and its LED. The pulses are 0.8 ms, 0.3 ms and 0.1 ms\\nwide, so the colours are on for 80 %, 30 % and 10 % of every 1 ms.\\nThat is too fast for the eye, which sees brightness in proportion to\\nthe share of the time a colour is on, so it sees bright red, medium\\ngreen and dim blue, which mix to orange. Each colour has its own\\nresistor because the LEDs drop different voltages: red about 2 V,\\ngreen and blue about 3 V. The same resistor would give them very\\ndifferent currents.\\n\\nWATCH: PWM red is high for 0.8 ms of each 1 ms. I R, I G and I B are\\npulses of about 20, 19 and 19 mA, and their averages are 16 mA, 5.7 mA\\nand 1.9 mA, which is 80 : 30 : 10 in proportion.\\n\\nTRY: widen VG's pulse to 0.8 ms. The green average rises from 5.7 mA\\nto 15 mA, about the same as red, and the mix turns yellow.","explain":true},
+    {"kind":"text","at":[4.63,18.66],"text":"Three PWM sources, one\\nper colour. The pulse\\nwidth, not the height,\\nsets that colour's\\nbrightness.","explain":true},
+    {"kind":"text","at":[12.1,3.5],"text":"Each resistor sets the\\npulse current of its\\nLED, and RR is bigger\\nbecause red drops less\\nvoltage.","explain":true},
+    {"kind":"text","at":[21.3,6.18],"text":"The RGB LED. The\\nthree dies share\\none cathode, which\\ngoes to ground.","explain":true}
+  ]
+}
+`;export{e as default};

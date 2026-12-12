@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "Inverting buck-boost, 12 V to −12 V",
+  "category": "Switching converters",
+  "description": "L1 charges from 12 V while M1 is on, then pushes its current up through D1 out of the output node, so VOUT goes negative: Vout = −Vin·D/(1 − D) ≈ −12 V at 52 % duty.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":14,"simulate":{"stop":0.01,"maxStep":5e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,5],[2,9]],"p":{"v":12}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[6,2],[8,-1],[10,2]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG1","type":"vpulse","pins":[[8,-1],[8,-5]],"p":{"v1":0,"v2":10,"delay":0,"width":0.0000052,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"L1","type":"ind","pins":[[14,5],[14,9]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[19,2],[15,2]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"C1","type":"cap","pins":[[20,5],[20,9]],"p":{"c":0.00022,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[24,5],[24,9]],"p":{"r":24}},
+    {"id":"GND1","type":"gnd","pins":[[8,12]]}
+  ],
+  "wires": [
+    [2,2,2,5], [2,9,2,12], [2,2,6,2], [8,-5,11,-5], [11,-5,11,2], [10,2,11,2],
+    [11,2,12,2], [12,2,14,2], [14,2,14,5], [14,9,14,12], [14,2,15,2], [19,2,20,2],
+    [20,2,20,5], [20,9,20,12], [20,2,24,2], [24,2,24,5], [24,9,24,12], [2,12,8,12],
+    [8,12,14,12], [14,12,20,12], [20,12,24,12]
+  ],
+  "labels": [
+    {"name":"SW","at":[12,2]},
+    {"name":"VOUT","at":[24,2]}
+  ],
+  "probes": [
+    {"label":"V SW","kind":"v","at":[12,2]},
+    {"label":"V out","kind":"v","at":[24,2]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[27,-5],"text":"WHAT IT DOES: makes a negative voltage from a positive\\nsupply: +12 V in, -12.7 V out. (Buck-boost converters can\\nstep up or down. This one inverts.)\\n\\nHOW IT WORKS: M1 is on for 5.2 µs of every 10 µs. While it\\nis on, SW is at 12 V and L1 goes from SW to ground, so the\\nfull 12 V is across L1 and its current ramps up 0.26 A per\\nus, from 0.45 A to 1.78 A. D1 is blocked, because SW is\\nabove the output, and C1 alone feeds the load. When M1\\nturns off, L1's current can't stop. It keeps flowing\\ndownward through L1 to ground, and the only way to keep\\nthat current going is to drag SW below ground until D1\\nconducts. Current then flows from the output node, through\\nD1 and L1, to ground: that pulls the output node below\\nground, charging C1 negative, and the 12.7 V across L1 now\\nramps its current back down. The charge delivered to the\\noutput per cycle sets how negative it gets: the ramp up\\nand ramp down must cancel, 12 V × 5.2 µs = (|Vout|) × 4.8\\nµs, so |Vout| = Vin × D / (1 - D) = 13 V ideal, 12.7 V\\nmeasured. No feedback: the duty alone sets Vout.","explain":true},
+    {"kind":"text","at":[27,10.5],"text":"WATCH: V SW is 12 V while M1 is on and -13 V while it is\\noff. I L1 is a triangle between 0.45 A and 1.78 A. I D1 is\\nthe falling half of it. V out is -12.74 V with 0.07 V of\\nripple after about 10 ms. Start-up is violent: the empty\\nC1 lets L1 current climb to 23 A in 0.3 ms, and V out\\novershoots to -20 V at 0.7 ms before settling.\\n\\nTRY: set VG1 width to 3.5 µs (35 %). V out falls to -6.8 V\\n(ideal -12 V × 0.35 / 0.65 = -6.5 V) and L1 current drops\\nto zero for part of each cycle.","explain":true},
+    {"kind":"text","at":[3.5,4],"text":"M1 connects 12 V to SW for 5.2 µs\\nof every 10 µs (52 %). VG1 sits\\nbetween the gate and SW, because\\nM1's source moves with SW.","explain":true},
+    {"kind":"text","at":[12.5,-4.5],"text":"D1 lets L1's current pull\\ncurrent out of the output\\nnode when M1 is off, and\\nkeeps C1 from discharging\\nwhen M1 is on.","explain":true},
+    {"kind":"text","at":[15,13.3],"text":"L1 (47 µH) is the energy store. C1\\n(220 µF) holds the negative output,\\nwhich pushes 12.7 V / 24 Ω = 0.53 A\\nthrough RL.","explain":true}
+  ]
+}
+`;export{e as default};

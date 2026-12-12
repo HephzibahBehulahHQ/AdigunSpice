@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Hartley oscillator (tapped inductor, about 1 MHz)",
+  "category": "Oscillators",
+  "description": "The tank is two 5 µH inductors in series with a 2.53 nF capacitor across them. The tap joins the supply, so collector and base are driven in antiphase and the common-emitter stage supplies the extra 180°. The supply step starts it and the swing settles at several volts around 1 MHz.",
+  "sim": {"dt":5e-9,"speed":0.00001,"vRange":22,"simulate":{"stop":0.00006,"maxStep":1e-8}},
+  "parts": [
+    {"id":"VCC","type":"vpulse","pins":[[8,37],[8,41]],"p":{"v1":0,"v2":9,"rise":0.000001,"fall":0.000001,"width":10,"period":20}},
+    {"id":"R1","type":"res","pins":[[12,21],[12,25]],"p":{"r":47000}},
+    {"id":"R2","type":"res","pins":[[12,37],[12,41]],"p":{"r":12000}},
+    {"id":"CC","type":"cap","pins":[[10,31],[14,31]],"p":{"c":1e-8}},
+    {"id":"Q1","type":"npn","pins":[[21,29],[18,31],[21,33]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[20,39],[20,43]],"p":{"r":1000}},
+    {"id":"CE","type":"cap","pins":[[24,39],[24,43]],"p":{"c":1e-7}},
+    {"id":"L1","type":"ind","pins":[[18,15],[22,15]],"p":{"l":0.000005}},
+    {"id":"L2","type":"ind","pins":[[10,15],[14,15]],"p":{"l":0.000005}},
+    {"id":"CT","type":"cap","pins":[[18,9],[22,9]],"p":{"c":2.53e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,41]]},
+    {"id":"GND2","type":"gnd","pins":[[12,41]]},
+    {"id":"GND3","type":"gnd","pins":[[20,43]]},
+    {"id":"GND4","type":"gnd","pins":[[24,43]]}
+  ],
+  "wires": [
+    [8,36,8,37], [12,20,12,21], [22,15,23,15], [9,15,10,15], [21,33,21,39], [20,39,21,39],
+    [21,39,24,39], [12,25,14,25], [14,25,14,31], [14,31,18,31], [14,31,14,37], [12,37,14,37],
+    [21,28,21,29], [18,28,21,28], [18,15,18,28], [18,9,18,15], [10,19,10,31], [10,19,14,19],
+    [14,15,14,19], [14,7,14,15], [14,7,22,7], [22,7,22,9]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,36]},
+    {"name":"VCC","at":[12,20]},
+    {"name":"VCC","at":[23,15]},
+    {"name":"VCC","at":[9,15]},
+    {"name":"COLLECTOR","at":[21,29]},
+    {"name":"FEEDBACK","at":[10,31]},
+    {"name":"BASE","at":[12,25]}
+  ],
+  "probes": [
+    {"label":"V collector","kind":"v","at":[21,29]},
+    {"label":"V feedback","kind":"v","at":[10,31]},
+    {"label":"V base","kind":"v","at":[12,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-22.4,7.36],"text":"WHAT IT DOES: makes a sine wave at 1 MHz from a transistor and a tapped coil.\\n\\nHOW IT WORKS: the tank is two coils, L1 and L2, 5 µH each and in series, with the\\ncapacitor CT across the pair, which resonates at about 1 MHz. The point between the two\\ncoils, the tap, is connected to the supply, so as the tank swings, the voltage at the\\ncollector end and at the other end (FEEDBACK) go in opposite directions, around the supply\\nvoltage. Q1 is a common-emitter amplifier, which flips the signal over. CC carries the\\nFEEDBACK end to Q1's base. Because the tank's far end is already upside down compared with\\nthe collector, and Q1 flips again, the feedback arrives in step with the original signal,\\nwhich is the positive feedback needed for oscillation. The supply steps on at the start,\\nand that kicks the tank into ringing. The swing grows until the transistor's limits stop\\nit. RE and CE set the DC current and keep it steady.\\n\\nWATCH: V collector and V feedback are 1.00 MHz sine waves in opposite phase, both swinging\\nfrom about 2.4 V to 15.6 V around the 9 V supply. V base is the signal after CC, between\\n-10 V and 3.4 V.\\n\\nTRY: change CT to 10.1n. Four times the capacitance halves the frequency to 0.50 MHz.","explain":true},
+    {"kind":"text","at":[18.4,15.96],"text":"L1 and L2 form the\\ntapped tank coil. The\\ntap, between them, is\\njoined to the supply.","explain":true},
+    {"kind":"text","at":[22.5,8.45],"text":"CT with L1 and\\nL2 sets the\\nfrequency.","explain":true},
+    {"kind":"text","at":[24.95,34.58],"text":"Q1 is the\\ncommon-emitter\\namplifier. It turns\\nthe signal over.","explain":true},
+    {"kind":"text","at":[4.98,32.3],"text":"R1 and R2 bias the base.\\nCC passes the feedback\\nto it.","explain":true}
+  ]
+}
+`;export{e as default};

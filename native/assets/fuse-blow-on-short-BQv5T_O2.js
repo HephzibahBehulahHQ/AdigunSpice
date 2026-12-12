@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "Fast fuse blowing on a short circuit",
+  "category": "Protection",
+  "description": "F1, a 1 A fast-acting fuse, carries the 0.5 A load current indefinitely. At 20 ms S1 shorts the output: about 19 A flows (12 V limited by the 0.5 Ω source resistance and the fuse and switch resistance), the fuse element reaches its melting I²t of 0.7 A²s within about 3 ms and opens for good (W_FUSE_BLOWN in the Console). Click F1 to replace it.",
+  "sim": {"dt":0.000001,"speed":0.01,"vRange":12,"simulate":{"stop":0.04,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,6],[2,10]],"p":{"v":12}},
+    {"id":"RS","type":"res","pins":[[3,2],[7,2]],"p":{"r":0.5}},
+    {"id":"F1","type":"fuse","variant":"fast","pins":[[8,2],[12,2]],"p":{"irated":1}},
+    {"id":"RL","type":"res","pins":[[15,6],[15,10]],"p":{"r":24}},
+    {"id":"S1","type":"vswitch","pins":[[22,4],[22,8],[20,5],[20,7]],"p":{"von":1,"voff":0,"ron":0.01,"roff":1000000000}},
+    {"id":"VS1","type":"vpwl","pins":[[19,5],[19,9]],"p":{"points":[[0,0],[0.02,0],[0.0201,5],[0.04,5]]}},
+    {"id":"GND1","type":"gnd","pins":[[20,9]]},
+    {"id":"GND2","type":"gnd","pins":[[8,14]]}
+  ],
+  "wires": [
+    [2,2,2,6], [2,10,2,14], [2,2,3,2], [7,2,8,2], [12,2,15,2], [15,2,22,2],
+    [15,2,15,6], [15,10,15,14], [22,2,22,4], [22,8,22,14], [19,5,20,5], [20,7,20,9],
+    [19,9,20,9], [2,14,8,14], [8,14,15,14], [15,14,22,14]
+  ],
+  "labels": [
+    {"name":"VLOAD","at":[15,2]}
+  ],
+  "probes": [
+    {"label":"V load","kind":"v","at":[15,2]},
+    {"label":"I fuse","kind":"i","part":"F1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[23.5,1],"text":"WHAT IT DOES: shows a fast fuse protecting a 24 Ω load from a short circuit: it carries\\nnormal current forever, but opens within about 3 ms of a short.\\n\\nHOW IT WORKS: F1 is a 1 A fuse: a thin wire that heats as current flows through it. At\\n0.49 A the heat is carried away as fast as it is made and the fuse stays cool. At 20 ms\\nVS1 closes S1 and shorts the load. Nothing is left to limit the current but the 0.5 Ω of\\nRS, so it jumps to 18.3 A, 37 times more than before, and the heat in the wire rises\\nwith the square of the current. As the wire heats its resistance climbs, so the current\\nfalls to 13.2 A, but it is still far too much: after 2.7 ms the wire has absorbed its\\nmelting energy (0.7 A squared seconds, the rating of the part) and melts. The current\\ndrops to 0 at 22.7 ms and cannot come back, because the element is gone: that is why a\\nfuse protects the supply and wiring behind it. Click F1 to replace it.\\n\\nWATCH: I fuse is 0.49 A, jumps to 18.3 A at 20 ms, sags to 13.2 A and then falls to 0 at\\n22.7 ms. V load goes from 11.7 V to 0.18 V during the short and 0 V after.\\n\\nTRY: set F1 irated to 2 A. The short now takes 7.25 ms to blow the fuse (it opens at\\n27.3 ms) and lets 2.8 A squared seconds through, four times more energy than the 1 A\\nfuse.","explain":true},
+    {"kind":"text","at":[3,3.5],"text":"RS (0.5 Ω) is the\\nresistance of the\\nsupply. In a short it is\\nalmost all that limits\\nthe current.","explain":true},
+    {"kind":"text","at":[9,8],"text":"F1 opens when the\\ncurrent has\\ndelivered enough\\nheat to melt it.","explain":true},
+    {"kind":"text","at":[4,16.5],"text":"VS1 closes S1 at 20 ms.\\nS1 is the short circuit\\nacross RL, the 24 Ω\\nload.","explain":true}
+  ]
+}
+`;export{e as default};

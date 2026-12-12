@@ -1,0 +1,70 @@
+{
+  "bsc": 1,
+  "name": "BCD counter to 7-segment display (4511)",
+  "category": "Combinational logic",
+  "description": "A 4-bit counter feeds a CD4511 BCD-to-seven-segment decoder that drives a common-cathode display through 330 Ω resistors. The digit counts 0 to 9. For counts 10 to 15 the 4511 blanks the display.",
+  "sim": {"dt":0.000005,"speed":0.002,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[5,8],[5,12]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VS","type":"vdc","pins":[[5,17],[5,21]],"p":{"v":5}},
+    {"id":"UC","type":"counter4","pins":[[11,13],[17,10],[17,12],[17,14],[17,16]]},
+    {"id":"U1","type":"logic","variant":"4511","pins":[[23,12],[23,14],[23,16],[23,18],[23,20],[23,22],[23,24],[27,28],[31,12],[31,14],[31,16],[31,18],[31,20],[31,22],[31,24],[27,8]]},
+    {"id":"Re","type":"res","pins":[[50,19],[53,19]],"p":{"r":330}},
+    {"id":"Rd","type":"res","pins":[[50,17],[53,17]],"p":{"r":330}},
+    {"id":"Rc","type":"res","pins":[[50,15],[53,15]],"p":{"r":330}},
+    {"id":"Rb","type":"res","pins":[[50,13],[53,13]],"p":{"r":330}},
+    {"id":"Ra","type":"res","pins":[[50,11],[53,11]],"p":{"r":330}},
+    {"id":"Rg","type":"res","pins":[[50,23],[53,23]],"p":{"r":330}},
+    {"id":"Rf","type":"res","pins":[[50,21],[53,21]],"p":{"r":330}},
+    {"id":"DS","type":"seg7","variant":"cc","pins":[[56,11],[56,13],[56,15],[56,17],[56,19],[56,21],[56,23],[56,25],[62,18]]},
+    {"id":"GND1","type":"gnd","pins":[[5,13]]},
+    {"id":"GND2","type":"gnd","pins":[[5,22]]},
+    {"id":"GND3","type":"gnd","pins":[[22,20]]},
+    {"id":"GND4","type":"gnd","pins":[[27,29]]},
+    {"id":"GND5","type":"gnd","pins":[[55,26]]},
+    {"id":"GND6","type":"gnd","pins":[[63,19]]}
+  ],
+  "wires": [
+    [5,12,5,13], [5,21,5,22], [5,15,5,17], [5,8,8,8], [8,8,8,13], [8,13,11,13], [17,12,23,12],
+    [17,14,23,14], [17,16,18,16], [18,16,18,22], [18,22,23,22], [23,24,21,24], [23,16,22,16],
+    [23,18,22,18], [23,20,22,20], [27,6,27,8], [27,28,27,29], [56,25,55,25], [55,25,55,26],
+    [62,18,63,18], [63,18,63,19], [53,11,56,11], [53,13,56,13], [53,15,56,15], [53,17,56,17],
+    [53,19,56,19], [53,21,56,21], [53,23,56,23], [31,20,33,20], [31,22,33,22], [50,11,48,11],
+    [50,23,48,23], [31,12,46,12], [46,12,46,19], [46,19,50,19], [31,14,44,14], [44,14,44,17],
+    [44,17,50,17], [31,16,42,16], [42,16,42,15], [42,15,50,15], [31,18,40,18], [40,18,40,13],
+    [40,13,50,13], [31,24,38,24], [38,24,38,21], [38,21,50,21]
+  ],
+  "labels": [
+    {"name":"VCC","at":[5,15]},
+    {"name":"VCC","at":[22,16]},
+    {"name":"VCC","at":[22,18]},
+    {"name":"VCC","at":[27,6]},
+    {"name":"SA","at":[33,20]},
+    {"name":"SG","at":[33,22]},
+    {"name":"Q3","at":[17,16]},
+    {"name":"Q1","at":[17,12]},
+    {"name":"Q2","at":[17,14]},
+    {"name":"Q0","at":[17,10]},
+    {"name":"LA","at":[53,11]},
+    {"name":"CLK","at":[5,8]},
+    {"name":"Q0","at":[21,24]},
+    {"name":"SA","at":[48,11]},
+    {"name":"SG","at":[48,23]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[5,8]},
+    {"label":"Q0","kind":"v","at":[17,10]},
+    {"label":"Q1","kind":"v","at":[17,12]},
+    {"label":"Q2","kind":"v","at":[17,14]},
+    {"label":"Q3","kind":"v","at":[17,16]},
+    {"label":"SA","kind":"v","at":[33,20]},
+    {"label":"SG","kind":"v","at":[33,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.9,-2.6],"text":"WHAT IT DOES: shows a counting digit\non a 7-segment display. A counter\nmakes a 4-bit binary number, and the\nCD4511 chip turns that number into\nthe pattern of segments that draws\nthe digit. Counts 10 to 15 have no\ndigit, so the display is blanked.","explain":true},
+    {"kind":"text","at":[13.9,-10.6],"text":"HOW IT WORKS: a 7-segment display is seven separate LEDs, a to g, arranged in an 8 shape.\nThe digit is made by lighting the right ones. UC counts up at 1 kHz and its outputs Q3 Q2\nQ1 Q0 are the BCD (binary-coded decimal) input of the 4511. Inside the 4511 a lookup of\nlogic gates drives the seven outputs a to g high for the segments of that digit. Each\noutput goes through a 330 Ω resistor to its segment, and the display's common cathode is\ngrounded, so a high output lights its segment.\nTake count 5 (Q3Q2Q1Q0=0101, at 4.3 ms). The 4511 makes a, f, g, c and d high and b and e\nstay low, which draws a 5, and each lit segment passes about 4 mA. At count 8 (1000, at\n7.3 ms) all seven segments are high. At count 10 (1010, at 9.3 ms) the code is not a\ndecimal digit, so every output stays low.","explain":true},
+    {"kind":"text","at":[38.8,-2.6],"text":"WATCH: the counter's first clock edge is at 0, so the\ndisplay starts at 1 (0.3 ms: b and c lit), then 2, 3, ... 8\nat 7.3 ms and 9 at 8.3 ms. From 9.3 ms to 14.3 ms (counts 10\nto 15) all segment currents are zero and the display is\ndark. At 15.3 ms the count wraps to 0 and the display shows\n0 (all but g).\n\nTRY: change Ra to 1000 Ω. Segment a gets only 2 mA instead\nof 4 mA, so it is dimmer than the others (digit 8 at 7.3\nms).","explain":true},
+    {"kind":"text","at":[5,28],"text":"UC is a 4-bit binary counter. Its\noutputs Q0 to Q3 are the number that the\n4511 shows. VCLK is its 1 kHz clock.","explain":true},
+    {"kind":"text","at":[29,29],"text":"Re, Rd, Rc, Rb, Ra, Rg and Rf (330\nΩ) limit the current in each\nsegment to about 4 mA. DS is the\ncommon-cathode display.","explain":true}
+  ]
+}

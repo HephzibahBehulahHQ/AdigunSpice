@@ -1,0 +1,39 @@
+{
+  "bsc": 1,
+  "name": "CMOS inverter driving a capacitive load",
+  "category": "Transistor amplifiers",
+  "description": "A 100 kHz square wave into the pair, which drives 2 nF: the edges become exponentials set by the transistors' on-resistance (the high-side P-channel is the weaker one, so the rise is slower than the fall). The supply current pulses charge and discharge the load.",
+  "sim": {"dt":1e-8,"speed":0.00001,"vRange":6,"simulate":{"stop":0.00003,"maxStep":2e-8}},
+  "parts": [
+    {"id":"VDD","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":5}},
+    {"id":"V1","type":"vsquare","pins":[[8,19],[8,23]],"p":{"vlo":0,"vhi":5,"freq":100000}},
+    {"id":"MP","type":"pmos","pins":[[15,9],[12,11],[15,13]],"p":{"vto":-1.5,"kp":0.15,"lambda":0.02,"cgs":2e-11,"cgd":6e-12}},
+    {"id":"MN","type":"nmos","pins":[[15,19],[12,21],[15,23]],"p":{"vto":1.3,"kp":0.2,"lambda":0.02,"cgs":2.1e-11,"cgd":6e-12}},
+    {"id":"CL","type":"cap","pins":[[19,19],[19,23]],"p":{"c":2e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[15,23]]},
+    {"id":"GND4","type":"gnd","pins":[[19,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [15,13,15,14], [8,19,10,19], [10,19,10,21], [10,21,12,21], [10,11,10,19],
+    [10,11,12,11], [15,9,20,9], [20,9,20,15], [15,15,20,15], [15,15,15,19], [15,19,19,19]
+  ],
+  "labels": [
+    {"name":"VDD","at":[8,8]},
+    {"name":"VDD","at":[15,14]},
+    {"name":"IN","at":[8,19]},
+    {"name":"OUT","at":[15,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V out","kind":"v","at":[15,9]},
+    {"label":"I VDD","kind":"i","part":"VDD"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.78,7.91],"text":"WHAT IT DOES: shows how fast a CMOS inverter can charge and discharge\na capacitor (here 2 nF), and the big pulses of supply current this\ntakes.\n\nHOW IT WORKS: an inverter is two MOSFETs, MP (P-channel) from OUT to\nthe supply and MN (N-channel) from OUT to ground, with their gates\njoined to IN. When IN is high, MN is on and MP is off, so OUT is\npulled to 0 V. When IN is low, MP is on and MN is off, so OUT is\npulled up to 5 V. CL is charged and discharged through the\non-resistance of whichever transistor is on, so each edge is an\nexponential set by that resistance and CL. The P-channel is the weaker\none here, so charging takes longer than discharging. In the instant of\nswitching both transistors are partly on, and the current that charges\nCL has to come from the supply.\n\nWATCH: V in is a 100 kHz square wave. V out is its inverse, with edges\nof 9 ns falling (90 % to 10 %) and 12.5 ns rising. I VDD has a pulse\nof -1.1 A (it is supplying current) as CL charges, and only small\ncurrent while it discharges.\n\nTRY: change CL to 4n. The edges are twice as slow: 17.8 ns falling and\n23.4 ns rising.","explain":true},
+    {"kind":"text","at":[15.4,10.5],"text":"MP charges CL\nup to 5 V when\nIN is low.","explain":true},
+    {"kind":"text","at":[10.25,22.76],"text":"MN discharges\nCL to 0 V when\nIN is high.","explain":true},
+    {"kind":"text","at":[21.95,20.4],"text":"CL is the\ncapacitive\nload: 2 nF.","explain":true}
+  ]
+}

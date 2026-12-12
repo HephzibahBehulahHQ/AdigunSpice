@@ -1,0 +1,38 @@
+var e=`{
+  "bsc": 1,
+  "name": "Sallen-Key Chebyshev low-pass, 1 dB ripple",
+  "category": "Filters",
+  "description": "A 2nd-order Chebyshev (1 dB ripple, f0 = 1.05 kHz, Q = 0.957) with equal 10 kΩ resistors. Sharper knee than a Butterworth, with about 1 dB of ripple and visible overshoot on the square wave.",
+  "sim": {"dt":0.000005,"speed":0.0008333333333333334,"vRange":1,"simulate":{"stop":0.01,"maxStep":0.00001},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,13],[8,17]],"p":{"vlo":-0.5,"vhi":0.5,"freq":200}},
+    {"id":"Ka","type":"res","pins":[[12,15],[16,15]],"p":{"r":10000}},
+    {"id":"Kb","type":"res","pins":[[20,15],[24,15]],"p":{"r":10000}},
+    {"id":"Kc1","type":"cap","pins":[[20,9],[24,9]],"p":{"c":2.8996514869980554e-8}},
+    {"id":"Kc2","type":"cap","pins":[[22,21],[22,25]],"p":{"c":7.9234781117614e-9}},
+    {"id":"UK","type":"opamp","variant":"3pin","pins":[[28,16],[28,14],[34,15]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[22,25]]}
+  ],
+  "wires": [
+    [8,13,12,13], [12,13,12,15], [16,15,20,15], [20,9,20,15], [24,15,24,16], [24,16,28,16],
+    [24,16,24,21], [22,21,24,21], [24,9,24,12], [24,12,24,14], [24,14,28,14], [24,12,35,12],
+    [35,12,35,15], [34,15,35,15]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,13]},
+    {"name":"OUT","at":[24,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,13]},
+    {"label":"V out","kind":"v","at":[24,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-4],"text":"WHAT IT DOES: a low-pass filter that keeps signals up to 1 kHz within 1 dB of full size\\nand then cuts quickly: the gain is down 18 dB at 3 kHz and 39 dB at 10 kHz. It gets this\\nsharper knee by allowing a small bump in the passband, and the price shows on a 200 Hz\\nsquare wave (V1, 1 V bottom to top): OUT overshoots each edge by 146 mV and rings.\\n\\nHOW IT WORKS: UK is a follower: its output is wired to its - input, so OUT copies the +\\ninput. Ka and Kb carry IN to the + input and Kc2 drains the fast part of the signal to\\nground. Kc1 feeds a copy of OUT back to the junction of Ka and Kb, and near the corner\\nthat copy lifts the junction. In this circuit Kc1 is 3.7 times Kc2, a large lift (Q=0.957,\\nQ is the size of the bump at the corner, and 0.707 would be flat). The lift keeps the gain\\nup close to the corner, and even raises it 1 dB at about 700 Hz, so the fall afterwards\\nstarts later and is steeper. The overshoot has the same cause: some frequencies near the\\ncorner are boosted and delayed, so when the edge is rebuilt from its parts it goes past\\nthe final level and swings back.","explain":true},
+    {"kind":"text","at":[33.620000000000005,0.5],"text":"WATCH: in the AC sweep the gain is +1 dB at 700 Hz, 0 dB at 1 kHz, -18 dB at 3 kHz and -39\\ndB at 10 kHz. V out peaks at 0.646 V on a 0.5 V top level and takes 0.26 ms from 10 % to\\n90 % of the step, faster than the Bessel or Butterworth versions of this circuit (0.34\\nms).\\n\\nTRY: change Kc1 to 22.5 nF and Kc2 to 11.25 nF (Q=0.707, a Butterworth). The bump in the\\npassband disappears (-3 dB at 1 kHz instead of +1 dB at 700 Hz), the overshoot falls from\\n146 mV to 43 mV, and the rise time slows from 0.26 ms to 0.34 ms.","explain":true},
+    {"kind":"text","at":[10,18.5],"text":"Ka and Kb carry IN toward the +\\ninput. Kc2 drains the fast part\\nof the signal to ground.","explain":true},
+    {"kind":"text","at":[10.5,9.5],"text":"Kc1 sends a copy of OUT back to\\nthe middle of Ka and Kb. It is 3.7\\ntimes Kc2 here, which makes the\\nlift large.","explain":true},
+    {"kind":"text","at":[28,19],"text":"UK repeats the + input at OUT\\nand supplies the load's\\ncurrent, so the filter parts\\nare not loaded.","explain":true}
+  ]
+}
+`;export{e as default};

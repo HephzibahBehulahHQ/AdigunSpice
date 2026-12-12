@@ -1,0 +1,2628 @@
+{
+  "source": "https://bspicesim.com/",
+  "assets": [
+    {
+      "path": "assets/app-tour.js?v=42670883b6",
+      "bytes": 1418,
+      "sha256": "d99a5d391cd798fc64faa60a76da2b10e4bc0179a315bcdc17561a34d67c4148"
+    },
+    {
+      "path": "assets/brand/betterspice-logo-nav.svg",
+      "bytes": 6706,
+      "sha256": "a510f454cabc43650b074efaa670e8bfcca2719066928ccba5f10512eb51a534"
+    },
+    {
+      "path": "assets/demo-pause.js?v=60e8c377ea",
+      "bytes": 3013,
+      "sha256": "8dcbf9436dfe1e22667d07b3dec60e504b8b04e53c9ad9c1019341902a7d33d2"
+    },
+    {
+      "path": "assets/gallery.css?v=eb34ea7d83",
+      "bytes": 3049,
+      "sha256": "67de176379d06e27ef66ea67b81bf7aa2a14186edc27ca81f1dc075e0aabf075"
+    },
+    {
+      "path": "assets/hero.js",
+      "bytes": 6707,
+      "sha256": "01aa64cea36387958eed9476513356a4f50842afd20eafa294347c6ad7545ec6"
+    },
+    {
+      "path": "assets/hero.js?v=c95d4d0aa5",
+      "bytes": 6707,
+      "sha256": "01aa64cea36387958eed9476513356a4f50842afd20eafa294347c6ad7545ec6"
+    },
+    {
+      "path": "assets/icons/apple-touch-icon.png?v=d07fdb53cc",
+      "bytes": 2195,
+      "sha256": "36e801a22e6cdd23797f7c4599be0688858e9f89bb05e537892fc6e3c2fbc37a"
+    },
+    {
+      "path": "assets/icons/favicon-32.png?v=32149b5745",
+      "bytes": 473,
+      "sha256": "420a2e29d3f042a14cf30a26fd3032683d9cfc55f145c34947e95baf5709516d"
+    },
+    {
+      "path": "assets/icons/favicon.svg",
+      "bytes": 293,
+      "sha256": "ba6cac71c5054263210fdcc710b1a787bcd7b04a8f2a9d22986714ff3c2cc743"
+    },
+    {
+      "path": "assets/img/ai-presence.jpg?v=5f8f488eff",
+      "bytes": 200176,
+      "sha256": "0fc27812ab51ad60d8f6e3cfe3d3bb2164b6efa8723a920be4f34cdc1453faf5"
+    },
+    {
+      "path": "assets/img/an-ac.jpg?v=61b2caf613",
+      "bytes": 182033,
+      "sha256": "9441df79a9e34e5d70d372a687a0f6177c085f2b4668502a8144a178819961a0"
+    },
+    {
+      "path": "assets/img/an-dc.jpg?v=c5d2406d76",
+      "bytes": 180778,
+      "sha256": "6099bd12771c14833e82c4d6d3ac7c081008a77adf6a0f18821d05d232daa61e"
+    },
+    {
+      "path": "assets/img/an-fft.jpg?v=c68976e9da",
+      "bytes": 209326,
+      "sha256": "4edfcb57bd7f56cfaee8dd9703ff9ac34747d0f20569a53a9e4b639e2ffe78a4"
+    },
+    {
+      "path": "assets/img/an-loop.jpg?v=a6dd13e698",
+      "bytes": 195130,
+      "sha256": "eac1fe28b058be7f2f00af00c2f99f33ba196651f64b97a549a8dc756ede99f1"
+    },
+    {
+      "path": "assets/img/an-mc.jpg?v=84353ce831",
+      "bytes": 115563,
+      "sha256": "5a819ede6b13f93dcfdbbca9d9e341582768f5ad2ee156a1eade973de708f9fa"
+    },
+    {
+      "path": "assets/img/an-noise.jpg?v=94865505cd",
+      "bytes": 225553,
+      "sha256": "37992dc780a0f64047eadc46ed2776582631efa986ee51816c9598b2588d470f"
+    },
+    {
+      "path": "assets/img/an-op.jpg?v=c2999be508",
+      "bytes": 173369,
+      "sha256": "3dbc0363aae8a6f095a11d07c38bcb23842dad5723ffdc9a6ce65f3aefb90b96"
+    },
+    {
+      "path": "assets/img/an-pz.jpg?v=78b1a18676",
+      "bytes": 170597,
+      "sha256": "9b56960b2e48837451420baedb9888e759223f13d98cc22e317c40caa3c76348"
+    },
+    {
+      "path": "assets/img/an-step.jpg?v=bff55c2b3c",
+      "bytes": 199787,
+      "sha256": "4b4aef654822a46809be56a9fa295c514a8b770a67789e222bb1a83c3e244101"
+    },
+    {
+      "path": "assets/img/an-tran.jpg?v=9ddf574f23",
+      "bytes": 239175,
+      "sha256": "40f709c31bd18abd3f58e8b976ae737c91abe2ab02a985cbbde446b0682f3059"
+    },
+    {
+      "path": "assets/img/an-worst.jpg?v=604febb645",
+      "bytes": 113596,
+      "sha256": "e07dc003b1516998fd6a1dad4f044f15a9d5c00f8202c357c3e5aad944b087e7"
+    },
+    {
+      "path": "assets/img/app/acdc-full.jpg?v=dc1101d77a",
+      "bytes": 417504,
+      "sha256": "e7c2cf86511c37ffeecdf78d3243e21cefa94fd061ef3562b653f7f0e6a742c6"
+    },
+    {
+      "path": "assets/img/app/acdc.jpg?v=9541110e48",
+      "bytes": 231931,
+      "sha256": "55eb9154f03a96fc48582375c8b40a46004c4799a7e5ea71994f15c2130b506c"
+    },
+    {
+      "path": "assets/img/app/classd-full.jpg?v=c8d5dc4a11",
+      "bytes": 536189,
+      "sha256": "bacd283e37a58459d6ff5eff1d6d32a57954c05a30c327437cdc7612c3a36595"
+    },
+    {
+      "path": "assets/img/app/classd.jpg?v=98989351b0",
+      "bytes": 298479,
+      "sha256": "d163b15e2e1372474efb7688e4c7fba0f485a8d96a9de6a8371253de849c9c1d"
+    },
+    {
+      "path": "assets/img/app/flyback-full.jpg?v=557d743697",
+      "bytes": 555171,
+      "sha256": "c0b76d5d26d0a42186c25b2446743abe58316ffecd49b1c288b17012510a0af3"
+    },
+    {
+      "path": "assets/img/app/flyback.jpg?v=bd08099e67",
+      "bytes": 311370,
+      "sha256": "9276090889b313c5e51fbb4abad81cb244f8d354ab883359eb212fdfb50b9d2a"
+    },
+    {
+      "path": "assets/img/app/mcu-full.jpg?v=27dc63a561",
+      "bytes": 472421,
+      "sha256": "c2e46d1a282c0846b3e9bc648fa396a271a25b20561ed68fe551036dc21a83ce"
+    },
+    {
+      "path": "assets/img/app/mcu.jpg?v=eef2bafa65",
+      "bytes": 271784,
+      "sha256": "845e776cb71167a6d8ccb5ff39269ccb1dde23bb6e9cae1fc20a09e6ebf78919"
+    },
+    {
+      "path": "assets/img/app/tapped-full.jpg?v=4b78d164a8",
+      "bytes": 520449,
+      "sha256": "ed52400602e3c1bb8a5092a14478c7adf7a6322a8392000651abc2550982a60b"
+    },
+    {
+      "path": "assets/img/app/tapped.jpg?v=65bb2ac0ca",
+      "bytes": 298576,
+      "sha256": "41e5a3240b519e99b51f1f7203a5a6a0671917e8fc4be49eb19444907252d871"
+    },
+    {
+      "path": "assets/img/calc-divider-adv.jpg?v=6d64ba770b",
+      "bytes": 281618,
+      "sha256": "8525a7b8c4f266f5e3b4f2cdd144df65a1fdf1a33b9d0f266627bd6943c9623d"
+    },
+    {
+      "path": "assets/img/exe-wien-live.jpg?v=9a16f8a549",
+      "bytes": 124403,
+      "sha256": "c930fd08b3df8e8eb18a274a21ecc215e1f4291556084a2885db2428a8086ae5"
+    },
+    {
+      "path": "assets/img/ltspice-import.jpg?v=83acbe32b2",
+      "bytes": 225208,
+      "sha256": "0aa643e982972117f74e204a009de9cab9f3d38b2502ee251ab5c170935a7abe"
+    },
+    {
+      "path": "assets/img/mcu-buck.jpg?v=b6711b1316",
+      "bytes": 188514,
+      "sha256": "11840787649147f9c64a96cac64e35fca8d47a8fad363888cdb8f484dd073f73"
+    },
+    {
+      "path": "assets/img/model-library.jpg?v=1144e9db75",
+      "bytes": 178730,
+      "sha256": "e1aa821a2722715e760fbad051a364b4f16db9ee1a530a876d3d2f8f68ba153d"
+    },
+    {
+      "path": "assets/img/team/arwid-200.jpg",
+      "bytes": 9350,
+      "sha256": "20ed9adaa8272dab61e5a4b1b5c72cdda2a5d23f3841f0ddfb31f95c1f5e6e4c"
+    },
+    {
+      "path": "assets/img/team/arwid.jpg",
+      "bytes": 32938,
+      "sha256": "7aa74ed83a83d3979f70482edc98d8a51baee61355f1693fab6dc8d3eeba95b7"
+    },
+    {
+      "path": "assets/img/team/arwid.jpg?v=0f00d203ee",
+      "bytes": 32938,
+      "sha256": "7aa74ed83a83d3979f70482edc98d8a51baee61355f1693fab6dc8d3eeba95b7"
+    },
+    {
+      "path": "assets/live.js?v=b64d829db4",
+      "bytes": 32492,
+      "sha256": "67c7c5eea1af8ed1163e1a91406b97c6ad272fff67e9c7bd873508628793d8f2"
+    },
+    {
+      "path": "assets/parts/adc.svg",
+      "bytes": 20139,
+      "sha256": "0b2b0fecf96bae230ba65a52807d7f079adc30514e9af2ef7480c622464ad478"
+    },
+    {
+      "path": "assets/parts/amux-1x16.svg",
+      "bytes": 36878,
+      "sha256": "b9e03918041764fa0df07274807e96b64588268d0962e07a21f4fc5775fae024"
+    },
+    {
+      "path": "assets/parts/amux-1x4.svg",
+      "bytes": 15959,
+      "sha256": "3b9e5af6ed4055691308c57730add13fbc1a0488fec8071dffd11a7b8c1af513"
+    },
+    {
+      "path": "assets/parts/amux-1x8.svg",
+      "bytes": 24022,
+      "sha256": "537899acad213d703d87f02b1855cb6100ad1bc0d132a5fe750c7af2fb44bd52"
+    },
+    {
+      "path": "assets/parts/amux-2x4.svg",
+      "bytes": 24630,
+      "sha256": "c18c0d056cb31c787af67f73c71e8c692b896a41ecd1a9df5692c0ee3025fd96"
+    },
+    {
+      "path": "assets/parts/amux-3x2.svg",
+      "bytes": 23813,
+      "sha256": "9b0cb6d45d82c8c7d19440e6448b6578e13d95897fd5489138e79252864bf21d"
+    },
+    {
+      "path": "assets/parts/amux-dual-spdt.svg",
+      "bytes": 21376,
+      "sha256": "9486c0dbc44f2363d1c49d8fe64f9e8c9a2fbbcc430b4f86abf706b3b728ec2d"
+    },
+    {
+      "path": "assets/parts/amux-spdt.svg",
+      "bytes": 10829,
+      "sha256": "3be82461fe8d649c10f22e9941249586362eea3514ee3a421f28ebbda49d00f9"
+    },
+    {
+      "path": "assets/parts/amux-spst-quad.svg",
+      "bytes": 22054,
+      "sha256": "44a56cf6efdde81e78144e33eed1590f4b19d7f0292876798fb9b52229f10f3e"
+    },
+    {
+      "path": "assets/parts/amux-spst.svg",
+      "bytes": 9450,
+      "sha256": "53b1a512da3cebe061c1f7fd4652e4c4649552134ef8e001da484a0345dd52ee"
+    },
+    {
+      "path": "assets/parts/and.svg",
+      "bytes": 633,
+      "sha256": "dc6b16c130783566f5d022efc9b5b797df0e8473bb35541cab12ac856b094f98"
+    },
+    {
+      "path": "assets/parts/antenna-chip.svg",
+      "bytes": 686,
+      "sha256": "9e45fd5877247e976528048332c51ff7b5d73f54bcb6531b6de5b1d5b7b09780"
+    },
+    {
+      "path": "assets/parts/antenna-dipole.svg",
+      "bytes": 575,
+      "sha256": "deda5a290d9aabb442b5d7943acc93343d8d2a7b2ebfdfe9b7c35278c31043e6"
+    },
+    {
+      "path": "assets/parts/antenna-mono.svg",
+      "bytes": 472,
+      "sha256": "885aa8e04b24edc86ae338c4c94690667495d413c56ea1eb588d199cc5f210d8"
+    },
+    {
+      "path": "assets/parts/asensor-accel.svg",
+      "bytes": 7562,
+      "sha256": "84a76af45eeed6a11867730cde8a67fc2022bb8a555c917fbf0d4eca50066386"
+    },
+    {
+      "path": "assets/parts/asensor-generic.svg",
+      "bytes": 9175,
+      "sha256": "02907ddba90b99469371d7c0503c9a9c4c51cc2326a0febb11796c76fb5005e8"
+    },
+    {
+      "path": "assets/parts/asensor-humidity.svg",
+      "bytes": 6097,
+      "sha256": "ab9e186b5f02ad48f14a9bd9ca3c2930310ac3104d1bccf5947fc72851cd1194"
+    },
+    {
+      "path": "assets/parts/asensor-light.svg",
+      "bytes": 7241,
+      "sha256": "8f12ffade19b0a4322b26dd5f8a67862e5c6b3d2fa94b27efa4f353a720b17c6"
+    },
+    {
+      "path": "assets/parts/asensor-pressure.svg",
+      "bytes": 8620,
+      "sha256": "06137d596eee5a6c89c922902ca5eb3f1513c783ffbbb60947b0142995f03e7c"
+    },
+    {
+      "path": "assets/parts/asensor-temp.svg",
+      "bytes": 7055,
+      "sha256": "fe9ce3d68b5cc219efec4319364de079af344b61a75bbfefb9b69a996c5f34ff"
+    },
+    {
+      "path": "assets/parts/attenuator.svg",
+      "bytes": 5064,
+      "sha256": "011e5df28760365ea3abfc010471a2bfcf481d299fa7b65f91240089388610e7"
+    },
+    {
+      "path": "assets/parts/audioamp-btl.svg",
+      "bytes": 11566,
+      "sha256": "ab3381b8e5e07af8a3db93b2e5cf88c2828ade3743bd31949002d1405bef97e0"
+    },
+    {
+      "path": "assets/parts/audioamp-lm386.svg",
+      "bytes": 17757,
+      "sha256": "9155c144e040ee39d71e8077ba08ad0803853825ec8a0985d182ffb270a93e14"
+    },
+    {
+      "path": "assets/parts/audioamp-se.svg",
+      "bytes": 8463,
+      "sha256": "b355f7ad90d2c1a9cf9c0317e4812fed1ed4b7535be7d2271a5b4af5153a52b2"
+    },
+    {
+      "path": "assets/parts/balun-1-1.svg",
+      "bytes": 9880,
+      "sha256": "62873b85247e557c47e41caef58486cfb227e1db96f3c67c9cb2aa892af1d5f3"
+    },
+    {
+      "path": "assets/parts/batprot.svg",
+      "bytes": 11368,
+      "sha256": "e3b63b79dabcd9137dec5e39df1ee72d15374b5ea5bf1acfa20fcebffb6c032b"
+    },
+    {
+      "path": "assets/parts/battery.svg",
+      "bytes": 882,
+      "sha256": "b3b10a9c7f2637250b0aee5eca2b0c71837273ba58d78b5a8867af336efcff53"
+    },
+    {
+      "path": "assets/parts/bldc-hall.svg",
+      "bytes": 13763,
+      "sha256": "c52035c1884d27eea3fea829829273b6de03ea0004f794185b35908c356b1277"
+    },
+    {
+      "path": "assets/parts/bldc-sensorless.svg",
+      "bytes": 4057,
+      "sha256": "63098f68f0b198e3fd11d247a51414e20383154fd6c7f5c0d473046b15b04d94"
+    },
+    {
+      "path": "assets/parts/boostic-async.svg",
+      "bytes": 9396,
+      "sha256": "c572c3eba570eebbbdfa131c40f411662402e566ac575ef231edac2e0de2e178"
+    },
+    {
+      "path": "assets/parts/boostic-sync.svg",
+      "bytes": 11715,
+      "sha256": "ddf5ece785985288f18deffa556058b96f9d2f6d9aa0d13fe1038b1c9ff0f9d8"
+    },
+    {
+      "path": "assets/parts/bridge-sensor-loadcell.svg",
+      "bytes": 12950,
+      "sha256": "b606907389fb37b96450db04ad1d8cc2316e59f55f77c179871344d93d985907"
+    },
+    {
+      "path": "assets/parts/bridge.svg",
+      "bytes": 3129,
+      "sha256": "be2c532914c8b1d8c435f00eac3af97291aae19924905a7dc34db398e5e54781"
+    },
+    {
+      "path": "assets/parts/buckic-async.svg",
+      "bytes": 11255,
+      "sha256": "3b0f7712aea433107cf033502a518b63db690910b2b4024c860c5f48adef2a2c"
+    },
+    {
+      "path": "assets/parts/buckic-sync.svg",
+      "bytes": 12518,
+      "sha256": "e97f410258bbd77b552a24467bf67e96e409a3adbf8be94750258c0c4d6a1af6"
+    },
+    {
+      "path": "assets/parts/buzzer-active.svg",
+      "bytes": 1841,
+      "sha256": "2f9537506254e696bfe6cf11224a59efeba23c5fac2411e194c173a2914de2da"
+    },
+    {
+      "path": "assets/parts/buzzer-magnetic.svg",
+      "bytes": 1291,
+      "sha256": "1d4c258330a69b0818c2444a17feaa766597e950d6b561efcc6142bb0b453fd6"
+    },
+    {
+      "path": "assets/parts/can-3v3.svg",
+      "bytes": 14718,
+      "sha256": "50847a07b756c969103e6a553b11835ed777067e6f5165a1240666c14e935ede"
+    },
+    {
+      "path": "assets/parts/can-5v.svg",
+      "bytes": 15976,
+      "sha256": "59d1dccd0d50c9e40c5a25f00e07630cfff08bb2ce92728d20691dbfe6064953"
+    },
+    {
+      "path": "assets/parts/cap-polarized.svg",
+      "bytes": 720,
+      "sha256": "17789a47c15b06ac7dee75b1aa76c2885c5f6e3bb217d73220b3cdd01aaf7d62"
+    },
+    {
+      "path": "assets/parts/cap-supercap.svg",
+      "bytes": 810,
+      "sha256": "34a606e25aaec85118fff65eaac8b4ee8de2470e1bae29096f9beb62dc602980"
+    },
+    {
+      "path": "assets/parts/cap-trimmer.svg",
+      "bytes": 666,
+      "sha256": "0874ac4ec5ca61c18a0dc0ad2cdc7599e952847bb7432ac48a0071d7fb408862"
+    },
+    {
+      "path": "assets/parts/cap.svg",
+      "bytes": 551,
+      "sha256": "6dbc2cb0fec783a041135ee89d3c64287a589564b70dfe8cfc10707c821b06c0"
+    },
+    {
+      "path": "assets/parts/cap3.svg",
+      "bytes": 687,
+      "sha256": "d458daa63917056f496ccc244af6a3567162ab362b25d2059e301f098e0bde41"
+    },
+    {
+      "path": "assets/parts/cccs.svg",
+      "bytes": 1325,
+      "sha256": "1c7e591451c03dbe88eadd7b07e8904b18c2ca3932c03d782e2ba71c3cb198a9"
+    },
+    {
+      "path": "assets/parts/ccvs.svg",
+      "bytes": 1297,
+      "sha256": "efd49ecfa8d0e8d7b1670a7c98a051a5c412bbaba06fc88e773fd3f61db40b6e"
+    },
+    {
+      "path": "assets/parts/charger-mcp73831.svg",
+      "bytes": 16285,
+      "sha256": "058629e1906f2ebfc6b42711b10c28aea0b0aedb6dbb38f59f48d5b09e4936c3"
+    },
+    {
+      "path": "assets/parts/charger-tp4056.svg",
+      "bytes": 20733,
+      "sha256": "0c99dc253415284456756031faa7a965a325bc4ca006d1dabe98390585bdfbd8"
+    },
+    {
+      "path": "assets/parts/chgctl-cccv.svg",
+      "bytes": 10580,
+      "sha256": "e8cde547c4471a4aac354399e3ca0eca488c1dd481906d31f6999c4faad80907"
+    },
+    {
+      "path": "assets/parts/chip-eeprom.svg",
+      "bytes": 16600,
+      "sha256": "2fcfaecc7e27989dd27f316628883fcca1e03567d354723da20568326d345f53"
+    },
+    {
+      "path": "assets/parts/chip-i2c-dev.svg",
+      "bytes": 11861,
+      "sha256": "181ba5af0c4666a3d38cbe427dbdc903cb8844befee213e06239729af25c5764"
+    },
+    {
+      "path": "assets/parts/chip-rtc.svg",
+      "bytes": 16500,
+      "sha256": "d6e5a78fa609fb4daa1d82a5f845db666444e5c510a108894de1abf4938027c1"
+    },
+    {
+      "path": "assets/parts/chip-spi-dev.svg",
+      "bytes": 14758,
+      "sha256": "4f4ff7384f67292fcb8f39e9feb2a3cfb2708edffbc2a560ea054658126a50db"
+    },
+    {
+      "path": "assets/parts/chip-spi-flash.svg",
+      "bytes": 15902,
+      "sha256": "8c9caa72e0138c1ef18df21c0976edf02425eb149d2f9aaa780270ff36c8af79"
+    },
+    {
+      "path": "assets/parts/chip-usb-uart.svg",
+      "bytes": 31255,
+      "sha256": "29790493fb603273e4df0b4934b82693cd2b162009ddea8947ae3d5c0fb23faa"
+    },
+    {
+      "path": "assets/parts/cmc.svg",
+      "bytes": 1517,
+      "sha256": "e834f75e5e9db65e2e0136b4bb145a2cda9da643b763a4f2ed129a9fae774657"
+    },
+    {
+      "path": "assets/parts/comparator.svg",
+      "bytes": 1056,
+      "sha256": "a56b15ac7c21814d2ec8d20d98ce146d366bd027a042a48db19f0fa18f4c5a86"
+    },
+    {
+      "path": "assets/parts/conn-1xn.svg",
+      "bytes": 3616,
+      "sha256": "305475dab5ecc93efbad2100dd4ea82dabe58449508aba718a27d4df96176dd7"
+    },
+    {
+      "path": "assets/parts/conn-2xn.svg",
+      "bytes": 7352,
+      "sha256": "aadcb25e14db91ce2401436ca6776bbe73ec6c3929c9366a86ce8abcbc5176c8"
+    },
+    {
+      "path": "assets/parts/conn-banana.svg",
+      "bytes": 1411,
+      "sha256": "5e9993bc7e40f7f16f2e398eeee6476c5d933ea00251b947ed1e1cc473a997a5"
+    },
+    {
+      "path": "assets/parts/conn-barrel.svg",
+      "bytes": 5861,
+      "sha256": "75645d9c265d7b6eac99ee9a2d89c889d32f38a253228edb22712765e10708cd"
+    },
+    {
+      "path": "assets/parts/conn-bat-holder.svg",
+      "bytes": 1612,
+      "sha256": "06a6c7920180b10a008d37c1de34514e54f9f0abc8d35d02373856134af729fa"
+    },
+    {
+      "path": "assets/parts/conn-microsd.svg",
+      "bytes": 20168,
+      "sha256": "07ead32aabe85537038fdb78b0525bbfba7ddc0d1cd035de5ad632a900129057"
+    },
+    {
+      "path": "assets/parts/conn-rj45.svg",
+      "bytes": 12439,
+      "sha256": "f2144cf09e9a69d7e6a89cbb9737c1b803e1b1ad7ffa84663d66f9d8071905db"
+    },
+    {
+      "path": "assets/parts/conn-sma.svg",
+      "bytes": 4178,
+      "sha256": "d83fa3b26220b47700e4533f12c18016ef37acb9be5a4ec6be9db44cb7a2a5e0"
+    },
+    {
+      "path": "assets/parts/conn-trs-sw.svg",
+      "bytes": 5049,
+      "sha256": "c5c09c777246612cdf964d9b445924d3ff9b32b2f7296833154430efba9b0ae2"
+    },
+    {
+      "path": "assets/parts/conn-trs.svg",
+      "bytes": 2916,
+      "sha256": "c930a7454a62b6a79dc49d2414b7099b5e06fd5a1f5063002611c5d73e4cb699"
+    },
+    {
+      "path": "assets/parts/conn-usb-a.svg",
+      "bytes": 11395,
+      "sha256": "5f8240053cbfe07430efcecbec47637840c37eea839ce2d2f6a76bdd91dbefaf"
+    },
+    {
+      "path": "assets/parts/conn-usb-c.svg",
+      "bytes": 20731,
+      "sha256": "f6bdff7b95c22577ab8b4febc5b467b3bbf91ca9ee979ec77a2f0dc196a7445f"
+    },
+    {
+      "path": "assets/parts/conn-usb-micro.svg",
+      "bytes": 11821,
+      "sha256": "a2502a4e4728e266edf3e59da255d8bca8fc83c36b4e094e2acfae438ae60d94"
+    },
+    {
+      "path": "assets/parts/counter4.svg",
+      "bytes": 9160,
+      "sha256": "382cb28ba32be798d6e9c2c762c48ffee8649eacc93363e45e18bcc8a480427a"
+    },
+    {
+      "path": "assets/parts/crd.svg",
+      "bytes": 763,
+      "sha256": "b6994ac92ef4fd5239dc70824423a25f2fb9a53bb9de8be9ce941c3aa86e0352"
+    },
+    {
+      "path": "assets/parts/csa-bidir.svg",
+      "bytes": 10523,
+      "sha256": "6097c97190a0b349867c58652431b70806fdebdf72f3ca7d22b64f3b401ad306"
+    },
+    {
+      "path": "assets/parts/csa-hs.svg",
+      "bytes": 13047,
+      "sha256": "3a3cdd09409880076f56a831c95d2e903849508198d214fa9c4d7b695e168d79"
+    },
+    {
+      "path": "assets/parts/csa-uni.svg",
+      "bytes": 8939,
+      "sha256": "ec052eb6269bca07551c2de56dfd28b91c8989f6a99ab0c3fb4304eeeaaa16ee"
+    },
+    {
+      "path": "assets/parts/ctrl.svg",
+      "bytes": 12791,
+      "sha256": "8c679441caa31158ed4651a7500e4f810b5dec3f3f185d88feef29cff8b93340"
+    },
+    {
+      "path": "assets/parts/dac.svg",
+      "bytes": 17693,
+      "sha256": "4e6a9e17d78ad40794f07b2899b7fddf990c88bb83677698436152523555e4ba"
+    },
+    {
+      "path": "assets/parts/darr-uln2003.svg",
+      "bytes": 37984,
+      "sha256": "c6ff6ddfc3d663510a9762b6a70085af01045276561c8943fa612761af11573b"
+    },
+    {
+      "path": "assets/parts/darr-uln2803.svg",
+      "bytes": 42315,
+      "sha256": "b74d9bfa2e04a415dff1c2a4d30478a3934f63fb57c4b72645915e5f518619ba"
+    },
+    {
+      "path": "assets/parts/dcmotor-brushed.svg",
+      "bytes": 1246,
+      "sha256": "d73526e9dcbcac999ba8eb5ed3ea4cdfdcec75491f5df2799e352fd169c25b15"
+    },
+    {
+      "path": "assets/parts/deadtime.svg",
+      "bytes": 8668,
+      "sha256": "51936b10b9fdb8496f93a67b2db5c4b54ad6be2bb94975b05d7d23aa65115ca5"
+    },
+    {
+      "path": "assets/parts/dff.svg",
+      "bytes": 5590,
+      "sha256": "3fa51f676aee73b7f0b3b6359b355597fdc832be90c582ee0a8862116d9304b0"
+    },
+    {
+      "path": "assets/parts/diac-diac.svg",
+      "bytes": 750,
+      "sha256": "c7a77fb5dd89449ae6d3b1a9ab455f15646e58eb0fcfc14c5cc430c967c10424"
+    },
+    {
+      "path": "assets/parts/diac-tss.svg",
+      "bytes": 772,
+      "sha256": "0541c754dee73453b70292e000eb740d000db35564f332a23448310f053b9911"
+    },
+    {
+      "path": "assets/parts/digipot-i2c.svg",
+      "bytes": 12743,
+      "sha256": "1d7727bc766c226033dc56a1dca07296b8431fb0c4e55750f59758613810f9db"
+    },
+    {
+      "path": "assets/parts/digipot-spi.svg",
+      "bytes": 20636,
+      "sha256": "286cde26b8ff9e9c42a26eb9691de1c2070b84f7f1e9410df3b66ac65bba143d"
+    },
+    {
+      "path": "assets/parts/digipot-updown.svg",
+      "bytes": 14755,
+      "sha256": "b0d31590a32f5816368b6fedbdc6dbf5ac2737d3d2657ddae6668908644eb5f4"
+    },
+    {
+      "path": "assets/parts/diode-rectifier.svg",
+      "bytes": 564,
+      "sha256": "e442f988e279d2a0dbc62a96c1df61eabbd9f633815da3873f215b9927699b1e"
+    },
+    {
+      "path": "assets/parts/diode-schottky.svg",
+      "bytes": 591,
+      "sha256": "b1bfe4073499ae59bce3b007b3080ee9d9d8fa33c1449cad9587bb4136ca11d5"
+    },
+    {
+      "path": "assets/parts/diode-signal.svg",
+      "bytes": 621,
+      "sha256": "7a74d667bb0ebcf6fed533127e1a005d217ecdf1fdcfbcc1b1cf02191e9e9ddb"
+    },
+    {
+      "path": "assets/parts/diode-switching.svg",
+      "bytes": 564,
+      "sha256": "84ed0c2cc093680c779babd98de77d52883158ea918ac81b07a82f48a76f4735"
+    },
+    {
+      "path": "assets/parts/diode-tvs.svg",
+      "bytes": 674,
+      "sha256": "d3fe7bd63eae2b69738e7914d5ed7e6c40c2607bfa75de3a95f48be3e2f62126"
+    },
+    {
+      "path": "assets/parts/diode-varactor.svg",
+      "bytes": 656,
+      "sha256": "51df492b3cd5d8949065562a29ada899da2ebd6555de365f9ff31ccaba0d509c"
+    },
+    {
+      "path": "assets/parts/diode-zener.svg",
+      "bytes": 576,
+      "sha256": "217f80169fa59b23488f7bf82003d50472b834812016a2f0dba5c4513fa3feeb"
+    },
+    {
+      "path": "assets/parts/diode2-ca.svg",
+      "bytes": 1465,
+      "sha256": "fa97a1d948d2a4eecd9dc7df2dad5eaf736be610a335686a01efd8b77508823e"
+    },
+    {
+      "path": "assets/parts/diode2-cc.svg",
+      "bytes": 1467,
+      "sha256": "b2a4ebaaf5757f17423d14bc38de3204583dfb8ecb9a28f78c7ec75cdc235d28"
+    },
+    {
+      "path": "assets/parts/diode2-dual.svg",
+      "bytes": 1371,
+      "sha256": "92fe4777ece277f6f3928d102858f83074311bc53a33e222fb302f175609f380"
+    },
+    {
+      "path": "assets/parts/diode2-series.svg",
+      "bytes": 1488,
+      "sha256": "7d8394240b943dc842366a2e53fc59be590cce5189db3933543c8501405416b7"
+    },
+    {
+      "path": "assets/parts/display-epaper.svg",
+      "bytes": 17574,
+      "sha256": "f847e7888c35f2caa8c3736d5c1a687432d0cc4606f424a88c297cf2c9126f48"
+    },
+    {
+      "path": "assets/parts/display-hd44780.svg",
+      "bytes": 23360,
+      "sha256": "f6c1bb93f021d597c8d39b0b53e2294c640d0a90d4bb1cf7e4b6f8aa149a719d"
+    },
+    {
+      "path": "assets/parts/display-oled-i2c.svg",
+      "bytes": 9755,
+      "sha256": "668543826779599b278068a42ca48485cfc293bbc828b40ee47cc6fdf9322675"
+    },
+    {
+      "path": "assets/parts/display-oled-spi.svg",
+      "bytes": 12614,
+      "sha256": "522242ae2bfcf7401867179957aaa9ddd32f2d452dd6821bfcb130bd0ca037ae"
+    },
+    {
+      "path": "assets/parts/display-tft-spi.svg",
+      "bytes": 17830,
+      "sha256": "ecf1928217c60a62618731761a6f00a4d6392aeaad2645a3c5f31e2ca7c5c528"
+    },
+    {
+      "path": "assets/parts/divider.svg",
+      "bytes": 6293,
+      "sha256": "3c5136178f16b3bf92576b7ae0746fa61cd71f62f20bf3c3439b5984194992f0"
+    },
+    {
+      "path": "assets/parts/dlatch.svg",
+      "bytes": 6417,
+      "sha256": "3a54ea884fcd9a80769b436d7d975cf852814d6c7c70c8c1f35020ed4166dacc"
+    },
+    {
+      "path": "assets/parts/encoder-3pin.svg",
+      "bytes": 4162,
+      "sha256": "2111d7354efba13230d675b321d9fd057110a6c511890a3b6a31a860f24aa8e0"
+    },
+    {
+      "path": "assets/parts/encoder-5pin.svg",
+      "bytes": 7167,
+      "sha256": "4aa26f882b85ccc930554d937d0a416fdecf948e62985749f5f4957682ff5df1"
+    },
+    {
+      "path": "assets/parts/encoder.svg",
+      "bytes": 4162,
+      "sha256": "2111d7354efba13230d675b321d9fd057110a6c511890a3b6a31a860f24aa8e0"
+    },
+    {
+      "path": "assets/parts/esd-1ch.svg",
+      "bytes": 5618,
+      "sha256": "a5b9a74d567c8e4e431b0cac65d43b6d6cdf481e4e16406642189d0245f4c97c"
+    },
+    {
+      "path": "assets/parts/esd-2ch-vbus.svg",
+      "bytes": 10482,
+      "sha256": "dd83721edf878e0c5d803639a7fba47d7c916b8ada9e7b47e5e47aa513ee1ade"
+    },
+    {
+      "path": "assets/parts/esd-2ch.svg",
+      "bytes": 7494,
+      "sha256": "cfeaf35e414c66948456e96cce9f27bbb64a5ce53e87d27e0db600d6419f7835"
+    },
+    {
+      "path": "assets/parts/esd-4ch-vbus.svg",
+      "bytes": 13941,
+      "sha256": "af8a09af3c2710dee4ad2f91bb1446f84d98089b070ff76fd2475a90b3da362b"
+    },
+    {
+      "path": "assets/parts/esd-4ch.svg",
+      "bytes": 11678,
+      "sha256": "643c7eea32622ddd5db33f1ff50538876e30aa2d70e34ec6b600e91362554650"
+    },
+    {
+      "path": "assets/parts/esd-usblc6.svg",
+      "bytes": 19147,
+      "sha256": "2c39c332ae4b409dab21514c712a0024d0b0567657cc1862a76d777b212bf3a4"
+    },
+    {
+      "path": "assets/parts/ferrite.svg",
+      "bytes": 614,
+      "sha256": "43a2f634e225fa84e560f87aeac8da015e39b396fa18d76c23c7aa98fb22ac4a"
+    },
+    {
+      "path": "assets/parts/fiducial-global.svg",
+      "bytes": 395,
+      "sha256": "3ce9c123dd0aa2b1b35921c35101d3f47cab1f35e5390e0a7f896945940e8920"
+    },
+    {
+      "path": "assets/parts/filter.svg",
+      "bytes": 7724,
+      "sha256": "8692803e229d7196a695aef9c84ddf611341a3d57136b71961852b8bfbc816e6"
+    },
+    {
+      "path": "assets/parts/fsm.svg",
+      "bytes": 11152,
+      "sha256": "e50dffebee08c285b729cac55753b578b13a060c253835608984e0f517409ddd"
+    },
+    {
+      "path": "assets/parts/fuse-breaker.svg",
+      "bytes": 574,
+      "sha256": "adaf2ce7545a6e5c41d3defa803a4ef8fe1e4492076c54ee3243ce0cde944e6b"
+    },
+    {
+      "path": "assets/parts/fuse-fast.svg",
+      "bytes": 563,
+      "sha256": "238d9bfc47f9ef23645d386db7450d6402369f0bb825a15456c63cc7f4b7bddd"
+    },
+    {
+      "path": "assets/parts/fuse-thermal.svg",
+      "bytes": 571,
+      "sha256": "224f5607c75e4c85d644294a10145b75f9030d1d4be7ef1069b43b732bcc8819"
+    },
+    {
+      "path": "assets/parts/gas-mq135.svg",
+      "bytes": 7425,
+      "sha256": "a062ab939068dd297846bd480817d722220ed569ce16d0f83b57695beccbb0bd"
+    },
+    {
+      "path": "assets/parts/gas-mq2.svg",
+      "bytes": 6119,
+      "sha256": "37626e1276d33bee92c748d7145d5d64f2eb2620da5577c6c481402688769500"
+    },
+    {
+      "path": "assets/parts/gas-mq7.svg",
+      "bytes": 5722,
+      "sha256": "df4c45e0a301f2406da26bb55f3bca8bb6d653ea370ffcecd2bfa42ffbb0fc6f"
+    },
+    {
+      "path": "assets/parts/gate-and2.svg",
+      "bytes": 627,
+      "sha256": "7bcd43dfc7a49ce325cfaab8536140644d11836d3a76409b20a9874a7cc495c7"
+    },
+    {
+      "path": "assets/parts/gate-buf.svg",
+      "bytes": 470,
+      "sha256": "c418d3b41124a178d43fb429a449d6b93dc20b62a02031ca1cedc12ed0ec5c5f"
+    },
+    {
+      "path": "assets/parts/gate-inv-st.svg",
+      "bytes": 792,
+      "sha256": "41207cd790f3034275033fae2382260bcbea2d43efe71b3f2b64b286d4e44ca8"
+    },
+    {
+      "path": "assets/parts/gate-inv.svg",
+      "bytes": 615,
+      "sha256": "e70f3124d9f6a34a42298e393dd57e0d13a883ab43d5eedc8426e2fd1177d1c2"
+    },
+    {
+      "path": "assets/parts/gate-nand2.svg",
+      "bytes": 771,
+      "sha256": "640b31637eb687d946fdb0339853af4ed60d8c280f5dbe346d802381b3477cb0"
+    },
+    {
+      "path": "assets/parts/gate-nor2.svg",
+      "bytes": 769,
+      "sha256": "6c2c86a43046345c7779f6c0a421c702063094dd0944397695f28974e4854c4e"
+    },
+    {
+      "path": "assets/parts/gate-or2.svg",
+      "bytes": 625,
+      "sha256": "5e7addb4cc67ca075aa66f1a4002450c9ee607bb5c93c6a448aa15583fd3ac06"
+    },
+    {
+      "path": "assets/parts/gate-tri-buf.svg",
+      "bytes": 591,
+      "sha256": "574a5865229f159f7277ddb0f5997a3a203ee6b1f0bd5b0f2b1f528cbd45e80b"
+    },
+    {
+      "path": "assets/parts/gate-xnor2.svg",
+      "bytes": 885,
+      "sha256": "5ab956ef3fd50857133d69f0cc361e9f2ddf0a96cf55c163eeaf22e9f5cc9677"
+    },
+    {
+      "path": "assets/parts/gate-xor2.svg",
+      "bytes": 741,
+      "sha256": "776f40baa83fb5deeb6e0391beb5292c1b6fd410b8277525db84beff326e6549"
+    },
+    {
+      "path": "assets/parts/gatedrv-half-bridge.svg",
+      "bytes": 11253,
+      "sha256": "977b81ddc806d71f5f88f47349d04cf7d60f9b530bc47b1f28e782357c5945d6"
+    },
+    {
+      "path": "assets/parts/gatedrv-high-boot.svg",
+      "bytes": 9185,
+      "sha256": "36a7ccdc7e200912f748ba31f612d8b2c1461dd9d6b96cc33f6987c92aa29ca1"
+    },
+    {
+      "path": "assets/parts/gatedrv-isolated.svg",
+      "bytes": 12581,
+      "sha256": "ff6e7153108f63a3abd75cb91d539cba17c67a51cdb051ce766f4986ae80aea9"
+    },
+    {
+      "path": "assets/parts/gatedrv-low.svg",
+      "bytes": 6390,
+      "sha256": "0d810c85fb97039a66ba333a658593903a9481238019fd4cc6f12bb317af569c"
+    },
+    {
+      "path": "assets/parts/gdt-2pin.svg",
+      "bytes": 801,
+      "sha256": "25cba221e08e8588b6a056cb675984e73ae97d3f1f01c5d6546afb0524faafaa"
+    },
+    {
+      "path": "assets/parts/gdt-3pin.svg",
+      "bytes": 990,
+      "sha256": "a604156d92f50463982a3c522d8e03502b36c0e8761a9aed1ad3d19cbd66aa53"
+    },
+    {
+      "path": "assets/parts/gnd-iso.svg",
+      "bytes": 2500,
+      "sha256": "4a631137bf95f80bd15f1144134df9993910a4603e1a9a34978cd678319948dc"
+    },
+    {
+      "path": "assets/parts/gnd.svg",
+      "bytes": 393,
+      "sha256": "355bb715cf34a79a47e0f80a240ad2441254a4b08c2dfdbb85c54b08cd9ea8f6"
+    },
+    {
+      "path": "assets/parts/hall-linear.svg",
+      "bytes": 7644,
+      "sha256": "75be2a8a5c2135158cfbd62aa221376dc7ed724c256c40574b6c9cb642ec56b8"
+    },
+    {
+      "path": "assets/parts/hall-switch.svg",
+      "bytes": 6567,
+      "sha256": "0138a61d229fd8c43452cf90ebb707864a5aa4608fd78a43f8db11c63fdb6027"
+    },
+    {
+      "path": "assets/parts/hbridge-pwm-dir.svg",
+      "bytes": 13578,
+      "sha256": "a90fdf4c7ba4627924994f7b88f81d4ca02af5c4a07bd986042d7c7e1b426053"
+    },
+    {
+      "path": "assets/parts/hbridge2-in-in.svg",
+      "bytes": 25520,
+      "sha256": "dc4673031a4b0bb22968dae293cc6e927d91c2ab8982c0dbcee1298bf9461287"
+    },
+    {
+      "path": "assets/parts/hbridge2-pwm-dir.svg",
+      "bytes": 28519,
+      "sha256": "570c795c2111a5c99efbbb12a9461986910fae6741e0824b15c3da5be026469c"
+    },
+    {
+      "path": "assets/parts/idc.svg",
+      "bytes": 655,
+      "sha256": "faff360af3d8fd0c1284a149fbbdaac41322480be65688873d9b25562f314b52"
+    },
+    {
+      "path": "assets/parts/ifunc-sawtooth.svg",
+      "bytes": 1450,
+      "sha256": "294e5d234eb1226aefccbe4c0d84345d4789c1e59fa4c3e86fcb6301580f35b4"
+    },
+    {
+      "path": "assets/parts/ifunc-sine.svg",
+      "bytes": 1422,
+      "sha256": "e1411ef0d6c3eccfb40cf6ce920d2d5a1fbcd7f8893430f94e856c1796c4f670"
+    },
+    {
+      "path": "assets/parts/ifunc-square.svg",
+      "bytes": 1310,
+      "sha256": "f3cde524fe011a7e05e6ee65fa64cec0ced60aed8dc70efbdf33735085514b31"
+    },
+    {
+      "path": "assets/parts/ifunc-triangle.svg",
+      "bytes": 1426,
+      "sha256": "7f8d6f533811e357723b79c0d10c76aee2088ba520d6539b007d3aab1416363e"
+    },
+    {
+      "path": "assets/parts/igbt.svg",
+      "bytes": 776,
+      "sha256": "393b86f30bfa4359d64f2f584449867099c6ff2e1a2fb3ab921a7f36209a4a79"
+    },
+    {
+      "path": "assets/parts/inamp-diff.svg",
+      "bytes": 9667,
+      "sha256": "be6e5692ed819642bffc5c308687548a552cddc384f7cc982750f300a5a9f23a"
+    },
+    {
+      "path": "assets/parts/inamp-fixed.svg",
+      "bytes": 9221,
+      "sha256": "333f48fe85f44108597862d3129db096506c44caf755f1b246f49756dfe9870e"
+    },
+    {
+      "path": "assets/parts/inamp-rg.svg",
+      "bytes": 13124,
+      "sha256": "894ecb6ee849e7e9e61e33cd5d8c0a9db9a2a6ee6bbfb77b8f63d55fca457f3a"
+    },
+    {
+      "path": "assets/parts/ind-adjustable.svg",
+      "bytes": 707,
+      "sha256": "68e94a966583bbe11cdf4f2c709a0e2156d35a0dc828627febedaeeb53815f07"
+    },
+    {
+      "path": "assets/parts/ind-power.svg",
+      "bytes": 675,
+      "sha256": "e696514002c852597e2f9d718ffce2ed8aec8891f63d1f7586c76889df926254"
+    },
+    {
+      "path": "assets/parts/ind.svg",
+      "bytes": 573,
+      "sha256": "5b0e3d8daafd2d9294e09cbd61d5030e68d6f18d839e1da49d7a9175ff4c1494"
+    },
+    {
+      "path": "assets/parts/irrx.svg",
+      "bytes": 6508,
+      "sha256": "bffbad476f2a4586baeb0ac7bc9ad344879675df4a7a95608234f12012be29c9"
+    },
+    {
+      "path": "assets/parts/isense-hall.svg",
+      "bytes": 13333,
+      "sha256": "e351584b8bfcd0f0667e7211ffaf0d2d05adee73350461508b1f1c448e5335b3"
+    },
+    {
+      "path": "assets/parts/isin.svg",
+      "bytes": 778,
+      "sha256": "0f970cc68a6e9245effcdddb48e2b21b87c813a6a983e6dafde32f50f9d67352"
+    },
+    {
+      "path": "assets/parts/isolator-2ch.svg",
+      "bytes": 17770,
+      "sha256": "fec029a818fa98556f4a0fb41fa8da434a366b931f0620f8acc2b9b68abae73d"
+    },
+    {
+      "path": "assets/parts/isolator-4ch.svg",
+      "bytes": 25671,
+      "sha256": "83efef79dda07d0072c3e2075199065c73e69fd470bcb6e5011ee3f962dd1c98"
+    },
+    {
+      "path": "assets/parts/isolator-i2c.svg",
+      "bytes": 22994,
+      "sha256": "9db7a973f8006ff39d3a35cec148e736f3d9329396bc72b5f5a83b698e17e4ca"
+    },
+    {
+      "path": "assets/parts/jkff.svg",
+      "bytes": 9130,
+      "sha256": "98d80c3df7493e06bc929bb2871be01df5bde2e50a2930c965bf5ad4c456dbb0"
+    },
+    {
+      "path": "assets/parts/jumper-3way.svg",
+      "bytes": 706,
+      "sha256": "fa378bafdbc8c3564eff7719fa7b7bc9920499c3e971a39a473f731816ce782a"
+    },
+    {
+      "path": "assets/parts/jumper-closed.svg",
+      "bytes": 587,
+      "sha256": "65dbca6f43da6177bbf761c34217acc5915a4e2d4954407a29054961b99e78d8"
+    },
+    {
+      "path": "assets/parts/jumper-link0.svg",
+      "bytes": 466,
+      "sha256": "06c2a76dab492431aea653f3fce7021672a7f892cbdd4cc564f362f3285fe7f1"
+    },
+    {
+      "path": "assets/parts/jumper-open.svg",
+      "bytes": 524,
+      "sha256": "56945b44bedae7ed2a418614f5049c2b9fdbb189fd8fbb09d8e9ff8020936552"
+    },
+    {
+      "path": "assets/parts/label.svg",
+      "bytes": 1787,
+      "sha256": "cb67ec8666f18b15bc9affe89ed9e277eea410b972bf8730e54473666eec7b35"
+    },
+    {
+      "path": "assets/parts/lamp-lamp.svg",
+      "bytes": 687,
+      "sha256": "e0b48d14a1f624e7a16730b111f86c7178bcd5a62417ad78cd12a32d80233c3f"
+    },
+    {
+      "path": "assets/parts/lamp-neon.svg",
+      "bytes": 768,
+      "sha256": "e954bf3c286bf700a859b82cd530582576aa5a5baab88b78b13b87b3e5f4ba8b"
+    },
+    {
+      "path": "assets/parts/ldo-adj3.svg",
+      "bytes": 6327,
+      "sha256": "e2c7cfe8f9e08fce778e0b2647998eaa931212ffe6b84ee3a14f860c45b7d200"
+    },
+    {
+      "path": "assets/parts/ldo-adj5.svg",
+      "bytes": 8802,
+      "sha256": "6d94144aeaac5e724ef2616b91a1fb42980094b2702dc7636261fea19d8506be"
+    },
+    {
+      "path": "assets/parts/ldo-ams1117.svg",
+      "bytes": 7296,
+      "sha256": "8db8f28a5973cd9b5e231c9e9e75175450c566ba400277cb8d1fb662defa9106"
+    },
+    {
+      "path": "assets/parts/ldo-en-pg.svg",
+      "bytes": 7334,
+      "sha256": "40fec62fa0919bc90981e70f43442c49b58c3f77fa489245abc0c83700d74442"
+    },
+    {
+      "path": "assets/parts/ldo-en5.svg",
+      "bytes": 7155,
+      "sha256": "377db7eabf78ebb1ac009ca997f9ec8fabe7896c0deec4cc587fb0970b1c7ae6"
+    },
+    {
+      "path": "assets/parts/ldo-fixed3.svg",
+      "bytes": 5114,
+      "sha256": "4be8f9bcd40400a3d9734d9a2b55f672bc3f342b2cf18b0cc239ac9a1ded6a5b"
+    },
+    {
+      "path": "assets/parts/ldo-neg3.svg",
+      "bytes": 6984,
+      "sha256": "5cbc4f8157d4614663c5425de5ec7c6f31204757304bb5fa6c5f3411d383b499"
+    },
+    {
+      "path": "assets/parts/ldr.svg",
+      "bytes": 842,
+      "sha256": "7c84cc6c173b97baf1d6258942e5dcf126196f02e7ca16b7c321cb83640e81cc"
+    },
+    {
+      "path": "assets/parts/led-bar-10.svg",
+      "bytes": 6858,
+      "sha256": "bd1b7b967f513addc1cde86c971f79d734d1d8e416f4d4f7e4f6afbbd025f583"
+    },
+    {
+      "path": "assets/parts/led-bar-4.svg",
+      "bytes": 2919,
+      "sha256": "7b2e64f85466b4ddd8ea755b74e98549abb7d8526fbc9bf6e0155882776171ba"
+    },
+    {
+      "path": "assets/parts/led-bar-8.svg",
+      "bytes": 4913,
+      "sha256": "3ad9fa500475cf9a788be66189a7129fae2aa0d181bb89fb35a923e1f9abe79b"
+    },
+    {
+      "path": "assets/parts/led-laser.svg",
+      "bytes": 854,
+      "sha256": "f5dafe91a29f0f6375e11db25b8d986f11c83f2cb644439d4d4d884005de03b5"
+    },
+    {
+      "path": "assets/parts/led-rgb-ca.svg",
+      "bytes": 4006,
+      "sha256": "e840d9e7a40683006098bb2ad26acdf02951b73d44c0991c21446e34556281f8"
+    },
+    {
+      "path": "assets/parts/led-rgb-cc.svg",
+      "bytes": 4008,
+      "sha256": "a0284e92b8383cf9df65f9cb863776ca2476e023dc40ee2abb599a19305b4e3c"
+    },
+    {
+      "path": "assets/parts/led.svg",
+      "bytes": 747,
+      "sha256": "4b6564d46ff62de565b8e7f8efd0dc87185b2e3af3b1de741b25c1028f5a869f"
+    },
+    {
+      "path": "assets/parts/ledctl-buck-cc.svg",
+      "bytes": 8890,
+      "sha256": "0a12aa94170fa6453aba1b6fd5a9cb985bd50c3d76186fb253a808bd0e690b0d"
+    },
+    {
+      "path": "assets/parts/ledmatrix-row-anode.svg",
+      "bytes": 26953,
+      "sha256": "b308014ce19a7fd261810d01e3864814a563a02d864d3d2c9af6cb60516a3d6b"
+    },
+    {
+      "path": "assets/parts/loadsw-efuse.svg",
+      "bytes": 9572,
+      "sha256": "3f9d8afead1259f5c96dcfc77ed7709771d26cc0dab1298c90dd147b2a6b1c70"
+    },
+    {
+      "path": "assets/parts/loadsw-hiside.svg",
+      "bytes": 7826,
+      "sha256": "997ca34741ce12283c8a5bf8f747f78ccd258625b176a810975dc4ec51c21b7d"
+    },
+    {
+      "path": "assets/parts/loadsw-ideal-diode.svg",
+      "bytes": 7421,
+      "sha256": "4e5122b9feefe944dd740c2e38761c1a3f18dc6cdbc8ead8ab78256eff5a7aff"
+    },
+    {
+      "path": "assets/parts/loadsw-loadsw.svg",
+      "bytes": 8617,
+      "sha256": "d844dfb1a62a3a877581191f61b63c2b4db212151eac0d6bfe64975fb06d7124"
+    },
+    {
+      "path": "assets/parts/logic-00.svg",
+      "bytes": 21028,
+      "sha256": "8c1ee311ce531f575f198670382e1e0b88f6bc07163ca1194790a5ca6c1f85d9"
+    },
+    {
+      "path": "assets/parts/logic-02.svg",
+      "bytes": 21423,
+      "sha256": "b322989e89aa78a6c02a05c9ca6b6df3a5acfb24480d40f45ec539264cabf507"
+    },
+    {
+      "path": "assets/parts/logic-04.svg",
+      "bytes": 22422,
+      "sha256": "a92e7e24ad21c993233722658b2b0b6894d2c55570ae32827b79872fdd2711a3"
+    },
+    {
+      "path": "assets/parts/logic-08.svg",
+      "bytes": 21602,
+      "sha256": "7ee318f09bba81b7e1b918f567977dcb56c93ec771015ffda63dd6b03c29ded8"
+    },
+    {
+      "path": "assets/parts/logic-123.svg",
+      "bytes": 34329,
+      "sha256": "0e5477a708c48b6bb65b2e12a82e89a834ba7f013ead56bdfd37263ca983ef09"
+    },
+    {
+      "path": "assets/parts/logic-125.svg",
+      "bytes": 25348,
+      "sha256": "530675f3a8b5ba3f6e5d0811722e8f89e8b9968662d1a590924759ae759cf6dc"
+    },
+    {
+      "path": "assets/parts/logic-138.svg",
+      "bytes": 29050,
+      "sha256": "a41d404a76f9c5c4ef6a0b93b7d5f1016c534c671a7c0a232549834472574b30"
+    },
+    {
+      "path": "assets/parts/logic-14.svg",
+      "bytes": 22343,
+      "sha256": "4cddaa747e1851aeacb8465e6c6f9acd6da0ad8f560983c1e81ff5c88fcfaaec"
+    },
+    {
+      "path": "assets/parts/logic-151.svg",
+      "bytes": 21657,
+      "sha256": "1c6d57fb29d29144e19ebbf3f6aa28e07b56e415b674f167f66c8c222cda4db8"
+    },
+    {
+      "path": "assets/parts/logic-157.svg",
+      "bytes": 24381,
+      "sha256": "ecea5c7ddaceaa8b1ba780184da3e0b849ae6fc3a89d2b5708c11c950c528232"
+    },
+    {
+      "path": "assets/parts/logic-161.svg",
+      "bytes": 26168,
+      "sha256": "c35ee38a0230800a08c201446327ea5c332aa588d278af1a36f591b990218c43"
+    },
+    {
+      "path": "assets/parts/logic-164.svg",
+      "bytes": 22689,
+      "sha256": "72a531d021fb25fcb089046c7374f4036f86107fa9d3dd272c89f940576a4591"
+    },
+    {
+      "path": "assets/parts/logic-165.svg",
+      "bytes": 24726,
+      "sha256": "6f20da12ee7fc052b87cc7d65d1c88eb1b5381e98316aebbb5246fe890fd25bb"
+    },
+    {
+      "path": "assets/parts/logic-1g00.svg",
+      "bytes": 7935,
+      "sha256": "ec8f3ac6110dd0fd6201afcee948f5b85af78eacf419aa5c2f7d99cd0c9ee59c"
+    },
+    {
+      "path": "assets/parts/logic-1g04.svg",
+      "bytes": 8654,
+      "sha256": "04229a01dbab6d5e8b1cff8f299dbf575c71b22d12d4f7beb82f386bf2e6f719"
+    },
+    {
+      "path": "assets/parts/logic-1g08.svg",
+      "bytes": 8533,
+      "sha256": "37d37df3205621beee2383860a058a66ec717f2b75f316aa9b2edf834b0633a2"
+    },
+    {
+      "path": "assets/parts/logic-1g125.svg",
+      "bytes": 9911,
+      "sha256": "5a1e2a0bed2214e1c3b8771b08edfac332ea42f3cb733afdac3d34bd7eb80aff"
+    },
+    {
+      "path": "assets/parts/logic-1g14.svg",
+      "bytes": 8549,
+      "sha256": "af12f510ad5d5e247354cd928a9c80306527e214ce168a1923dea43d08f65879"
+    },
+    {
+      "path": "assets/parts/logic-1g32.svg",
+      "bytes": 8773,
+      "sha256": "a2ea500f613726926c44eca77e51504b4c108e7fe0e9c25fad5d781c21c6c4b4"
+    },
+    {
+      "path": "assets/parts/logic-1g86.svg",
+      "bytes": 8987,
+      "sha256": "4d4acf5ddf57c427d8568e5392e2f7e44bd85365817ba24e34d2300d264e65b6"
+    },
+    {
+      "path": "assets/parts/logic-244.svg",
+      "bytes": 38293,
+      "sha256": "0711930eb9e843ccc667a352a21bbac1a04961765f0e7d705a78c03947725033"
+    },
+    {
+      "path": "assets/parts/logic-245.svg",
+      "bytes": 33080,
+      "sha256": "5585c1d8a4d58ab6e3fb8591dcd5aacd0eb70c9632304611a42178a5e133020e"
+    },
+    {
+      "path": "assets/parts/logic-32.svg",
+      "bytes": 21900,
+      "sha256": "837e68138552fb4783bf4eeb599f06a1988f1b69df6c0968d9343288938820bc"
+    },
+    {
+      "path": "assets/parts/logic-4017.svg",
+      "bytes": 28627,
+      "sha256": "39ae8c401cf7138263764808994903ea8a1c882fbfd526cd37197e8743cedff0"
+    },
+    {
+      "path": "assets/parts/logic-4040.svg",
+      "bytes": 28847,
+      "sha256": "7cb394f95f0d23c8e406b4e013148de339959bc185d4161bf24c2c64401f7744"
+    },
+    {
+      "path": "assets/parts/logic-4060.svg",
+      "bytes": 30472,
+      "sha256": "e1629e46460f82d1a57e2c61c0c9726126c581d1e12ac0deb4d5a3478ca039e7"
+    },
+    {
+      "path": "assets/parts/logic-4511.svg",
+      "bytes": 18840,
+      "sha256": "a0a3f35cc54ae3c2cb2eb1371e5393ae9b66516335fd784e9ef98b872d6c8ae9"
+    },
+    {
+      "path": "assets/parts/logic-573.svg",
+      "bytes": 31329,
+      "sha256": "8ca9b3016eb2b80488eb1847d30f507caf8a8a9119c8c7e6571c618250d75849"
+    },
+    {
+      "path": "assets/parts/logic-574.svg",
+      "bytes": 31964,
+      "sha256": "45203c6b377382651e9e59f155c42deec915c4290c957d3bae3f9989e35132f3"
+    },
+    {
+      "path": "assets/parts/logic-595.svg",
+      "bytes": 33104,
+      "sha256": "d8a13bba36ea72eebb2f3b47b056c5fad8e0f05e0280a8a78ff5717b8eedd9ed"
+    },
+    {
+      "path": "assets/parts/logic-74.svg",
+      "bytes": 28641,
+      "sha256": "113b701f0ff5f9ae4f18c884338eed2b0abddfb955a4f7211de7d92b4877fe0d"
+    },
+    {
+      "path": "assets/parts/logic-86.svg",
+      "bytes": 22094,
+      "sha256": "97b972fdb39e2f9653dc6e5f8c9878ed32dddc9929de726879ed783947a6715f"
+    },
+    {
+      "path": "assets/parts/lut.svg",
+      "bytes": 6300,
+      "sha256": "7615d5a6fa95e63e1aa834dc37654039106efe9aaaa5d304c472e97ac20fdc69"
+    },
+    {
+      "path": "assets/parts/lvlshift-1t45.svg",
+      "bytes": 11979,
+      "sha256": "9402d4e144f789f64ec171d33b847f19c632c787ce1446383a5b0914f271e059"
+    },
+    {
+      "path": "assets/parts/lvlshift-2t45.svg",
+      "bytes": 15847,
+      "sha256": "f1dfb5c15b382185001880428a332d302d16dc414b86b315b80f6ddf63c44fe3"
+    },
+    {
+      "path": "assets/parts/lvlshift-txs2.svg",
+      "bytes": 14583,
+      "sha256": "b932eca969f61567823aa3e73609e0826a78434e132faddda17732f40dcb2823"
+    },
+    {
+      "path": "assets/parts/lvlshift-txs8.svg",
+      "bytes": 35009,
+      "sha256": "e352ee60beb122e39da313a92bf09c8101c2be272596159ba9f9ca1e391c1b2f"
+    },
+    {
+      "path": "assets/parts/mcu-atmega328p-tqfp32.svg",
+      "bytes": 75032,
+      "sha256": "09dcfe38762a9729d8800fad041287b9f5b1f8662a49bd0d8145fdb1d7f68e56"
+    },
+    {
+      "path": "assets/parts/mcu-attiny85-dip8.svg",
+      "bytes": 20808,
+      "sha256": "d527e17169b05c80c74a467e38a813d8bc24ad3e47f27e11d37cbd77408d5946"
+    },
+    {
+      "path": "assets/parts/mcu-generic.svg",
+      "bytes": 11602,
+      "sha256": "4965ff31c0d5d956bf50325ed436f39e6a0ed15c195f26b6dc2c935366bdc2e3"
+    },
+    {
+      "path": "assets/parts/mcu-stm32f103c8-lqfp48.svg",
+      "bytes": 110006,
+      "sha256": "f6a1a18703a33d8684d16067cb88fc94920096d69ecaf1fcd82a9fd53807301a"
+    },
+    {
+      "path": "assets/parts/mhole-np.svg",
+      "bytes": 466,
+      "sha256": "6d3f2da1ee63dd7eeeeb075d6c48ac16cd77db1fa1b7308a4c204b7fe869492e"
+    },
+    {
+      "path": "assets/parts/mhole-pad.svg",
+      "bytes": 769,
+      "sha256": "b25d7bcc26eace8c1974cb525670cc7533c532c47751412d72294c849449cb2e"
+    },
+    {
+      "path": "assets/parts/mic-electret.svg",
+      "bytes": 5713,
+      "sha256": "8a6f22cbbe4eb796609acf6ff90d5f558147d698497785f208930c462ff529db"
+    },
+    {
+      "path": "assets/parts/mic-mems-analog.svg",
+      "bytes": 5788,
+      "sha256": "5d9c88cfced1c99a83f2850c98c4b10bb30150e5d263642beba1ff9bf989605f"
+    },
+    {
+      "path": "assets/parts/mic-mems-pdm.svg",
+      "bytes": 10897,
+      "sha256": "8bfbfc64b4bb4ed91694de94dceb193905b6436328c6c2af61790a9fa6a38269"
+    },
+    {
+      "path": "assets/parts/mov.svg",
+      "bytes": 1074,
+      "sha256": "6323b37f88e588756cdaddab9eb8e24e64cf6718f225626b2afb11d7a0eb5ec8"
+    },
+    {
+      "path": "assets/parts/mult.svg",
+      "bytes": 8772,
+      "sha256": "fc375128ebda07a7fe93becba2cf1da552b6a55336c12d2ac537c9e5fee07efc"
+    },
+    {
+      "path": "assets/parts/nand.svg",
+      "bytes": 786,
+      "sha256": "103dd4a2ed3a8c9246b2c73ac779247d45c81354afc607e50c7e24301bc50118"
+    },
+    {
+      "path": "assets/parts/net-tie-2.svg",
+      "bytes": 476,
+      "sha256": "ce89f7cb9d5675e6ce6abc51386cd57c9131ed32cc764f7abb3104147f978aa5"
+    },
+    {
+      "path": "assets/parts/net-tie-3.svg",
+      "bytes": 557,
+      "sha256": "ad0bf99c68dc3dc5511b72e1efdd786e16fe2316f050795614be39c43ecf450a"
+    },
+    {
+      "path": "assets/parts/njf.svg",
+      "bytes": 675,
+      "sha256": "a067291c44e10b67392d2f9a711a1eec966e114484012f46f1f91f7f31a76c66"
+    },
+    {
+      "path": "assets/parts/nmos-4pin.svg",
+      "bytes": 917,
+      "sha256": "467e7abe4d31eb462437b64526909c3729d25e5f82c81c7c41c92d2ab9120c6f"
+    },
+    {
+      "path": "assets/parts/nmos-dep.svg",
+      "bytes": 902,
+      "sha256": "c3f43b1fb2529a4440c196e5d2fd511b47202983f5f84b3e8aeb8d4d679a7711"
+    },
+    {
+      "path": "assets/parts/nmos-enh.svg",
+      "bytes": 934,
+      "sha256": "3251870705bede2e3d689c8d49909c7fb05010e2cb5e478eb8c7d7fa57220959"
+    },
+    {
+      "path": "assets/parts/nmos-gan.svg",
+      "bytes": 3027,
+      "sha256": "cff94e89929446e888af8342c27b2c1c18f6df6ff2f5b4dafb22d4d853ccd0b8"
+    },
+    {
+      "path": "assets/parts/nmos-power.svg",
+      "bytes": 1295,
+      "sha256": "76d9baf1b840269fb19d61690c3df6c5b917664df4d1f67685c7ce8f2a8e7854"
+    },
+    {
+      "path": "assets/parts/nmos-sic.svg",
+      "bytes": 2971,
+      "sha256": "5b5e6124282534d0b1ce8ec53273914732aa56eceb57a59d6cdf1c7f7243e65c"
+    },
+    {
+      "path": "assets/parts/nor.svg",
+      "bytes": 804,
+      "sha256": "c3060da02ccdb6ef61a8e060b6636db63f36584fca2e741b484e72b03b18f3e7"
+    },
+    {
+      "path": "assets/parts/not.svg",
+      "bytes": 628,
+      "sha256": "6afeb3c289101ab43626770757a5943e843f1528dbdfc983fb354ea5626e8483"
+    },
+    {
+      "path": "assets/parts/npn-darlington.svg",
+      "bytes": 785,
+      "sha256": "50172aa5e1398c60a611d4a907627293fe47fa6a3dd9729b13f8c9296fd64c25"
+    },
+    {
+      "path": "assets/parts/npn-prebias.svg",
+      "bytes": 791,
+      "sha256": "01c6f0d2119c049f3d35435e5811cef46425ad56e813f2f6ec2b2b974ddacc05"
+    },
+    {
+      "path": "assets/parts/npn.svg",
+      "bytes": 680,
+      "sha256": "8492f1764d47e99bb27d6ba225df095ff3d20762d3f5a12e1a2fcf917786f491"
+    },
+    {
+      "path": "assets/parts/ntc-icl.svg",
+      "bytes": 2108,
+      "sha256": "50c8fc9b9759f85dfa8bb8c7a365a4714f001dd0b3e23af2b91408703488427d"
+    },
+    {
+      "path": "assets/parts/ntc-sensor.svg",
+      "bytes": 2094,
+      "sha256": "9434d6faf471b662267c6c4dc3339c4759c0a040dac25ded92d22056f5353c29"
+    },
+    {
+      "path": "assets/parts/ocp.svg",
+      "bytes": 7567,
+      "sha256": "1cccb80a36ab259beee7b27ec3e85ebaab65b8e39cfd3a89dc8be2ee33100765"
+    },
+    {
+      "path": "assets/parts/offline-buck.svg",
+      "bytes": 7762,
+      "sha256": "49a655b85eab6fc29a6999908c114ff54c06a96a158b2e27de01068d9dcb56e6"
+    },
+    {
+      "path": "assets/parts/offline-flyback.svg",
+      "bytes": 7691,
+      "sha256": "799b3fad55febe1687977051e2e2be7ddc2fc96fc95510f71eb289b93dced76e"
+    },
+    {
+      "path": "assets/parts/opamp-3pin.svg",
+      "bytes": 753,
+      "sha256": "cc34ab1848b23dcb724cb803f13b6301f545d0adb576d0bd54e93659484483ba"
+    },
+    {
+      "path": "assets/parts/opamp-5pin.svg",
+      "bytes": 946,
+      "sha256": "152959031ac20a2405245e10263199a2e3e2de7b875bfc1f7b1348e89669f053"
+    },
+    {
+      "path": "assets/parts/opamp-8pin.svg",
+      "bytes": 2914,
+      "sha256": "c1033bccdf75fd9459295ef683329db3a40c03f43a993c58a9075395913b0b5b"
+    },
+    {
+      "path": "assets/parts/opamp-sd.svg",
+      "bytes": 1991,
+      "sha256": "3a3089cfbba64818d9e37086f1f3c57859053e243fa5a1c1969500715312cbee"
+    },
+    {
+      "path": "assets/parts/opto-darlington.svg",
+      "bytes": 3094,
+      "sha256": "34640cbee4dbbe630d222f71347e32e84f39cd5b553140333ae65f00d8acd0f7"
+    },
+    {
+      "path": "assets/parts/opto-logic.svg",
+      "bytes": 1562,
+      "sha256": "a194823cc280ac2bcbd7e3a1b1e41cc3c657014ed64d33828e91323b20d1beab"
+    },
+    {
+      "path": "assets/parts/opto-reflective.svg",
+      "bytes": 1259,
+      "sha256": "7d27b9be653db42172949dec2f5798310bc06225d99bec776f367dd81e4d78bc"
+    },
+    {
+      "path": "assets/parts/opto-slot.svg",
+      "bytes": 1360,
+      "sha256": "1bc5f25a6dbcea7ec746ade457a714359a86210003d5f10ad2c73ce37985db76"
+    },
+    {
+      "path": "assets/parts/opto-transistor-b.svg",
+      "bytes": 1681,
+      "sha256": "e7b77b5d73d980cb399460126a37a5119f51f570f18f9e3d75b61552c1a2e5dc"
+    },
+    {
+      "path": "assets/parts/opto-transistor.svg",
+      "bytes": 1509,
+      "sha256": "52d19146fd2fba11b584f0d485cc2c4ca10584526e3bca3dc2b4c565980a6726"
+    },
+    {
+      "path": "assets/parts/opto-triac-zc.svg",
+      "bytes": 2858,
+      "sha256": "15a6c1059dc2dd6d71eb81e4ceef14d1959ca81fa39ab5bbe5bc0dd73ede3f68"
+    },
+    {
+      "path": "assets/parts/opto-triac.svg",
+      "bytes": 1540,
+      "sha256": "ba44ce2c2cec7936ced9d6343bd84e255297e2cd9d71032f20dde388fb9c5ae2"
+    },
+    {
+      "path": "assets/parts/or.svg",
+      "bytes": 660,
+      "sha256": "81ba01c4fdc6eec5f869d81dc755b301365087e0b0485d732c1b5ec13661c33a"
+    },
+    {
+      "path": "assets/parts/ota.svg",
+      "bytes": 10368,
+      "sha256": "8dd3811c58722bbeb9ffdfcfd30db04c817c423940cfb436d0b2b0c4e8e49097"
+    },
+    {
+      "path": "assets/parts/peltier.svg",
+      "bytes": 2100,
+      "sha256": "6e36d2070347e39d14807110cab97050815b3947ce59cc864ef91ab5be222181"
+    },
+    {
+      "path": "assets/parts/pfd.svg",
+      "bytes": 9573,
+      "sha256": "13c2fda164a029c439ecdb2f149459f11e6085e38a8655fb4660b27d2b3be324"
+    },
+    {
+      "path": "assets/parts/photodiode-pin.svg",
+      "bytes": 947,
+      "sha256": "9851fffd65c1c60c72ef5b7352a5366dbbf20f056d5a02bcc1a0bdb17b117a9b"
+    },
+    {
+      "path": "assets/parts/phototr-2pin.svg",
+      "bytes": 1095,
+      "sha256": "b12730c742b3cba6710581e82d79a1477138b985398960ad62bc82e2282af875"
+    },
+    {
+      "path": "assets/parts/phototr-3pin.svg",
+      "bytes": 1193,
+      "sha256": "f7c5d5f71f64701d296ff025b4601790405fc8f6c4e16ec25695f8eaa45ddae0"
+    },
+    {
+      "path": "assets/parts/pid.svg",
+      "bytes": 7888,
+      "sha256": "845a8382a1a7d0d7749d9d70cad65b66eb4a3df40bfdcdb7255723001287cec5"
+    },
+    {
+      "path": "assets/parts/pir.svg",
+      "bytes": 6283,
+      "sha256": "bee53a1c8635cd7781e21657a92ab09aa80b588708c078fa817eff504b4e6f03"
+    },
+    {
+      "path": "assets/parts/pjf.svg",
+      "bytes": 675,
+      "sha256": "373e40f6754ecd90bcc68132e92bc742a11c88f94d9091a259754c9c69d34349"
+    },
+    {
+      "path": "assets/parts/pmos-enh.svg",
+      "bytes": 934,
+      "sha256": "8f3eafaea6f852501b48e51377a04b6e5ac6d5dcc0302f03f44b29922920b0c3"
+    },
+    {
+      "path": "assets/parts/pmos-power.svg",
+      "bytes": 1295,
+      "sha256": "4aa67f1c727dc7582b5db6f92f9fd0805f54df92d87f975c4923d20ba9fb89d7"
+    },
+    {
+      "path": "assets/parts/pnp.svg",
+      "bytes": 678,
+      "sha256": "b2792de6135b1c41d4d49f93da4c211204658c04d05ef3806d498d4f07449d43"
+    },
+    {
+      "path": "assets/parts/pot-dual.svg",
+      "bytes": 1471,
+      "sha256": "7cb7d15d8e2e9110f60f15c6d55b85789de4f81401f3c0f20741a8a735315172"
+    },
+    {
+      "path": "assets/parts/pot-rheostat.svg",
+      "bytes": 921,
+      "sha256": "d75d1eb51c74b5ba045f61d6cdf06148232f3aa7083027c2e3dff910543841e8"
+    },
+    {
+      "path": "assets/parts/pot-trimmer.svg",
+      "bytes": 734,
+      "sha256": "b198568bf3ecd6ed8b12816938b7df26c37624ae46e7a878b39cfa264f3d9e07"
+    },
+    {
+      "path": "assets/parts/pot.svg",
+      "bytes": 792,
+      "sha256": "6cbffaf73183c8aaa91141a72e03f86037e173f0cc04b77527e3897e380c0e57"
+    },
+    {
+      "path": "assets/parts/power-name.svg",
+      "bytes": 1919,
+      "sha256": "ba12ccbea9caf4de22db41b3003ea76b8f8e5902799727aa3dee293f7a6bb611"
+    },
+    {
+      "path": "assets/parts/power-v12.svg",
+      "bytes": 2321,
+      "sha256": "4d30fa3005e5462a8f49427c4f3370202a80c95cbaa6d32cfe8485ebacab856d"
+    },
+    {
+      "path": "assets/parts/power-v3v3.svg",
+      "bytes": 3161,
+      "sha256": "d59b483a24f68d3fb0e88169b058a5811461b64e518692bbca40c0018c790837"
+    },
+    {
+      "path": "assets/parts/power-v5.svg",
+      "bytes": 2070,
+      "sha256": "2c2a7a3d6043b179727102da36cdc2c87eccf24d3773547f5838e58e50bdb262"
+    },
+    {
+      "path": "assets/parts/power-vm12.svg",
+      "bytes": 1988,
+      "sha256": "1fad089bbb63105c13a77f4a8cfa2f61f69652da1deaa1e165fb47b84bab5b02"
+    },
+    {
+      "path": "assets/parts/power-vm5.svg",
+      "bytes": 1743,
+      "sha256": "9f035dc239662efcd49382a8b609ec38df1a63a2405edccd5b31d6343b7dbb49"
+    },
+    {
+      "path": "assets/parts/pptc.svg",
+      "bytes": 2452,
+      "sha256": "64f121f67717d70aa9c47626348615c1e4bbd7248fa9baa368ac371ba812ee49"
+    },
+    {
+      "path": "assets/parts/probe-i.svg",
+      "bytes": 591,
+      "sha256": "cc937266e990f618731491f4393b96cc054dcf28ae2462f431324ff0858a8d46"
+    },
+    {
+      "path": "assets/parts/probe-v.svg",
+      "bytes": 708,
+      "sha256": "726b5611a50498219098436c38a5310fd22acf2fca8655fb26ddb390ebfa8dbc"
+    },
+    {
+      "path": "assets/parts/probe-vd.svg",
+      "bytes": 530,
+      "sha256": "c074dbc5d03ac534eafee1582da08217d8405cf2073b4c45b5c141ac5c987738"
+    },
+    {
+      "path": "assets/parts/psu-module-acdc.svg",
+      "bytes": 4907,
+      "sha256": "e2567e79c24f95d87729751b14e9f993e3522c863669fb94a2ad5ac67a4c11f4"
+    },
+    {
+      "path": "assets/parts/psu-module-dcdc-iso.svg",
+      "bytes": 10526,
+      "sha256": "3329fad28263036a293adfd33f8466ec907e5229e241b0fbb3b58d8ed4b68e57"
+    },
+    {
+      "path": "assets/parts/psu-module-dcdc.svg",
+      "bytes": 7564,
+      "sha256": "d62df40ebaa6a7474ea393cd1954e4d27d427d42cd854438f71455892774b0c7"
+    },
+    {
+      "path": "assets/parts/ptc-switching.svg",
+      "bytes": 2444,
+      "sha256": "c3dad29510151da28cd9fd422d95b33f7f6ca6a4ffa618659a34296454d58517"
+    },
+    {
+      "path": "assets/parts/pwmctl-cmode.svg",
+      "bytes": 17347,
+      "sha256": "e7fb30e3e604d9dc0802781da7d201db500c037056ff4bda87d894d9ca656767"
+    },
+    {
+      "path": "assets/parts/pwmctl-cot.svg",
+      "bytes": 16021,
+      "sha256": "1a04845bc20d6075763060b75ece6b4533264dea879c4e7610bb1c9d7007cb79"
+    },
+    {
+      "path": "assets/parts/pwmctl-hyst.svg",
+      "bytes": 16815,
+      "sha256": "ddcfb9ff85dcaab4af49e9ab902c20dee38626e3b4b02651ec8dc68b083395ac"
+    },
+    {
+      "path": "assets/parts/pwmctl-llc.svg",
+      "bytes": 15682,
+      "sha256": "79f3c43c5bd49158394f3291cd4b221fe2471a94d8fdb1deda6210fe7a89da56"
+    },
+    {
+      "path": "assets/parts/pwmctl-pfc-tm.svg",
+      "bytes": 17177,
+      "sha256": "8ba0f0b3bda0672766c04320c51f67ad74e58d8a2c9401642962049dec120694"
+    },
+    {
+      "path": "assets/parts/pwmctl-qr.svg",
+      "bytes": 15707,
+      "sha256": "e2e50134c4f14ae871fe06656f24d9ebdb0f9b2fdc4dd5e6d28465769c849080"
+    },
+    {
+      "path": "assets/parts/pwmctl-vmode.svg",
+      "bytes": 16984,
+      "sha256": "301ab02d2663b642991346d52b285b354c1ff3853a01d4e9fef6f3c39479aded"
+    },
+    {
+      "path": "assets/parts/pwmgen.svg",
+      "bytes": 7752,
+      "sha256": "b5ced16fd27f8affd9d10244d2e89e615068b2f052daba2372ef9026d9b4904d"
+    },
+    {
+      "path": "assets/parts/reg-boost.svg",
+      "bytes": 6852,
+      "sha256": "316a61811f710b944099f7085e974dc2c3a3293bb71de41a9145cdad9cf95dfb"
+    },
+    {
+      "path": "assets/parts/reg-buck.svg",
+      "bytes": 6117,
+      "sha256": "646a9cdb96525b4b98a91b3eb2d3af6cb103a04d33f4f3e5721d6521f6baeecc"
+    },
+    {
+      "path": "assets/parts/reg-buckboost.svg",
+      "bytes": 9402,
+      "sha256": "aa0e2fb73e2713576d07ec0ffeab89af0c3558c2ceb5fe13663e5c8f9b5d56ea"
+    },
+    {
+      "path": "assets/parts/reg-chargepump.svg",
+      "bytes": 6809,
+      "sha256": "c8a3500a8501acd644ea047beaa6767524ed80a24a0ca09b1ef92359f7551c3b"
+    },
+    {
+      "path": "assets/parts/reg-iso.svg",
+      "bytes": 8094,
+      "sha256": "11a0f402e48d3b523ec736239eac9cebf7485668c03928a2879445ac32ac9ad3"
+    },
+    {
+      "path": "assets/parts/reg-ldo.svg",
+      "bytes": 5113,
+      "sha256": "a876f829f788668c5fd1bbb050888aa4317de5d84a714b9f97423fc6af3d6280"
+    },
+    {
+      "path": "assets/parts/reg-ref.svg",
+      "bytes": 5514,
+      "sha256": "673ec6383a0449a673415b3fdab030cfbec96162f7a07e1837ac17f9a709409b"
+    },
+    {
+      "path": "assets/parts/relay-4pdt.svg",
+      "bytes": 3652,
+      "sha256": "4e99ede52236432862c17070ca0806f46524caefec65570a5260d6c0c79e9e98"
+    },
+    {
+      "path": "assets/parts/relay-dpdt.svg",
+      "bytes": 2134,
+      "sha256": "78993413bf5a521f7dee8ddeda1b45c58ab990bc331d459fcd53a01bde3b98d8"
+    },
+    {
+      "path": "assets/parts/relay-dpst-no.svg",
+      "bytes": 1683,
+      "sha256": "6640d11db16746f2fdd1c4d808c0c3a776b605464671aa08039eb5a8ac8f007a"
+    },
+    {
+      "path": "assets/parts/relay-latch-dual-coil-2p.svg",
+      "bytes": 4323,
+      "sha256": "814f5cb12772249106e2ccb8e0cf8e1032c20e16e71695813a6cc2ed4b2420b6"
+    },
+    {
+      "path": "assets/parts/relay-latch-dual-coil.svg",
+      "bytes": 3626,
+      "sha256": "a6bcb2b46667bec6b9c592eaad28072fbd96ba453e80e01b37614bfac8fb2cde"
+    },
+    {
+      "path": "assets/parts/relay-latch-single-coil-2p.svg",
+      "bytes": 2262,
+      "sha256": "b18f0827486a06c3979d6a83a24e5e57fcdb76fd9918856efdada046dfc41f06"
+    },
+    {
+      "path": "assets/parts/relay-latch-single-coil.svg",
+      "bytes": 1448,
+      "sha256": "fb456b125cc559ebc46b58967bd9188bd5a1e01dee624def773e2ea938df0916"
+    },
+    {
+      "path": "assets/parts/relay-reed.svg",
+      "bytes": 1259,
+      "sha256": "2d4166bd03bd05bc807c56dbc594943d461b522f4d19551f88d0c65810553c1b"
+    },
+    {
+      "path": "assets/parts/relay-spdt.svg",
+      "bytes": 1329,
+      "sha256": "f1899ad23a7dacd4dea574bd8f8445e670ea92ed825247d1e87105143c6ad6ad"
+    },
+    {
+      "path": "assets/parts/relay-spst-nc.svg",
+      "bytes": 1133,
+      "sha256": "a832438ae54b6bdc7325e792f4639d1cc5010a06b0869e62151bd8c43db343de"
+    },
+    {
+      "path": "assets/parts/relay-spst-no.svg",
+      "bytes": 1131,
+      "sha256": "eaa6badca2a167856d79125d4b21074b910de0eb31e0c0b1ac1d872bc769404a"
+    },
+    {
+      "path": "assets/parts/res.svg",
+      "bytes": 501,
+      "sha256": "c5d1359065d801954c739079103f66b1b3eda4ea07424cb7092e6e0b1b62bec0"
+    },
+    {
+      "path": "assets/parts/resonator-2pin.svg",
+      "bytes": 664,
+      "sha256": "3a6faaa229360fc5ea0d63e083e58981b06b03fbbae7920c8a2defad5db47138"
+    },
+    {
+      "path": "assets/parts/resonator-3pin.svg",
+      "bytes": 1616,
+      "sha256": "6ade2475a151b273ebfed9fb3537ab6cc60a4d28961251c2443e84383ebb3782"
+    },
+    {
+      "path": "assets/parts/rfamp.svg",
+      "bytes": 8242,
+      "sha256": "44c8ad2db1ab111aa9f61a5c3032d4c285552e6bd88bb6fd3798b8b194e53de6"
+    },
+    {
+      "path": "assets/parts/rnet-bus4.svg",
+      "bytes": 1316,
+      "sha256": "a1abfab91884c49c6c4a7989633d049a30c717a977ba5e6570a948bbe2ef7672"
+    },
+    {
+      "path": "assets/parts/rnet-bus8.svg",
+      "bytes": 2666,
+      "sha256": "43cdc48aa37b11cc00cae77eea6d0a3b78867ac920bc0e28915b9ec65003d11b"
+    },
+    {
+      "path": "assets/parts/rnet-iso2.svg",
+      "bytes": 971,
+      "sha256": "5d3193f9adc8a7f028ea4cd7c801e5c506e9f7f7dddda5d8b0dd47e488ee0d0c"
+    },
+    {
+      "path": "assets/parts/rnet-iso4.svg",
+      "bytes": 1629,
+      "sha256": "e0a7f343c71a615f8272c0d1c3055c7a96bdd5ae3346693997d709b16b91c387"
+    },
+    {
+      "path": "assets/parts/rnet-iso8.svg",
+      "bytes": 3590,
+      "sha256": "68ba61a4c4614b9b77fe277b55d6caf892d7ca95e77e089865bd2e478b857c55"
+    },
+    {
+      "path": "assets/parts/rs232-max232.svg",
+      "bytes": 31937,
+      "sha256": "e37b8554dc2fec59e45656edc2ab6a2d7700c0b4802d83ab63228c8fc211f647"
+    },
+    {
+      "path": "assets/parts/rs232-max3232.svg",
+      "bytes": 32879,
+      "sha256": "621e97b3b00255da6fa6d053a4347674e71c429320bf00ebf1b07814e1498a90"
+    },
+    {
+      "path": "assets/parts/rs485.svg",
+      "bytes": 14262,
+      "sha256": "c90a53c2e407d1634f49e24ca020ac37c6685e0ce6fb243f7f15b5beff68e0e8"
+    },
+    {
+      "path": "assets/parts/rtd-pt100.svg",
+      "bytes": 1834,
+      "sha256": "a7e1833549724eac37833120b25af4d1f7c72b3d88f39ca044d288495c82748a"
+    },
+    {
+      "path": "assets/parts/saw.svg",
+      "bytes": 5774,
+      "sha256": "ee5e63d4bc8ddf45cba94e401f44525d0d66f599d7846ff8f6b686ab7b0b9c0d"
+    },
+    {
+      "path": "assets/parts/scr.svg",
+      "bytes": 882,
+      "sha256": "a25bdb8f4127726dfd563ed5065ed172a82a360041e2d91e639c2ea27c1aebe0"
+    },
+    {
+      "path": "assets/parts/seg7-cc.svg",
+      "bytes": 14460,
+      "sha256": "2707fc6cf15f7c1bbf2cf6d14f4da7fff20e3a5b26f25b5cbac7f78937f4327f"
+    },
+    {
+      "path": "assets/parts/seg7x4-cc.svg",
+      "bytes": 22919,
+      "sha256": "9e5b56631d9c934d130d1459b98a921ee1e73b4d7542ad9e6de6198e4552adf7"
+    },
+    {
+      "path": "assets/parts/servo-analog.svg",
+      "bytes": 9571,
+      "sha256": "8499376ade2914186df02994c5f7bd397e566d5b588da7f69e3a7592f4f32a63"
+    },
+    {
+      "path": "assets/parts/sh.svg",
+      "bytes": 8617,
+      "sha256": "8fd795cd486b96d8807dc405914550c68a88a163990620a3a2f1ff0157080925"
+    },
+    {
+      "path": "assets/parts/softstart.svg",
+      "bytes": 7398,
+      "sha256": "b088fd68ee5284a8d566a3e233d4b6182c1232517a579b091a16e09fcd958d6e"
+    },
+    {
+      "path": "assets/parts/solar.svg",
+      "bytes": 1022,
+      "sha256": "f11abcfc47161858eed998f1fe30fb8515fbb60d7e80dba6d627a2e23cca098b"
+    },
+    {
+      "path": "assets/parts/solenoid-pull.svg",
+      "bytes": 672,
+      "sha256": "d20656169adcb19d41aa1804c24a387414b1cc8309cc4a641a3a92734e623654"
+    },
+    {
+      "path": "assets/parts/speaker.svg",
+      "bytes": 753,
+      "sha256": "7b727cc943b75d723239adf49cb07a066842a8200db1b4c4b1c3ac4219b87953"
+    },
+    {
+      "path": "assets/parts/srlatch.svg",
+      "bytes": 7946,
+      "sha256": "e14c763553aa3e31e87aacab7105751c04e8a2695ff09d7373a36bc8aceea0db"
+    },
+    {
+      "path": "assets/parts/ssr-ac.svg",
+      "bytes": 2797,
+      "sha256": "8bc4d09b8575911c922a6a43972fc9edc7af224b7d1071a08382182ad8026d94"
+    },
+    {
+      "path": "assets/parts/ssr-dc.svg",
+      "bytes": 2796,
+      "sha256": "a35671a211ca4849e19a29e8fd891b2f79de7978de23e29ca955cb49669a4c13"
+    },
+    {
+      "path": "assets/parts/ssr-photomos.svg",
+      "bytes": 3756,
+      "sha256": "0302f77bb0e7c6b51557e15112ee5cff18562d99897e1f2a24da3e185f232667"
+    },
+    {
+      "path": "assets/parts/stepdrv-a4988.svg",
+      "bytes": 30438,
+      "sha256": "d649b086a69c75294cf77685dea4f82a14d4e2201883bae24e9a90d6d866a34e"
+    },
+    {
+      "path": "assets/parts/stepdrv-drv8825.svg",
+      "bytes": 31632,
+      "sha256": "6c9167e11444beeb3fab7b3c132cf788a12b95b4f74d13986d0cef6d493b702b"
+    },
+    {
+      "path": "assets/parts/stepper-bipolar.svg",
+      "bytes": 8963,
+      "sha256": "a083b9a49ebbda94ba17ab8498ae7db8aeb75f460ddea5896a2bf5e2bc407c01"
+    },
+    {
+      "path": "assets/parts/stepper-unipolar5.svg",
+      "bytes": 12417,
+      "sha256": "3f566b06eef361db5ffcb8aed6a5187d00d26a11b3c206e354c1138eb2702bb1"
+    },
+    {
+      "path": "assets/parts/stepper-unipolar6.svg",
+      "bytes": 16436,
+      "sha256": "6ac075a8b3e72cb9193e953211f99740d51d2ac619c93adecb7e83d0559c4d64"
+    },
+    {
+      "path": "assets/parts/strain.svg",
+      "bytes": 632,
+      "sha256": "4ae9223d7abb5892f1fc1ceb0f7215c1d43cec5df5aec308314c632d68934953"
+    },
+    {
+      "path": "assets/parts/subckt.svg",
+      "bytes": 3625,
+      "sha256": "cfdbb6de4c33bcacaee5f208b8331fb222467c1187e3fcdd2427f148546c7880"
+    },
+    {
+      "path": "assets/parts/supervisor-reset.svg",
+      "bytes": 6053,
+      "sha256": "572fcfc31ca09020b8fc56343d4ff76bdcd187cbd35bc2d2246d5c0401ed4f70"
+    },
+    {
+      "path": "assets/parts/sw-dip1.svg",
+      "bytes": 806,
+      "sha256": "b24e6497eede5e1ffa1babd3b6164ed6b920afd42d00384d7e979b96e3b72c83"
+    },
+    {
+      "path": "assets/parts/sw-dip10.svg",
+      "bytes": 5744,
+      "sha256": "1d659547760db382c92421d4e8447d5a64da22b606fc5ae7a4344784cf8fc6a6"
+    },
+    {
+      "path": "assets/parts/sw-dip2.svg",
+      "bytes": 1384,
+      "sha256": "475073aa96bc2202bb88b2b3483d1e6d9ae37075db78ef2d6df7d56d4d9dae9b"
+    },
+    {
+      "path": "assets/parts/sw-dip3.svg",
+      "bytes": 1949,
+      "sha256": "9045b5323a28d8b0b1bc0d89af78e818f3524f34fc60ee89ae12574f4392f815"
+    },
+    {
+      "path": "assets/parts/sw-dip4.svg",
+      "bytes": 2479,
+      "sha256": "b80027d779445b5ee9d3d861855db28d7e50bd1e83ad3f597c08a37cadfc37e9"
+    },
+    {
+      "path": "assets/parts/sw-dip5.svg",
+      "bytes": 2835,
+      "sha256": "b93acc59e1e30a333eae55ae54ad2d9d333fc361fdbb1dadc8488e78ef0192a0"
+    },
+    {
+      "path": "assets/parts/sw-dip6.svg",
+      "bytes": 3581,
+      "sha256": "a43040a75e35938368f08eb3e29ddc8d93b4b1c408898204f447648bf540661e"
+    },
+    {
+      "path": "assets/parts/sw-dip8.svg",
+      "bytes": 4671,
+      "sha256": "ebf93162d77eb72c973874a0661d7ddf35e87c774350896c3bda53e7887a1116"
+    },
+    {
+      "path": "assets/parts/sw-dpdt.svg",
+      "bytes": 1812,
+      "sha256": "9a1da829ffa61dffe8b9b3c60688923dabca8d20a7562a938dbf8d4e405895a5"
+    },
+    {
+      "path": "assets/parts/sw-dpst.svg",
+      "bytes": 1394,
+      "sha256": "a2a5a008063365c134981ca107a17a7af675b8151968a3838a1d5858a776ca34"
+    },
+    {
+      "path": "assets/parts/sw-micro.svg",
+      "bytes": 1141,
+      "sha256": "f6c89352b9d93063a41bf98da833b0085d7c6c3c9e903acfeff76a4eb7f50f5a"
+    },
+    {
+      "path": "assets/parts/sw-push-nc.svg",
+      "bytes": 875,
+      "sha256": "588b10313945cdcbc6c7494caf32b38d228a587d955a99749bd93e4f0d7cedb6"
+    },
+    {
+      "path": "assets/parts/sw-push-no.svg",
+      "bytes": 875,
+      "sha256": "548a6f7e762edfef805afa2342ddc9516b3abb575c1c7182b0a2f9b7255dc75d"
+    },
+    {
+      "path": "assets/parts/sw-reed.svg",
+      "bytes": 800,
+      "sha256": "e0c9b917cd16ccf2f7d4118b4c3adf92bd0bbb5226dd6138fd1e9deb9fc2a5ed"
+    },
+    {
+      "path": "assets/parts/sw-rotary.svg",
+      "bytes": 2268,
+      "sha256": "6b9b7e38e7e03f5029cf71834a76663c7d119ff34fb42a487df6d791f94f40a0"
+    },
+    {
+      "path": "assets/parts/sw-spst.svg",
+      "bytes": 676,
+      "sha256": "5b52779f8a5dab1868a811b7de3916af629184a12143fd6868eb1be6d565c4ef"
+    },
+    {
+      "path": "assets/parts/sw-tact4.svg",
+      "bytes": 1351,
+      "sha256": "c59f0dbb213be492e5ccd76f8543e78cdfa19c2845e2ada9cfd94e40b160346a"
+    },
+    {
+      "path": "assets/parts/sw-toggle.svg",
+      "bytes": 927,
+      "sha256": "7fac2573d8ec774df540a2f5c77779b44d4369bd94641d6375586d99ea45fff1"
+    },
+    {
+      "path": "assets/parts/switch.svg",
+      "bytes": 605,
+      "sha256": "d4d47b5d1caae9e80b903b88bedba52b7aa0f01d660e39f5d561839a6290a216"
+    },
+    {
+      "path": "assets/parts/tcouple-k.svg",
+      "bytes": 1255,
+      "sha256": "42483709c2d3684bfe1a6b5d2bb2ab95b299c4d82893e8e0faa9378661418e05"
+    },
+    {
+      "path": "assets/parts/tff.svg",
+      "bytes": 7604,
+      "sha256": "1176b7d212308c02da3e8e9ba1c332306bcaf5c29c0d9489c3c7323c705575ea"
+    },
+    {
+      "path": "assets/parts/timer555.svg",
+      "bytes": 17634,
+      "sha256": "0cdf271232b69025c8b56644855aa6b1df07d5ae6f9931a2500a290837a1e937"
+    },
+    {
+      "path": "assets/parts/timer556.svg",
+      "bytes": 32187,
+      "sha256": "d37aaaf58a302ea18ccfc458b1a9527d442bd635df613b6cbf04ec4c9bd4a065"
+    },
+    {
+      "path": "assets/parts/tline-coax.svg",
+      "bytes": 4125,
+      "sha256": "11137c4389fded8981e6436997e3db68713c5d52d6eeb812c400aedff1bc6797"
+    },
+    {
+      "path": "assets/parts/tline-cpwg.svg",
+      "bytes": 4858,
+      "sha256": "b7cce9d2a4060659df40fc2278a4e82f6ccaa477dafc815336afe9ffd8f688ca"
+    },
+    {
+      "path": "assets/parts/tline-diff-microstrip.svg",
+      "bytes": 4027,
+      "sha256": "389528ca592fd9491b606997aeb081c0ce2f357ee278718229405420f0b822d6"
+    },
+    {
+      "path": "assets/parts/tline-diff-stripline.svg",
+      "bytes": 4328,
+      "sha256": "d3f830c405bae7939ef40d43c5d432fa72d3f065434ba9d51e1c3f4b28cdc50e"
+    },
+    {
+      "path": "assets/parts/tline-diff-twisted.svg",
+      "bytes": 4862,
+      "sha256": "d603219c4e2777a7398fc6e788a54225f0e7dd8e53c5a0eeeb6956ddd0e2e889"
+    },
+    {
+      "path": "assets/parts/tline-diff-wires.svg",
+      "bytes": 4084,
+      "sha256": "b8a5b2ed877071bd34b5be19abed51b7589c43966fb9cac3cc08ebdd20117de5"
+    },
+    {
+      "path": "assets/parts/tline-ideal.svg",
+      "bytes": 1354,
+      "sha256": "9ec2fd589672c3a5cf9fc5a9df43c2b8874d18d9b2b6387977cedc79bdaedf22"
+    },
+    {
+      "path": "assets/parts/tline-microstrip.svg",
+      "bytes": 3789,
+      "sha256": "20cadc274e00012deed78a82f143f10380b165d4cf78d281d91a55869780193d"
+    },
+    {
+      "path": "assets/parts/tline-pair.svg",
+      "bytes": 878,
+      "sha256": "f769e1c532243ad8cb8034c288408be1dd6a7dbaf6bd2ccb5b06c1db6eb8ceac"
+    },
+    {
+      "path": "assets/parts/tline-stripline.svg",
+      "bytes": 3851,
+      "sha256": "e558615a6520d092f18fef838c230d96497d2e0f5b0fdfd456ecfb4b51665f20"
+    },
+    {
+      "path": "assets/parts/tline-twisted.svg",
+      "bytes": 1655,
+      "sha256": "0642a1ae2ad041ac13d04ee5d0d15b6ddba826591485705b9cf3d8ac965787a6"
+    },
+    {
+      "path": "assets/parts/tline-wire.svg",
+      "bytes": 3948,
+      "sha256": "c351ce222c34ed572a93880a6fec027affdf4446b584f2809018865d9375a9ab"
+    },
+    {
+      "path": "assets/parts/touch.svg",
+      "bytes": 12555,
+      "sha256": "4b31fa745bbb2aea2d64ef209d83e60bd48eea0613d248fae728b2835327d302"
+    },
+    {
+      "path": "assets/parts/tp-loop.svg",
+      "bytes": 419,
+      "sha256": "471de68c1b6aadb5acf51cde3f20694b8bb1bee811c62c38dc5f4367e99bda6b"
+    },
+    {
+      "path": "assets/parts/tp-pad.svg",
+      "bytes": 360,
+      "sha256": "7e400e65140515572d34376d44d9c2b85bcd2ae0dbcb175a9b291c107a5123db"
+    },
+    {
+      "path": "assets/parts/triac.svg",
+      "bytes": 853,
+      "sha256": "ea5d12020f584ce2f2aba06de5111aed484474b159c1b8868fe4e650907c904f"
+    },
+    {
+      "path": "assets/parts/ultrasonic.svg",
+      "bytes": 11630,
+      "sha256": "658aa4007c592542e3a817fdaf4e48ee66e1282d3aa6b330e62a9eab0f924f89"
+    },
+    {
+      "path": "assets/parts/uvlo.svg",
+      "bytes": 6731,
+      "sha256": "e8defd5c491c65c39b0c84056d43d8481d6ffd64b58433a19f211a9416582ad4"
+    },
+    {
+      "path": "assets/parts/vccs.svg",
+      "bytes": 1746,
+      "sha256": "d8101e3239592f4a9d9bb6a72454940d2b7a509a08a2a7032bd5d828f7fba516"
+    },
+    {
+      "path": "assets/parts/vco.svg",
+      "bytes": 7542,
+      "sha256": "d8640887e996fe64f8afcdba8b7b73bf73f52b0f52679dcb069411d9d7e358fe"
+    },
+    {
+      "path": "assets/parts/vcvs.svg",
+      "bytes": 1718,
+      "sha256": "e3db677b62a3fe2afbafa4708e95402bb7fb8626279ab595fb1e0c94b81376c2"
+    },
+    {
+      "path": "assets/parts/vdc.svg",
+      "bytes": 691,
+      "sha256": "10a8bcb4a99462a612a55f89105592e3d88ec45eb815873894fd9dbc31049c87"
+    },
+    {
+      "path": "assets/parts/vfunc-sawtooth.svg",
+      "bytes": 1314,
+      "sha256": "76ff90f3d61f9f41ed24252eec73c9f1c150fb33b381d789cdb4ad69933e3f8e"
+    },
+    {
+      "path": "assets/parts/vfunc-sine.svg",
+      "bytes": 1286,
+      "sha256": "4b5068b66563b55bf9ab4698bfb67abfb26d9fc1eb148c6e5babfa54ad40b98f"
+    },
+    {
+      "path": "assets/parts/vfunc-square.svg",
+      "bytes": 1174,
+      "sha256": "8faaa0305fd810091e96b0edabb258a0cd8365520aa2e794b5dc7e2092bdcfc1"
+    },
+    {
+      "path": "assets/parts/vfunc-triangle.svg",
+      "bytes": 1290,
+      "sha256": "67561ccaa3438fdc053537d9b8fded138b9563d3f10f9425aab26a2e7d12904b"
+    },
+    {
+      "path": "assets/parts/vpulse.svg",
+      "bytes": 753,
+      "sha256": "29604225840cbb3278ac682e390b64e1d9085caefd2c6083400199a2b6fbed41"
+    },
+    {
+      "path": "assets/parts/vpwl.svg",
+      "bytes": 730,
+      "sha256": "fc63ce0cde6881b0c5c6ba3720c263a7c195f2a9ff51c9138fadb70f06600799"
+    },
+    {
+      "path": "assets/parts/vref-shunt.svg",
+      "bytes": 736,
+      "sha256": "4d43a818287be5fc3d3f858c636eba1e9f3ea20779987788a75ffe4c545559bc"
+    },
+    {
+      "path": "assets/parts/vref.svg",
+      "bytes": 2174,
+      "sha256": "98c201dfa2c4ec7653f9c596e745e1ba854c973dd72101c87e82c08f656c0c2d"
+    },
+    {
+      "path": "assets/parts/vsin.svg",
+      "bytes": 910,
+      "sha256": "86fb92eaf2bde98084e5d0d897e24dbc3d94d731270ee5fe89c715440813656e"
+    },
+    {
+      "path": "assets/parts/vsquare.svg",
+      "bytes": 1167,
+      "sha256": "0ccd53312ddd0d1ee3a530d604a01ace857cddd0910b4d4c9807ab826ee0fd94"
+    },
+    {
+      "path": "assets/parts/vswitch.svg",
+      "bytes": 1953,
+      "sha256": "c5bf38caf8c17ce0643b1e3e4ccc0b9c6a47a8fec859e3390e79d441397aebeb"
+    },
+    {
+      "path": "assets/parts/wireseg.svg",
+      "bytes": 671,
+      "sha256": "7d45e0453cb616b066db6132e82fe6d262f29249baeebdfcc3f74be9e7f8163d"
+    },
+    {
+      "path": "assets/parts/ws2812-ws2812b.svg",
+      "bytes": 10148,
+      "sha256": "3fa0eb0e28abfc5bc4229f3ee066ba1016b4df0f2989f05ec7a31e9fe1185a8b"
+    },
+    {
+      "path": "assets/parts/xfmr-multi-ct-pri.svg",
+      "bytes": 1564,
+      "sha256": "5f9085904c7edc967ec23c8da8f16aa7854b141adcb040786cf43c442797e8e0"
+    },
+    {
+      "path": "assets/parts/xfmr-multi-ct.svg",
+      "bytes": 1567,
+      "sha256": "39fe74c2271b54a809bd943c72c168babef8595b30dc65a5d8ff8306be01509d"
+    },
+    {
+      "path": "assets/parts/xfmr-multi-current.svg",
+      "bytes": 1225,
+      "sha256": "40ed033e1858eccd9ad740dec83de022a2bf274ce91633b028f94cf4254d0a6c"
+    },
+    {
+      "path": "assets/parts/xfmr-multi-dual.svg",
+      "bytes": 1977,
+      "sha256": "c9ca99b669ee0255c6d8f514c64150ba34af77523c06a02d3f170eb69baf4974"
+    },
+    {
+      "path": "assets/parts/xfmr-multi-flyback.svg",
+      "bytes": 2094,
+      "sha256": "ebf885d61f5dd50ae895320c52db4b61b6caa594234f518184a022b0174b675a"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-ctout.svg",
+      "bytes": 4275,
+      "sha256": "61316f0c5a2da70c7d4eaeee21b7ae5835045cbae1482f797b82f88ad2d1e007"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-flyback.svg",
+      "bytes": 5258,
+      "sha256": "f2a5699765f84d8ce492a90b944ad1e5d7cdfc6e540ebca7055efe155852c66d"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-forward.svg",
+      "bytes": 5069,
+      "sha256": "1ecc72a994f2e71889f75bb39aed59a3bbe2ed8435859a48540154e9a70c5d4d"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-fullbridge.svg",
+      "bytes": 4469,
+      "sha256": "35069c8f947cc5d4b91d6ed1ab2ceb6cfba8d9679102cc248f88ad07f5da7ba3"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-halfbridge.svg",
+      "bytes": 4642,
+      "sha256": "ddaecb3aab9065fcff7744d37f3e1fdaa2891fd8874397ac75a9bce595a64228"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-multi.svg",
+      "bytes": 7397,
+      "sha256": "cda885c156ce1295099b010fd98c05f09b5e3eee00ef797a94f18924ecbe7527"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-pushpull.svg",
+      "bytes": 5665,
+      "sha256": "993799cce00da12406fe70b0fe511ab90b587fa0f10f472cbc8280fa983e3fe4"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-tapped.svg",
+      "bytes": 3124,
+      "sha256": "73377fbe95c4d8b39fa561e5bd5144bb87701d7e7a9dff432506af9066169378"
+    },
+    {
+      "path": "assets/parts/xfmr-wdg-two.svg",
+      "bytes": 3728,
+      "sha256": "07a4531c200fcd0e4600912ee195fcf79d5428d15882d145f1de144f19112873"
+    },
+    {
+      "path": "assets/parts/xfmr.svg",
+      "bytes": 1399,
+      "sha256": "edbb0291912c0d4adef9d64986b105eb1c4c9081f32697be30dd1b6c57a700cb"
+    },
+    {
+      "path": "assets/parts/xo-mems.svg",
+      "bytes": 7965,
+      "sha256": "93e4f10bf0b57e3c575627161ac19c8a869ad512ba1eb16c693915306e2ba092"
+    },
+    {
+      "path": "assets/parts/xo-tcxo.svg",
+      "bytes": 7253,
+      "sha256": "c7a7d362d5fa66e11bf512d10f3f44bfb49bc0a5429bb8737db7e426a9b90b50"
+    },
+    {
+      "path": "assets/parts/xo-vcxo.svg",
+      "bytes": 7366,
+      "sha256": "9c9e2b8c0a988eb0d6e036da13fbffaf7d527aec6c698e29ae1eb23db1b2928b"
+    },
+    {
+      "path": "assets/parts/xo-xo.svg",
+      "bytes": 6241,
+      "sha256": "4286c2fb5989e89f19e44b35d51091344d95189c9fe5fc965bb8c5265db0e260"
+    },
+    {
+      "path": "assets/parts/xor.svg",
+      "bytes": 774,
+      "sha256": "0392912c748d84aac30d70d79f27cca7953b657f78bf639d06a46d9c5cffed07"
+    },
+    {
+      "path": "assets/parts/xtal-2pin.svg",
+      "bytes": 654,
+      "sha256": "9c387d8fb058ae49d65076803b21923c0a5e4a6abe8541cf08384ad421948ab1"
+    },
+    {
+      "path": "assets/parts/xtal-4pin.svg",
+      "bytes": 1006,
+      "sha256": "f9029000517ac785901688cb471472945bac22af1b9f35927c8d1c9c6d73ff5c"
+    },
+    {
+      "path": "assets/signup.css?v=7854c365fd",
+      "bytes": 1767,
+      "sha256": "065ee7dbaa6f563c22bcdbea9d311a9497d00ffcd5ee48e294ddec0a890765bc"
+    },
+    {
+      "path": "assets/signup.js?v=dcb09402f1",
+      "bytes": 2036,
+      "sha256": "7102f48f8ed995c694c8cb8674abccb894cc36e396ee3715b7dd4bf26c0ad81d"
+    },
+    {
+      "path": "assets/site.css",
+      "bytes": 79455,
+      "sha256": "5e108e60929b16f47e45b3a8b23e191ca0c00bee70728de64ea99f53d2513058"
+    },
+    {
+      "path": "assets/site.css?v=b2033b3d5d",
+      "bytes": 79455,
+      "sha256": "5e108e60929b16f47e45b3a8b23e191ca0c00bee70728de64ea99f53d2513058"
+    },
+    {
+      "path": "assets/site.js?v=5a66fc5242",
+      "bytes": 32099,
+      "sha256": "ecbe0e6423769c8093a783354d165db2e0a5430fcb9bb0f374e27af532df04b0"
+    },
+    {
+      "path": "assets/track.js?v=4d43b309bc",
+      "bytes": 6389,
+      "sha256": "1fd6afab32e825e79170a9bdc9e90c31778281f0dcdb01c85a9ed98424c29b01"
+    },
+    {
+      "path": "assets/try.css?v=eb8fb5426e",
+      "bytes": 7553,
+      "sha256": "4e46c6516c450619012f1444591f72a2065c28c57d900b0f88828df49bf70e92"
+    },
+    {
+      "path": "assets/video/hp-cw-s.jpg?v=70155e4c95",
+      "bytes": 56245,
+      "sha256": "5e659e0b0c2fbe167b491d62ac9b1cdc565702eb67ac3b0d00cdc02747ec0867"
+    },
+    {
+      "path": "assets/video/hp-cw.jpg?v=a046dcf02a",
+      "bytes": 136812,
+      "sha256": "b21a4ab2ae2edb8895a5a099ad0f8c34e57593565c697263cb1db92bf7ca6a9f"
+    },
+    {
+      "path": "assets/zoom.js?v=be3c61ce39",
+      "bytes": 14243,
+      "sha256": "2384d6f624426a670235f59032c56d740a1a5fd6d56d97100876a32e95653791"
+    },
+    {
+      "path": "assets/app-tour.js",
+      "bytes": 1418,
+      "sha256": "d99a5d391cd798fc64faa60a76da2b10e4bc0179a315bcdc17561a34d67c4148"
+    },
+    {
+      "path": "assets/demo-pause.js",
+      "bytes": 3013,
+      "sha256": "8dcbf9436dfe1e22667d07b3dec60e504b8b04e53c9ad9c1019341902a7d33d2"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-400-normal.woff2",
+      "bytes": 21144,
+      "sha256": "7c9c80a6c32c0619d61c28f28723e68c5f8f75163e77ee5cf64c39e640e0d71e"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-500-normal.woff2",
+      "bytes": 20960,
+      "sha256": "7c0597b1b0c771139c958982210f05b275993037f0f3ba20d7a9300a0741dc80"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-600-normal.woff2",
+      "bytes": 21796,
+      "sha256": "2b14e8397d552f351a4396dec25ec5da1348865683100e94c4ab0faea4a9a254"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-700-normal.woff2",
+      "bytes": 21724,
+      "sha256": "65a47caa5183b035bf78d0f93adbe5cea500333410259c54abf2de356740df7e"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-800-normal.woff2",
+      "bytes": 22052,
+      "sha256": "1f132510bc7b665bbe5fb9227b0d2daafa5513296a72f88f88d38179eded9277"
+    },
+    {
+      "path": "assets/fonts/barlow-latin-ext-400-normal.woff2",
+      "bytes": 13316,
+      "sha256": "e117aea294873c889a6118be17dedae219b12e46a4a039c420fbb032aa0acde5"
+    },
+    {
+      "path": "assets/fonts/jetbrains-mono-latin-400-normal.woff2",
+      "bytes": 21088,
+      "sha256": "7c53386f55c866c1b4c9309c4bcf74eda10896aab3a1780b0af5cc4976e27a27"
+    },
+    {
+      "path": "assets/fonts/jetbrains-mono-latin-500-normal.woff2",
+      "bytes": 21820,
+      "sha256": "4765dee1c0be507cde85c3de952bb24707b798f0e4002c360b9434d66c8bbc3c"
+    },
+    {
+      "path": "assets/live.js?v=b64d829db4#lc-g-r1",
+      "bytes": 32492,
+      "sha256": "67c7c5eea1af8ed1163e1a91406b97c6ad272fff67e9c7bd873508628793d8f2"
+    },
+    {
+      "path": "assets/live.js?v=b64d829db4#lc-g-r2",
+      "bytes": 32492,
+      "sha256": "67c7c5eea1af8ed1163e1a91406b97c6ad272fff67e9c7bd873508628793d8f2"
+    }
+  ],
+  "failures": [],
+  "dynamicAssets": [
+    {
+      "path": "assets/video/hp-cw.webm",
+      "bytes": 1754371,
+      "sha256": "566019aa9c6362e8c8229d1be89439da67cecd7628144cb088387c5dd7d95f1b"
+    },
+    {
+      "path": "assets/video/hp-cw.mp4",
+      "bytes": 1419070,
+      "sha256": "cf02b87349e5fbd7c1026c84ebc629da71c7bfa64b25283539eda52dd4beea7e"
+    },
+    {
+      "path": "assets/video/hp-cw.jpg",
+      "bytes": 136812,
+      "sha256": "b21a4ab2ae2edb8895a5a099ad0f8c34e57593565c697263cb1db92bf7ca6a9f"
+    },
+    {
+      "path": "assets/video/hp-cw-s.jpg",
+      "bytes": 56245,
+      "sha256": "5e659e0b0c2fbe167b491d62ac9b1cdc565702eb67ac3b0d00cdc02747ec0867"
+    },
+    {
+      "path": "assets/video/hp-energy.webm",
+      "bytes": 982110,
+      "sha256": "d840f4995e97d2c8d84084c5e2be47460fe5a6ffb2a8dce46cb2e0ee79647bb1"
+    },
+    {
+      "path": "assets/video/hp-energy.mp4",
+      "bytes": 943766,
+      "sha256": "168cddff7769fb17fbf8ff3d3cf66d83eddd37816e937da2d63390669bf06d4a"
+    },
+    {
+      "path": "assets/video/hp-energy.jpg",
+      "bytes": 150677,
+      "sha256": "84e338ef10fb4d7f082a553c9db4362dee31a46a22062e6371697bfccfcc71d2"
+    },
+    {
+      "path": "assets/video/hp-energy-s.jpg",
+      "bytes": 62008,
+      "sha256": "2037abcc49cadac21e9bd37defb54a7e4555c40da2e8c8713f2c770486f778ea"
+    },
+    {
+      "path": "assets/video/hp-big.webm",
+      "bytes": 3569847,
+      "sha256": "66019cfb1da74f119b3f34f0cb8f3d12bd3273844c688106666a246c1038a09f"
+    },
+    {
+      "path": "assets/video/hp-big.mp4",
+      "bytes": 2750506,
+      "sha256": "8914f500de27b5b4fc1025f7d3bcc04c36e245d3d6aff2a13587f882d7a44b7a"
+    },
+    {
+      "path": "assets/video/hp-big.jpg",
+      "bytes": 171465,
+      "sha256": "860ee9f3cda73eaec1c954013d82cd054936a697db3aaf26be0874f8a1904cf2"
+    },
+    {
+      "path": "assets/video/hp-big-s.jpg",
+      "bytes": 57304,
+      "sha256": "5b3e720e5a6f096eeab9a448d41b15634d441f9b6589f04b1777741272b1a87f"
+    },
+    {
+      "path": "assets/video/hp-code.webm",
+      "bytes": 1599853,
+      "sha256": "80da971f23486e1af9dab07f426a19551cadece192ba4118ff758efba12d33a1"
+    },
+    {
+      "path": "assets/video/hp-code.mp4",
+      "bytes": 1052602,
+      "sha256": "93b5df8f44618b476feab80581f60a438c87c6beffa9ac394fd43a68f6f1ffef"
+    },
+    {
+      "path": "assets/video/hp-code.jpg",
+      "bytes": 196054,
+      "sha256": "c16100e8275244036421c26ae178b8e3a8775eedd69baef2afbb40b990aeae68"
+    },
+    {
+      "path": "assets/video/hp-code-s.jpg",
+      "bytes": 72941,
+      "sha256": "f3226608ef8dbfe8a8e9b0390fd18b5c6b35c2223c4d04d057b5056851f33301"
+    }
+  ]
+}

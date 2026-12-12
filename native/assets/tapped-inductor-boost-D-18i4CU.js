@@ -1,0 +1,57 @@
+var e=`{
+  "bsc": 1,
+  "name": "Tapped-inductor boost converter (12 V to 28 V at D = 0.4)",
+  "category": "Transformers",
+  "description": "One 20-turn winding with a tap at 10 turns: the 12 V input is on the bottom end, M1 pulls the tap to ground and D1 takes the top end to the output. While M1 is on, the lower half carries the 12 V. When it opens, all 20 turns carry Vout − Vin, so the volt-seconds balance gives Vout = Vin (1 + D n / (1 − D)) with n = 20/10 = 2: 12 × (1 + 0.8 / 0.6) = 28 V at D = 0.4 (27.6 V in the simulation), where a plain boost makes 20 V and would need D = 0.57 for 28 V. The tap sees Vin + (Vout − Vin) / n = 20 V instead of 28 V (22.7 V with the leakage spike). 1 A into 28 Ω.",
+  "sim": {"dt":5e-8,"speed":0.0003,"vRange":35,"simulate":{"stop":0.003,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,21],[8,25]],"p":{"v":12}},
+    {"id":"CI","type":"cap","pins":[[12,21],[12,25]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"T1","type":"xfmr_wdg","pins":[[26,23],[26,25],[26,27]],"p":{"windings":[{"name":"L","pins":["A","T","B"],"turns":[10,10],"side":"r","r":0.02,"llk":5e-8}],"lp":0.0001,"k":0.995,"ae":0.00006,"bsat":0.3,"lsat":0.03,"rc":20000,"calc_mode":"unipolar","calc_v":12,"calc_f":100000,"calc_d":0.4,"calc_i":3}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[15,34],[12,36],[15,38]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[8,34],[8,38]],"p":{"v1":0,"v2":12,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"R1","type":"res","pins":[[21,36],[25,36]],"p":{"r":10}},
+    {"id":"C2","type":"cap","pins":[[29,34],[29,38]],"p":{"c":2.2e-9}},
+    {"id":"D1","type":"diode","pins":[[27,9],[31,9]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":150,"cj0":1e-10}},
+    {"id":"R3","type":"res","pins":[[27,15],[31,15]],"p":{"r":22}},
+    {"id":"C3","type":"cap","pins":[[35,15],[39,15]],"p":{"c":1e-9}},
+    {"id":"C1","type":"cap","pins":[[37,21],[37,25]],"p":{"c":0.000047,"esr":0.15}},
+    {"id":"RL","type":"res","pins":[[41,21],[41,25]],"p":{"r":28}},
+    {"id":"GND1","type":"gnd","pins":[[8,25]]},
+    {"id":"GND2","type":"gnd","pins":[[12,25]]},
+    {"id":"GND3","type":"gnd","pins":[[15,38]]},
+    {"id":"GND4","type":"gnd","pins":[[8,38]]},
+    {"id":"GND5","type":"gnd","pins":[[29,38]]},
+    {"id":"GND6","type":"gnd","pins":[[37,25]]},
+    {"id":"GND7","type":"gnd","pins":[[41,25]]}
+  ],
+  "wires": [
+    [31,15,35,15], [11,36,12,36], [11,34,11,36], [8,34,11,34], [25,34,25,36], [25,34,29,34],
+    [26,23,27,23], [27,15,27,23], [27,9,27,15], [26,25,27,25], [27,25,27,29], [21,29,27,29],
+    [21,29,21,33], [21,33,21,36], [15,33,21,33], [15,33,15,34], [31,9,39,9], [39,9,39,15],
+    [39,15,39,21], [37,21,39,21], [39,21,41,21], [8,21,10,21], [10,21,12,21], [10,21,10,28],
+    [10,28,26,28], [26,27,26,28]
+  ],
+  "labels": [
+    {"name":"TAP","at":[26,25]},
+    {"name":"ANODE","at":[26,23]},
+    {"name":"OUT","at":[31,9]}
+  ],
+  "probes": [
+    {"label":"V tap","kind":"v","at":[26,25]},
+    {"label":"V anode","kind":"v","at":[26,23]},
+    {"label":"V out","kind":"v","at":[31,9]},
+    {"label":"I input","kind":"i","part":"V1"},
+    {"label":"I winding bottom","kind":"i","part":"T1","pin":2},
+    {"label":"I diode","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[43,9.5],"text":"WHAT IT DOES: a boost converter, 12 V to 27.6 V, whose\\ninductor is one winding with a tap in the middle: it gets more\\nvoltage from the same duty than a plain boost, which would\\nmake only 20 V at 40 %.\\n\\nHOW IT WORKS: M1 pulls the tap to ground for 4 µs of every 10\\nµs, with the 12 V input on the bottom end. Only the lower 10\\nturns carry current: 12 V across them ramps the input current\\nup from 1.1 A to 4.4 A. The upper half is on the same core, so\\nits 10 turns also show 12 V, and the top end (D1's anode) goes\\n12 V below ground: D1 is blocked. When M1 opens, the whole\\nwinding discharges into the output through D1, and all 20\\nturns carry Vout - Vin. As a transformer it multiplies that by\\n2, which is why Vout = 12 V × (1 + 0.4 × 2 / 0.6) = 28 V.","explain":true},
+    {"kind":"text","at":[43,25.5],"text":"WATCH: V tap is 0 V while M1 is on and 20 V after it opens\\n(not 28 V: the other half of the winding carries the rest). V\\nanode is -12 V, then 28 V. I input ramps 1.1 A to 4.4 A, I\\ndiode starts at 2.2 A and falls to 1.2 A. V out settles at\\n27.6 V after about 3 ms.\\n\\nTRY: set VG width to 3 µs (30 %). V out falls to 22.0 V (12 V\\n× (1 + 0.3 × 2 / 0.7) = 22.3 V).","explain":true},
+    {"kind":"text","at":[10,30.5],"text":"M1 pulls the tap to ground for 40\\n% of the time. R1 (10 Ω) and C2\\n(2.2 nF) damp ringing on the tap.","explain":true},
+    {"kind":"text","at":[28.3,17],"text":"R3 and C3 damp ringing\\nacross D1.","explain":true},
+    {"kind":"text","at":[32,27.3],"text":"C1 holds the output. RL\\n(28 Ω) draws 27.6 V / 28\\n= 1 A.","explain":true},
+    {"kind":"text","at":[8.2,10.5],"text":"One winding in two sections (10 + 10\\nturns): input on the bottom end,\\nswitch on the tap, diode on the top\\nend. On: only the lower half is\\ndriven. Off: the whole winding\\ndischarges into the output, so the\\ngain is 1 + D n / (1 - D) with n =\\n2.","explain":true}
+  ]
+}
+`;export{e as default};

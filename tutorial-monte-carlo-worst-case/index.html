@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo and worst-case analysis: a tutorial</title>
+<meta name="description" content="Run a Monte Carlo and a worst-case tolerance analysis on an RC low-pass filter and read the spread, the yield and which part matters most.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Monte Carlo and worst-case analysis: a tutorial">
+<meta property="og:description" content="Run a Monte Carlo and a worst-case tolerance analysis on an RC low-pass filter and read the spread, the yield and which part matters most.">
+<meta property="og:url" content="https://bspicesim.com/tutorial-monte-carlo-worst-case">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monte Carlo and worst-case analysis: a tutorial">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Monte Carlo and worst-case analysis: a tutorial">
+<meta name="twitter:description" content="Run a Monte Carlo and a worst-case tolerance analysis on an RC low-pass filter and read the spread, the yield and which part matters most.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 12px}.art code{font-family:var(--mono);font-size:.92em;color:var(--text)}.tut-frame{height:clamp(420px,62vh,560px)!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Monte Carlo and worst-case analysis","description":"Run a Monte Carlo and a worst-case tolerance analysis on an RC low-pass filter and read the spread, the yield and which part matters most.","datePublished":"2026-11-28","dateModified":"2026-11-28","url":"https://bspicesim.com/tutorial-monte-carlo-worst-case","mainEntityOfPage":"https://bspicesim.com/tutorial-monte-carlo-worst-case","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Monte Carlo and worst-case analysis","item":"https://bspicesim.com/tutorial-monte-carlo-worst-case"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between Monte Carlo and worst case?","acceptedAnswer":{"@type":"Answer","text":"Monte Carlo draws every part at random and tells you how likely a pass is. Worst case sets every part to its low or high end and tells you the extremes. Up to 8 toleranced parts it runs every corner."}},{"@type":"Question","name":"How many runs do I need, and can I repeat them?","acceptedAnswer":{"@type":"Answer","text":"The default is 200 runs and the range is 1 to 20000. The same seed gives the same runs, here and in the bspice command line."}},{"@type":"Question","name":"Which distribution does a draw use?","acceptedAnswer":{"@type":"Answer","text":"Gauss by default, where the tolerance is the 3-sigma limit and a draw is cut at plus and minus 3 sigma. You can choose Uniform, where every value inside the tolerance is equally likely."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap tut-top">
+    <p class="eyebrow">Tutorial</p>
+    <h1 class="h1-sm">Monte Carlo and worst-case analysis</h1>
+    <div class="art">
+      <p class="lede">A Monte Carlo analysis repeats a circuit many times with every part value drawn at random inside its tolerance, then shows how much a result moves and how many builds meet the specification. A worst-case analysis sets every part to the low or high end of its range. In Adigun Spice both are the Tolerance analysis. This tutorial runs it on an RC low-pass filter.</p>
+      <p class="art-date">28 Nov 2026 &middot; Arwid Vasilev</p>
+    </div>
+    <figure class="tut-hero-fig"><img src="/assets/img/tolerance.jpg?v=8b3d8a98bb" width="1500" height="1110" alt="Tolerance analysis of an RC low-pass filter in Adigun Spice" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Steps</h2>
+      <ol class="stl">
+        <li>Open the example <b>RC low-pass, 1.6 kHz</b> (Examples, Filters): R1 = 1 k&#937;, C1 = 100 nF. Its &minus;3 dB frequency is 1 / (2&pi;RC) = 1.591 kHz.</li>
+        <li>Set the tolerances. Select a part and type <b>Tolerance (percent)</b> in the inspector. Here R1 is 1 % and C1 is 10 %. A resistor with none counts as 1 % and a capacitor as 10 % in this analysis.</li>
+        <li>Press <kbd>Shift</kbd>+<kbd>F9</kbd> to open the Tolerance tab. Set <b>Analysis to repeat</b> to AC sweep, <b>Method</b> to Monte Carlo, <b>Runs</b> to 200 and <b>Seed</b> to 1. Press <b>Run tolerance</b>.</li>
+        <li>Read the spread of the &minus;3 dB frequency: nominal 1.591 kHz, mean 1.59 kHz, sigma 53.62 Hz, minimum 1.471 kHz, maximum 1.734 kHz.</li>
+        <li>Type the limits you can accept, for example 1.55k and 1.65k. The yield shows at once: 64.0 %, which is 128 of 200 runs.</li>
+        <li>Look at <b>Which parts matter</b>. C1 takes 99 % of the spread and R1 takes 1 %, so a tighter capacitor is the fix.</li>
+        <li>Switch <b>Method</b> to Worst case. The 4 corners give 1.432 kHz to 1.786 kHz. Read the minimum and maximum, not the mean. See <a href="/manual/s29">chapter 29</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <figure class="art-fig wide">
+      <div class="shot"><img data-zoom src="/assets/img/an-mc.jpg?v=84353ce831" width="1600" height="1000" loading="lazy" alt="Tolerance analysis of an RC low-pass filter: 200 Monte Carlo runs, a histogram of the minus 3 dB frequency, and a yield of 64.0 percent"></div>
+      <figcaption class="cap">The Tolerance tab after step 5: the cloud of 200 runs, the histogram with the limits, the yield and the share of each part.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>What is the difference between Monte Carlo and worst case?</h3>
+<p>Monte Carlo draws every part at random and tells you how likely a pass is. Worst case sets every part to its low or high end and tells you the extremes. Up to 8 toleranced parts it runs every corner.</p>
+<h3>How many runs do I need, and can I repeat them?</h3>
+<p>The default is 200 runs and the range is 1 to 20000. The same seed gives the same runs, here and in the bspice command line.</p>
+<h3>Which distribution does a draw use?</h3>
+<p>Gauss by default, where the tolerance is the 3-sigma limit and a draw is cut at plus and minus 3 sigma. You can choose Uniform, where every value inside the tolerance is equally likely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>Try it yourself</h2><p>The viewer and the full app run in your browser. The desktop app adds the vendor model library and ngspice.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

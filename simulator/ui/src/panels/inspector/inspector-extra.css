@@ -1,0 +1,31 @@
+/* Inspector additions (ParamInput.tsx): headings over runs of fields, the reset beside a changed value, the key hint
+   under the field in use */
+.insp-sub { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--faint); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.insp-sub:first-child { margin-top: 0; }
+.insp-sub-x { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0; text-transform: none; font-weight: 500; font-variant-numeric: tabular-nums; }
+.insp-rs { flex: none; width: 20px; height: 18px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--radius-surface); background: none; color: var(--muted); cursor: pointer; }
+.insp-lab + .insp-rs { margin-left: auto; }
+.insp-rs:hover { color: var(--accent-text); }
+.insp-rs:focus-visible { outline: 1px solid var(--focus); }
+.pi-hint { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: -1px; color: var(--muted); font-size: 11px; line-height: 16px; }
+.pi-hint kbd { min-width: 16px; padding: 0 4px; border: 1px solid var(--rule); border-radius: var(--radius-surface); background: var(--raised); color: var(--text); font: 500 10px/14px var(--font-sans); text-align: center; }
+/* a generic MOSFET's / IGBT's note on its default capacitances (GateCapsHint): quiet, under the model or a group head */
+.cap-hint { margin: 0 0 8px; line-height: 16px; }
+.cap-hint .linkbtn { font-size: 11px; }
+.agrp .cap-hint { padding: 0 8px; }
+/* Set from rating: a quiet menu in the hint's line, read like its Manual link */
+.cap-preset { height: 18px; margin-left: 6px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; color: var(--accent-text); font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; }
+.cap-preset:hover { color: var(--accent-hi); }
+.cap-preset option { color: var(--text); background: var(--raised); font-weight: 400; }
+/* the curve editor's preview (CurveEditor.tsx): the interpolated curve through the entered points */
+.curve-plot { display: block; width: 100%; max-width: 320px; height: auto; margin-top: 6px; background: var(--ground); border: 1px solid var(--rule); }
+.curve-plot .cp-grid { stroke: var(--rule); stroke-width: 1; }
+.curve-plot .cp-tick { fill: var(--muted); font: 500 8px var(--font-sans); font-variant-numeric: tabular-nums; }
+.curve-plot .cp-line { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.curve-plot .cp-pt { fill: var(--text); }
+.curve .pwl-bar .insp-note { flex: 1 1 140px; }
+/* "Edit as text" and "Clear" side by side in the curve editor's heading, apart */
+.curve .pwl-h > span:last-child { display: inline-flex; gap: 12px; flex: none; }
+
+/* a value far outside what a real part can be: runs, but warns under the field */
+.pi-warn { grid-column: 1 / -1; color: var(--warn); font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; }

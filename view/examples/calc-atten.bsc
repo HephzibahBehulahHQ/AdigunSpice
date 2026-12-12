@@ -1,0 +1,271 @@
+{
+ "bsc": 1,
+ "name": "Pi pad attenuator: 20 dB in 50 ohm, E24 values 62 / 240 / 62",
+ "description": "A 50 ohm source drives a pi pad (62 ohm, 240 ohm, 62 ohm) into a 50 ohm load. The pad gives 19.68 dB and looks like 50.3 ohm. The 19.68 dB is measured from half the source voltage (1 V) to OUT. Exact values are 61.11 and 247.5 ohm.",
+ "sim": {
+  "dt": 0.00001,
+  "speed": 0.0001,
+  "vRange": 2,
+  "simulate": {
+   "stop": 0.001,
+   "maxStep": 0.00001
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vdc",
+   "pins": [
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "p": {
+    "v": 2
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     4,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "RS",
+   "type": "res",
+   "pins": [
+    [
+     8,
+     8
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "p": {
+    "r": 50
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     16,
+     10
+    ],
+    [
+     16,
+     14
+    ]
+   ],
+   "p": {
+    "r": 62
+   }
+  },
+  {
+   "id": "GND2",
+   "type": "gnd",
+   "pins": [
+    [
+     16,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "R2",
+   "type": "res",
+   "pins": [
+    [
+     18,
+     8
+    ],
+    [
+     22,
+     8
+    ]
+   ],
+   "p": {
+    "r": 240
+   }
+  },
+  {
+   "id": "R3",
+   "type": "res",
+   "pins": [
+    [
+     26,
+     10
+    ],
+    [
+     26,
+     14
+    ]
+   ],
+   "p": {
+    "r": 62
+   }
+  },
+  {
+   "id": "GND3",
+   "type": "gnd",
+   "pins": [
+    [
+     26,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "RL",
+   "type": "res",
+   "pins": [
+    [
+     32,
+     10
+    ],
+    [
+     32,
+     14
+    ]
+   ],
+   "p": {
+    "r": 50
+   }
+  },
+  {
+   "id": "GND4",
+   "type": "gnd",
+   "pins": [
+    [
+     32,
+     14
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   8,
+   8,
+   8
+  ],
+  [
+   12,
+   8,
+   16,
+   8
+  ],
+  [
+   16,
+   8,
+   18,
+   8
+  ],
+  [
+   22,
+   8,
+   26,
+   8
+  ],
+  [
+   26,
+   8,
+   32,
+   8
+  ],
+  [
+   16,
+   8,
+   16,
+   10
+  ],
+  [
+   26,
+   8,
+   26,
+   10
+  ],
+  [
+   32,
+   8,
+   32,
+   10
+  ]
+ ],
+ "labels": [
+  {
+   "name": "IN",
+   "at": [
+    16,
+    8
+   ]
+  },
+  {
+   "name": "OUT",
+   "at": [
+    26,
+    8
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V in",
+   "kind": "v",
+   "at": [
+    16,
+    8
+   ]
+  },
+  {
+   "label": "V out",
+   "kind": "v",
+   "at": [
+    26,
+    8
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    2
+   ],
+   "text": "Pi pad for 20 dB in 50 ohm: shunt 61.11, series 247.5 ohm.\nWith E24 parts 62 / 240 / 62 it gives 19.68 dB, input 50.3 ohm. 19.68 dB is OUT against half the source voltage (1 V).",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    14,
+    16
+   ],
+   "text": "R1 and R3 are the shunt arms.",
+   "explain": true
+  },
+  {
+   "kind": "text",
+   "at": [
+    18,
+    5
+   ],
+   "text": "R2 is the series arm.",
+   "explain": true
+  }
+ ]
+}

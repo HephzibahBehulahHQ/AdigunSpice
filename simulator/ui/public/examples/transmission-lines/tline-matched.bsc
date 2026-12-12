@@ -1,0 +1,54 @@
+{
+  "bsc": 1,
+  "name": "Matched 50 Ω line: no reflection",
+  "category": "Transmission lines",
+  "description": "Ten LC sections (25 nH, 10 pF each) make a 50 Ω line with 5 ns delay. With 50 Ω at both ends the step travels down once: the near end jumps to 1 V (half of 2 V), the far end follows 5 ns later, and nothing comes back.",
+  "sim": {"dt":1e-11,"speed":2e-9,"vRange":2,"simulate":{"stop":4e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[2,6],[2,10]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":1.5e-8,"period":4e-8}},
+    {"id":"RS","type":"res","pins":[[5,4],[9,4]],"p":{"r":50}},
+    {"id":"L1","type":"ind","pins":[[10,4],[14,4]],"p":{"l":2.5e-8}},
+    {"id":"C1","type":"cap","pins":[[14,4],[14,7]],"p":{"c":1e-11}},
+    {"id":"L2","type":"ind","pins":[[14,4],[18,4]],"p":{"l":2.5e-8}},
+    {"id":"C2","type":"cap","pins":[[18,4],[18,7]],"p":{"c":1e-11}},
+    {"id":"L3","type":"ind","pins":[[18,4],[22,4]],"p":{"l":2.5e-8}},
+    {"id":"C3","type":"cap","pins":[[22,4],[22,7]],"p":{"c":1e-11}},
+    {"id":"L4","type":"ind","pins":[[22,4],[26,4]],"p":{"l":2.5e-8}},
+    {"id":"C4","type":"cap","pins":[[26,4],[26,7]],"p":{"c":1e-11}},
+    {"id":"L5","type":"ind","pins":[[26,4],[30,4]],"p":{"l":2.5e-8}},
+    {"id":"C5","type":"cap","pins":[[30,4],[30,7]],"p":{"c":1e-11}},
+    {"id":"L6","type":"ind","pins":[[30,4],[34,4]],"p":{"l":2.5e-8}},
+    {"id":"C6","type":"cap","pins":[[34,4],[34,7]],"p":{"c":1e-11}},
+    {"id":"L7","type":"ind","pins":[[34,4],[38,4]],"p":{"l":2.5e-8}},
+    {"id":"C7","type":"cap","pins":[[38,4],[38,7]],"p":{"c":1e-11}},
+    {"id":"L8","type":"ind","pins":[[38,4],[42,4]],"p":{"l":2.5e-8}},
+    {"id":"C8","type":"cap","pins":[[42,4],[42,7]],"p":{"c":1e-11}},
+    {"id":"L9","type":"ind","pins":[[42,4],[46,4]],"p":{"l":2.5e-8}},
+    {"id":"C9","type":"cap","pins":[[46,4],[46,7]],"p":{"c":1e-11}},
+    {"id":"L10","type":"ind","pins":[[46,4],[50,4]],"p":{"l":2.5e-8}},
+    {"id":"C10","type":"cap","pins":[[50,4],[50,7]],"p":{"c":1e-11}},
+    {"id":"RL","type":"res","pins":[[53,6],[53,10]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[6,12]]}
+  ],
+  "wires": [
+    [2,4,2,6], [2,10,2,12], [2,4,4,4], [4,4,5,4], [9,4,10,4], [14,7,14,12],
+    [18,7,18,12], [22,7,22,12], [26,7,26,12], [30,7,30,12], [34,7,34,12], [38,7,38,12],
+    [42,7,42,12], [46,7,46,12], [50,7,50,12], [50,4,53,4], [53,4,53,6], [53,10,53,12],
+    [2,12,6,12], [6,12,14,12], [14,12,18,12], [18,12,22,12], [22,12,26,12], [26,12,30,12],
+    [30,12,34,12], [34,12,38,12], [38,12,42,12], [42,12,46,12], [46,12,50,12], [50,12,53,12]
+  ],
+  "labels": [
+    {"name":"NEAR","at":[10,4]},
+    {"name":"FAR","at":[50,4]}
+  ],
+  "probes": [
+    {"label":"Near end","kind":"v","at":[10,4]},
+    {"label":"Far end","kind":"v","at":[50,4]},
+    {"label":"I source","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14],"text":"WHAT IT DOES: shows a transmission line with 50 Ω at both ends: a step goes down the\nline once and disappears at the far end, with nothing coming back.\n\nHOW IT WORKS: the line is ten sections, each a 25 nH coil in series and a 10 pF\ncapacitor to ground. To pass a step, each coil has to build up its current and each\ncapacitor has to charge, which delays the step by sqrt(LC) = 0.5 ns per section (5 ns\nin all). While the step travels, the line draws a steady current of V/Z0, where Z0 =\nsqrt(L/C) = 50 Ω, so to RS it looks like a 50 Ω resistor and the 2 V is shared in\nhalf: NEAR steps to 1 V. At the far end RL (50 Ω) takes exactly the current the step\ncarries, so there is nothing left to reflect. FAR is a copy of NEAR, 5 ns later.\n\nWATCH: NEAR rises to 1.0 V at about 1 ns and FAR to 1.0 V at about 6 ns (both with a\nripple of a few percent, which comes from the lumped sections). I source stays at 20\nmA, which is 1 V/50 Ω, until the pulse ends.\n\nTRY: set RL to 100 Ω. FAR settles at about 1.34 V and, 10 ns after the step starts, an\necho of the same sign lifts NEAR from 1 V to about 1.33 V.","explain":true},
+    {"kind":"text","at":[10,14],"text":"RS (50 Ω) is the source resistance. It\nequals the line's impedance, so it also\nabsorbs any echo that returns.","explain":true},
+    {"kind":"text","at":[44,14],"text":"RL (50 Ω) equals sqrt(L/C), so the\nline finds its own impedance at\nthe end and nothing is reflected.","explain":true}
+  ]
+}

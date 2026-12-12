@@ -1,0 +1,123 @@
+{
+ "bsc": 1,
+ "name": "Via resistance, 1 A through 1.14 mohm (calculator example)",
+ "category": "Calculators",
+ "description": "One via: drill 0.3 mm, plating 25 um, board 1.6 mm, 35 C. R = 1.14 mohm, so 1 A drops 1.14 mV.",
+ "sim": {
+  "dt": 1e-05,
+  "speed": 0.02,
+  "vRange": 0.002,
+  "simulate": {
+   "stop": 0.01,
+   "maxStep": 2e-05
+  }
+ },
+ "parts": [
+  {
+   "id": "I1",
+   "type": "idc",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "i": 1
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     12,
+     4
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "p": {
+    "r": 0.00114
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     8,
+     12
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   4,
+   12,
+   4
+  ],
+  [
+   4,
+   8,
+   4,
+   12
+  ],
+  [
+   4,
+   12,
+   8,
+   12
+  ],
+  [
+   8,
+   12,
+   12,
+   12
+  ],
+  [
+   12,
+   8,
+   12,
+   12
+  ]
+ ],
+ "labels": [
+  {
+   "name": "IN",
+   "at": [
+    4,
+    4
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V drop",
+   "kind": "v",
+   "at": [
+    4,
+    4
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -12
+   ],
+   "text": "WHAT IT DOES: the via barrel as a resistor, R1 = 1.14 mohm, carrying 1 A from I1.\n\nWATCH: V(IN) is the drop across the via, 1.14 mV. The power in it is 1.14 mW.\n\nTRY: set I1 to 1.9 A, the barrel current the calculator gives for a 10 C rise.\nThe drop is 2.17 mV. Use two vias in parallel and the drop halves.",
+   "explain": true
+  }
+ ]
+}

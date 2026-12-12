@@ -1,0 +1,70 @@
+var e=`{
+  "bsc": 1,
+  "name": "2-bit flash ADC: three comparators and three gates",
+  "category": "Discrete data converters",
+  "description": "The smallest flash converter: three comparators against 1.25, 2.5 and 3.75 V (four 1 kΩ resistors from 5 V) give a 3-bit thermometer code, and B1 = T2, B0 = T1·NOT T2 + T3 turn it into two bits. Compare with the 4-bit version: every extra bit doubles the comparator count. The input steps through the middle of each of the four bins.",
+  "sim": {"dt":0.00001,"speed":0.0004,"vRange":5,"simulate":{"stop":0.0025,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VDD5","type":"vdc","pins":[[8,10],[8,14]],"p":{"v":5}},
+    {"id":"VR","type":"vdc","pins":[[8,21],[8,25]],"p":{"v":5}},
+    {"id":"VIN","type":"vpwl","pins":[[8,32],[8,36]],"p":{"points":[[0,0.625],[0.0004999000000000001,0.625],[0.0005,1.875],[0.0009999,1.875],[0.001,3.125],[0.0014999,3.125],[0.0015,4.375],[0.0019999,4.375]]}},
+    {"id":"R3","type":"res","pins":[[12,10],[12,14]],"p":{"r":1000}},
+    {"id":"R2","type":"res","pins":[[12,21],[12,25]],"p":{"r":1000}},
+    {"id":"R1","type":"res","pins":[[12,30],[12,34]],"p":{"r":1000}},
+    {"id":"R0","type":"res","pins":[[12,39],[12,43]],"p":{"r":1000}},
+    {"id":"C3","type":"comparator","pins":[[16,13],[16,11],[22,12],[19,10],[19,14]],"p":{"tpd":1e-7}},
+    {"id":"C2","type":"comparator","pins":[[16,24],[16,22],[22,23],[19,21],[19,25]],"p":{"tpd":1e-7}},
+    {"id":"C1","type":"comparator","pins":[[16,35],[16,33],[22,34],[19,32],[19,36]],"p":{"tpd":1e-7}},
+    {"id":"N2","type":"gate","variant":"inv","pins":[[26,23],[32,23]]},
+    {"id":"A1","type":"gate","variant":"and2","pins":[[36,22],[36,24],[42,23]]},
+    {"id":"O0","type":"gate","variant":"or2","pins":[[46,22],[46,24],[52,23]]},
+    {"id":"BF","type":"gate","variant":"buf","pins":[[36,12],[42,12]]},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]},
+    {"id":"GND2","type":"gnd","pins":[[8,25]]},
+    {"id":"GND3","type":"gnd","pins":[[8,36]]},
+    {"id":"GND4","type":"gnd","pins":[[12,43]]},
+    {"id":"GND5","type":"gnd","pins":[[19,14]]},
+    {"id":"GND6","type":"gnd","pins":[[19,25]]},
+    {"id":"GND7","type":"gnd","pins":[[19,36]]}
+  ],
+  "wires": [
+    [8,9,8,10], [19,9,19,10], [19,20,19,21], [19,31,19,32], [8,20,8,21], [12,9,12,10],
+    [52,23,53,23], [42,12,43,12], [32,23,33,23], [33,23,33,24], [33,24,36,24], [42,23,43,23],
+    [43,22,43,23], [43,22,46,22], [12,34,12,39], [12,34,14,34], [14,33,14,34], [14,33,16,33],
+    [12,25,12,30], [12,25,14,25], [14,22,14,25], [14,22,16,22], [12,14,12,21], [12,14,14,14],
+    [14,11,14,14], [14,11,16,11], [22,23,25,23], [25,23,26,23], [25,12,25,23], [25,12,36,12],
+    [22,34,34,34], [34,22,34,34], [34,22,36,22], [8,32,10,32], [10,32,10,46], [10,46,14,46],
+    [14,35,14,46], [14,35,16,35], [10,28,10,32], [10,28,15,28], [15,24,15,28], [15,24,16,24],
+    [6,28,10,28], [6,19,6,28], [6,19,15,19], [15,13,15,19], [15,13,16,13], [22,12,23,12],
+    [23,10,23,12], [23,10,58,10], [58,10,58,25], [46,25,58,25], [46,24,46,25]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,9]},
+    {"name":"VCC","at":[19,9]},
+    {"name":"VCC","at":[19,20]},
+    {"name":"VCC","at":[19,31]},
+    {"name":"VREF","at":[8,20]},
+    {"name":"VREF","at":[12,9]},
+    {"name":"B0","at":[53,23]},
+    {"name":"B1","at":[43,12]},
+    {"name":"VIN","at":[8,32]},
+    {"name":"T1","at":[22,34]},
+    {"name":"T2","at":[22,23]},
+    {"name":"T3","at":[22,12]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[8,32]},
+    {"label":"B1","kind":"v","at":[42,12]},
+    {"label":"B0","kind":"v","at":[52,23]},
+    {"label":"T1","kind":"v","at":[22,34]},
+    {"label":"T2","kind":"v","at":[22,23]},
+    {"label":"T3","kind":"v","at":[22,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36,27],"text":"WHAT IT DOES: converts a voltage from 0 to 5 V into a 2-bit number, 0 to 3, all at once\\nwith no waiting. This is called a flash ADC. VIN steps through the middle of each of the\\nfour ranges (0.625, 1.875, 3.125 and 4.375 V) and B1 B0 read 00, 01, 10 and 11.\\n\\nHOW IT WORKS: four 1 kΩ resistors split the 5 V reference into three levels, 1.25, 2.5 and\\n3.75 V. Each comparator (a circuit that outputs 1 when its + input is above its - input)\\nchecks VIN against one level, so T1 goes high above 1.25 V, T2 above 2.5 V and T3 above\\n3.75 V. As VIN rises the three outputs switch on one after another, like mercury rising in\\na thermometer. The gates then turn that thermometer code into two bits. B1 is just T2,\\nsince the code is 2 or 3 once VIN passes 2.5 V. B0 must be 1 for code 1 (T1 high, T2 low)\\nand for code 3 (T3 high), so B0 = T1 AND NOT T2, OR T3.\\n\\nWATCH: for VIN of 0.625, 1.875, 3.125 and 4.375 V the comparators T1 T2 T3 read 000, 100,\\n110 and 111, and B1 B0 read 00, 01, 10 and 11.\\n\\nTRY: set VR to 2.5 V. The levels halve to 0.625, 1.25 and 1.875 V, so VIN = 0.625 V now\\nreads code 1 and VIN = 3.125 V already reads full scale, code 3.","explain":true},
+    {"kind":"text","at":[-0.25,13.5],"text":"The four 1 kΩ resistors\\ndivide VREF into 1.25, 2.5\\nand 3.75 V, one reference\\nlevel for each comparator.\\nEach level is the edge\\nbetween two neighbouring\\ncodes.","explain":true},
+    {"kind":"text","at":[17.1,38.2],"text":"C1 to C3 each compare VIN with one level and output\\n1 when VIN is higher. Together T1 to T3 form a\\nthermometer code: the more VIN rises, the more of\\nthem are 1.","explain":true},
+    {"kind":"text","at":[25.5,17.75],"text":"The gates turn T1 to T3 into two bits. BF\\npasses T2 straight to B1. N2 inverts T2 so\\nA1 can find T1 AND NOT T2 (code 1), and O0\\nadds T3 (code 3) to make B0.","explain":true}
+  ]
+}
+`;export{e as default};

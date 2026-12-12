@@ -1,0 +1,62 @@
+var e=`{
+  "bsc": 1,
+  "name": "Dynamic (domino) CMOS AND gate with precharge and evaluate",
+  "category": "Gate-level logic",
+  "description": "In dynamic logic a clock does the pull-up: while CLK is low a PMOS precharges the internal node X to 5 V. When CLK rises the foot transistor lets A and B discharge it, but only if both are high. A static inverter turns X into Y = A·B. The inputs change only while the clock is low (the one condition domino logic needs), and Y is valid during each evaluate phase.",
+  "sim": {"dt":0.000001,"speed":0.00005,"vRange":5,"simulate":{"stop":0.001,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VA","type":"vpwl","pins":[[8,9],[8,13]],"p":{"points":[[0,0],[0.000075,0],[0.0000751,5],[0.000175,5],[0.0001751,0],[0.000275,0],[0.0002751,5],[0.000375,5],[0.0003751,5],[0.000475,5],[0.0004751,0],[0.000575,0],[0.0005750999999999999,5],[0.000675,5],[0.0006751,0],[0.000775,0],[0.0007750999999999999,5],[0.000875,5],[0.0008751,5]]}},
+    {"id":"VB","type":"vpwl","pins":[[8,18],[8,22]],"p":{"points":[[0,0],[0.000075,0],[0.0000751,0],[0.000175,0],[0.0001751,5],[0.000275,5],[0.0002751,5],[0.000375,5],[0.0003751,5],[0.000475,5],[0.0004751,0],[0.000575,0],[0.0005750999999999999,5],[0.000675,5],[0.0006751,5],[0.000775,5],[0.0007750999999999999,0],[0.000875,0],[0.0008751,5]]}},
+    {"id":"VK","type":"vpulse","pins":[[8,27],[8,31]],"p":{"v1":0,"v2":5,"delay":0.0001,"width":0.00005,"period":0.0001,"rise":1e-8,"fall":1e-8}},
+    {"id":"VDD5","type":"vdc","pins":[[8,36],[8,40]],"p":{"v":5}},
+    {"id":"MP","type":"pmos","pins":[[15,13],[12,11],[15,9]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"MA","type":"nmos","pins":[[15,18],[12,20],[15,22]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"MB","type":"nmos","pins":[[15,27],[12,29],[15,31]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"MF","type":"nmos","pins":[[15,36],[12,38],[15,40]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"PO","type":"pmos","pins":[[22,13],[19,11],[22,9]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"NO","type":"nmos","pins":[[22,18],[19,20],[22,22]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"CX","type":"cap","pins":[[19,27],[19,31]],"p":{"c":2e-14}},
+    {"id":"CY","type":"cap","pins":[[26,18],[26,22]],"p":{"c":5e-14}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,22]]},
+    {"id":"GND3","type":"gnd","pins":[[8,31]]},
+    {"id":"GND4","type":"gnd","pins":[[8,40]]},
+    {"id":"GND5","type":"gnd","pins":[[15,40]]},
+    {"id":"GND6","type":"gnd","pins":[[22,22]]},
+    {"id":"GND7","type":"gnd","pins":[[19,31]]},
+    {"id":"GND8","type":"gnd","pins":[[26,22]]}
+  ],
+  "wires": [
+    [8,26,8,27], [11,11,12,11], [11,38,12,38], [8,35,8,36], [15,8,15,9], [22,8,22,9],
+    [15,22,15,27], [15,31,15,36], [22,13,22,18], [22,18,26,18], [6,9,8,9], [6,9,6,16],
+    [6,16,10,16], [10,16,10,20], [10,20,12,20], [6,18,8,18], [6,18,6,34], [6,34,10,34],
+    [10,29,10,34], [10,29,12,29], [15,13,15,18], [15,13,16,13], [16,11,16,13], [16,11,19,11],
+    [15,18,16,18], [16,18,16,20], [16,20,18,20], [18,20,19,20], [18,20,18,27], [18,27,19,27]
+  ],
+  "labels": [
+    {"name":"CLK","at":[8,26]},
+    {"name":"CLK","at":[11,11]},
+    {"name":"CLK","at":[11,38]},
+    {"name":"VCC","at":[8,35]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"A","at":[8,9]},
+    {"name":"B","at":[8,18]},
+    {"name":"X","at":[15,13]},
+    {"name":"Y","at":[22,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[8,27]},
+    {"label":"A","kind":"v","at":[8,9]},
+    {"label":"B","kind":"v","at":[8,18]},
+    {"label":"X","kind":"v","at":[15,13]},
+    {"label":"Y","kind":"v","at":[22,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,8],"text":"WHAT IT DOES: makes Y = A AND B with a clock, using a stack of transistors on\\none side only instead of a full pull-up network. Y is only meaningful while the\\nclock is high.\\n\\nHOW IT WORKS: there are two phases. While CLK is low (precharge), the PMOS MP is\\non and the foot MF is off, so MP charges node X to 5 V whatever A and B are, and\\nthe inverter PO/NO turns that into Y=0. When CLK goes high (evaluate), MP turns\\noff and MF turns on, which joins the stack MA and MB to ground. If A and B are\\nboth 1, MA and MB conduct and X drains to 0 V, so Y rises to 5 V. If either is 0\\nthe stack is broken, X has nowhere to go and the capacitor CX keeps the charge\\nit already had, so Y stays 0. X can fall during evaluate but cannot rise again,\\nso A and B must not change then: the inputs here change only while CLK is low.\\n\\nWATCH: CLK is high 100 to 150 µs, 200 to 250 µs, and so on. At 0.12 ms (CLK\\nhigh, A=1, B=0) X stays at 4.996 V and Y is 0. At 0.32 ms (A=1, B=1) X is pulled\\ndown to 0 V and Y goes to 5 V. At 0.36 ms CLK is low again: X is back at 5 V and\\nY at 0.","explain":true},
+    {"kind":"text","at":[29,10],"text":"MP charges X to 5 V\\nwhenever CLK is low. It is\\nthe only pull-up, and it\\nis off during evaluate.","explain":true},
+    {"kind":"text","at":[29,34],"text":"MF, the foot, is on only while\\nCLK is high, so the stack\\ncannot fight MP. MA and MB in\\nseries give a path to ground\\nonly if A and B are both 1.","explain":true},
+    {"kind":"text","at":[29,22],"text":"CX holds X's charge when\\nthe stack is open. PO + NO\\ninvert X into Y.","explain":true}
+  ]
+}
+`;export{e as default};

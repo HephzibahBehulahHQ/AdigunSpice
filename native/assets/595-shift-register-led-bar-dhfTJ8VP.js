@@ -1,0 +1,67 @@
+var e=`{
+  "bsc": 1,
+  "name": "74HC595 shift register walking an LED bar",
+  "category": "Displays",
+  "description": "A single 1 on SER is clocked into the 74HC595 and shifted one place on every rising clock edge (1 kHz). RCLK is tied to SRCLK, so the output latch shows the shift register one clock late. The lit LED walks down the 8-segment bar and starts again every 8 ms. Change the SER pulse width to shift in two or more ones.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":5,"simulate":{"stop":0.02,"maxStep":0.00002}},
+  "parts": [
+    {"id":"U1","type":"logic","variant":"595","pins":[[17,6],[17,8],[17,10],[17,12],[17,14],[17,16],[17,18],[12,26],[17,20],[7,10],[7,12],[7,14],[7,16],[7,18],[17,22],[12,2]],"p":{"family":"hc"}},
+    {"id":"GND1","type":"gnd","pins":[[5,16]]},
+    {"id":"GND2","type":"gnd","pins":[[12,26]]},
+    {"id":"U2","type":"led_bar","variant":"8","pins":[[26,4],[30,4],[26,6],[30,6],[26,8],[30,8],[26,10],[30,10],[26,12],[30,12],[26,14],[30,14],[26,16],[30,16],[26,18],[30,18]],"p":{"vf":2,"color":"green"}},
+    {"id":"R2","type":"res","pins":[[20,6],[24,6]],"p":{"r":470}},
+    {"id":"R3","type":"res","pins":[[20,8],[24,8]],"p":{"r":470}},
+    {"id":"R4","type":"res","pins":[[20,10],[24,10]],"p":{"r":470}},
+    {"id":"R5","type":"res","pins":[[20,12],[24,12]],"p":{"r":470}},
+    {"id":"R6","type":"res","pins":[[20,14],[24,14]],"p":{"r":470}},
+    {"id":"R7","type":"res","pins":[[20,16],[24,16]],"p":{"r":470}},
+    {"id":"R8","type":"res","pins":[[20,18],[24,18]],"p":{"r":470}},
+    {"id":"R1","type":"res","pins":[[21,4],[25,4]],"p":{"r":470}},
+    {"id":"GND3","type":"gnd","pins":[[32,20]]},
+    {"id":"VCC","type":"vdc","pins":[[38,6],[38,10]],"p":{"v":5}},
+    {"id":"GND4","type":"gnd","pins":[[38,12]]},
+    {"id":"VCLK","type":"vpulse","pins":[[42,6],[42,10]],"p":{"v1":0,"v2":5,"delay":0.0005,"rise":1e-7,"fall":1e-7,"width":0.0005,"period":0.001}},
+    {"id":"GND5","type":"gnd","pins":[[42,12]]},
+    {"id":"VSER","type":"vpulse","pins":[[46,6],[46,10]],"p":{"v1":0,"v2":5,"delay":0.0002,"rise":1e-7,"fall":1e-7,"width":0.001,"period":0.008}},
+    {"id":"GND6","type":"gnd","pins":[[46,12]]}
+  ],
+  "wires": [
+    [5,10,7,10], [6,14,6,12], [6,14,7,14], [6,12,7,12], [6,12,5,12], [5,16,7,16], [5,18,7,18],
+    [17,6,20,6], [24,6,26,6], [17,8,20,8], [24,8,26,8], [17,10,20,10], [24,10,26,10], [17,12,20,12],
+    [24,12,26,12], [17,14,20,14], [24,14,26,14], [17,16,20,16], [24,16,26,16], [17,18,20,18],
+    [24,18,26,18], [17,22,19,22], [19,4,21,4], [25,4,26,4], [30,4,32,4], [30,6,32,6], [30,8,32,8],
+    [30,10,32,10], [30,12,32,12], [30,14,32,14], [30,16,32,16], [30,18,32,18], [32,4,32,6], [32,6,32,8],
+    [32,8,32,10], [32,10,32,12], [32,12,32,14], [32,14,32,16], [32,16,32,18], [32,18,32,20], [38,4,38,6],
+    [38,10,38,12], [42,4,42,6], [42,10,42,12], [46,4,46,6], [46,10,46,12]
+  ],
+  "labels": [
+    {"name":"V5","at":[5,10]},
+    {"name":"CLK","at":[5,12]},
+    {"name":"SER","at":[5,18]},
+    {"name":"V5","at":[12,2]},
+    {"name":"QH_","at":[17,20]},
+    {"name":"Q0","at":[19,22]},
+    {"name":"Q0","at":[19,4]},
+    {"name":"V5","at":[38,4]},
+    {"name":"CLK","at":[42,4]},
+    {"name":"SER","at":[46,4]},
+    {"name":"QD","at":[17,10]},
+    {"name":"QH","at":[17,18]}
+  ],
+  "probes": [
+    {"label":"SER","kind":"v","at":[46,4]},
+    {"label":"Clock","kind":"v","at":[42,4]},
+    {"label":"QA","kind":"v","at":[19,22]},
+    {"label":"QD","kind":"v","at":[17,10]},
+    {"label":"QH","kind":"v","at":[17,18]},
+    {"label":"I LED 1","kind":"i","part":"R1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[32.91,13.91],"text":"WHAT IT DOES: lights one LED at a time along a row of eight, moving it\\none place every millisecond, using one data wire and one clock instead\\nof eight wires.\\n\\nHOW IT WORKS: U1 is a 74HC595, a shift register: a row of eight memory\\nbits where each rising edge of the clock makes every bit pass its\\nvalue to the next place and takes a new bit from the SER pin into the\\nfirst. VSER sends a single high pulse, so only one bit is 1, and as\\nthe clock ticks that lone 1 travels from the first place toward the\\neighth. A second stage inside the chip, the output latch, copies the\\neight bits to the pins QA to QH on its own clock RCLK. Here RCLK is\\njoined to the shift clock, so the latch captures the register at the\\nsame instant it shifts and the pins show it one tick late. Each pin\\ndrives one LED of the bar through a 470 Ω resistor. The pulse repeats\\nevery 8 ms, so the light walks the length of the bar and starts again.","explain":true},
+    {"kind":"text","at":[32.91,26.23],"text":"WATCH: SER is a 1 ms pulse every 8 ms and Clock ticks at 1 kHz. QA is high from\\n1.5 ms to 2.5 ms, QD from 4.5 ms to 5.5 ms and QH from 8.5 ms to 9.5 ms, so the\\nhigh level steps down one output per millisecond. I LED 1 is a 5.8 mA pulse\\nwhile its LED is lit.\\n\\nTRY: set VSER's width to 2 ms. Two ones are shifted in, so two neighbouring LEDs\\nare lit at a time and the pair walks down the bar.","explain":true},
+    {"kind":"text","at":[16.3,23.4],"text":"U1 turns the serial data and\\nclock into eight parallel\\noutputs, one per LED.","explain":true},
+    {"kind":"text","at":[51.55,5.42],"text":"VSER gives one\\npulse, long\\nenough to be\\ncaught by a\\nsingle clock\\nedge. VCLK is\\nthe clock.","explain":true},
+    {"kind":"text","at":[15.3,0.3999999999999999],"text":"One 470 Ω resistor per\\nLED sets its current\\nto about 6 mA.","explain":true}
+  ]
+}
+`;export{e as default};

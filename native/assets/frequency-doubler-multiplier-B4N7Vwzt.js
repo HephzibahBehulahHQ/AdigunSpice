@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Frequency doubler with an analog multiplier",
+  "category": "Op-amp circuits",
+  "description": "Feeding both multiplier inputs from the same 1 kHz, 5 V sine gives sin² = (1 − cos 2ωt)/2: a 2 kHz component of 1.25 V amplitude on a 1.25 V DC offset. Squarer, frequency doubler and power detector in one.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":3,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,14],[8,18]],"p":{"amp":5,"freq":1000}},
+    {"id":"VP","type":"vdc","pins":[[22,14],[22,18]],"p":{"v":15}},
+    {"id":"VN","type":"vdc","pins":[[22,24],[22,28]],"p":{"v":15}},
+    {"id":"U1","type":"mult","pins":[[12,13],[12,15],[12,17],[12,19],[18,15],[18,17],[15,9],[15,23]],"p":{"scale":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]},
+    {"id":"GND2","type":"gnd","pins":[[22,18]]},
+    {"id":"GND3","type":"gnd","pins":[[22,24]]},
+    {"id":"GND4","type":"gnd","pins":[[12,15]]},
+    {"id":"GND5","type":"gnd","pins":[[12,19]]},
+    {"id":"GND6","type":"gnd","pins":[[18,15]]}
+  ],
+  "wires": [
+    [22,13,22,14], [15,8,15,9], [22,28,22,29], [15,23,15,24], [18,17,19,17], [8,13,8,14],
+    [8,13,11,13], [11,13,12,13], [11,13,11,17], [11,17,12,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[22,13]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VEE","at":[22,29]},
+    {"name":"VEE","at":[15,24]},
+    {"name":"W","at":[19,17]},
+    {"name":"X","at":[8,14]}
+  ],
+  "probes": [
+    {"label":"V x","kind":"v","at":[8,14]},
+    {"label":"V w","kind":"v","at":[18,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[25,6.5],"text":"WHAT IT DOES: turns a 1 kHz sine into a 2 kHz signal\\nby multiplying the sine by itself. It also works as\\na squarer and as a power detector.\\n\\nHOW IT WORKS: the multiplier's output is the product\\nof its two inputs divided by 10. Both inputs are\\nconnected to the same 5 V sine, so W = X × X/10 =\\n2.5 x sin squared. The sine squared is never\\nnegative, and mathematically it equals half minus\\nhalf of cos 2wt. That is a steady half plus a wave\\nthat goes round twice per cycle of the input. So\\neach input cycle makes two humps of output: the\\nfrequency has doubled, sitting on a DC level.\\n\\nWATCH: V w goes between 0 and 2.5 V twice per\\nmillisecond, with an average of 1.25 V (that is the\\n1.25 V DC and the 1.25 V peak 2 kHz wave).\\n\\nTRY: change V1's amplitude to 2 V. The output\\nshrinks to a 0 to 0.4 V wave averaging 0.2 V, much\\nmore than proportionally: squaring makes small\\nsignals smaller still.","explain":true},
+    {"kind":"text","at":[8,6.5],"text":"V1 drives both\\nmultiplier inputs\\ntogether, so the\\nmultiplier computes V1\\ntimes V1, the square of\\nthe sine.","explain":true},
+    {"kind":"text","at":[19,20.5],"text":"The multiplier gives X\\ntimes Y over 10. Its\\nsupplies are +/-15 V.","explain":true}
+  ]
+}
+`;export{e as default};

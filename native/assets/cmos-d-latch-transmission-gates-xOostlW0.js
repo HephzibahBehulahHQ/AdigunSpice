@@ -1,0 +1,62 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS D latch from transmission gates",
+  "category": "Logic families",
+  "description": "A latch as it is built inside CMOS chips: one transmission gate lets D into the storage loop while EN is high, two inverters hold it, and a second transmission gate closes the feedback loop when EN is low. Q follows D while EN is high and freezes when EN falls.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.006,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VD","type":"vsquare","pins":[[9,12],[9,16]],"p":{"vlo":0,"vhi":5,"freq":1700}},
+    {"id":"VE","type":"vsquare","pins":[[9,21],[9,25]],"p":{"vlo":0,"vhi":5,"freq":500,"duty":0.35}},
+    {"id":"VS","type":"vdc","pins":[[9,30],[9,34]],"p":{"v":5}},
+    {"id":"GE","type":"gate","variant":"inv","pins":[[15,20],[21,20]]},
+    {"id":"T1N","type":"nmos","variant":"4pin","pins":[[30,12],[27,14],[30,16],[31,14]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"T1P","type":"pmos","variant":"4pin","pins":[[30,26],[27,24],[30,22],[31,24]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"I1","type":"gate","variant":"inv","pins":[[37,20],[43,20]]},
+    {"id":"I2","type":"gate","variant":"inv","pins":[[49,20],[55,20]]},
+    {"id":"T2N","type":"nmos","variant":"4pin","pins":[[41,32],[38,34],[41,36],[42,34]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"T2P","type":"pmos","variant":"4pin","pins":[[41,46],[38,44],[41,42],[42,44]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"RD1","type":"res","pins":[[58,20],[61,20]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[61,20],[65,20]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[9,17]]},
+    {"id":"GND2","type":"gnd","pins":[[9,26]]},
+    {"id":"GND3","type":"gnd","pins":[[9,35]]},
+    {"id":"GND4","type":"gnd","pins":[[32,15]]},
+    {"id":"GND5","type":"gnd","pins":[[43,35]]},
+    {"id":"GND6","type":"gnd","pins":[[66,21]]}
+  ],
+  "wires": [
+    [9,16,9,17], [9,25,9,26], [9,34,9,35], [31,14,32,14], [32,14,32,15], [42,34,43,34],
+    [43,34,43,35], [65,20,66,20], [66,20,66,21], [9,28,9,30], [31,24,33,24], [42,44,44,44],
+    [43,20,49,20], [9,11,9,12], [9,11,25,11], [25,11,30,11], [30,11,30,12], [25,11,25,18],
+    [25,18,30,18], [30,18,30,22], [21,20,22,20], [22,20,22,24], [22,24,26,24], [26,24,27,24],
+    [26,24,26,34], [26,34,38,34], [55,20,56,20], [56,20,58,20], [56,20,56,22], [41,22,56,22],
+    [41,22,41,31], [41,31,41,32], [41,31,44,31], [44,31,44,38], [41,38,44,38], [41,38,41,42],
+    [9,20,9,21], [9,20,14,20], [14,20,15,20], [14,14,14,20], [14,14,27,14], [14,20,14,44],
+    [14,44,38,44], [30,16,30,17], [30,17,34,17], [34,17,34,20], [34,20,34,27], [30,27,34,27],
+    [30,26,30,27], [34,20,37,20], [34,27,34,37], [34,37,36,37], [36,37,41,37], [41,36,41,37],
+    [36,37,36,47], [36,47,41,47], [41,46,41,47]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,28]},
+    {"name":"VCC","at":[33,24]},
+    {"name":"VCC","at":[44,44]},
+    {"name":"D","at":[9,12]},
+    {"name":"Q","at":[55,20]},
+    {"name":"EN","at":[9,21]}
+  ],
+  "probes": [
+    {"label":"D","kind":"v","at":[9,12]},
+    {"label":"EN","kind":"v","at":[9,21]},
+    {"label":"Q","kind":"v","at":[55,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.4,0.6],"text":"WHAT IT DOES: remembers one bit, as\\nthe latches inside CMOS chips do.\\nWhile EN is high, Q follows D. When\\nEN falls, Q freezes at the value D\\nhad at that moment and ignores D\\nafter that.","explain":true},
+    {"kind":"text","at":[13.3,0.6],"text":"HOW IT WORKS: a transmission gate (T1N with T1P) is a switch made of one NMOS and one PMOS\\nin parallel. It conducts when its NMOS gate is high and its PMOS gate is low. T1 connects\\nD to the storage node while EN is high (GE makes the opposite of EN for the PMOS gates).\\nI1 and I2 are two inverters in a row, so Q has the same value as the storage node. T2 is\\nthe second switch, and it is closed when EN is low. It connects Q back to the storage\\nnode, so the two inverters hold each other's state: a loop of two inverters can rest in\\neither of two states and stays there. So with EN high, T1 is closed and T2 is open: D\\ndrives the loop. When EN falls, T1 opens and T2 closes at the same moment: the loop is cut\\noff from D and keeps the value it had.\\nExample: D rises at 0.588 ms while EN is still high. T1 passes the 5 V into the storage\\nnode, I1 outputs 0 V and I2 outputs Q = 4.6 V (the LED and its 330 Ω resistor load the\\noutput a little). EN falls at 0.7 ms. T2 feeds Q back to the storage node, which now sits\\nat 4.6 V, so Q stays high when D falls at 0.88 ms and again at 1.47 ms.","explain":true},
+    {"kind":"text","at":[39.2,0.6],"text":"WATCH: Q is high from 0.59 to 2.06\\nms. D toggles at 0.88, 1.18, 1.47\\nand 1.76 ms and Q ignores all of it.\\nEN rises again at 2.0 ms, so Q\\nfollows D from then, and D (high\\nsince 1.76 ms) falls at 2.06 ms, so\\nQ falls then.\\n\\nTRY: set VE duty to 0.9. EN is now\\nhigh 90 % of the time and Q mostly\\ncopies D: its pulses are D's 294 µs\\npulses.","explain":true},
+    {"kind":"text","at":[18,25],"text":"GE makes the\\nopposite of EN for\\nthe PMOS gates.","explain":true},
+    {"kind":"text","at":[19,15.5],"text":"T1N and T1P: the input\\nswitch. Closed while\\nEN is high.","explain":true},
+    {"kind":"text","at":[46,35],"text":"T2N and T2P: the feedback\\nswitch. Closed while EN is\\nlow, so Q holds the storage\\nnode.","explain":true},
+    {"kind":"text","at":[37,14.5],"text":"I1 and I2 are two\\ninverters in a row: Q\\nequals the storage node.","explain":true}
+  ]
+}
+`;export{e as default};

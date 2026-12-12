@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCU and analog circuit simulation | Adigun Spice</title>
+<meta name="description" content="Run an MCU program together with the analog circuit in Adigun Spice: real pin voltages, ADC, PWM, UART, I&sup2;C, SPI, CAN. What it does and does not do.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="MCU and analog circuit simulation | Adigun Spice">
+<meta property="og:description" content="Run an MCU program together with the analog circuit in Adigun Spice: real pin voltages, ADC, PWM, UART, I&sup2;C, SPI, CAN. What it does and does not do.">
+<meta property="og:url" content="https://bspicesim.com/mcu-analog-simulation">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simulate a microcontroller with its analog circuit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCU and analog circuit simulation | Adigun Spice">
+<meta name="twitter:description" content="Run an MCU program together with the analog circuit in Adigun Spice: real pin voltages, ADC, PWM, UART, I&sup2;C, SPI, CAN. What it does and does not do.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Simulate a microcontroller with its analog circuit","description":"Run an MCU program together with the analog circuit in Adigun Spice: real pin voltages, ADC, PWM, UART, I&sup2;C, SPI, CAN. What it does and does not do.","datePublished":"2026-11-28","dateModified":"2026-11-28","url":"https://bspicesim.com/mcu-analog-simulation","mainEntityOfPage":"https://bspicesim.com/mcu-analog-simulation","inLanguage":"en","author":{"@type":"Person","name":"Arwid Vasilev"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"},"image":"https://bspicesim.com/assets/og/default.png","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Simulate a microcontroller with its analog circuit","item":"https://bspicesim.com/mcu-analog-simulation"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I simulate a microcontroller together with its analog circuit?","acceptedAnswer":{"@type":"Answer","text":"Yes. In Adigun Spice the MCU part runs a short program against the real pin voltages of the circuit around it: GPIO, ADC, PWM, UART, I&sup2;C, SPI and CAN, in the same simulation as the analog parts."}},{"@type":"Question","name":"Does it run my compiled firmware?","acceptedAnswer":{"@type":"Answer","text":"No. The program is written in Adigun Spice’s own small pin language or Arduino-style names, so you restate your logic. You can export an Arduino sketch or an STM32 HAL file as a starting point."}},{"@type":"Question","name":"Can the ADC see a supply that sags?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ADC reads the pin voltage at the instant of the read and quantises it against the actual supply, so the reading changes when the rail sags."}},{"@type":"Question","name":"Which microcontrollers are available?","acceptedAnswer":{"@type":"Answer","text":"A generic MCU, and variants with real package pins such as ATmega328P, ATtiny85 and STM32F103C8. The model is the same simple one. The variant sets the pin names."}},{"@type":"Question","name":"Does it work in the browser?","acceptedAnswer":{"@type":"Answer","text":"Yes. The full app at app.bspicesim.com includes the microcontroller, and the browser demo has an MCU blink example."}},{"@type":"Question","name":"How is this different from QSPICE or Proteus?","acceptedAnswer":{"@type":"Answer","text":"QSPICE compiles C++ and Verilog blocks into the simulation, and Proteus is built to run firmware on a chip model. Adigun Spice runs a simpler pin language against real analog behaviour and does not run compiled firmware. See vendor for their details."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow">Guide</p>
+    <h1 class="h1-sm">Simulate a microcontroller with its analog circuit</h1>
+    <div class="art">
+      <p class="lede">Adigun Spice has an MCU part that runs your program in the same simulation as the analog circuit around it. Its pins are real: outputs drive through a resistance, inputs read the actual voltage, and the ADC reads against the actual supply. It does not run compiled firmware. You write the logic in a small pin language.</p>
+      <p class="art-date">Checked on 28 November 2026. Adigun Spice 1.0.0. Facts about other tools are linked at the bottom. Where I could not check one, it says "see vendor".</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>How it works in Adigun Spice</h2>
+      <p>The microcontroller is a part in the library, called the MCU. You write a short program on its Code tab, in a small language made for pins. Name a pin in the code and it appears on the chip. The program runs inside the same simulation as the analog circuit, and its pins behave like real ones (<a href="/manual/s42">manual chapter 42</a>).</p>
+      <ul class="plus">
+        <li><b>Outputs are real drivers.</b> An output drives through 25 &Omega; with 10 ns edges, from the chip&rsquo;s own supply pins. With the supply unwired it cannot drive anything. More than 25 mA for 10 &micro;s raises a warning.</li>
+        <li><b>Inputs read real voltages.</b> They switch below 0.3 and above 0.7 of the actual supply, with hysteresis. A floating input rests at half the supply and warns after 1 ms.</li>
+        <li><b>The ADC measures the actual pin voltage</b> against the actual supply, so a sagging rail changes the reading, as on a bench.</li>
+        <li><b>PWM edges are exact,</b> not sampled on a tick, with complementary outputs and dead time for a half bridge.</li>
+        <li><b>Buses:</b> UART, I&sup2;C, SPI and CAN, and a debugger with breakpoints, Step and a variables panel.</li>
+        <li><b>Packages:</b> pick a variant such as ATmega328P, ATtiny85 or STM32F103C8 to get its pin names, or use the generic part. Arduino-style names (<code>pinMode</code>, <code>digitalWrite</code>, <code>analogRead</code>) work, and you can export an Arduino sketch or an STM32 HAL file as a starting point.</li>
+      </ul>
+      <p>The example <b>MCU blink</b> is the first program from the manual: an LED pin that toggles every 500 ms through a resistor and an LED. <a href="/try#mcu-blink">Open it in the browser demo</a>, or build it yourself with <a href="/manual/s42">chapter 42</a>. The microcontroller also works in the full browser app at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <figure class="art-fig wide">
+      <div class="shot"><img data-zoom src="/assets/img/mcu-buck.jpg?v=b6711b1316" width="1920" height="1030" loading="lazy" alt="The digital PI buck example in Adigun Spice: the controller program in the inspector while the switch node, the PWM pin and the inductor current run on the scope"></div>
+      <figcaption class="cap">A buck converter with no analog control loop. The MCU samples the output 20,000 times a second, runs a PI loop and sets the 100 kHz PWM that holds 12 V down to 5 V.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>What it does not do</h2>
+      <ul class="limits">
+        <li><b>It does not run compiled firmware.</b> The code is a simpler language on purpose. You port the logic of your firmware, not the binary.</li>
+        <li><b>Some peripherals are not emulated:</b> watchdog, sleep modes, DMA, USB, Ethernet, input capture, and I&sup2;C or SPI target mode. UART is fixed at 8N1 and SPI at mode 0. The full list is in <a href="/manual/s42">chapter 42.25</a>.</li>
+        <li><b>It is new.</b> Version 1.0.0 came out on 28 November 2026. Downloads are on the GitHub release page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Compared with other ways to do it</h2>
+      <p>These tools take different routes, so the choice depends on what you need to prove.</p>
+      <ul class="plus">
+        <li><b>Adigun Spice:</b> your control logic, written in its own small language, against real analog behaviour: supply sag, floating pins, loads, edges. No compiled firmware.</li>
+        <li><b>QSPICE:</b> compiles C++ and Verilog blocks to native code and runs them in the simulation [1]. Good for controller logic written as code. See vendor for how it models pins and peripherals.</li>
+        <li><b>Proteus:</b> built to run a compiled firmware file on a model of the chip next to the circuit [2]. See vendor for supported chips and prices.</li>
+        <li><b>SimulIDE:</b> a free, open source simulator for circuits with microcontrollers [3]. See vendor for chips and accuracy.</li>
+      </ul>
+      <p>If you must run the exact binary that ships, a tool that emulates the chip is the right one. If you want to see how the circuit around the chip reacts, and the logic is simple enough to restate, Adigun Spice is built for that. I make it, so check the other pages yourself.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Qorvo, <a href="https://www.qorvo.com/design-hub/calculators-simulation/qspice" rel="noopener">QSPICE</a>, and Hackster, <a href="https://www.hackster.io/news/qorvo-s-qspice-is-a-free-next-generation-mixed-mode-spice-simulation-tool-bd3222ea0e77" rel="noopener">Qorvo&rsquo;s QSPICE Is a Free Next-Generation Mixed-Mode SPICE Simulation Tool</a>, read through search on 28 November 2026.</li>
+        <li>Labcenter Electronics, <a href="https://www.labcenter.com/" rel="noopener">Proteus</a>: see the maker&rsquo;s pages for the current feature list.</li>
+        <li>SimulIDE, <a href="https://simulide.com/" rel="noopener">simulide.com</a>: see the maker&rsquo;s pages for the current feature list.</li>
+        <li>Adigun Spice: <a href="/manual/s42">manual chapter 42</a>, <a href="/features#f-mcu-h">features</a>.</li>
+      </ol>
+      <p class="fine">Proteus, QSPICE, SimulIDE and the chip names above belong to their owners. Adigun Spice is not affiliated with any of them.</p>
+    </div>
+  </div>
+</section>
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See it run</h2><p>Open the <a href="/try#mcu-blink">MCU blink example</a>, or the full app at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/try">Simplified demo</a></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>Can I simulate a microcontroller together with its analog circuit?</h3>
+<p>Yes. In Adigun Spice the MCU part runs a short program against the real pin voltages of the circuit around it: GPIO, ADC, PWM, UART, I2C, SPI and CAN, in the same simulation as the analog parts.</p>
+<h3>Does it run my compiled firmware?</h3>
+<p>No. The program is written in Adigun Spice&rsquo;s own small pin language or Arduino-style names, so you restate your logic. You can export an Arduino sketch or an STM32 HAL file as a starting point.</p>
+<h3>Can the ADC see a supply that sags?</h3>
+<p>Yes. The ADC reads the pin voltage at the instant of the read and quantises it against the actual supply, so the reading changes when the rail sags.</p>
+<h3>Which microcontrollers are available?</h3>
+<p>A generic MCU, and variants with real package pins such as ATmega328P, ATtiny85 and STM32F103C8. The model is the same simple one. The variant sets the pin names.</p>
+<h3>Does it work in the browser?</h3>
+<p>Yes. The full app at app.bspicesim.com includes the microcontroller, and the browser demo has an MCU blink example.</p>
+<h3>How is this different from QSPICE or Proteus?</h3>
+<p>QSPICE compiles C++ and Verilog blocks into the simulation, and Proteus is built to run firmware on a chip model. Adigun Spice runs a simpler pin language against real analog behaviour and does not run compiled firmware. See vendor for their details.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

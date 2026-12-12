@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Diode AND gate",
+  "category": "Diode circuits",
+  "description": "R1 pulls the output to 5 V. Either input at 0 V pulls it down through its diode to about 0.6 V. Only when both inputs are high does the output rise to 5 V. The low level is a diode drop above 0 V, so logic levels degrade stage by stage.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":6,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,9],[8,13]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[8,19],[8,23]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"VCC","type":"vdc","pins":[[8,29],[8,33]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[14,17],[14,21]],"p":{"r":4700}},
+    {"id":"D1","type":"diode","pins":[[12,11],[16,11]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[12,27],[16,27]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"GND3","type":"gnd","pins":[[8,33]]}
+  ],
+  "wires": [
+    [8,28,8,29], [14,16,14,17], [8,9,16,9], [16,9,16,11], [8,19,10,19], [10,19,10,23],
+    [10,23,16,23], [16,23,16,27], [12,21,14,21], [12,17,12,21], [6,17,12,17], [6,17,6,27],
+    [6,27,12,27], [12,11,12,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,28]},
+    {"name":"VCC","at":[14,16]},
+    {"name":"A","at":[8,9]},
+    {"name":"B","at":[8,19]},
+    {"name":"Y","at":[14,21]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,9]},
+    {"label":"B","kind":"v","at":[8,19]},
+    {"label":"Y","kind":"v","at":[14,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-22.42,8.91],"text":"WHAT IT DOES: makes a logic AND with two diodes and a resistor: the output Y is high only\\nwhile both inputs A and B are high.\\n\\nHOW IT WORKS: R1 pulls Y up toward the 5 V supply. Each input is connected to Y through a\\ndiode, with the diode pointing from Y to the input. If an input is low (0 V), its diode\\nconducts and pulls Y down to a diode drop above that input, 0.58 V. If both inputs are\\nhigh (5 V), neither diode has anything to conduct, so R1 takes Y up to 5 V. The result is\\nhigh only when A is high AND B is high. The price of this simple gate is that the low\\nlevel is not 0 V but 0.58 V, one diode drop, so after several gates the levels worsen.\\n\\nWATCH: A is a 1 kHz square wave and B a 2 kHz one, so all four combinations appear. Y is\\nat 5.0 V only when both are high, which is a quarter of the time. Every other time it is\\n0.58 V.\\n\\nTRY: change R1 to 470. With a pull-up ten times stronger, ten times the current flows in\\nthe low diode, and the low level rises from 0.58 V to 0.69 V.","explain":true},
+    {"kind":"text","at":[10.94,28.11],"text":"D1 and D2 pull Y down\\nwhenever their input\\nis low.","explain":true},
+    {"kind":"text","at":[6.79,14.9],"text":"R1 pulls Y up to 5 V\\nwhen no diode is\\npulling it down.","explain":true}
+  ]
+}
+`;export{e as default};

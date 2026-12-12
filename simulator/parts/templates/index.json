@@ -1,0 +1,1610 @@
+[
+  {
+    "name": "adc",
+    "kind": "converter.adc",
+    "label": "Converter · ADC",
+    "device": "adc",
+    "fields": 22,
+    "file": "adc.json"
+  },
+  {
+    "name": "amux",
+    "kind": "interface.amux",
+    "label": "Interface · Analog switch / multiplexer",
+    "device": "amux",
+    "fields": 9,
+    "file": "ext/amux.json",
+    "params": {
+      "ron": "ron",
+      "ron_vdd": "ron_vdd",
+      "ron_flat": "ron_flat",
+      "ton": "tsw",
+      "qinj": "qinj",
+      "cs_off": "cs"
+    }
+  },
+  {
+    "name": "antenna",
+    "kind": "rf.antenna",
+    "label": "RF · Antenna",
+    "device": "antenna",
+    "fields": 5,
+    "file": "ext/antenna.json",
+    "params": {
+      "f0": "f0",
+      "z": "r_rad"
+    }
+  },
+  {
+    "name": "asensor",
+    "kind": "sensors.asensor",
+    "label": "Sensors · Analog-output sensor",
+    "device": "asensor",
+    "fields": 7,
+    "file": "ext/asensor.json",
+    "params": {
+      "sens": "sens",
+      "offset": "offset",
+      "ratiometric": "ratiometric",
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "attenuator",
+    "kind": "rf.attenuator",
+    "label": "RF · Attenuator",
+    "device": "attenuator",
+    "fields": 4,
+    "file": "ext/attenuator.json",
+    "params": {
+      "atten_db": "atten_db",
+      "z0": "z0"
+    }
+  },
+  {
+    "name": "audioamp",
+    "kind": "audio.audioamp",
+    "label": "Audio · Audio amplifier",
+    "device": "audioamp",
+    "fields": 8,
+    "file": "ext/audioamp.json",
+    "params": {
+      "gain": "gain",
+      "pout": "pout",
+      "iq": "iq",
+      "eff": "eff"
+    }
+  },
+  {
+    "name": "balun",
+    "kind": "rf.balun",
+    "label": "RF · Balun",
+    "device": "balun",
+    "fields": 4,
+    "file": "ext/balun.json",
+    "params": {
+      "ratio": "ratio"
+    }
+  },
+  {
+    "name": "batprot",
+    "kind": "power.batprot",
+    "label": "Power · Battery protection IC",
+    "device": "batprot",
+    "fields": 8,
+    "file": "ext/batprot.json",
+    "params": {
+      "v_oc": "v_oc",
+      "v_od": "v_od",
+      "v_ocp": "v_ocp",
+      "t_oc": "t_oc",
+      "t_od": "t_od",
+      "t_ocp": "t_ocp"
+    }
+  },
+  {
+    "name": "bldc",
+    "kind": "motors.bldc",
+    "label": "Motors · BLDC motor",
+    "device": "bldc",
+    "fields": 6,
+    "file": "ext/bldc.json",
+    "params": {
+      "kv": "kv",
+      "r_phase": "r_phase",
+      "poles": "poles",
+      "l_phase": "l_phase"
+    }
+  },
+  {
+    "name": "boost",
+    "kind": "regulator.boost",
+    "label": "Regulator · Boost module",
+    "device": "reg",
+    "fields": 24,
+    "file": "boost.json"
+  },
+  {
+    "name": "boostic",
+    "kind": "power.boostic",
+    "label": "Power · Boost converter IC",
+    "device": "boostic",
+    "fields": 8,
+    "file": "ext/boostic.json",
+    "params": {
+      "vref": "vref",
+      "fsw": "fsw",
+      "ilim": "ilim",
+      "ron": "ron",
+      "dmax": "dmax"
+    }
+  },
+  {
+    "name": "bridge",
+    "kind": "diodes.bridge",
+    "label": "Diodes · Bridge rectifier",
+    "device": "bridge",
+    "fields": 7,
+    "file": "ext/bridge.json",
+    "params": {
+      "vf": "vf",
+      "if_test": "if_test",
+      "io": "irated",
+      "vrrm": "bv"
+    }
+  },
+  {
+    "name": "bridge_sensor",
+    "kind": "sensors.bridge_sensor",
+    "label": "Sensors · Bridge sensor / load cell",
+    "device": "bridge_sensor",
+    "fields": 6,
+    "file": "ext/bridge_sensor.json",
+    "params": {
+      "sens": "sens",
+      "r_bridge": "r_bridge",
+      "zero": "zero"
+    }
+  },
+  {
+    "name": "buck",
+    "kind": "regulator.buck",
+    "label": "Regulator · Buck module",
+    "device": "reg",
+    "fields": 26,
+    "file": "buck.json"
+  },
+  {
+    "name": "buckic",
+    "kind": "power.buckic",
+    "label": "Power · Buck converter IC",
+    "device": "buckic",
+    "fields": 11,
+    "file": "ext/buckic.json",
+    "params": {
+      "vref": "vref",
+      "fsw": "fsw",
+      "ilim": "ilim",
+      "ron_hs": "ron_hs",
+      "ron_ls": "ron_ls",
+      "ss_time": "ss_time",
+      "iq": "iq"
+    }
+  },
+  {
+    "name": "buzzer",
+    "kind": "audio.buzzer",
+    "label": "Audio · Buzzer",
+    "device": "buzzer",
+    "fields": 8,
+    "file": "ext/buzzer.json",
+    "params": {
+      "f0": "f0",
+      "v_rated": "v_rated",
+      "i_rated": "i_rated",
+      "r": "r",
+      "c": "c"
+    }
+  },
+  {
+    "name": "can",
+    "kind": "interface.can",
+    "label": "Interface · CAN transceiver",
+    "device": "can",
+    "fields": 5,
+    "file": "ext/can.json",
+    "params": {
+      "v_dom": "v_dom",
+      "vth": "vth",
+      "tpd": "tpd"
+    }
+  },
+  {
+    "name": "cap3",
+    "kind": "passives.cap3",
+    "label": "Passive · Feed-through capacitor / EMI filter",
+    "device": "cap3",
+    "fields": 6,
+    "file": "ext/cap3.json",
+    "params": {
+      "c": "c",
+      "rdc": "rdc"
+    }
+  },
+  {
+    "name": "capacitor",
+    "kind": "passive.capacitor",
+    "label": "Passive · Capacitor",
+    "device": "cap",
+    "fields": 15,
+    "file": "capacitor.json"
+  },
+  {
+    "name": "chargepump",
+    "kind": "regulator.chargepump",
+    "label": "Regulator · Charge pump",
+    "device": "reg",
+    "fields": 13,
+    "file": "chargepump.json"
+  },
+  {
+    "name": "charger",
+    "kind": "controller.charger",
+    "label": "Controller · Battery charger",
+    "device": "chgctl",
+    "fields": 14,
+    "file": "charger.json"
+  },
+  {
+    "name": "charger",
+    "kind": "power.charger",
+    "label": "Power · Li-ion charger IC",
+    "device": "charger",
+    "fields": 7,
+    "file": "ext/charger.json",
+    "params": {
+      "vfloat": "vfloat",
+      "k_prog": "k_prog",
+      "i_term": "i_term",
+      "v_trickle": "v_trickle"
+    }
+  },
+  {
+    "name": "chip",
+    "kind": "interface.chip",
+    "label": "Interface · Integrated circuit",
+    "device": "chip",
+    "fields": 4,
+    "file": "ext/chip.json",
+    "params": {
+      "idd": "idd"
+    }
+  },
+  {
+    "name": "cmc",
+    "kind": "passives.cmc",
+    "label": "Passive · Common-mode choke",
+    "device": "cmc",
+    "fields": 7,
+    "file": "ext/cmc.json",
+    "params": {
+      "l": "l",
+      "dcr": "dcr",
+      "irated": "irated",
+      "l_leak": "k"
+    }
+  },
+  {
+    "name": "comparator",
+    "kind": "analog.comparator",
+    "label": "Analog · Comparator",
+    "device": "comparator",
+    "fields": 20,
+    "file": "comparator.json"
+  },
+  {
+    "name": "conn",
+    "kind": "connectors.conn",
+    "label": "Connectors · Connector",
+    "device": "conn",
+    "fields": 5,
+    "file": "ext/conn.json",
+    "params": {
+      "n": "n",
+      "r_contact": "r_contact"
+    }
+  },
+  {
+    "name": "crd",
+    "kind": "diodes.crd",
+    "label": "Diodes · Current-regulating diode",
+    "device": "crd",
+    "fields": 5,
+    "file": "ext/crd.json",
+    "params": {
+      "ip": "ip",
+      "vk": "vk",
+      "pov": "vmax"
+    }
+  },
+  {
+    "name": "crystal",
+    "kind": "timing.xtal",
+    "label": "Timing · Crystal",
+    "device": "xtal",
+    "fields": 12,
+    "file": "crystal.json",
+    "params": {
+      "freq": "freq",
+      "cl": "cl",
+      "esr": "esr",
+      "c0": "c0",
+      "c1": "cm",
+      "tol": "ppm",
+      "drive": "drive_max"
+    }
+  },
+  {
+    "name": "csa",
+    "kind": "analog.csa",
+    "label": "Analog · Current-sense amplifier",
+    "device": "csa",
+    "fields": 11,
+    "file": "ext/csa.json",
+    "params": {
+      "gain": "gain",
+      "bw": "bw",
+      "vos": "vos",
+      "vcm": "vcm_max"
+    }
+  },
+  {
+    "name": "dac",
+    "kind": "converter.dac",
+    "label": "Converter · DAC",
+    "device": "dac",
+    "fields": 18,
+    "file": "dac.json"
+  },
+  {
+    "name": "darr",
+    "kind": "transistors.darr",
+    "label": "Transistors · Darlington array",
+    "device": "darr",
+    "fields": 7,
+    "file": "ext/darr.json",
+    "params": {
+      "vce_sat": "vce_sat",
+      "imax": "imax",
+      "rin": "rin"
+    }
+  },
+  {
+    "name": "dcmotor",
+    "kind": "motors.dcmotor",
+    "label": "Motors · DC motor",
+    "device": "dcmotor",
+    "fields": 11,
+    "file": "ext/dcmotor.json",
+    "params": {
+      "v_rated": "v_rated",
+      "rpm_noload": "rpm_noload",
+      "i_noload": "i_noload",
+      "i_stall": "i_stall",
+      "l": "l",
+      "gear": "gear"
+    }
+  },
+  {
+    "name": "diac",
+    "kind": "diodes.diac",
+    "label": "Diodes · DIAC / SIDAC / TSS",
+    "device": "diac",
+    "fields": 5,
+    "file": "ext/diac.json",
+    "params": {
+      "vbo": "vbo",
+      "dv": "dv",
+      "ih": "ih"
+    }
+  },
+  {
+    "name": "digipot",
+    "kind": "mixed.digipot",
+    "label": "Mixed-signal · Digital potentiometer",
+    "device": "digipot",
+    "fields": 5,
+    "file": "ext/digipot.json",
+    "params": {
+      "r": "r",
+      "steps": "steps",
+      "r_w": "r_w"
+    }
+  },
+  {
+    "name": "diode",
+    "kind": "diode.rectifier",
+    "label": "Diode · Rectifier / signal",
+    "device": "diode",
+    "fields": 19,
+    "file": "diode.json"
+  },
+  {
+    "name": "diode2",
+    "kind": "diodes.diode2",
+    "label": "Diodes · Dual diode",
+    "device": "diode2",
+    "fields": 7,
+    "file": "ext/diode2.json",
+    "params": {
+      "vr": "bv",
+      "trr": "tt",
+      "cj": "cj0"
+    }
+  },
+  {
+    "name": "display",
+    "kind": "displays.display",
+    "label": "Displays · Display module",
+    "device": "display",
+    "fields": 5,
+    "file": "ext/display.json",
+    "params": {
+      "idd": "idd",
+      "vf_bl": "vf_bl"
+    }
+  },
+  {
+    "name": "encoder",
+    "kind": "electromech.encoder",
+    "label": "Electromechanical · Rotary encoder",
+    "device": "encoder",
+    "fields": 6,
+    "file": "ext/encoder.json",
+    "params": {
+      "ppr": "ppr",
+      "detents": "detents",
+      "r_contact": "ron",
+      "bounce": "bounce"
+    }
+  },
+  {
+    "name": "esd",
+    "kind": "protection.esd",
+    "label": "Protection · ESD / TVS array",
+    "device": "esd",
+    "fields": 7,
+    "file": "ext/esd.json",
+    "params": {
+      "vrwm": "vrwm",
+      "vbr": "vbr",
+      "vc": "vc",
+      "ipp": "ipp",
+      "cj": "cj"
+    }
+  },
+  {
+    "name": "ferrite",
+    "kind": "passives.ferrite",
+    "label": "Passive · Ferrite bead",
+    "device": "ferrite",
+    "fields": 6,
+    "file": "ext/ferrite.json",
+    "params": {
+      "z100": "z100",
+      "dcr": "dcr",
+      "irated": "irated",
+      "f_srf": "f_srf"
+    }
+  },
+  {
+    "name": "fiducial",
+    "kind": "connectors.fiducial",
+    "label": "Connectors · Fiducial",
+    "device": "fiducial",
+    "fields": 1,
+    "file": "ext/fiducial.json"
+  },
+  {
+    "name": "fuse",
+    "kind": "protection.fuse",
+    "label": "Protection · Fuse (fast / slow / breaker)",
+    "device": "fuse",
+    "fields": 7,
+    "file": "fuse.json",
+    "params": {
+      "i_rated": "irated",
+      "v_rated": "vrated",
+      "r_cold": "r",
+      "i2t": "i2t"
+    }
+  },
+  {
+    "name": "gas",
+    "kind": "sensors.gas",
+    "label": "Sensors · Gas sensor (MQ series)",
+    "device": "gas",
+    "fields": 5,
+    "file": "ext/gas.json",
+    "params": {
+      "r_h": "r_h",
+      "r0": "r0",
+      "k": "k"
+    }
+  },
+  {
+    "name": "gate-driver",
+    "kind": "driver.gate",
+    "label": "Driver · Gate driver",
+    "device": "gatedrv",
+    "fields": 16,
+    "file": "gate-driver.json"
+  },
+  {
+    "name": "gdt",
+    "kind": "protection.gdt",
+    "label": "Protection · Gas discharge tube",
+    "device": "gdt",
+    "fields": 6,
+    "file": "ext/gdt.json",
+    "params": {
+      "v_spark": "v_spark",
+      "v_arc": "v_arc"
+    }
+  },
+  {
+    "name": "generic",
+    "kind": "generic.device",
+    "label": "Any device · Device type of your choice",
+    "device": null,
+    "fields": 0,
+    "file": "generic.json"
+  },
+  {
+    "name": "hall",
+    "kind": "sensors.hall",
+    "label": "Sensors · Hall sensor",
+    "device": "hall",
+    "fields": 6,
+    "file": "ext/hall.json",
+    "params": {
+      "bop": "bop",
+      "brp": "brp",
+      "sens": "sens",
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "hbridge2",
+    "kind": "motors.hbridge2",
+    "label": "Motors · Dual H-bridge driver",
+    "device": "hbridge2",
+    "fields": 6,
+    "file": "ext/hbridge2.json",
+    "params": {
+      "ron": "ron",
+      "ilim": "ilim"
+    }
+  },
+  {
+    "name": "igbt",
+    "kind": "transistor.igbt",
+    "label": "Transistor · IGBT",
+    "device": "igbt",
+    "fields": 30,
+    "file": "igbt.json"
+  },
+  {
+    "name": "inamp",
+    "kind": "analog.inamp",
+    "label": "Analog · Instrumentation amplifier",
+    "device": "inamp",
+    "fields": 15,
+    "file": "ext/inamp.json",
+    "params": {
+      "rf": "rf",
+      "gain": "gain",
+      "gbw": "gbw",
+      "slew": "slew",
+      "vos": "vos",
+      "cmrr": "cmrr_db",
+      "iq": "iq"
+    }
+  },
+  {
+    "name": "inductor",
+    "kind": "passive.inductor",
+    "label": "Passive · Inductor",
+    "device": "ind",
+    "fields": 15,
+    "file": "inductor.json"
+  },
+  {
+    "name": "irrx",
+    "kind": "opto.irrx",
+    "label": "Optoelectronics · IR receiver module",
+    "device": "irrx",
+    "fields": 5,
+    "file": "ext/irrx.json",
+    "params": {
+      "f0": "f0",
+      "t_burst": "n_min"
+    }
+  },
+  {
+    "name": "isense_hall",
+    "kind": "sensors.isense_hall",
+    "label": "Sensors · Hall current sensor",
+    "device": "isense_hall",
+    "fields": 6,
+    "file": "ext/isense_hall.json",
+    "params": {
+      "sens": "sens",
+      "r_ip": "r_ip",
+      "bw": "bw",
+      "vq": "vq"
+    }
+  },
+  {
+    "name": "isolator",
+    "kind": "interface.isolator",
+    "label": "Interface · Digital isolator",
+    "device": "isolator",
+    "fields": 9,
+    "file": "ext/isolator.json",
+    "params": {
+      "tpd": "tpd",
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "jfet",
+    "kind": "transistor.jfet",
+    "label": "Transistor · JFET",
+    "device": "njf",
+    "fields": 17,
+    "file": "jfet.json"
+  },
+  {
+    "name": "jumper",
+    "kind": "connectors.jumper",
+    "label": "Connectors · Jumper / solder jumper",
+    "device": "jumper",
+    "fields": 3,
+    "file": "ext/jumper.json",
+    "params": {
+      "r": "r"
+    }
+  },
+  {
+    "name": "lamp",
+    "kind": "opto.lamp",
+    "label": "Optoelectronics · Lamp",
+    "device": "lamp",
+    "fields": 6,
+    "file": "ext/lamp.json",
+    "params": {
+      "v_rated": "v_rated",
+      "p_rated": "p_rated",
+      "v_strike": "v_strike",
+      "v_maint": "v_maint"
+    }
+  },
+  {
+    "name": "ldo",
+    "kind": "regulator.ldo",
+    "label": "Regulator · LDO",
+    "device": "reg",
+    "fields": 29,
+    "file": "ldo.json"
+  },
+  {
+    "name": "ldo",
+    "kind": "power.ldo",
+    "label": "Power · LDO regulator IC",
+    "device": "ldo",
+    "fields": 16,
+    "file": "ext/ldo.json",
+    "params": {
+      "vout": "vset",
+      "vref": "vref",
+      "vdo": "vdo",
+      "ilim": "ilim",
+      "iq": "iq",
+      "ven": "ven_on",
+      "psrr": "psrr_db"
+    }
+  },
+  {
+    "name": "ldr",
+    "kind": "sensors.ldr",
+    "label": "Sensors · Photoresistor (LDR)",
+    "device": "ldr",
+    "fields": 7,
+    "file": "ext/ldr.json",
+    "params": {
+      "r10": "r10",
+      "gamma": "gamma",
+      "r_dark": "r_dark",
+      "t_rise": "t_rise",
+      "t_fall": "t_fall"
+    }
+  },
+  {
+    "name": "led",
+    "kind": "diode.led",
+    "label": "Diode · LED",
+    "device": "led",
+    "fields": 19,
+    "file": "led.json"
+  },
+  {
+    "name": "led-driver",
+    "kind": "controller.led",
+    "label": "Controller · LED driver",
+    "device": "ledctl",
+    "fields": 13,
+    "file": "led-driver.json"
+  },
+  {
+    "name": "led_bar",
+    "kind": "opto.led_bar",
+    "label": "Optoelectronics · LED bar graph",
+    "device": "led_bar",
+    "fields": 5,
+    "file": "ext/led_bar.json",
+    "params": {
+      "vf": "vf",
+      "if_test": "if_test"
+    }
+  },
+  {
+    "name": "led_rgb",
+    "kind": "opto.led_rgb",
+    "label": "Optoelectronics · RGB LED",
+    "device": "led_rgb",
+    "fields": 6,
+    "file": "ext/led_rgb.json",
+    "params": {
+      "vf_r": "vf_r",
+      "vf_g": "vf_g",
+      "vf_b": "vf_b",
+      "if_test": "if_test"
+    }
+  },
+  {
+    "name": "ledmatrix",
+    "kind": "displays.ledmatrix",
+    "label": "Displays · LED matrix",
+    "device": "ledmatrix",
+    "fields": 5,
+    "file": "ext/ledmatrix.json",
+    "params": {
+      "vf": "vf",
+      "if_test": "if_test"
+    }
+  },
+  {
+    "name": "loadsw",
+    "kind": "power.loadsw",
+    "label": "Power · Load switch / eFuse / ideal diode",
+    "device": "loadsw",
+    "fields": 9,
+    "file": "ext/loadsw.json",
+    "params": {
+      "ron": "ron",
+      "t_rise": "t_rise",
+      "ilim": "ilim",
+      "von": "von",
+      "iq": "iq"
+    }
+  },
+  {
+    "name": "logic",
+    "kind": "logic.gate",
+    "label": "Logic · Gate",
+    "device": "nand",
+    "fields": 19,
+    "file": "logic.json"
+  },
+  {
+    "name": "logic",
+    "kind": "logic.logic",
+    "label": "Logic · 74xx / 4000 IC",
+    "device": "logic",
+    "fields": 7,
+    "file": "ext/logic.json",
+    "params": {
+      "family": "family",
+      "vcc": "vcc",
+      "tpd": "tpd"
+    }
+  },
+  {
+    "name": "lvlshift",
+    "kind": "logic.lvlshift",
+    "label": "Logic · Level translator",
+    "device": "lvlshift",
+    "fields": 6,
+    "file": "ext/lvlshift.json",
+    "params": {
+      "tpd": "tpd",
+      "r_pu": "r_pu"
+    }
+  },
+  {
+    "name": "mcu",
+    "kind": "digital.mcu",
+    "label": "Digital · Microcontroller (ctrl block)",
+    "device": "ctrl",
+    "fields": 17,
+    "file": "mcu.json"
+  },
+  {
+    "name": "mcu",
+    "kind": "mcu.mcu",
+    "label": "MCU · Microcontroller (pin level)",
+    "device": "mcu",
+    "fields": 6,
+    "file": "ext/mcu.json",
+    "params": {
+      "vdd": "vdd",
+      "idd": "idd"
+    }
+  },
+  {
+    "name": "mhole",
+    "kind": "connectors.mhole",
+    "label": "Connectors · Mounting hole",
+    "device": "mhole",
+    "fields": 1,
+    "file": "ext/mhole.json"
+  },
+  {
+    "name": "mic",
+    "kind": "audio.mic",
+    "label": "Audio · Microphone",
+    "device": "mic",
+    "fields": 6,
+    "file": "ext/mic.json",
+    "params": {
+      "sens": "sens",
+      "i_d": "i_d"
+    }
+  },
+  {
+    "name": "mov",
+    "kind": "protection.mov",
+    "label": "Protection · Varistor (MOV)",
+    "device": "mov",
+    "fields": 8,
+    "file": "ext/mov.json",
+    "params": {
+      "v1ma": "v1ma",
+      "energy": "e_max",
+      "c": "c"
+    }
+  },
+  {
+    "name": "mult",
+    "kind": "analog.mult",
+    "label": "Analog · Multiplier",
+    "device": "mult",
+    "fields": 4,
+    "file": "ext/mult.json",
+    "params": {
+      "scale": "scale",
+      "bw": "bw"
+    }
+  },
+  {
+    "name": "net_tie",
+    "kind": "connectors.net_tie",
+    "label": "Connectors · Net tie",
+    "device": "net_tie",
+    "fields": 1,
+    "file": "ext/net_tie.json"
+  },
+  {
+    "name": "nmos",
+    "kind": "transistor.nmos",
+    "label": "Transistor · N-channel MOSFET",
+    "device": "nmos",
+    "fields": 33,
+    "file": "nmos.json"
+  },
+  {
+    "name": "npn",
+    "kind": "transistor.npn",
+    "label": "Transistor · NPN BJT",
+    "device": "npn",
+    "fields": 24,
+    "file": "npn.json"
+  },
+  {
+    "name": "ntc",
+    "kind": "sensors.ntc",
+    "label": "Sensors · NTC thermistor",
+    "device": "ntc",
+    "fields": 13,
+    "file": "ext/ntc.json",
+    "params": {
+      "r25": "r25",
+      "beta": "beta",
+      "dissipation": "dissipation",
+      "tau": "tau",
+      "pmax": "pmax"
+    }
+  },
+  {
+    "name": "offline",
+    "kind": "power.offline",
+    "label": "Power · Off-line switcher IC",
+    "device": "offline",
+    "fields": 8,
+    "file": "ext/offline.json",
+    "params": {
+      "ilim": "ilim",
+      "fsw": "fsw",
+      "vfb": "vfb",
+      "rds_on": "rds_on",
+      "vdss": "vdss"
+    }
+  },
+  {
+    "name": "opamp",
+    "kind": "analog.opamp",
+    "label": "Analog · Op-amp",
+    "device": "opamp",
+    "fields": 34,
+    "file": "opamp.json"
+  },
+  {
+    "name": "opto",
+    "kind": "opto.opto",
+    "label": "Optoelectronics · Optocoupler",
+    "device": "opto",
+    "fields": 11,
+    "file": "ext/opto.json",
+    "params": {
+      "ctr": "ctr",
+      "if_test": "if_test",
+      "vf": "vf",
+      "tr": "tr",
+      "bvceo": "bvceo",
+      "ift": "ift",
+      "ih": "ih"
+    },
+    "percent": [
+      "ctr"
+    ]
+  },
+  {
+    "name": "ota",
+    "kind": "analog.ota",
+    "label": "Analog · OTA",
+    "device": "ota",
+    "fields": 4,
+    "file": "ext/ota.json"
+  },
+  {
+    "name": "peltier",
+    "kind": "motors.peltier",
+    "label": "Motors · Peltier module",
+    "device": "peltier",
+    "fields": 5,
+    "file": "ext/peltier.json",
+    "params": {
+      "vmax": "r",
+      "dtmax": "seebeck"
+    }
+  },
+  {
+    "name": "photodiode",
+    "kind": "opto.photodiode",
+    "label": "Optoelectronics · Photodiode",
+    "device": "photodiode",
+    "fields": 6,
+    "file": "ext/photodiode.json",
+    "params": {
+      "i_light": "s_lux",
+      "i_dark": "i_dark",
+      "cj": "cj0"
+    }
+  },
+  {
+    "name": "phototr",
+    "kind": "opto.phototr",
+    "label": "Optoelectronics · Phototransistor",
+    "device": "phototr",
+    "fields": 6,
+    "file": "ext/phototr.json",
+    "params": {
+      "i_light": "s_lux",
+      "i_dark": "i_dark",
+      "tr": "tr"
+    }
+  },
+  {
+    "name": "pir",
+    "kind": "sensors.pir",
+    "label": "Sensors · PIR motion module",
+    "device": "pir",
+    "fields": 3,
+    "file": "ext/pir.json",
+    "params": {
+      "t_hold": "t_hold",
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "pll",
+    "kind": "timing.pll",
+    "label": "Timing · PLL / VCO",
+    "device": "vco",
+    "fields": 15,
+    "file": "pll.json"
+  },
+  {
+    "name": "pmos",
+    "kind": "transistor.pmos",
+    "label": "Transistor · P-channel MOSFET",
+    "device": "pmos",
+    "fields": 33,
+    "file": "pmos.json"
+  },
+  {
+    "name": "pnp",
+    "kind": "transistor.pnp",
+    "label": "Transistor · PNP BJT",
+    "device": "pnp",
+    "fields": 24,
+    "file": "pnp.json"
+  },
+  {
+    "name": "pot_dual",
+    "kind": "passives.pot_dual",
+    "label": "Passive · Dual potentiometer",
+    "device": "pot_dual",
+    "fields": 6,
+    "file": "ext/pot_dual.json",
+    "params": {
+      "r": "r"
+    }
+  },
+  {
+    "name": "pptc",
+    "kind": "protection.pptc",
+    "label": "Protection · Resettable fuse (PPTC)",
+    "device": "pptc",
+    "fields": 9,
+    "file": "ext/pptc.json",
+    "params": {
+      "ihold": "ihold",
+      "itrip": "itrip",
+      "r_min": "r_min",
+      "r1max": "r1max",
+      "t_trip": "t_trip",
+      "i_ttrip": "i_ttrip",
+      "vmax": "vmax"
+    }
+  },
+  {
+    "name": "psu_module",
+    "kind": "power.psu_module",
+    "label": "Power · Power supply module",
+    "device": "psu_module",
+    "fields": 8,
+    "file": "ext/psu_module.json",
+    "params": {
+      "vout": "vout",
+      "pout": "pout",
+      "eff": "eff",
+      "vin": "vin_min",
+      "ripple": "ripple"
+    }
+  },
+  {
+    "name": "ptc",
+    "kind": "sensors.ptc",
+    "label": "Sensors · PTC thermistor",
+    "device": "ptc",
+    "fields": 6,
+    "file": "ext/ptc.json",
+    "params": {
+      "r25": "r25",
+      "t_c": "t_c",
+      "alpha": "alpha",
+      "dissipation": "dissipation"
+    }
+  },
+  {
+    "name": "pwm-controller",
+    "kind": "controller.pwm",
+    "label": "Controller · PWM (DC-DC / PFC)",
+    "device": "pwmctl",
+    "fields": 25,
+    "file": "pwm-controller.json"
+  },
+  {
+    "name": "relay",
+    "kind": "electromech.relay",
+    "label": "Electromechanical · Relay",
+    "device": "relay",
+    "fields": 17,
+    "file": "relay.json",
+    "params": {
+      "v_coil": "vcoil",
+      "r_coil": "rcoil",
+      "v_pickup": "vpick",
+      "v_dropout": "vdrop",
+      "t_operate": "t_op",
+      "t_release": "t_rel",
+      "r_contact": "ron",
+      "i_contact": "imax",
+      "v_contact": "vmax",
+      "bounce": "bounce",
+      "coil_diode": "diode"
+    }
+  },
+  {
+    "name": "relay_latch",
+    "kind": "electromech.relay_latch",
+    "label": "Electromechanical · Latching relay",
+    "device": "relay_latch",
+    "fields": 9,
+    "file": "ext/relay_latch.json",
+    "params": {
+      "v_coil": "vcoil",
+      "r_coil": "rcoil",
+      "v_set": "vpick",
+      "t_set": "t_op",
+      "pulse_min": "pulse_min",
+      "r_contact": "ron",
+      "i_contact": "imax"
+    }
+  },
+  {
+    "name": "resistor",
+    "kind": "passive.resistor",
+    "label": "Passive · Resistor",
+    "device": "res",
+    "fields": 12,
+    "file": "resistor.json"
+  },
+  {
+    "name": "resonator",
+    "kind": "timing.resonator",
+    "label": "Timing · Ceramic resonator",
+    "device": "resonator",
+    "fields": 6,
+    "file": "ext/resonator.json",
+    "params": {
+      "freq": "freq",
+      "cl_int": "cl_int",
+      "rm": "rm",
+      "tol": "tol"
+    },
+    "percent": [
+      "tol"
+    ]
+  },
+  {
+    "name": "rfamp",
+    "kind": "rf.rfamp",
+    "label": "RF · RF amplifier",
+    "device": "rfamp",
+    "fields": 7,
+    "file": "ext/rfamp.json",
+    "params": {
+      "gain_db": "gain_db",
+      "f3db": "f3db",
+      "p1db": "p1db",
+      "nf": "nf_db",
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "rnet",
+    "kind": "passives.rnet",
+    "label": "Passive · Resistor network",
+    "device": "rnet",
+    "fields": 5,
+    "file": "ext/rnet.json",
+    "params": {
+      "r": "r",
+      "tol": "tol"
+    },
+    "percent": [
+      "tol"
+    ]
+  },
+  {
+    "name": "rs232",
+    "kind": "interface.rs232",
+    "label": "Interface · RS-232 transceiver",
+    "device": "rs232",
+    "fields": 4,
+    "file": "ext/rs232.json",
+    "params": {
+      "v_out": "v_pump",
+      "vth": "vth"
+    }
+  },
+  {
+    "name": "rs485",
+    "kind": "interface.rs485",
+    "label": "Interface · RS-485 transceiver",
+    "device": "rs485",
+    "fields": 6,
+    "file": "ext/rs485.json",
+    "params": {
+      "vod": "vod",
+      "vth": "vth",
+      "rin": "rin",
+      "tpd": "tpd"
+    }
+  },
+  {
+    "name": "rtd",
+    "kind": "sensors.rtd",
+    "label": "Sensors · RTD (Pt100 / Pt1000)",
+    "device": "rtd",
+    "fields": 6,
+    "file": "ext/rtd.json",
+    "params": {
+      "r0": "r0",
+      "tcr": "cvd_a",
+      "dissipation": "dissipation"
+    }
+  },
+  {
+    "name": "saw",
+    "kind": "rf.saw",
+    "label": "RF · SAW / band-pass filter",
+    "device": "saw",
+    "fields": 5,
+    "file": "ext/saw.json",
+    "params": {
+      "f0": "f0",
+      "bw": "bw",
+      "il": "il_db"
+    }
+  },
+  {
+    "name": "schottky",
+    "kind": "diode.schottky",
+    "label": "Diode · Schottky",
+    "device": "diode",
+    "fields": 18,
+    "file": "schottky.json"
+  },
+  {
+    "name": "scr",
+    "kind": "diodes.scr",
+    "label": "Diodes · SCR",
+    "device": "scr",
+    "fields": 8,
+    "file": "ext/scr.json",
+    "params": {
+      "igt": "igt",
+      "vgt": "vgt",
+      "ih": "ih",
+      "vtm": "vtm",
+      "vdrm": "vdrm"
+    }
+  },
+  {
+    "name": "seg7",
+    "kind": "displays.seg7",
+    "label": "Displays · 7-segment display",
+    "device": "seg7",
+    "fields": 6,
+    "file": "ext/seg7.json",
+    "params": {
+      "vf": "vf",
+      "if_test": "if_test"
+    }
+  },
+  {
+    "name": "seg7x4",
+    "kind": "displays.seg7x4",
+    "label": "Displays · 4-digit 7-segment display",
+    "device": "seg7x4",
+    "fields": 6,
+    "file": "ext/seg7x4.json",
+    "params": {
+      "vf": "vf",
+      "if_test": "if_test"
+    }
+  },
+  {
+    "name": "servo",
+    "kind": "motors.servo",
+    "label": "Motors · RC servo",
+    "device": "servo",
+    "fields": 9,
+    "file": "ext/servo.json",
+    "params": {
+      "range": "range",
+      "speed": "speed",
+      "pw_min": "pw_min",
+      "pw_max": "pw_max",
+      "i_stall": "i_stall",
+      "i_idle": "i_idle",
+      "v_min": "v_min"
+    }
+  },
+  {
+    "name": "solar",
+    "kind": "sources.solar",
+    "label": "Sources · Solar cell",
+    "device": "solar",
+    "fields": 6,
+    "file": "ext/solar.json",
+    "params": {
+      "isc": "isc",
+      "voc": "voc",
+      "cells": "cells"
+    }
+  },
+  {
+    "name": "solenoid",
+    "kind": "motors.solenoid",
+    "label": "Motors · Solenoid",
+    "device": "solenoid",
+    "fields": 7,
+    "file": "ext/solenoid.json",
+    "params": {
+      "v_rated": "v_rated",
+      "r": "r",
+      "stroke": "stroke"
+    }
+  },
+  {
+    "name": "speaker",
+    "kind": "audio.speaker",
+    "label": "Audio · Speaker",
+    "device": "speaker",
+    "fields": 9,
+    "file": "ext/speaker.json",
+    "params": {
+      "z": "z",
+      "re": "re",
+      "fs": "fs",
+      "le": "le",
+      "qms": "qms",
+      "qes": "qes",
+      "p_rated": "p_rated"
+    }
+  },
+  {
+    "name": "ssr",
+    "kind": "electromech.ssr",
+    "label": "Electromechanical · Solid-state relay",
+    "device": "ssr",
+    "fields": 10,
+    "file": "ext/ssr.json",
+    "params": {
+      "if_on": "if_on",
+      "vf": "vf",
+      "ron": "ron",
+      "vtm": "vtm",
+      "i_load": "imax",
+      "t_on": "t_on",
+      "t_off": "t_off",
+      "ih": "ih"
+    }
+  },
+  {
+    "name": "stepdrv",
+    "kind": "motors.stepdrv",
+    "label": "Motors · Stepper driver",
+    "device": "stepdrv",
+    "fields": 7,
+    "file": "ext/stepdrv.json",
+    "params": {
+      "rsense": "rsense",
+      "ilim": "ilim",
+      "ron": "ron",
+      "toff": "toff"
+    }
+  },
+  {
+    "name": "stepper",
+    "kind": "motors.stepper",
+    "label": "Motors · Stepper motor",
+    "device": "stepper",
+    "fields": 10,
+    "file": "ext/stepper.json",
+    "params": {
+      "step_angle": "steps",
+      "i_rated": "i_rated",
+      "r_phase": "r_phase",
+      "l_phase": "l_phase",
+      "t_hold": "t_hold",
+      "t_detent": "t_detent",
+      "j": "j",
+      "gear": "gear"
+    }
+  },
+  {
+    "name": "strain",
+    "kind": "sensors.strain",
+    "label": "Sensors · Strain gauge",
+    "device": "strain",
+    "fields": 4,
+    "file": "ext/strain.json",
+    "params": {
+      "r0": "r0",
+      "gf": "gf"
+    }
+  },
+  {
+    "name": "sw",
+    "kind": "electromech.sw",
+    "label": "Electromechanical · Switch",
+    "device": "sw",
+    "fields": 8,
+    "file": "ext/sw.json",
+    "params": {
+      "r_contact": "ron",
+      "i_rating": "imax",
+      "bounce": "bounce",
+      "positions": "positions"
+    }
+  },
+  {
+    "name": "tcouple",
+    "kind": "sensors.tcouple",
+    "label": "Sensors · Thermocouple",
+    "device": "tcouple",
+    "fields": 4,
+    "file": "ext/tcouple.json",
+    "params": {
+      "r_loop": "r"
+    }
+  },
+  {
+    "name": "timer555",
+    "kind": "analog.timer555",
+    "label": "Analog · 555 timer",
+    "device": "timer555",
+    "fields": 21,
+    "file": "timer555.json"
+  },
+  {
+    "name": "timer556",
+    "kind": "timing.timer556",
+    "label": "Timing · 556 dual timer",
+    "device": "timer556",
+    "fields": 4,
+    "file": "ext/timer556.json",
+    "params": {
+      "family": "family"
+    }
+  },
+  {
+    "name": "touch",
+    "kind": "sensors.touch",
+    "label": "Sensors · Touch sensor IC",
+    "device": "touch",
+    "fields": 4,
+    "file": "ext/touch.json",
+    "params": {
+      "t_resp": "t_resp"
+    }
+  },
+  {
+    "name": "tp",
+    "kind": "connectors.tp",
+    "label": "Connectors · Test point",
+    "device": "tp",
+    "fields": 1,
+    "file": "ext/tp.json"
+  },
+  {
+    "name": "transformer",
+    "kind": "passive.transformer",
+    "label": "Passive · Transformer",
+    "device": "xfmr",
+    "fields": 10,
+    "file": "transformer.json"
+  },
+  {
+    "name": "triac",
+    "kind": "diodes.triac",
+    "label": "Diodes · TRIAC",
+    "device": "triac",
+    "fields": 7,
+    "file": "ext/triac.json",
+    "params": {
+      "igt": "igt",
+      "ih": "ih",
+      "vtm": "vtm",
+      "vdrm": "vdrm"
+    }
+  },
+  {
+    "name": "tvs",
+    "kind": "diode.tvs",
+    "label": "Diode · TVS",
+    "device": "diode",
+    "fields": 16,
+    "file": "tvs.json"
+  },
+  {
+    "name": "ultrasonic",
+    "kind": "sensors.ultrasonic",
+    "label": "Sensors · Ultrasonic ranger",
+    "device": "ultrasonic",
+    "fields": 3,
+    "file": "ext/ultrasonic.json",
+    "params": {
+      "icc": "icc"
+    }
+  },
+  {
+    "name": "vref",
+    "kind": "analog.reference",
+    "label": "Analog · Voltage reference",
+    "device": "vref",
+    "fields": 20,
+    "file": "vref.json"
+  },
+  {
+    "name": "ws2812",
+    "kind": "opto.ws2812",
+    "label": "Optoelectronics · Addressable LED",
+    "device": "ws2812",
+    "fields": 7,
+    "file": "ext/ws2812.json",
+    "params": {
+      "i_led": "i_led",
+      "t1h": "t_th",
+      "treset": "t_reset",
+      "idd": "idd"
+    }
+  },
+  {
+    "name": "xfmr_multi",
+    "kind": "passives.xfmr_multi",
+    "label": "Passive · Transformer (multi-winding)",
+    "device": "xfmr_multi",
+    "fields": 10,
+    "file": "ext/xfmr_multi.json",
+    "params": {
+      "lp": "lp",
+      "ratio": "ratio",
+      "ratio2": "ratio2",
+      "l_leak": "k",
+      "rp": "rp",
+      "rs": "rs",
+      "n_ct": "n"
+    }
+  },
+  {
+    "name": "xo",
+    "kind": "timing.xo",
+    "label": "Timing · Oscillator module",
+    "device": "xo",
+    "fields": 9,
+    "file": "ext/xo.json",
+    "params": {
+      "freq": "freq",
+      "vdd": "vdd_min",
+      "idd": "idd",
+      "tr": "tr",
+      "startup": "startup",
+      "pull": "pull"
+    }
+  },
+  {
+    "name": "zener",
+    "kind": "diode.zener",
+    "label": "Diode · Zener",
+    "device": "diode",
+    "fields": 16,
+    "file": "zener.json"
+  }
+]

@@ -1,0 +1,70 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete buck regulator: response to a line step and a load step",
+  "category": "Discrete switching regulators",
+  "description": "The P-channel voltage-mode buck of the first example, now with two disturbances: at 4 ms the input steps from 12 V to 15 V and at 8 ms a second 5 Ω load (a switch and a resistor) doubles the output current from 1 A to 2 A. The integrating loop pulls the 5 V output back after each step, but a plain voltage-mode loop has no input feed-forward: the 25 % line step makes the output overshoot to about 7 V for a moment, while the load step only pulls it down to 4.45 V. The load step is back within 50 mV after about 1.25 ms, while the line step also undershoots to 4.92 V and needs about 3 ms to settle within 20 mV. (A peak current-mode loop, like the flyback in this folder, rejects line steps at once.)",
+  "sim": {"dt":2e-7,"speed":0.0005,"vRange":18,"simulate":{"stop":0.012,"maxStep":2e-7}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[8,20],[8,24]],"p":{"points":[[0,12],[0.004,12],[0.00402,15],[1,15]]}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[16,22],[13,20],[16,18]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"L1","type":"ind","pins":[[19,22],[23,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","pins":[[18,28],[18,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[27,24],[27,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[31,24],[31,28]],"p":{"r":5}},
+    {"id":"SL","type":"vswitch","pins":[[35,26],[39,26],[36,28],[38,28]],"p":{"von":2.5,"voff":2,"ron":0.01,"roff":1000000000000}},
+    {"id":"RL2","type":"res","pins":[[42,27],[42,31]],"p":{"r":5}},
+    {"id":"VL","type":"vpwl","pins":[[33,30],[33,34]],"p":{"points":[[0,0],[0.008,0],[0.0080001,5],[1,5]]}},
+    {"id":"VREF","type":"vpwl","pins":[[50,32],[50,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[47,22],[47,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[47,28],[47,32]],"p":{"r":10000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[52,29],[52,27],[58,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[53,23],[57,23]],"p":{"c":1.5e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[60,32],[60,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[62,29],[62,27],[68,28],[65,26],[65,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[18,28]]},
+    {"id":"GND3","type":"gnd","pins":[[27,28]]},
+    {"id":"GND4","type":"gnd","pins":[[31,28]]},
+    {"id":"GND5","type":"gnd","pins":[[38,28]]},
+    {"id":"GND6","type":"gnd","pins":[[42,31]]},
+    {"id":"GND7","type":"gnd","pins":[[33,34]]},
+    {"id":"GND8","type":"gnd","pins":[[50,36]]},
+    {"id":"GND9","type":"gnd","pins":[[47,32]]},
+    {"id":"GND10","type":"gnd","pins":[[60,36]]},
+    {"id":"GND11","type":"gnd","pins":[[65,30]]}
+  ],
+  "wires": [
+    [8,19,8,20], [16,17,16,18], [65,25,65,26], [12,20,13,20], [68,28,69,28], [39,26,42,26],
+    [42,26,42,27], [16,22,16,23], [16,23,18,23], [18,23,19,23], [19,22,19,23], [18,23,18,24],
+    [36,28,36,30], [33,30,36,30], [50,29,50,32], [50,29,52,29], [60,29,60,32], [60,29,62,29],
+    [58,28,59,28], [59,27,59,28], [59,27,62,27], [59,23,59,27], [57,23,59,23], [47,26,47,27],
+    [47,27,47,28], [47,27,51,27], [51,27,52,27], [51,23,51,27], [51,23,53,23], [23,22,27,22],
+    [27,22,27,24], [27,24,31,24], [31,24,33,24], [33,24,33,26], [33,26,35,26], [33,22,33,24],
+    [33,22,47,22]
+  ],
+  "labels": [
+    {"name":"VIN","at":[8,19]},
+    {"name":"VIN","at":[16,17]},
+    {"name":"VIN","at":[65,25]},
+    {"name":"GATE","at":[12,20]},
+    {"name":"GATE","at":[69,28]},
+    {"name":"OUT","at":[23,22]},
+    {"name":"LOAD","at":[36,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[23,22]},
+    {"label":"V in","kind":"v","at":[8,20]},
+    {"label":"V load","kind":"v","at":[36,28]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,3.3],"text":"WHAT IT DOES: the same 12 V to 5 V buck regulator as the voltage-mode example, but hit\\nwith two disturbances so you can watch its loop react: at 4 ms the input jumps from 12 V\\nto 15 V, and at 8 ms a second 5 Ω load doubles the output current from 1 A to 2 A.\\n\\nHOW IT WORKS: M1 is on for COMP/5 V of every 10 µs (UPWM compares COMP with a 0 to 5 V\\nsawtooth), L1 and C1 average the square wave at SW to duty times the input voltage, and\\nUEA, an integrator (an op-amp with a capacitor from its output back to its input), raises\\nCOMP while the halved OUT is below VREF. Line step: at 4 ms the input rises 25 % in 20 µs,\\nbut COMP moves slowly because it is an integrator, so the duty stays at 44 % and SW now\\naverages 15 V × 0.44 = 6.6 V. OUT shoots up, and L1 and C1 swing it up and down (a few\\ncycles at about 2.5 kHz, the natural swing of 47 µH with 100 µF). Nothing in the loop\\nknows the input changed, so it only reacts once OUT has already moved: COMP falls from\\n2.19 V to 1.73 V, the duty to 35 % (5/15 plus losses), and OUT returns to 5.00 V. Load\\nstep: at 8 ms VL closes switch SL and RL2 joins RL. L1 is still carrying 1 A, so C1\\nsupplies the missing 1 A and OUT sags until the inductor current has climbed to 2 A, which\\ntakes about 0.1 ms. Then OUT overshoots a little and settles. The duty hardly changes\\n(COMP 1.73 V to 1.76 V), because a buck's duty is set by the voltage ratio, not the load.","explain":true},
+    {"kind":"text","at":[31.6,3.3],"text":"WATCH: after the line step V out\\npeaks at 6.98 V within 0.2 ms, dips\\nto 4.92 V and has settled to 5.00 V\\nabout 3 ms later, while V comp falls\\nfrom 2.19 V to 1.73 V. After the\\nload step V out dips to 4.45 V,\\novershoots to 5.39 V and is back\\nwithin 50 mV after about 1.25 ms. I\\nL1 averages 1.0 A before the load\\nstep and 2.0 A after it.\\n\\nTRY: set C1 to 200 µF. The load-step\\ndip becomes shallower, 4.59 V\\ninstead of 4.45 V, because C1 holds\\nmore charge, but the recovery takes\\nabout 2.3 ms instead of 1.25 ms. The\\nline overshoot stays at 6.98 V.","explain":true},
+    {"kind":"text","at":[9,26],"text":"V1 is 12 V, then jumps to 15\\nV at 4 ms.","explain":true},
+    {"kind":"text","at":[9,30],"text":"M1 on: the input minus the 5 V out\\nsits across L1 and it charges. M1 off:\\nD1 gives L1's current a path from\\nground.","explain":true},
+    {"kind":"text","at":[21,30],"text":"L1 and C1 average the square wave\\nat SW into the output. C1 also\\nsupplies the load while L1's\\ncurrent catches up.","explain":true},
+    {"kind":"text","at":[36,36],"text":"At 8 ms VL goes to 5 V and closes the\\nswitch SL, which puts RL2 (5 Ω) in\\nparallel with RL: the load doubles to 2\\nA.","explain":true},
+    {"kind":"text","at":[48,38.5],"text":"RFB1 and RFB2 halve OUT. UEA and CC integrate its\\ndifference from VREF into COMP. UPWM turns M1 on\\nwhile the sawtooth is below COMP.","explain":true}
+  ]
+}
+`;export{e as default};

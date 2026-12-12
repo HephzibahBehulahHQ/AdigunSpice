@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "JFET source-follower input buffer for a guitar",
+  "category": "Audio",
+  "description": "Guitar pickups need a very high input impedance. A JFET source follower (1 MΩ gate resistor, 4.7 kΩ source resistor) loads the pickup with 1 MΩ and still drives the next stage with a low impedance. The gain is slightly below one (about 0.83) and the stage adds no phase inversion. The input is a 440 Hz, 0.5 V tone.",
+  "sim": {"dt":0.00001,"speed":0.001,"vRange":9,"simulate":{"stop":0.01,"maxStep":0.000025}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[10,14],[10,18]],"p":{"v":9}},
+    {"id":"VI","type":"vsin","pins":[[10,23],[10,27]],"p":{"amp":0.5,"freq":440,"offset":0}},
+    {"id":"CI","type":"cap","pins":[[16,14],[22,14]],"p":{"c":2.2e-8}},
+    {"id":"RG","type":"res","pins":[[26,20],[26,26]],"p":{"r":1000000}},
+    {"id":"Q1","type":"njf","pins":[[31,16],[28,18],[31,20]],"p":{"vto":-2,"beta":0.001}},
+    {"id":"RS","type":"res","pins":[[34,24],[34,30]],"p":{"r":4700}},
+    {"id":"CO","type":"cap","pins":[[38,22],[44,22]],"p":{"c":0.00001}},
+    {"id":"RL","type":"res","pins":[[48,22],[48,28]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[10,28]]},
+    {"id":"GND3","type":"gnd","pins":[[26,27]]},
+    {"id":"GND4","type":"gnd","pins":[[34,31]]},
+    {"id":"GND5","type":"gnd","pins":[[48,29]]}
+  ],
+  "wires": [
+    [10,18,10,19], [10,27,10,28], [26,26,26,27], [34,30,34,31], [48,28,48,29], [10,12,10,14],
+    [31,14,31,16], [44,22,45,22], [45,21,45,22], [45,21,48,21], [48,21,48,22], [10,22,10,23],
+    [10,22,11,22], [11,14,11,22], [11,14,16,14], [31,20,31,21], [31,21,34,21], [34,21,34,22],
+    [34,22,34,24], [34,22,38,22], [22,14,26,14], [26,14,26,18], [26,18,26,20], [26,18,28,18]
+  ],
+  "labels": [
+    {"name":"V9","at":[10,12]},
+    {"name":"V9","at":[31,14]},
+    {"name":"OUT","at":[44,22]},
+    {"name":"IN","at":[10,23]},
+    {"name":"S","at":[31,20]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[10,23]},
+    {"label":"S","kind":"v","at":[31,20]},
+    {"label":"OUT","kind":"v","at":[44,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-3.5],"text":"WHAT IT DOES: lets a guitar pickup, which can supply only a tiny current, drive an\\namplifier input. The buffer takes almost no current from the pickup (it looks like 1 MΩ)\\nyet its output can feed a 100 kΩ load. The signal comes out slightly smaller (0.83 of\\nthe input), the same shape and not flipped.\\n\\nHOW IT WORKS: the gate of a JFET draws almost no current, so the only load on the pickup\\nis RG, the 1 MΩ resistor that holds the gate at 0 V on average. CI lets the audio\\nthrough but blocks any DC. The current through a JFET depends on the voltage between its\\ngate and its source: the higher the source is above the gate, the less current flows.\\nCurrent from the 9 V supply goes through Q1 and then RS to ground, so the source voltage\\nis that current × 4.7 kΩ. At rest, 0.3 mA gives 1.5 V. Now suppose the input rises 0.1\\nV. The gate goes up, so more current flows, so the voltage across RS rises and lifts S\\nalmost as far as the gate moved (83 % of it, because the rising S also squeezes the\\ncurrent a little). So S copies the gate, a little smaller, and it can supply plenty of\\ncurrent. CO then passes only the changes in S to RL and blocks the 1.5 V DC.\\n\\nWATCH: IN swings 0.5 V peak. S moves 0.42 V above and below its resting level of 1.5 V,\\nand OUT is the same wave centred on 0 V.\\n\\nTRY: change RL to 1k. The buffer cannot supply as much current as such a load takes, so\\nOUT falls to about 0.23 V peak.","explain":true},
+    {"kind":"text","at":[13,26.5],"text":"CI passes the signal into the\\ngate and blocks DC. RG holds\\nthe gate at 0 V so Q1 is\\nbiased, and its 1 MΩ is all\\nthe pickup sees. CI and RG\\ntogether let through only\\nfrequencies above about 7 Hz.","explain":true},
+    {"kind":"text","at":[38,10],"text":"Q1 is a source follower: its\\nsource S follows the gate.\\nRS sets the resting current\\n(about 0.3 mA) and so the\\nresting level of S (1.5 V).","explain":true},
+    {"kind":"text","at":[38.5,24.5],"text":"CO passes the audio on\\nto the next stage, RL\\n(100 kΩ), and blocks the\\n1.5 V DC at S.","explain":true}
+  ]
+}
+`;export{e as default};

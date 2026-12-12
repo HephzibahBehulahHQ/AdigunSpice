@@ -1,0 +1,45 @@
+{
+  "bsc": 1,
+  "name": "Discrete H-bridge reversing a DC motor",
+  "category": "Power and drives",
+  "description": "M1 + M4 drive the motor forward for 10 ms, then M3 + M2 drive it backwards, with 0.2 ms dead time between. Watch the motor current reverse and, in each dead time, flow on through the body diodes back into the supply.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":12,"simulate":{"stop":0.06,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,9],[2,13]],"p":{"v":12}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[10,8],[7,6],[10,4]],"p":{"vto":-2,"kp":6,"lambda":0.01,"bodyDiode":1,"cgs":1e-9,"cgd":1e-10}},
+    {"id":"M2","type":"nmos","variant":"power","pins":[[10,12],[7,14],[10,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"M3","type":"pmos","variant":"power","pins":[[22,8],[25,6],[22,4]],"p":{"vto":-2,"kp":6,"lambda":0.01,"bodyDiode":1,"cgs":1e-9,"cgd":1e-10}},
+    {"id":"M4","type":"nmos","variant":"power","pins":[[22,12],[25,14],[22,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RM","type":"res","pins":[[11,10],[15,10]],"p":{"r":2}},
+    {"id":"LM","type":"ind","pins":[[17,10],[21,10]],"p":{"l":0.001}},
+    {"id":"VG1","type":"vpulse","pins":[[4,6],[4,10]],"p":{"v1":12,"v2":0,"delay":0.0001,"width":0.0098,"period":0.02,"rise":0.000001,"fall":0.000001}},
+    {"id":"VG2","type":"vpulse","pins":[[6,14],[6,18]],"p":{"v1":0,"v2":12,"delay":0.0101,"width":0.0098,"period":0.02,"rise":0.000001,"fall":0.000001}},
+    {"id":"VG3","type":"vpulse","pins":[[28,6],[28,10]],"p":{"v1":12,"v2":0,"delay":0.0101,"width":0.0098,"period":0.02,"rise":0.000001,"fall":0.000001}},
+    {"id":"VG4","type":"vpulse","pins":[[26,14],[26,18]],"p":{"v1":0,"v2":12,"delay":0.0001,"width":0.0098,"period":0.02,"rise":0.000001,"fall":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[16,20]]}
+  ],
+  "wires": [
+    [2,2,2,9], [2,13,2,20], [2,2,10,2], [10,2,22,2], [2,20,4,20], [4,20,6,20],
+    [6,20,10,20], [10,20,16,20], [16,20,22,20], [22,20,26,20], [26,20,28,20], [10,2,10,4],
+    [22,2,22,4], [10,8,10,10], [10,10,10,12], [22,8,22,10], [22,10,22,12], [10,16,10,20],
+    [22,16,22,20], [10,10,11,10], [15,10,16,10], [16,10,17,10], [21,10,22,10], [4,6,7,6],
+    [4,10,4,20], [6,14,7,14], [6,18,6,20], [25,6,28,6], [28,10,28,20], [25,14,26,14],
+    [26,18,26,20]
+  ],
+  "labels": [
+    {"name":"OUTA","at":[10,10]},
+    {"name":"OUTB","at":[22,10]}
+  ],
+  "probes": [
+    {"label":"OUT A","kind":"v","at":[10,10]},
+    {"label":"OUT B","kind":"v","at":[22,10]},
+    {"label":"I motor","kind":"i","part":"RM"},
+    {"label":"I supply","kind":"i","part":"VCC"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-14],"text":"WHAT IT DOES: drives a motor in either direction from one 12 V supply. Here the motor\n(RM 2 Ω in series with LM 1 mH) runs forward for 10 ms, then backward for 10 ms.\n\nHOW IT WORKS: the bridge has two legs, M1 over M2 on the left and M3 over M4 on the\nright, and the motor sits between their midpoints OUTA and OUTB. A P-channel MOSFET (M1,\nM3) turns on when its gate is pulled below its source, an N-channel one (M2, M4) when it\nis pulled above. Forward: M1 and M4 are on, so current runs from 12 V through M1, the\nmotor and M4 to ground. After 10 ms both turn off and 0.2 ms later M3 and M2 turn on, so\nthe current runs the other way. The 0.2 ms gap matters: two switches in one leg that are\non together would short the supply. The motor's inductance keeps the current flowing\nduring the gap, and the body diodes in the MOSFETs carry it: OUTA is pushed 0.75 V below\nground and OUTB 0.75 V above 12 V, which sends the energy back into the supply.\n\nWATCH: I motor builds to 5.9 A (12 V / 2 Ω) in each direction. At the 10 ms switch-over\nit falls from 5.9 A to 0.4 A during the gap and reverses, and I supply turns positive\n(up to +3.7 A) while the motor feeds energy back.\n\nTRY: set VG2 and VG3 delay to 9.9 ms (no gap): M1 and M2 are on together for a moment\nand the supply current spikes to 646 A, against 6 A with the gap.","explain":true},
+    {"kind":"text","at":[11.5,4],"text":"RM and LM (2 Ω, 1 mH) stand\nfor the motor. Its\nresistance sets the 6 A\nlimit. Its inductance keeps\ncurrent flowing in the dead\ntime.","explain":true},
+    {"kind":"text","at":[11.5,12],"text":"M1 and M3 (P-channel) are\nthe high side, M2 and M4\n(N-channel) the low side.","explain":true},
+    {"kind":"text","at":[11.5,16.3],"text":"VG1 and VG4 turn on M1 and\nM4 for 9.8 ms (forward).\nVG3 and VG2 turn on M3 and\nM2 10 ms later (reverse).","explain":true}
+  ]
+}

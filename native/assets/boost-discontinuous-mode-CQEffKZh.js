@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Boost converter in discontinuous mode (light load)",
+  "category": "Switching converters",
+  "description": "With only 4.7 µH and a 50 Ω load the boost inductor current reaches zero each cycle and the drain rings freely until M1 switches again. The output rises well above Vin/(1 − D) (here about 5 V to 20 V once settled, 20.9 V from the discontinuous-mode formula, the 0.8 ms run shows it still rising, at 17 V) because energy per cycle is fixed and has nowhere else to go.",
+  "sim": {"dt":5e-8,"speed":0.00008,"vRange":22,"simulate":{"stop":0.0008,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[10,15],[10,19]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[8,9],[12,9]],"p":{"l":0.0000047,"dcr":0.02}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[17,15],[14,17],[17,19]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[10,25],[10,29]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000005,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D1","type":"diode","pins":[[16,9],[20,9]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[23,15],[23,19]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[27,15],[27,19]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[17,19]]},
+    {"id":"GND3","type":"gnd","pins":[[10,29]]},
+    {"id":"GND4","type":"gnd","pins":[[23,19]]},
+    {"id":"GND5","type":"gnd","pins":[[27,19]]}
+  ],
+  "wires": [
+    [8,15,10,15], [8,9,8,15], [12,9,16,9], [16,9,16,11], [16,11,17,11], [17,11,17,15],
+    [13,17,14,17], [13,17,13,25], [10,25,13,25], [20,9,20,15], [20,15,23,15], [23,15,27,15]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[12,9]},
+    {"name":"OUT","at":[20,9]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[12,9]},
+    {"label":"V out","kind":"v","at":[20,9]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30,9],"text":"WHAT IT DOES: a boost converter (it raises voltage) with a\\nsmall inductor and a light 50 Ω load, which makes the output\\nclimb to 20 V from a 5 V source, four times the input and\\ntwice what the usual formula 5 V / (1 − 0.5) = 10 V predicts.\\n\\nHOW IT WORKS: for the first 5 µs of each 10 µs, M1 is on and\\npulls DRAIN to ground, so 5 V is across L1 and its current\\nramps up at 5 V / 4.7 µH = 1.06 A per us, reaching 5.2 A. When\\nM1 turns off, L1 pushes DRAIN up until D1 conducts (DRAIN\\nreaches 20.8 V, a diode drop above Vout), and now the 15 V\\ndifference across L1 drives its current back down in only 1.6\\nµs, delivering its energy to C1 and the load. Once the current\\nreaches zero, D1 turns off and nothing is left to drive the\\nnode: DRAIN rings around 5 V for the last 3.4 µs until M1\\ncloses again. The usual formula assumes L1 never runs out of\\ncurrent. Here it does, and the current that L1 reaches depends\\nonly on the on-time (5 V × 5 µs / 4.7 µH), not on Vout, so\\nevery cycle sends the same energy to the output. The load\\ntakes Vout squared / 50 Ω, so Vout keeps climbing until that\\nequals what L1 sends, which happens near 20 V.","explain":true},
+    {"kind":"text","at":[30,24.5],"text":"WATCH: I L1 is a sawtooth, 0 to 5.2 A, going back to zero well\\nbefore M1 turns on. V drain shows the 20.8 V plateau and then\\nthe ringing. V out takes ms to settle: it is 17 V at the end\\nof the default 0.8 ms run and 20.2 V by 6 ms, with about 0.2 V\\nof ripple. The load takes 0.40 A.\\n\\nTRY: set L1 to 22 µH. Its current now stays above zero all\\ncycle, and Vout settles at 11 V, close to the ordinary formula\\n(10 V plus the diode and resistive losses). Run for 6 ms or\\nmore to see it.","explain":true},
+    {"kind":"text","at":[14,21],"text":"VG gives M1 a fixed 50 % duty: 5 µs on, 5 µs\\noff, with no feedback. L1 is small, so 5 µs is\\nlong enough to ramp its current up to 5.2 A.","explain":true},
+    {"kind":"text","at":[14,25],"text":"D1 passes current to the output only while L1\\nis discharging, and stops it flowing back when\\nit runs out. C1 and the load RL (50 Ω) take\\nthe pulses. Light load means Vout can rise a\\nlong way before RL burns off the energy: 20 V\\n/ 50 Ω = 0.4 A.","explain":true}
+  ]
+}
+`;export{e as default};

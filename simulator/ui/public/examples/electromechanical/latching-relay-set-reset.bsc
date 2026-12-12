@@ -1,0 +1,44 @@
+{
+  "bsc": 1,
+  "name": "Latching relay: set and reset buttons",
+  "category": "Electromechanical",
+  "description": "A dual-coil latching relay keeps its contact position with no coil power. Press SET (SW1) and the contact flips to NO: the green LED lights and stays lit after you release the button, drawing nothing from the coil supply. Press RESET (SW2) to flip it back to NC (red LED). Watch I set / I reset: current flows only while a button is held.",
+  "sim": {"dt":0.00001,"speed":0.05,"vRange":6,"simulate":{"stop":0.05,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,8],[2,12]],"p":{"v":5}},
+    {"id":"SW1","type":"sw","variant":"push_no","pins":[[6,2],[6,6]],"p":{"ron":0.02}},
+    {"id":"SW2","type":"sw","variant":"push_no","pins":[[12,2],[12,6]],"p":{"ron":0.02}},
+    {"id":"K1","type":"relay_latch","variant":"dual_coil","pins":[[10,7],[10,13],[12,7],[12,13],[16,13],[17,7],[15,7]],"p":{"vcoil":5,"rcoil":125,"t_op":0.003,"pulse_min":0.01,"state":0}},
+    {"id":"GND1","type":"gnd","pins":[[20,18]]},
+    {"id":"R1","type":"res","pins":[[24,6],[24,10]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[24,13],[24,17]],"p":{"color":"green"}},
+    {"id":"R2","type":"res","pins":[[28,5],[28,9]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[28,13],[28,17]],"p":{"color":"red"}}
+  ],
+  "wires": [
+    [2,2,2,8], [2,12,2,18], [2,2,6,2], [6,2,12,2], [6,6,6,7], [6,7,10,7],
+    [12,6,12,7], [10,13,10,18], [12,13,12,18], [2,18,10,18], [10,18,12,18], [12,18,20,18],
+    [20,18,24,18], [24,18,28,18], [16,13,16,15], [17,5,17,7], [17,5,24,5], [24,5,24,6],
+    [24,10,24,11], [24,11,24,13], [24,17,24,18], [15,3,15,7], [15,3,28,3], [28,3,28,5],
+    [28,9,28,11], [28,11,28,13], [28,17,28,18]
+  ],
+  "labels": [
+    {"name":"V5","at":[2,2]},
+    {"name":"V5","at":[16,15]},
+    {"name":"NO","at":[24,5]},
+    {"name":"NC","at":[28,3]}
+  ],
+  "probes": [
+    {"label":"NO side","kind":"v","at":[24,5]},
+    {"label":"NC side","kind":"v","at":[28,3]},
+    {"label":"I set","kind":"i","part":"SW1"},
+    {"label":"I reset","kind":"i","part":"SW2"},
+    {"label":"I green","kind":"i","part":"D1"},
+    {"label":"I red","kind":"i","part":"D2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[0.3,-11.24],"text":"WHAT IT DOES: a relay that remembers its position with no power. One press of SET turns\nthe green lamp on, and it stays on. One press of RESET switches back to the red lamp.\n\nHOW IT WORKS: K1 is a latching relay with two coils on one armature, and a mechanism\nthat holds the armature in whichever position it was last driven to. Pressing SET (SW1)\nputs 5 V across the SET coil, which is 125 Ω, so 40 mA flows and the contact swings from\nNC to NO. That connects 5 V through R1 to the green LED. When SET is released the coil\ncurrent stops, but the contact stays where it is. Pressing RESET (SW2) does the same\nwith the other coil and swings the contact back, so the red LED lights through R2. A\nnormal relay needs power the whole time to stay switched, but this one only needs a\npulse.\n\nWATCH: at start the red LED carries 9.6 mA and the green is dark. While SET is held, I\nset is 40 mA and the green LED carries 8.6 mA. After release I set drops to 0 but the\ngreen LED stays on. With the relay already set to NO and no button pressed, the supply\ncurrent is exactly the LED's 8.6 mA: holding costs nothing.","explain":true},
+    {"kind":"text","at":[-4.5,7],"text":"SET and RESET are\npush buttons. Each\none only needs to be\npressed briefly.","explain":true},
+    {"kind":"text","at":[31.5,8],"text":"The contact joins 5 V to\nNC or NO. Each LED has its\nown 330 Ω current-limiting\nresistor.","explain":true}
+  ]
+}

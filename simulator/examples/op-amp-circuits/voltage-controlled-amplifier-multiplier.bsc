@@ -1,0 +1,44 @@
+{
+  "bsc": 1,
+  "name": "Voltage-controlled gain with analog multiplier",
+  "category": "Op-amp circuits",
+  "description": "An AD633-type multiplier computes W = X·Y/10 V. With a 1 V, 5 kHz tone on X and a slow 0 V to 10 V control ramp on Y, the output amplitude follows the control: an amplitude modulator or voltage-controlled attenuator.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":1.2,"simulate":{"stop":0.01,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,14],[8,18]],"p":{"amp":1,"freq":5000}},
+    {"id":"V2","type":"vfunc","pins":[[8,24],[8,28]],"p":{"wave":"triangle","freq":100,"vpp":10,"levels":"from0"}},
+    {"id":"VP","type":"vdc","pins":[[22,14],[22,18]],"p":{"v":15}},
+    {"id":"VN","type":"vdc","pins":[[22,24],[22,28]],"p":{"v":15}},
+    {"id":"U1","type":"mult","pins":[[12,13],[12,15],[12,17],[12,19],[18,15],[18,17],[15,9],[15,23]],"p":{"scale":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]},
+    {"id":"GND2","type":"gnd","pins":[[8,28]]},
+    {"id":"GND3","type":"gnd","pins":[[22,18]]},
+    {"id":"GND4","type":"gnd","pins":[[22,24]]},
+    {"id":"GND5","type":"gnd","pins":[[12,15]]},
+    {"id":"GND6","type":"gnd","pins":[[12,19]]},
+    {"id":"GND7","type":"gnd","pins":[[18,15]]}
+  ],
+  "wires": [
+    [22,13,22,14], [15,8,15,9], [22,28,22,29], [15,23,15,24], [18,17,19,17], [8,13,8,14],
+    [8,13,12,13], [8,24,10,24], [10,17,10,24], [10,17,12,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[22,13]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VEE","at":[22,29]},
+    {"name":"VEE","at":[15,24]},
+    {"name":"W","at":[19,17]},
+    {"name":"X","at":[8,14]},
+    {"name":"Y","at":[8,24]}
+  ],
+  "probes": [
+    {"label":"V x","kind":"v","at":[8,14]},
+    {"label":"V y","kind":"v","at":[8,24]},
+    {"label":"V w","kind":"v","at":[18,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,9],"text":"WHAT IT DOES: sets the size (amplitude) of a 5 kHz tone with a control voltage:\na voltage-controlled amplifier, also used as an amplitude modulator.\n\nHOW IT WORKS: U1 is an analog multiplier. Its output W is the voltage on input X\ntimes the voltage on input Y, divided by 10 V. X is the 1 V peak 5 kHz tone. Y\nis a control voltage that slowly rises from 0 V to 10 V and back (a triangle at\n100 Hz). When Y is 0 V, W is 0 whatever X does. When Y is 10 V, W = X × 10/10 =\nX, an unchanged copy of the tone. In between, the tone is scaled by Y/10, so Y\nalone sets the gain. VP and VN power the chip.\n\nWATCH: W is the 5 kHz tone, with peaks growing from 0 to 1 V as Y rises to 10 V\n(at 5 ms) and shrinking back to 0. At 2.5 ms and 7.5 ms, when Y is 5 V, it is\n0.5 V peak.\n\nTRY: set V1 amplitude to 2 V. W reaches 2 V peak when Y is 10 V: the gain is\nstill Y/10, now applied to a bigger tone.","explain":true},
+    {"kind":"text","at":[13,28],"text":"U1 multiplies the tone on X by the\ncontrol on Y and divides by 10 V:\nW = XxY/10, so Y of 0 to 10 V sets\na gain of 0 to 1.","explain":true},
+    {"kind":"text","at":[24.8,19.8],"text":"VP and VN (±15 V) power the\nmultiplier chip.","explain":true}
+  ]
+}

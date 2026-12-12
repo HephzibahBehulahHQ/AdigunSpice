@@ -1,0 +1,56 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS tri-state inverter",
+  "category": "Logic families",
+  "description": "Two extra series transistors turn the inverter into a tri-state output: with EN high it inverts IN, with EN low both the PMOS and NMOS stacks are open and the output floats (here held near mid-rail by two 1 MΩ resistors so you can see it is neither high nor low). EN is a 500 Hz square wave that starts high: OUT inverts IN for the first 1 ms and floats at about 2.5 V for the second.",
+  "sim": {"dt":0.000005,"speed":0.00025,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VI","type":"vsquare","pins":[[9,12],[9,16]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"VE","type":"vsquare","pins":[[9,21],[9,25]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[9,30],[9,34]],"p":{"v":5}},
+    {"id":"GE","type":"gate","variant":"inv","pins":[[15,18],[21,18]]},
+    {"id":"P1","type":"pmos","pins":[[30,16],[27,14],[30,12]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"P2","type":"pmos","pins":[[30,24],[27,22],[30,20]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"N2","type":"nmos","pins":[[30,28],[27,30],[30,32]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"N1","type":"nmos","pins":[[30,36],[27,38],[30,40]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"RU","type":"res","pins":[[36,20],[36,24]],"p":{"r":1000000}},
+    {"id":"RD","type":"res","pins":[[42,20],[42,24]],"p":{"r":1000000}},
+    {"id":"GND1","type":"gnd","pins":[[9,17]]},
+    {"id":"GND2","type":"gnd","pins":[[9,26]]},
+    {"id":"GND3","type":"gnd","pins":[[9,35]]},
+    {"id":"GND4","type":"gnd","pins":[[31,41]]},
+    {"id":"GND5","type":"gnd","pins":[[42,25]]}
+  ],
+  "wires": [
+    [9,16,9,17], [9,25,9,26], [9,34,9,35], [30,40,31,40], [31,40,31,41], [42,24,42,25],
+    [9,28,9,30], [30,12,32,12], [36,24,36,26], [30,16,31,16], [31,16,31,20], [30,20,31,20],
+    [30,32,31,32], [31,32,31,36], [30,36,31,36], [21,18,22,18], [22,18,22,22], [22,22,27,22],
+    [9,18,9,21], [9,18,14,18], [14,18,15,18], [14,18,14,30], [14,30,27,30], [9,11,9,12],
+    [9,11,10,11], [10,11,10,14], [10,14,25,14], [25,14,27,14], [25,14,25,38], [25,38,27,38],
+    [30,24,31,24], [31,24,31,28], [30,28,31,28], [31,24,32,24], [32,19,32,24], [32,19,36,19],
+    [36,19,36,20], [36,19,42,19], [42,19,42,20]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,28]},
+    {"name":"VCC","at":[32,12]},
+    {"name":"VCC","at":[36,26]},
+    {"name":"EN","at":[9,21]},
+    {"name":"IN","at":[9,12]},
+    {"name":"OUT","at":[30,24]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[9,12]},
+    {"label":"EN","kind":"v","at":[9,21]},
+    {"label":"OUT","kind":"v","at":[30,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[45.7,11.4],"text":"WHAT IT DOES: an inverter whose\\noutput can be switched off. With EN\\nhigh, OUT is the opposite of IN.\\nWith EN low, OUT is connected to\\nnothing (high impedance, or Hi-Z),\\nso several outputs can share one\\nwire and take turns driving it.","explain":true},
+    {"kind":"text","at":[45.7,17.4],"text":"HOW IT WORKS: P1 and P2 (PMOS) and\\nN2 and N1 (NMOS) are stacked in\\nseries between VCC and ground, with\\nOUT in the middle. The inner two\\ntransistors are the enable: P2's\\ngate is the opposite of EN (made by\\nGE) and N2's gate is EN, so both are\\non when EN is high and both are off\\nwhen EN is low. The outer two, P1\\nand N1, take IN and do the normal\\ninverting job. With EN high and IN\\nlow, P1 is on, so OUT goes up to 5\\nV. With IN high, N1 is on, so OUT\\ngoes down to 0 V. With EN low the\\ntop and bottom stacks are cut off\\nfrom OUT. RU and RD (1 MΩ each) are\\nonly there so you can see it: they\\npull OUT to the middle, 2.5 V.","explain":true},
+    {"kind":"text","at":[45.7,31.4],"text":"WATCH: this run is 2 ms and EN (500\\nHz) is high for the first\\nmillisecond and low for the second.\\nWhile EN is high OUT = NOT IN: 0 V\\nat 0.1 ms (IN = 5 V), 5 V at 0.3 ms\\n(IN = 0). From 1 ms, with EN low,\\nOUT floats and the two 1 MΩ\\nresistors hold it at 2.5 V whatever\\nIN does (2.5 V at 1.2 ms with IN = 5\\nV and at 1.3 ms with IN = 0).\\n\\nTRY: set VE freq back to 250 so EN\\nstays high the whole run: OUT then\\nalways follows NOT IN and the Hi-Z\\nstate never appears.","explain":true},
+    {"kind":"text","at":[18,21.3],"text":"GE is EN\\ninverted: it\\ndrives the\\nPMOS enable\\nP2, so both\\nenable\\ntransistors\\nare on\\ntogether when\\nEN is high.","explain":true},
+    {"kind":"text","at":[31,13.5],"text":"P1 takes IN. P2 is the\\nPMOS enable.","explain":true},
+    {"kind":"text","at":[33,31.5],"text":"N2 is the NMOS enable. N1\\ntakes IN.","explain":true},
+    {"kind":"text","at":[37,27],"text":"RU and RD show the\\nfloating level.","explain":true}
+  ]
+}
+`;export{e as default};

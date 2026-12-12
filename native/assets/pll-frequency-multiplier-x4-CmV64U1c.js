@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "PLL frequency multiplier (x4)",
+  "category": "PLL and clocking",
+  "description": "A divide-by-4 block in the feedback path forces the VCO to run at four times the reference: the XOR phase detector locks the divided VCO to the 10 kHz reference, so the VCO output settles at 40 kHz. This is how a clock synthesiser makes a fast, stable clock from a slow reference.",
+  "sim": {"dt":0.000001,"speed":0.004,"vRange":5,"simulate":{"stop":0.04,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VR","type":"vsquare","pins":[[11,14],[11,18]],"p":{"vlo":0,"vhi":5,"freq":10000}},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[17,15],[17,17],[23,16]]},
+    {"id":"R1","type":"res","pins":[[29,16],[35,16]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[35,16],[35,20]],"p":{"c":1e-7}},
+    {"id":"U1","type":"vco","pins":[[41,16],[49,16],[45,19]],"p":{"f0":30000,"kvco":5000,"vhi":5}},
+    {"id":"U2","type":"divider","pins":[[41,28],[49,28],[45,31]],"p":{"n":4,"vhi":5}},
+    {"id":"GND1","type":"gnd","pins":[[11,19]]},
+    {"id":"GND2","type":"gnd","pins":[[35,21]]},
+    {"id":"GND3","type":"gnd","pins":[[45,20]]},
+    {"id":"GND4","type":"gnd","pins":[[45,32]]}
+  ],
+  "wires": [
+    [11,18,11,19], [35,20,35,21], [45,19,45,20], [45,31,45,32], [23,16,29,16], [11,13,11,14],
+    [11,13,12,13], [12,13,12,15], [12,15,17,15], [49,16,50,16], [50,16,50,18], [40,18,50,18],
+    [40,18,40,28], [40,28,41,28], [16,17,17,17], [16,17,16,30], [16,30,50,30], [50,28,50,30],
+    [49,28,50,28], [35,16,41,16]
+  ],
+  "labels": [
+    {"name":"REF","at":[11,14]},
+    {"name":"VOUT","at":[49,16]},
+    {"name":"FB","at":[17,17]},
+    {"name":"CTRL","at":[35,16]}
+  ],
+  "probes": [
+    {"label":"REF","kind":"v","at":[11,14]},
+    {"label":"FB","kind":"v","at":[17,17]},
+    {"label":"VOUT","kind":"v","at":[49,16]},
+    {"label":"CTRL","kind":"v","at":[35,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-0.4],"text":"WHAT IT DOES: a clock multiplier. From a 10 kHz reference REF it makes a 40 kHz output\\nVOUT that stays locked to REF. This is how a chip makes a fast, stable clock from a slow\\none.\\n\\nHOW IT WORKS: a phase-locked loop (PLL) is a feedback loop that makes an oscillator copy a\\nreference. U1 is a VCO (voltage-controlled oscillator): 30 kHz plus 5 kHz per volt on\\nCTRL. Divider U2 divides VOUT by 4 to give FB. XOR gate X1 is high while FB and REF\\ndiffer, and R1 and C1 average it into CTRL. If the VCO is a little slow, FB falls further\\nbehind REF, X1 stays high longer, CTRL rises and the VCO speeds up. If it is too fast, the\\nopposite happens. The loop rests where FB is exactly 10 kHz, so VOUT is exactly 4 times\\nREF. That needs a VCO of 40 kHz, so CTRL = (40-30)/5 = 2 V, an XOR duty of 40 %.\\n\\nWATCH: CTRL starts at 5 V, so the VCO starts fast (53 kHz). CTRL falls, rings, and settles\\nat 2.00 V by about 8 ms, with 0.06 V of ripple. VOUT is then 40.0 kHz, and FB lags REF by\\n72 degrees.\\n\\nTRY: change VR to 12k. After 60 ms the loop has locked at 48 kHz, with CTRL at 3.6 V.","explain":true},
+    {"kind":"text","at":[3.2,17.8],"text":"VR is the 10 kHz reference\\nREF that the loop locks\\nto.","explain":true},
+    {"kind":"text","at":[16.5,19.8],"text":"X1 compares REF with FB. The\\nlonger they differ, the higher\\nits average.","explain":true},
+    {"kind":"text","at":[21.5,22.8],"text":"R1 and C1 average the XOR's pulses\\ninto the control voltage CTRL.","explain":true},
+    {"kind":"text","at":[40.5,21.9],"text":"U1 is the VCO: it runs at 30 kHz + 5\\nkHz per volt of CTRL.","explain":true},
+    {"kind":"text","at":[28.5,33.6],"text":"U2 divides VOUT by 4. FB is 10 kHz\\nwhen the loop is locked.","explain":true}
+  ]
+}
+`;export{e as default};

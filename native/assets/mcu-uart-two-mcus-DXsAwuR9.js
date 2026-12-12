@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Two MCUs over UART",
+  "category": "Digital control",
+  "description": "U1 reads its pot and sends one byte (0 to 255) at 9600 baud every 20 ms. U2 receives it (when U gets) and sets its LED brightness with a 1 kHz PWM, printing each new value to the Console. TX of each chip goes to RX of the other. The lines idle high.",
+  "sim": {"dt":0.000002,"speed":0.05,"vRange":3.3,"simulate":{"stop":0.1,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,2],[2,6]],"p":{"v":3.3}},
+    {"id":"GND1","type":"gnd","pins":[[2,7]]},
+    {"id":"RV1","type":"pot","pins":[[2,20],[6,20],[4,18]],"p":{"r":10000,"pos":0.5}},
+    {"id":"GND2","type":"gnd","pins":[[0,20]]},
+    {"id":"U1","type":"mcu","pins":[[16,9],[16,19],[19,14],[13,13],[13,15]],"p":{"code":"# Sender: one byte per 20 ms\\nbus U uart TX RX 9600\\npin POT analog\\n\\nloop\\n  send U round(POT / 3.3V * 255)\\n  wait 20ms\\nend\\n"}},
+    {"id":"GND3","type":"gnd","pins":[[16,21]]},
+    {"id":"U2","type":"mcu","pins":[[40,9],[40,19],[43,13],[37,14],[43,15]],"p":{"code":"# Receiver: LED brightness from the byte\\nbus U uart TX RX 9600\\npin LED pwm 1kHz\\nlast = -1\\n\\nwhen U gets\\n  LED = U.byte / 255\\n  if U.byte != last\\n    print \\"got\\" U.byte\\n    last = U.byte\\n  end\\nend\\n"}},
+    {"id":"GND4","type":"gnd","pins":[[40,21]]},
+    {"id":"R1","type":"res","pins":[[54,6],[54,10]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[54,14],[54,18]],"p":{"color":"red"}},
+    {"id":"GND5","type":"gnd","pins":[[54,19]]}
+  ],
+  "wires": [
+    [2,1,2,2], [2,6,2,7], [0,20,2,20], [6,20,8,20], [4,16,4,18], [4,16,5,16], [5,16,5,15], [5,15,13,15],
+    [16,7,16,9], [16,19,16,21], [19,14,21,14], [11,13,13,13], [40,7,40,9], [40,19,40,21], [43,13,45,13],
+    [35,14,37,14], [43,15,45,15], [54,5,54,6], [54,10,54,11], [54,11,54,14], [54,18,54,19]
+  ],
+  "labels": [
+    {"name":"3V3","at":[2,1]},
+    {"name":"3V3","at":[8,20]},
+    {"name":"POT","at":[4,16]},
+    {"name":"3V3","at":[16,7]},
+    {"name":"U1TX","at":[21,14]},
+    {"name":"U2TX","at":[11,13]},
+    {"name":"3V3","at":[40,7]},
+    {"name":"U2TX","at":[45,13]},
+    {"name":"U1TX","at":[35,14]},
+    {"name":"LED","at":[45,15]},
+    {"name":"LED","at":[54,5]},
+    {"name":"A","at":[54,11]}
+  ],
+  "probes": [
+    {"label":"V TX","kind":"v","at":[21,14]},
+    {"label":"I LED","kind":"i","part":"D1"}
+  ],
+  "logic": {"decoders":[{"kind":"uart","ch":{"line":"U1.TX"},"uart":{"baud":9600,"bits":8,"parity":"none","stop":1,"invert":false,"msbFirst":false}}]},
+  "graphics": [
+    {"kind":"text","at":[-0.7,-13.4],"text":"WHAT IT DOES: sends a number from one microcontroller to another over a serial (UART)\\nline, so turning the pot on U1 changes the brightness of the LED on U2.\\n\\nHOW IT WORKS: a UART has no clock wire. The line idles high. A byte is sent as one low\\nstart bit, 8 data bits with the least significant first, and a high stop bit, all at an\\nagreed speed: at 9600 baud each bit lasts 104 µs. Every 20 ms U1 reads the pot and sends\\nround(POT / 3.3 V × 255), a number from 0 to 255. With the pot in the middle, POT is 1.65\\nV and the byte is 127 (0x7F). TX of each chip goes to RX of the other, so the byte travels\\non U1TX to U2. U2's \\"when U gets\\" block runs as each byte arrives. It sets LED = byte /\\n255 as a 1 kHz PWM, so 127 gives a duty of 49.8 %, and prints the value to the Console\\nwhen it changes.\\n\\nWATCH: V TX idles at 3.3 V. Every 21 ms it falls for the 104 µs start bit, stays high for\\n729 µs (seven 1s), falls for 104 µs (the top bit, 0) and goes high for the stop bit: 1.04\\nms for the byte, then the 20 ms wait. I LED is 4.3 mA pulses at 1 kHz and averages 2.1 mA.\\n\\nTRY: set RV1's position to 0.25. The byte becomes 64 and the average LED current falls to\\n1.1 mA. At position 1 the byte is 254, not 255: the pot's end resistance keeps POT at 3.28\\nV. The LED is then on 99.6 % of the time at 4.3 mA.","explain":true},
+    {"kind":"text","at":[5,17],"text":"RV1 gives U1 a voltage\\nfrom 0 to 3.3 V to\\nmeasure.","explain":true},
+    {"kind":"text","at":[20.5,16.5],"text":"U1 sends one byte every\\n20 ms.","explain":true},
+    {"kind":"text","at":[44.5,16.5],"text":"U2 receives the byte and\\nsets the LED PWM duty\\nfrom it.","explain":true},
+    {"kind":"text","at":[57,9],"text":"R1 limits the LED\\ncurrent to 4.3 mA at\\nfull on.","explain":true}
+  ]
+}
+`;export{e as default};

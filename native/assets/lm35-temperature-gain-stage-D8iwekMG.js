@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "Linear temperature sensor with a gain stage",
+  "category": "Sensors",
+  "description": "An LM35-style sensor outputs 10 mV per degree Celsius. At 40 degrees that is only 0.4 V, so a non-inverting op-amp with gain 1 + 40 k / 10 k = 5 scales it to 50 mV per degree for an ADC input: OUT = 2.0 V at 40 degrees. Change the sensor temperature in the inspector to see the output move.",
+  "sim": {"dt":0.00001,"speed":0.0002,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.000025}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[7,8],[7,12]],"p":{"v":5}},
+    {"id":"S1","type":"asensor","variant":"temp","pins":[[16,14],[16,22],[20,18]],"p":{"x":40,"sens":0.01}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[33,19],[33,17],[39,18]]},
+    {"id":"RF","type":"res","pins":[[32,8],[46,8]],"p":{"r":40000}},
+    {"id":"RG","type":"res","pins":[[26,28],[26,32]],"p":{"r":10000}},
+    {"id":"RD1","type":"res","pins":[[44,18],[47,18]],"p":{"r":4700}},
+    {"id":"D1","type":"led","pins":[[47,18],[51,18]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[7,13]]},
+    {"id":"GND2","type":"gnd","pins":[[16,23]]},
+    {"id":"GND3","type":"gnd","pins":[[26,33]]},
+    {"id":"GND4","type":"gnd","pins":[[52,19]]}
+  ],
+  "wires": [
+    [7,12,7,13], [16,22,16,23], [26,32,26,33], [51,18,52,18], [52,18,52,19], [7,6,7,8],
+    [16,12,16,14], [20,18,21,18], [21,18,21,19], [21,19,33,19], [39,18,43,18], [43,18,44,18],
+    [43,17,43,18], [43,17,47,17], [47,8,47,17], [46,8,47,8], [31,17,33,17], [31,8,31,17],
+    [31,8,32,8], [26,17,31,17], [26,17,26,28]
+  ],
+  "labels": [
+    {"name":"VCC","at":[7,6]},
+    {"name":"VCC","at":[16,12]},
+    {"name":"TS","at":[20,18]},
+    {"name":"OUT","at":[39,18]}
+  ],
+  "probes": [
+    {"label":"TS","kind":"v","at":[20,18]},
+    {"label":"OUT","kind":"v","at":[39,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[29.05,21.41],"text":"WHAT IT DOES: turns a temperature sensor's small output into a bigger voltage, 50 mV per\\ndegree Celsius, which is easy for an ADC to read.\\n\\nHOW IT WORKS: the LM35-style sensor S1 gives 10 mV for every degree, only 0.4 V at 40\\ndegrees. U1 is a non-inverting amplifier. An op-amp changes its output until its two\\ninputs are at the same voltage. The + input is the sensor voltage TS. RF and RG divide OUT\\nby 1 + 40k / 10k = 5 and feed that back to the - input. The inputs can only match when OUT\\nis 5 times TS. So OUT is 5 × 10 mV = 50 mV per degree, 2.0 V at 40 degrees.\\n\\nWATCH: TS is flat at 0.400 V and OUT at 2.001 V.\\n\\nTRY: set the sensor's temperature x to 25. TS falls to 0.25 V and OUT to 1.25 V.","explain":true},
+    {"kind":"text","at":[19.3,19.68],"text":"S1 is the temperature\\nsensor, 10 mV per\\ndegree, with x being the\\ntemperature in degrees.","explain":true},
+    {"kind":"text","at":[30.28,31.46],"text":"RF and RG set the\\ngain: 1 + RF/RG = 1\\n+ 40k/10k = 5.","explain":true},
+    {"kind":"text","at":[50.18,13.84],"text":"A load on OUT\\n(a resistor\\nand LED) so\\nthe output has\\nsomething to\\ndrive.","explain":true}
+  ]
+}
+`;export{e as default};

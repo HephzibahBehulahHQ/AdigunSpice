@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Average-responding AC voltmeter: precision rectifier, filter and calibrating gain",
+  "category": "Op-amp circuits",
+  "description": "A precision full-wave rectifier makes |Vin|, an RC filter averages it (the mean of a sine of peak Vp is 2Vp/π = 0.637 Vp) and a gain of 1.1107 = π / (2√2) scales that mean so the DC output reads the RMS value of a sine: a 2 V peak, 1 kHz sine gives 1.414 V. This is how most inexpensive AC meters work (and why they misread non-sinusoidal waves).",
+  "sim": {"dt":0.000005,"speed":0.025,"vRange":3,"simulate":{"stop":0.25,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,15],[8,19]],"p":{"amp":2,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,17],[16,17]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,18],[20,16],[26,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D1","type":"diode","pins":[[21,9],[25,9]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[21,25],[25,25]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"R2","type":"res","pins":[[12,9],[16,9]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[30,9],[34,9]],"p":{"r":10000}},
+    {"id":"R4","type":"res","pins":[[30,17],[34,17]],"p":{"r":5000}},
+    {"id":"R5","type":"res","pins":[[38,9],[42,9]],"p":{"r":10000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[37,26],[37,24],[43,25]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R6","type":"res","pins":[[38,17],[42,17]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[47,25],[47,29]],"p":{"c":0.0000022}},
+    {"id":"U3","type":"opamp","variant":"3pin","pins":[[48,18],[48,16],[54,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[49,9],[53,9]],"p":{"r":1107}},
+    {"id":"RG","type":"res","pins":[[51,25],[51,29]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,19]]},
+    {"id":"GND2","type":"gnd","pins":[[20,18]]},
+    {"id":"GND3","type":"gnd","pins":[[37,26]]},
+    {"id":"GND4","type":"gnd","pins":[[47,29]]},
+    {"id":"GND5","type":"gnd","pins":[[51,29]]}
+  ],
+  "wires": [
+    [54,17,55,17], [55,9,55,17], [53,9,55,9], [42,17,42,18], [42,18,47,18], [47,18,48,18],
+    [47,18,47,25], [34,9,38,9], [34,9,34,17], [34,17,34,24], [34,24,37,24], [47,16,48,16],
+    [47,9,47,16], [47,9,49,9], [49,7,49,9], [49,7,56,7], [56,7,56,25], [51,25,56,25],
+    [26,17,27,17], [27,9,27,17], [25,9,27,9], [27,17,27,20], [21,20,27,20], [21,20,21,25],
+    [42,9,42,11], [38,11,42,11], [38,11,38,17], [38,17,38,19], [38,19,44,19], [44,19,44,25],
+    [43,25,44,25], [16,9,21,9], [21,7,21,9], [21,7,28,7], [28,7,28,17], [28,17,30,17],
+    [16,16,16,17], [16,16,19,16], [19,16,20,16], [16,15,16,16], [12,15,16,15], [12,9,12,15],
+    [19,16,19,27], [19,27,25,27], [25,25,25,27], [8,15,10,15], [10,15,10,17], [10,17,12,17],
+    [10,6,10,15], [10,6,30,6], [30,6,30,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,15]},
+    {"name":"RECT","at":[42,9]},
+    {"name":"AVG","at":[42,17]},
+    {"name":"DC","at":[54,17]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,15]},
+    {"label":"V rect","kind":"v","at":[42,9]},
+    {"label":"V avg","kind":"v","at":[42,17]},
+    {"label":"V dc","kind":"v","at":[54,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-1.5,21.5],"text":"WHAT IT DOES: measures the size of an AC signal and shows it as a steady DC\\nvoltage equal to the signal's RMS value (the DC level that would heat a\\nresistor as much). A 2 V peak, 1 kHz sine reads 1.414 V.\\n\\nHOW IT WORKS: in three steps. The rectifier (U1 and U2) flips every negative\\nhalf-cycle upside down, so everything is positive and the output is the\\nabsolute value of the input. The diodes sit inside the op-amps' feedback\\nloops, so the op-amp makes up for their 0.6 V drop and small signals are not\\nlost. Next R6 and C1 smooth the humps. Their time constant, 22 ms, is far\\nlonger than the 0.5 ms between humps, so C1 cannot follow each one and\\nsettles at the average, 0.637 × the peak = 1.273 V. Finally U3 amplifies by\\n1+RF/RG = 1.1107. For a sine the RMS is 1.1107 times its average, so the\\noutput reads the RMS: 1.414 V.\\n\\nWATCH: V rect is a train of positive humps up to 2 V, V avg is almost flat\\nat 1.27 V, V dc is 1.414 V.\\n\\nTRY: change V1 to a square wave of +2 V and -2 V (true RMS 2 V). The meter\\nnow reads 2.22 V, 11 % too high: it averages and then assumes the wave is a\\nsine, so only sines read true.","explain":true},
+    {"kind":"text","at":[1,7.5],"text":"Precision rectifier: U1\\nconducts the moment the input\\nleaves 0 V, with D1 and D2\\nsteering the current by the\\ninput's sign, and U2 combines\\nthat with the original so that\\nboth half-cycles come out\\npositive.","explain":true},
+    {"kind":"text","at":[38.5,3.5],"text":"U3 calibrates: it scales\\nthe average up by 1.11 so\\nthat the reading equals\\nRMS for a sine.","explain":true},
+    {"kind":"text","at":[36,28.5],"text":"R6 and C1 average the\\nrectified wave. C1 is too\\nslow to follow each hump (22\\nms against 0.5 ms), so its\\nvoltage settles at the mean.","explain":true}
+  ]
+}
+`;export{e as default};

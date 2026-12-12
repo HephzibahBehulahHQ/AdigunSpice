@@ -1,0 +1,74 @@
+var e=`{
+  "bsc": 1,
+  "name": "8-bit R-2R ladder DAC driven by a counter, buffered output",
+  "category": "Discrete data converters",
+  "description": "Sixteen resistors of only two values (100 k and 200 k) turn the eight outputs of a CD4040 counter into 256 equally spaced voltages: every ladder node sees 2R to the left and 2R to the right, so each bit contributes half the weight of the one above it. A follower buffers the high-impedance ladder. The counter runs at 100 kHz, so the output is a 256-step staircase of 5/256 = 19.5 mV steps (as simulated, the step from 127 to 128 is 15.5 mV).",
+  "sim": {"dt":0.000001,"speed":0.00021333333333333336,"vRange":5,"simulate":{"stop":0.0026,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[8,28],[8,32]],"p":{"vlo":0,"vhi":5,"freq":100000}},
+    {"id":"VDD5","type":"vdc","pins":[[8,8],[8,12]],"p":{"v":5}},
+    {"id":"U1","type":"logic","variant":"4040","pins":[[18,18],[18,20],[18,22],[18,24],[18,26],[18,28],[18,30],[15,44],[18,32],[12,28],[12,30],[18,34],[18,36],[18,38],[18,40],[15,14]]},
+    {"id":"RL0","type":"res","pins":[[36,26],[36,22]],"p":{"r":200000}},
+    {"id":"RL1","type":"res","pins":[[42,26],[42,22]],"p":{"r":200000}},
+    {"id":"RS1","type":"res","pins":[[36,22],[42,22]],"p":{"r":100000}},
+    {"id":"RL2","type":"res","pins":[[48,26],[48,22]],"p":{"r":200000}},
+    {"id":"RS2","type":"res","pins":[[42,22],[48,22]],"p":{"r":100000}},
+    {"id":"RL3","type":"res","pins":[[54,26],[54,22]],"p":{"r":200000}},
+    {"id":"RS3","type":"res","pins":[[48,22],[54,22]],"p":{"r":100000}},
+    {"id":"RL4","type":"res","pins":[[60,26],[60,22]],"p":{"r":200000}},
+    {"id":"RS4","type":"res","pins":[[54,22],[60,22]],"p":{"r":100000}},
+    {"id":"RL5","type":"res","pins":[[66,26],[66,22]],"p":{"r":200000}},
+    {"id":"RS5","type":"res","pins":[[60,22],[66,22]],"p":{"r":100000}},
+    {"id":"RL6","type":"res","pins":[[72,26],[72,22]],"p":{"r":200000}},
+    {"id":"RS6","type":"res","pins":[[66,22],[72,22]],"p":{"r":100000}},
+    {"id":"RL7","type":"res","pins":[[78,26],[78,22]],"p":{"r":200000}},
+    {"id":"RS7","type":"res","pins":[[72,22],[78,22]],"p":{"r":100000}},
+    {"id":"RT","type":"res","pins":[[36,22],[30,22]],"p":{"r":200000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[81,22],[81,20],[87,21]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,32]]},
+    {"id":"GND2","type":"gnd","pins":[[8,12]]},
+    {"id":"GND3","type":"gnd","pins":[[15,44]]},
+    {"id":"GND4","type":"gnd","pins":[[12,30]]},
+    {"id":"GND5","type":"gnd","pins":[[30,22]]}
+  ],
+  "wires": [
+    [8,7,8,8], [8,7,15,7], [15,7,15,14], [8,28,12,28], [18,20,19,20], [18,22,19,22], [18,24,19,24],
+    [18,26,19,26], [18,28,19,28], [18,30,19,30], [18,32,19,32], [18,36,19,36], [36,28,36,26],
+    [42,28,42,26], [48,28,48,26], [54,28,54,26], [60,28,60,26], [66,26,66,28], [72,28,72,26],
+    [81,22,78,22], [78,28,78,26], [89,21,87,21], [89,21,89,16], [79,16,89,16], [79,16,79,20],
+    [79,20,81,20]
+  ],
+  "labels": [
+    {"name":"CLK","at":[8,28]},
+    {"name":"VCC","at":[8,8]},
+    {"name":"B5","at":[19,20]},
+    {"name":"B5","at":[66,28]},
+    {"name":"B4","at":[19,22]},
+    {"name":"B4","at":[60,28]},
+    {"name":"B6","at":[19,24]},
+    {"name":"B6","at":[72,28]},
+    {"name":"B3","at":[19,26]},
+    {"name":"B3","at":[54,28]},
+    {"name":"B2","at":[19,28]},
+    {"name":"B2","at":[48,28]},
+    {"name":"B1","at":[19,30]},
+    {"name":"B1","at":[42,28]},
+    {"name":"B0","at":[19,32]},
+    {"name":"B0","at":[36,28]},
+    {"name":"B7","at":[19,36]},
+    {"name":"B7","at":[78,28]},
+    {"name":"VOUT","at":[81,20]}
+  ],
+  "probes": [
+    {"label":"VOUT","kind":"v","at":[81,20]},
+    {"label":"B7","kind":"v","at":[18,36]},
+    {"label":"B0","kind":"v","at":[18,32]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-9.2,24],"text":"WHAT IT DOES: counts a clock and turns the\\ncount into a voltage: a 256-step staircase\\nfrom 0 to 4.98 V, 19.5 mV per step.\\n\\nHOW IT WORKS: counter U1 (CD4040) adds one to\\nthe 8-bit number B7..B0 on each 100 kHz clock\\npulse. The R-2R ladder, made of only two\\nvalues (R = 100k, 2R = 200k), turns the bits\\ninto a voltage: from any node, the ladder to\\nits left and to its right each look like 2R,\\nso the voltage halves at each step along it.\\nB7 is worth 2.5 V, B6 1.25 V, down to B0 at\\n19.5 mV, so VOUT = 5 V x code/256. U2 repeats\\nit so the ladder is not loaded.\\n\\nWATCH: VOUT climbs one step per 10 µs to 4.98\\nV. The step 127 to 128 is a bit small, 15.5\\nmV.\\n\\nTRY: RL7 = 202k (1 % too big): the step at 127\\nto 128 reverses, by 9.2 mV.","explain":true},
+    {"kind":"text","at":[-9.2,13],"text":"U1 counts the 100 kHz clock in binary. B0 is\\nthe 1s bit and B7 the 128s bit. The bits drive\\nthe ladder.","explain":true},
+    {"kind":"text","at":[-9.2,17.5],"text":"RL0 to RL7 (200k) are the 2R legs, one per\\nbit. RS1 to RS7 (100k) are the R rungs, and RT\\n(200k) ends the ladder. Each bit counts half\\nas much as the one above it.","explain":true},
+    {"kind":"text","at":[36,33],"text":"U2 repeats the ladder\\nvoltage without loading\\nit. VOUT is the 256-step\\nstaircase, 19.5 mV per\\nstep.","explain":true}
+  ]
+}
+`;export{e as default};

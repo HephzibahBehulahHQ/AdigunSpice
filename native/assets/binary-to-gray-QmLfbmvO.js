@@ -1,0 +1,67 @@
+var e=`{
+  "bsc": 1,
+  "name": "Binary to Gray code converter",
+  "category": "Combinational logic",
+  "description": "Each Gray bit is the XOR of two neighbouring binary bits (G3 = B3, G2 = B3 xor B2, ...). A counter runs through binary 0 to 15 and the LEDs show how only one Gray bit changes from one count to the next.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[1,10],[1,14]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"UC","type":"counter4","pins":[[7,18],[13,15],[13,17],[13,19],[13,21]]},
+    {"id":"GB","type":"gate","variant":"buf","pins":[[19,12],[25,12]]},
+    {"id":"GX2","type":"gate","variant":"xor2","pins":[[19,16],[19,18],[25,17]]},
+    {"id":"GX1","type":"gate","variant":"xor2","pins":[[19,21],[19,23],[25,22]]},
+    {"id":"GX0","type":"gate","variant":"xor2","pins":[[19,26],[19,28],[25,27]]},
+    {"id":"RDG0","type":"res","pins":[[30,27],[33,27]],"p":{"r":330}},
+    {"id":"DG0","type":"led","pins":[[33,27],[37,27]],"p":{"color":"green"}},
+    {"id":"RDG1","type":"res","pins":[[30,22],[33,22]],"p":{"r":330}},
+    {"id":"DG1","type":"led","pins":[[33,22],[37,22]],"p":{"color":"green"}},
+    {"id":"RDG2","type":"res","pins":[[30,17],[33,17]],"p":{"r":330}},
+    {"id":"DG2","type":"led","pins":[[33,17],[37,17]],"p":{"color":"green"}},
+    {"id":"RDG3","type":"res","pins":[[30,12],[33,12]],"p":{"r":330}},
+    {"id":"DG3","type":"led","pins":[[33,12],[37,12]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[1,15]]},
+    {"id":"GND2","type":"gnd","pins":[[38,28]]},
+    {"id":"GND3","type":"gnd","pins":[[38,23]]},
+    {"id":"GND4","type":"gnd","pins":[[38,18]]},
+    {"id":"GND5","type":"gnd","pins":[[38,13]]}
+  ],
+  "wires": [
+    [1,14,1,15], [37,27,38,27], [38,27,38,28], [37,22,38,22], [38,22,38,23], [37,17,38,17],
+    [38,17,38,18], [37,12,38,12], [38,12,38,13], [25,12,30,12], [25,17,30,17], [25,22,30,22],
+    [25,27,30,27], [1,9,1,10], [1,9,2,9], [2,9,2,18], [2,18,7,18], [13,15,15,15],
+    [15,15,15,28], [15,28,19,28], [13,19,14,19], [14,18,14,19], [14,18,18,18], [18,18,19,18],
+    [18,18,18,21], [18,21,19,21], [13,17,17,17], [17,17,17,23], [17,23,18,23], [18,23,19,23],
+    [18,23,18,26], [18,26,19,26], [13,21,14,21], [14,21,14,24], [5,24,14,24], [5,12,5,24],
+    [5,12,16,12], [16,12,16,16], [16,16,19,16], [16,12,19,12]
+  ],
+  "labels": [
+    {"name":"G3","at":[25,12]},
+    {"name":"G2","at":[25,17]},
+    {"name":"G1","at":[25,22]},
+    {"name":"G0","at":[25,27]},
+    {"name":"CLK","at":[1,10]},
+    {"name":"B0","at":[13,15]},
+    {"name":"B2","at":[13,19]},
+    {"name":"B1","at":[13,17]},
+    {"name":"B3","at":[13,21]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[1,10]},
+    {"label":"B0","kind":"v","at":[13,15]},
+    {"label":"B1","kind":"v","at":[13,17]},
+    {"label":"B2","kind":"v","at":[13,19]},
+    {"label":"B3","kind":"v","at":[13,21]},
+    {"label":"G0","kind":"v","at":[25,27]},
+    {"label":"G1","kind":"v","at":[25,22]},
+    {"label":"G2","kind":"v","at":[25,17]},
+    {"label":"G3","kind":"v","at":[25,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-1.1,34.3],"text":"WHAT IT DOES: converts a binary\\ncount into Gray code. In Gray code\\nonly one bit changes between\\nneighbouring numbers, unlike binary\\nwhere 7 to 8 flips all four bits.\\nThat matters for position encoders:\\nreading a disk while it moves can\\nnever be off by a whole bit pattern.","explain":true},
+    {"kind":"text","at":[40.1,9.4],"text":"HOW IT WORKS: Gray bit G3 is just B3.\\nEvery lower Gray bit is the XOR of its own\\nbinary bit and the one above: G2=B3 xor\\nB2, G1=B2 xor B1, G0=B1 xor B0. An XOR\\ngate is high when its two inputs differ,\\nso a Gray bit marks where neighbouring\\nbinary bits differ. When a count goes up\\nby one, a run of bits at the bottom flips\\n(0110 to 0111 flips one, 0111 to 1000\\nflips four). If both inputs of an XOR\\nflip, its output stays the same, so only\\nthe Gray bit at the top end of the run,\\nwhere one input flips and its neighbour\\ndoes not, changes.\\nTake count 7 (0111): B3=0 and B2=1 give\\nG2=1, B2=1 and B1=1 give G1=0, B1=1 and\\nB0=1 give G0=0, and G3=B3=0. G is 0100. At\\ncount 8 (1000): B3=1 gives G3=1, G2=1 xor\\n0=1, G1=0, G0=0, so G is 1100. Only G3\\nchanged.","explain":true},
+    {"kind":"text","at":[40.1,24.8],"text":"WATCH: the 1 kHz clock steps the\\ncounter every 1 ms. At 6.3 ms B=0111\\nand G=0100. At 7.3 ms B=1000 and\\nG=1100. Count the LEDs that change\\nat each step: always exactly one in\\nG.\\n\\nTRY: set VCLK's freq to 2000 Hz. The\\nsame sequence plays twice as fast,\\nso the 16 ms run goes round the\\ncount twice (at 1.3 ms the count is\\nalready 3: B=0011, G=0010).","explain":true},
+    {"kind":"text","at":[1,30],"text":"UC is a 4-bit binary\\ncounter. Each rising clock\\nedge adds 1 to B3..B0.","explain":true},
+    {"kind":"text","at":[13,30],"text":"GB passes B3 through as G3. GX2, GX1\\nand GX0 are the XORs of neighbouring\\nbits. The four LEDs show G through\\n330 Ω resistors.","explain":true}
+  ]
+}
+`;export{e as default};

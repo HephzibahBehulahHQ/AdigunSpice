@@ -1,0 +1,226 @@
+//! In-process ngspice runs for the model benches (one simulator per process: the validation
+//! harness runs many worker processes). Each run selects the compat mode (`ltpsa` for raw vendor
+//! text, native for converted decks), enforces a timeout and maps ngspice's "netlist line no. N"
+//! back to the deck line.
+
+use std::collections::HashMap;
+use std::time::Duration;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mode {
+    /// `ngbehavior=ltpsa`: LTspice + PSpice compatibility (raw vendor text).
+    Ltpsa,
+    /// No compat mode: the converter's ngspice-native output.
+    Native,
+}
+
+/// Vectors of one analysis.
+#[derive(Clone, Debug, Default)]
+pub struct Plot {
+    /// Scale (sweep / time / frequency), empty for `.op`.
+    pub x: Vec<f64>,
+    /// Real vectors, lower-case names (`v(out)`, `i(v1)` for `v1#branch`).
+    pub v: HashMap<String, Vec<f64>>,
+    /// Complex vectors for AC.
+    pub c: HashMap<String, Vec<(f64, f64)>>,
+    pub warnings: Vec<String>,
+}
+
+impl Plot {
+    pub fn get(&self, name: &str) -> Option<&Vec<f64>> {
+        self.v.get(&name.to_ascii_lowercase())
+    }
+    pub fn cget(&self, name: &str) -> Option<&Vec<(f64, f64)>> {
+        self.c.get(&name.to_ascii_lowercase())
+    }
+    /// Reverse the point order (a DC sweep run from the other end, turned back).
+    pub fn reverse(&mut self) {
+        self.x.reverse();
+        for v in self.v.values_mut() {
+            v.reverse();
+        }
+        for v in self.c.values_mut() {
+            v.reverse();
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct NgFail {
+    /// load | run | timeout | fatal | dll
+    pub kind: &'static str,
+    pub message: String,
+    /// 1-based line of the loaded deck ngspice complained about.
+    pub deck_line: Option<usize>,
+    /// Every line number ngspice mentioned (in ltpsa mode the first can point past the deck because
+    /// ngspice inserts its compatibility `.func` prelude).
+    pub lines: Vec<usize>,
+    /// ngspice became unusable in this process ("cannot recover"): the worker must restart.
+    pub fatal: bool,
+}
+
+fn parse_line_no(s: &str) -> Option<usize> {
+    let l = s.to_ascii_lowercase();
+    for pat in ["netlist line no.", "error on line "] {
+        if let Some(p) = l.find(pat) {
+            if let Ok(n) = l[p + pat.len()..].trim_start().split(|c: char| !c.is_ascii_digit()).next().unwrap_or("").parse() {
+                return Some(n);
+            }
+        }
+    }
+    None
+}
+
+/// ngspice output lines that only report what it is doing; they say nothing about why a run failed.
+pub(crate) fn harmless_note(line: &str) -> bool {
+    let l = line.trim().to_ascii_lowercase();
+    const PREFIXES: &[&str] = &[
+        "note: gnd in a subcircuit",
+        "note: compatibility modes selected",
+        "note: no compatibility mode selected",
+        "note: starting dynamic gmin stepping",
+        "note: starting true gmin stepping",
+        "note: starting source stepping",
+        "note: transient op started",
+        // numparam warns once per P / S / X card whose line number it reuses; the error that follows is the reason
+        "numparam warning: overwriting p,s or x line",
+        "doing analysis at temp",
+        "reducing trtol",
+        "using sparse",
+        "option cshunt:",
+        "circuit:",
+        "title:",
+    ];
+    PREFIXES.iter().any(|p| l.starts_with(p))
+}
+
+fn fail_from(kind: &'static str, e: &bs_ngspice::NgError) -> NgFail {
+    let fatal = e.log.iter().chain(std::iter::once(&e.message)).any(|l| l.contains("cannot recover"));
+    let lines: Vec<usize> = e.log.iter().chain(std::iter::once(&e.message)).filter_map(|l| parse_line_no(l)).collect();
+    let deck_line = lines.first().copied();
+    let msg = e
+        .log
+        .iter()
+        .map(|l| l.trim().to_string())
+        .filter(|l| !l.contains("cannot recover") && !l.is_empty())
+        .collect::<Vec<_>>();
+    let mut dedup: Vec<String> = vec![];
+    for m in msg {
+        if !dedup.contains(&m) {
+            dedup.push(m);
+        }
+    }
+    // ngspice's informational notes ("gnd in a subcircuit ...", "Doing analysis at TEMP ...") come first in every
+    // log; kept in the stored reason they hid the real error further down. They stay in `NgError::log`.
+    let real: Vec<String> = dedup.iter().filter(|l| !harmless_note(l)).cloned().collect();
+    let dedup = if real.is_empty() { dedup } else { real };
+    let message = if dedup.is_empty() { e.message.clone() } else { dedup.join(" | ") };
+    NgFail { kind: if fatal && kind == "run" { "fatal" } else { kind }, message, deck_line, lines, fatal }
+}
+
+/// Load `lines` (title first; `.end` appended when missing) in `mode` and run its analysis.
+pub fn run(lines: &[String], mode: Mode, timeout: Duration) -> Result<Plot, NgFail> {
+    let ng = bs_ngspice::NgSpice::get(None).map_err(|e| NgFail { kind: "dll", message: e.to_string(), deck_line: None, lines: vec![], fatal: true })?;
+    let mut s = ng.session();
+    let mode_cmd = match mode {
+        Mode::Ltpsa => "set ngbehavior=ltpsa",
+        Mode::Native => "unset ngbehavior",
+    };
+    // `.options cshunt=1e-15` (relax level 5) leaves the interpreter variable `cshunt_value` behind, and every circuit loaded after it in this process
+    // got a 1 fF capacitor on its nodes, up to the end of the worker: LM6164_NSC read 93.9 MHz after OP237E_LT's failed transient
+    // and 129.8 MHz alone, HA5101's step failed at level 0 and its slew read 8.6e11 V/s instead of 9.8e6.
+    let _ = s.command("unset cshunt_value");
+    let _ = s.command(mode_cmd);
+    s.load_netlist(lines).map_err(|e| fail_from("load", &e))?;
+    s.bg_run().map_err(|e| fail_from("run", &e))?;
+    if let Err(e) = s.wait(timeout) {
+        if e.code == "NG_TIMEOUT" {
+            let _ = s.halt();
+            let _ = s.wait(Duration::from_secs(5));
+            // a halted background run leaves ngspice's bg thread in a state where later runs can hang:
+            // treat it as fatal so the worker process restarts
+            return Err(NgFail { kind: "timeout", message: format!("ngspice did not finish within {:.0} s.", timeout.as_secs_f64()), deck_line: None, lines: vec![], fatal: true });
+        }
+        return Err(fail_from("run", &e));
+    }
+    let plot = s.current_plot();
+    let names = s.vector_names(Some(&plot));
+    if names.is_empty() || plot.to_ascii_lowercase().starts_with("const") {
+        return Err(NgFail { kind: "run", message: "ngspice produced no result vectors (the analysis did not run).".into(), deck_line: None, lines: vec![], fatal: false });
+    }
+    let mut p = Plot::default();
+    let lower_plot = plot.to_ascii_lowercase();
+    let is_ac = lower_plot.starts_with("ac");
+    let scale = names
+        .iter()
+        .find(|n| {
+            let l = n.to_ascii_lowercase();
+            l == "time" || l == "frequency" || l.ends_with("-sweep") || l == "temp-sweep"
+        })
+        .cloned();
+    for raw in &names {
+        let Ok(data) = s.vector_complex(&format!("{plot}.{raw}")) else { continue };
+        let l = raw.to_ascii_lowercase();
+        let key = if let Some(dev) = l.strip_suffix("#branch") {
+            format!("i({dev})")
+        } else if l.starts_with("v(") || l.starts_with("i(") || l.starts_with('@') {
+            l.clone()
+        } else {
+            format!("v({l})")
+        };
+        if Some(raw) == scale.as_ref() {
+            p.x = data.iter().map(|d| d.0).collect();
+            continue;
+        }
+        if is_ac {
+            p.c.insert(key, data);
+        } else {
+            p.v.insert(key, data.iter().map(|d| d.0).collect());
+        }
+    }
+    Ok(p)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn harmless_notes_do_not_hide_the_error() {
+        let mk = |lines: &[&str]| bs_ngspice::NgError { code: "NG_RUN", message: "x".into(), fix: String::new(), log: lines.iter().map(|s| s.to_string()).collect() };
+        let f = fail_from(
+            "run",
+            &mk(&[
+                "Note: gnd in a subcircuit is not set to 0 automatically",
+                "Note: Compatibility modes selected: ps lt a",
+                "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+                "Reducing trtol to 1 for xspice 'A' devices",
+                "Option cshunt: 4 capacitors added with 1e-15 F each",
+                "Warning: singular matrix:  check node bsp0",
+                "Error: Transient op failed, timestep too small",
+            ]),
+        );
+        assert_eq!(f.message, "Warning: singular matrix:  check node bsp0 | Error: Transient op failed, timestep too small");
+        // only notes: keep them rather than an empty reason
+        let f = fail_from("run", &mk(&["Note: gnd in a subcircuit is not set to 0 automatically"]));
+        assert!(f.message.starts_with("Note: gnd"));
+    }
+
+    /// Needs the ngspice dll (`BSPICE_NGSPICE`): `cargo test -p bs-models --lib -- --ignored cshunt`.
+    #[test]
+    #[ignore]
+    fn cshunt_of_one_run_does_not_reach_the_next() {
+        let deck = |opt: &str| -> Vec<String> { ["* t", "V1 a 0 1", "R1 a b 1k", "R2 b 0 1k", opt, ".op"].iter().map(|s| s.to_string()).collect() };
+        run(&deck(".options cshunt=1e-15"), Mode::Ltpsa, Duration::from_secs(20)).unwrap();
+        run(&deck("* none"), Mode::Ltpsa, Duration::from_secs(20)).unwrap();
+        let ng = bs_ngspice::NgSpice::get(None).unwrap();
+        let o = ng.session().command_output("set");
+        assert!(!o.iter().any(|l| l.contains("cshunt_value")), "{o:?}");
+    }
+
+    #[test]
+    fn line_numbers_are_parsed() {
+        assert_eq!(parse_line_no("Error in netlist line no. 6, new internal line no. 5:"), Some(6));
+        assert_eq!(parse_line_no("nothing"), None);
+    }
+}

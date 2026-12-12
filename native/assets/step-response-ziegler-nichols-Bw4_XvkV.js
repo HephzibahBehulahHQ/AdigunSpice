@@ -1,0 +1,53 @@
+var e=`{
+  "bsc": 1,
+  "name": "Plant step response for Ziegler-Nichols tuning",
+  "category": "Control systems",
+  "description": "Before tuning a controller you measure the plant: three buffered RC lags (5 ms each) model a heater with sensor delay. The open-loop 2 V step gives the S-shaped curve whose tangent at the inflection point yields the delay L and the time T used by the Ziegler-Nichols rules (Kp = 1.2·T/(K·L) for a PID).",
+  "sim": {"dt":0.00004,"speed":0.008,"vRange":5,"simulate":{"stop":0.08,"maxStep":0.0001}},
+  "parts": [
+    {"id":"VS","type":"vpwl","pins":[[10,14],[10,18]],"p":{"points":[[0,0],[0.005,0],[0.005001,2],[0.08,2]]}},
+    {"id":"RA","type":"res","pins":[[16,14],[22,14]],"p":{"r":5000}},
+    {"id":"CA","type":"cap","pins":[[24,14],[24,18]],"p":{"c":0.000001}},
+    {"id":"EA","type":"vcvs","pins":[[32,24],[32,28],[30,25],[30,27]],"p":{"gain":1}},
+    {"id":"RB","type":"res","pins":[[36,14],[42,14]],"p":{"r":5000}},
+    {"id":"CB","type":"cap","pins":[[44,14],[44,18]],"p":{"c":0.000001}},
+    {"id":"EB","type":"vcvs","pins":[[52,24],[52,28],[50,25],[50,27]],"p":{"gain":1}},
+    {"id":"RC","type":"res","pins":[[56,14],[62,14]],"p":{"r":5000}},
+    {"id":"CC","type":"cap","pins":[[64,14],[64,18]],"p":{"c":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[24,19]]},
+    {"id":"GND3","type":"gnd","pins":[[32,29]]},
+    {"id":"GND4","type":"gnd","pins":[[29,28]]},
+    {"id":"GND5","type":"gnd","pins":[[44,19]]},
+    {"id":"GND6","type":"gnd","pins":[[52,29]]},
+    {"id":"GND7","type":"gnd","pins":[[49,28]]},
+    {"id":"GND8","type":"gnd","pins":[[64,19]]}
+  ],
+  "wires": [
+    [10,18,10,19], [24,18,24,19], [32,28,32,29], [29,27,30,27], [29,27,29,28], [44,18,44,19],
+    [52,28,52,29], [49,27,50,27], [49,27,49,28], [64,18,64,19], [62,14,63,14], [63,13,63,14],
+    [63,13,64,13], [64,13,64,14], [10,13,10,14], [10,13,11,13], [11,13,11,14], [11,14,16,14],
+    [32,14,32,24], [32,14,36,14], [52,14,52,24], [52,14,56,14], [22,14,23,14], [23,13,23,14],
+    [23,13,24,13], [24,13,24,14], [24,13,25,13], [25,13,25,25], [25,25,30,25], [42,14,43,14],
+    [43,13,43,14], [43,13,44,13], [44,13,44,14], [43,14,43,25], [43,25,50,25]
+  ],
+  "labels": [
+    {"name":"S3","at":[62,14]},
+    {"name":"STEP","at":[10,14]},
+    {"name":"S1","at":[22,14]},
+    {"name":"S2","at":[42,14]}
+  ],
+  "probes": [
+    {"label":"STEP","kind":"v","at":[10,14]},
+    {"label":"S1","kind":"v","at":[22,14]},
+    {"label":"S2","kind":"v","at":[42,14]},
+    {"label":"S3","kind":"v","at":[62,14]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[9,-2.3],"text":"WHAT IT DOES: measures a plant (the thing a controller will have to control) so you can\\npick PID gains from the measurement instead of guessing. It is the Ziegler-Nichols\\nreaction curve method. There is no controller: the step goes straight into the plant.\\n\\nHOW IT WORKS: VS jumps from 0 V to 2 V at 5 ms. It passes through three RC lags (5 kΩ and\\n1 µF, 5 ms each). One lag alone starts moving at once, along a plain exponential. Buffers\\nEA and EB stop each lag loading the one before, so the lags compound: stage 2 only starts\\nto move as stage 1 rises, and stage 3 after that. S3 therefore starts slowly, speeds up,\\nthen slows again: an S-shaped curve, like a heater with a delay in its sensor. Draw a\\ntangent at the steepest point of S3. It leaves the starting level after a delay L and\\ntakes a further time T to reach the final value. K is the final value divided by the step\\nsize. The PID rule is Kp = 1.2 T / (K L), integral time 2 L, derivative time 0.5 L.\\n\\nWATCH: S1 is a plain RC curve, 63 % done 5 ms after the step. S3's steepest point is 10 ms\\nafter the step at 0.65 V, climbing 0.108 V per ms. The tangent gives L = 4.0 ms and T =\\n18.5 ms, and K = 1, so Kp = 1.2 × 18.5 / (1 × 4.0) = 5.5.\\n\\nTRY: change RC to 10k, so the last stage is slower. L = 5.0 ms and T = 24.6 ms, so Kp\\nbecomes 5.9.","explain":true},
+    {"kind":"text","at":[11.2,19],"text":"VS is the step: 0 V to\\n2 V at 5 ms.","explain":true},
+    {"kind":"text","at":[13,26.2],"text":"S1, S2 and S3 are the outputs of the\\nthree lags. The delay and rise time\\nof S3 are what you measure.","explain":true},
+    {"kind":"text","at":[35.5,28.2],"text":"EA and EB are unity-gain buffers.\\nThey stop each lag from loading\\nthe one before.","explain":true}
+  ]
+}
+`;export{e as default};

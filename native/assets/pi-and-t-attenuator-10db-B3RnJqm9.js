@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Pi and T resistive attenuators, 10 dB in 50 Ω",
+  "category": "RF",
+  "description": "The classic 10 dB pads between 50 Ω source and load: the pi pad (96 Ω, 71 Ω, 96 Ω) and the T pad (26 Ω, 35 Ω, 26 Ω). Both keep a 50 Ω match at input and output and attenuate by exactly 3.16, 1 V in giving 0.316 V out at every frequency up to where parasitics matter.",
+  "sim": {"dt":1e-8,"speed":1e-7,"vRange":1.2,"simulate":{"stop":0.000002,"maxStep":2e-8},"ac":{"source":"V1","fStart":100000,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,25],[10,29]],"p":{"amp":2,"freq":1000000}},
+    {"id":"RS1","type":"res","pins":[[8,9],[12,9]],"p":{"r":50}},
+    {"id":"R1","type":"res","pins":[[10,15],[10,19]],"p":{"r":96.2}},
+    {"id":"R2","type":"res","pins":[[16,9],[20,9]],"p":{"r":71.1}},
+    {"id":"R3","type":"res","pins":[[26,15],[26,19]],"p":{"r":96.2}},
+    {"id":"RL1","type":"res","pins":[[30,15],[30,19]],"p":{"r":50}},
+    {"id":"RS2","type":"res","pins":[[8,35],[12,35]],"p":{"r":50}},
+    {"id":"R4","type":"res","pins":[[16,35],[20,35]],"p":{"r":26}},
+    {"id":"R5","type":"res","pins":[[24,35],[28,35]],"p":{"r":26}},
+    {"id":"R6","type":"res","pins":[[18,41],[18,45]],"p":{"r":35.1}},
+    {"id":"RL2","type":"res","pins":[[30,41],[30,45]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[10,29]]},
+    {"id":"GND2","type":"gnd","pins":[[10,19]]},
+    {"id":"GND3","type":"gnd","pins":[[26,19]]},
+    {"id":"GND4","type":"gnd","pins":[[30,19]]},
+    {"id":"GND5","type":"gnd","pins":[[18,45]]},
+    {"id":"GND6","type":"gnd","pins":[[30,45]]}
+  ],
+  "wires": [
+    [12,35,16,35], [28,35,28,41], [28,41,30,41], [12,9,16,9], [12,9,12,15], [10,15,12,15],
+    [20,35,24,35], [20,35,20,41], [18,41,20,41], [20,9,26,9], [26,9,26,15], [26,15,30,15],
+    [8,25,10,25], [8,25,8,35], [8,9,8,25]
+  ],
+  "labels": [
+    {"name":"SOURCE","at":[10,25]},
+    {"name":"IN_PI","at":[12,9]},
+    {"name":"OUT_PI","at":[20,9]},
+    {"name":"IN_T","at":[12,35]},
+    {"name":"OUT_T","at":[28,35]}
+  ],
+  "probes": [
+    {"label":"V source","kind":"v","at":[10,25]},
+    {"label":"V in (pi)","kind":"v","at":[12,9]},
+    {"label":"V out (pi)","kind":"v","at":[20,9]},
+    {"label":"V in (T)","kind":"v","at":[12,35]},
+    {"label":"V out (T)","kind":"v","at":[28,35]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36,6],"text":"WHAT IT DOES: lowers a signal by exactly 10 dB, to 0.316 of the voltage (and one tenth\\nof the power), with plain resistors, while still looking like 50 Ω to the source and\\nto the load. Both the pi pad (top) and the T pad (bottom) do it. People use them to\\ntame a signal that is too strong for the next stage, and to hide a poorly matched load\\nfrom a source.\\n\\nHOW IT WORKS: the signal passes through the pad and part of it is lost as heat in the\\nresistors, that is the attenuation. The values are chosen so that two things hold at\\nonce. Seen from either end with 50 Ω at the other, the pad is 50 Ω: in the pi pad, for\\nexample, R3 (96.2 Ω) in parallel with the 50 Ω load is 32.9 Ω, adding R2 makes 104 Ω,\\nand R1 in parallel with that is 50.0 Ω. And the voltage divider across the pad gives\\n32.9/104 = 0.316 at the output. The T pad gets the same two results with the resistors\\narranged as a T.\\n\\nWATCH: SOURCE is 2 V peak and IN_PI and IN_T are 1.0 V (a 50 Ω input, half of 2 V).\\nOUT_PI is 0.316 V and OUT_T is 0.316 V. In the AC sweep IN is -6 dB and OUT is -16 dB\\nat every frequency from 100 kHz to 1 GHz.\\n\\nTRY: set the loads RL1 and RL2 to 100 Ω, a bad match. OUT rises to 0.42 V, but IN_PI\\nand IN_T barely move, from 1.00 V to 1.03 V: the source still sees nearly 50 Ω.","explain":true},
+    {"kind":"text","at":[-4,6],"text":"Pi pad: R1 and R3 go from each end\\nto ground, R2 sits between.","explain":true},
+    {"kind":"text","at":[-2,31],"text":"T pad: R4 and R5 are in series with\\nthe signal and R6 goes to ground in\\nthe middle.","explain":true}
+  ]
+}
+`;export{e as default};

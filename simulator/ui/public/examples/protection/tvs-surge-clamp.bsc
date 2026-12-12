@@ -1,0 +1,35 @@
+{
+  "bsc": 1,
+  "name": "TVS diode clamping a surge on a 24 V line",
+  "category": "Protection",
+  "description": "A 500 V, 8/20 µs-shaped surge (VS) rides on the 24 V supply line through 2 Ω of wiring. D1, an SMBJ24A-class TVS (breakdown ≈ 27 V), stays off at 24 V and clamps the surge to under 45 V at the load while it conducts over 200 A for a few microseconds. Delete D1 to see the full 500 V reach the load.",
+  "sim": {"dt":1e-8,"speed":0.00002,"vRange":50,"simulate":{"stop":0.00015,"maxStep":2e-8}},
+  "parts": [
+    {"id":"VS","type":"vpwl","pins":[[2,4],[2,9]],"p":{"points":[[0,0],[0.00002,0],[0.000028,500],[0.00004,250],[0.00007,60],[0.00011,0],[0.00015,0]]}},
+    {"id":"VDC","type":"vdc","pins":[[2,9],[2,14]],"p":{"v":24}},
+    {"id":"RW","type":"res","pins":[[5,4],[9,4]],"p":{"r":2}},
+    {"id":"D1","type":"diode","variant":"tvs","pins":[[12,13],[12,9]],"p":{"is":1e-12,"n":1.5,"bv":27,"ibv":0.001,"rs":0.07,"cj0":5e-10}},
+    {"id":"RL","type":"res","pins":[[18,9],[18,13]],"p":{"r":24}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]}
+  ],
+  "wires": [
+    [2,14,2,18], [2,4,4,4], [4,4,5,4], [9,4,10,4], [10,4,12,4], [12,4,18,4],
+    [12,4,12,9], [12,13,12,18], [18,4,18,9], [18,13,18,18], [2,18,8,18], [8,18,12,18],
+    [12,18,18,18]
+  ],
+  "labels": [
+    {"name":"VLINE","at":[2,4]},
+    {"name":"VLOAD","at":[18,4]}
+  ],
+  "probes": [
+    {"label":"Line (source side)","kind":"v","at":[2,4]},
+    {"label":"V load","kind":"v","at":[18,4]},
+    {"label":"I TVS","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[22,3],"text":"WHAT IT DOES: protects a 24 V load from a 500 V, 8/20 µs surge using a TVS diode that\nconducts only when the voltage rises too high.\n\nHOW IT WORKS: The 24 V supply (VDC) feeds the 24 Ω load RL through 2 Ω of wiring, so\nbefore the surge the load has 22.15 V (0.92 A flows). The TVS D1 is a Zener-like diode\nthat blocks up to about 27 V and conducts strongly above that, so at 24 V it only leaks\npicoamps. At 20 µs the surge VS adds up to 500 V on the line (524 V in all). The load\nvoltage cannot go above the point where D1 starts to conduct, so D1 takes a huge current\n(238 A at the peak), the 2 Ω of wiring drops almost the entire surge ((524 V - 44 V)/2 Ω\n= 240 A), and the load sees at most 44.2 V. The surge decays within 100 µs, D1 stops\nconducting and the load goes back to 22.15 V. Without D1 (you can delete it) the load\nwould see about 500 V.\n\nWATCH: V line peaks at 524 V at 28 µs. V load rises to 44.2 V and drops back to 22.15 V\nby 110 µs. I tvs peaks at 238 A.\n\nTRY: set D1 bv to 40 V. The clamp moves up: V load peaks at 56.7 V.","explain":true},
+    {"kind":"text","at":[8,-0.5],"text":"VS is the surge and\nVDC the 24 V line. RW\n(2 Ω) is the wiring:\nit takes the rest of\nthe surge.","explain":true},
+    {"kind":"text","at":[18.5,16],"text":"D1 is the TVS: no effect\nat 24 V, a short for the\ntop of the surge.","explain":true},
+    {"kind":"text","at":[12.5,8.5],"text":"RL (24 Ω) is the\nload protected.","explain":true}
+  ]
+}

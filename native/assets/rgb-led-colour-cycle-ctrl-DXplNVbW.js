@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "RGB LED colour cycle with PWM channels",
+  "category": "LED drivers",
+  "description": "A controller drives the three colours of a common-cathode RGB LED with three PWM channels whose duty cycles are sine waves 120° apart, so the mixed colour glides around the colour wheel (red, yellow, green, cyan, blue, magenta) once every 50 ms (compressed, a real fade takes seconds). Three 330 Ω resistors set the currents.",
+  "sim": {"dt":0.000002,"speed":0.005,"vRange":5,"simulate":{"stop":0.05,"maxStep":0.0000049999999999999996}},
+  "parts": [
+    {"id":"U1","type":"ctrl","pins":[[19,18],[25,16],[25,18],[25,20],[22,24]],"p":{"inputs":1,"outputs":3,"fs":5000,"vhi":5,"vref":5,"code":"fn init(s) { }\\nfn step(s, t, ain) {\\n  let ph = 2.0 * pi() * t / 0.05;\\n  pwm(0, 20000.0, 0.5 + 0.5 * sin(ph));\\n  pwm(1, 20000.0, 0.5 + 0.5 * sin(ph + 2.094));\\n  pwm(2, 20000.0, 0.5 + 0.5 * sin(ph + 4.189));\\n}"}},
+    {"id":"R0","type":"res","pins":[[31,15],[37,15]],"p":{"r":330}},
+    {"id":"R1","type":"res","pins":[[31,18],[37,18]],"p":{"r":330}},
+    {"id":"R2","type":"res","pins":[[31,21],[37,21]],"p":{"r":330}},
+    {"id":"D1","type":"led_rgb","variant":"cc","pins":[[43,16],[43,18],[43,20],[47,18]]},
+    {"id":"GND1","type":"gnd","pins":[[18,19]]},
+    {"id":"GND2","type":"gnd","pins":[[22,25]]},
+    {"id":"GND3","type":"gnd","pins":[[48,19]]}
+  ],
+  "wires": [
+    [18,18,19,18], [18,18,18,19], [22,24,22,25], [47,18,48,18], [48,18,48,19], [25,18,31,18],
+    [37,18,43,18], [25,16,26,16], [26,15,26,16], [26,15,31,15], [25,20,26,20], [26,20,26,21],
+    [26,21,31,21], [37,15,38,15], [38,15,38,16], [38,16,43,16], [37,21,38,21], [38,20,38,21],
+    [38,20,43,20]
+  ],
+  "labels": [
+    {"name":"PG","at":[25,18]},
+    {"name":"PR","at":[25,16]},
+    {"name":"PB","at":[25,20]}
+  ],
+  "probes": [
+    {"label":"PR","kind":"v","at":[25,16]},
+    {"label":"PG","kind":"v","at":[25,18]},
+    {"label":"PB","kind":"v","at":[25,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[17.3,-1.32],"text":"WHAT IT DOES: makes one LED glide through every colour: red, yellow, green, cyan, blue and\\nmagenta, once every 50 ms (a real fade would take seconds).\\n\\nHOW IT WORKS: an RGB LED holds a red, a green and a blue LED in one package, with their\\ncathodes joined. The controller U1 runs a small program that gives each colour its own PWM\\nchannel: a 20 kHz square wave whose duty (the fraction of each cycle it is high) follows a\\nsine wave between 0 and 1. The three sine waves are 120 degrees apart, so the channels\\ntake turns reaching full brightness. While a channel is high, current flows through its\\n330 Ω resistor and its LED. 20 kHz flashes are too fast to see, so the eye sees brightness\\nin proportion to the duty. The colours mix in the eye, and since the three levels keep\\nchanging in step, the mix walks around the colour wheel.\\n\\nWATCH: PR, PG and PB are pulse trains whose pulses swell and shrink. At 12.5 ms red is on\\nalmost all the time while green and blue are on a quarter of the time. Blue peaks at 29 ms\\nand green at 46 ms. The LED current peaks at 8 mA for red and 5.2 mA for green and blue,\\nbecause the green and blue LEDs drop more voltage across the same 330 Ω.\\n\\nTRY: change R1 (green) to 1k. Its peak current falls from 5.2 mA to 1.9 mA, so yellow and\\ncyan, which need green, look much redder and bluer.","explain":true},
+    {"kind":"text","at":[23.18,23.06],"text":"U1 makes the three PWM\\nchannels PR, PG and PB. Each\\none's pulse width follows a\\nsine wave, 120 degrees apart.","explain":true},
+    {"kind":"text","at":[38.3,21.16],"text":"Each resistor sets the current\\nof one colour. Red gets more\\ncurrent than green or blue for\\nthe same resistor because its\\nLED drops less voltage.","explain":true},
+    {"kind":"text","at":[46.3,12.74],"text":"The RGB LED.\\nThe three\\ncolours share\\none cathode,\\nwhich goes to\\nground.","explain":true}
+  ]
+}
+`;export{e as default};

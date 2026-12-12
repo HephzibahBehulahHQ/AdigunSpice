@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "555 VCO: frequency modulation through the control pin",
+  "category": "Oscillators",
+  "description": "Driving the control pin (pin 5) moves the 555's comparator thresholds from the usual 2/3 and 1/3 of VCC, so the astable frequency follows the voltage there. A 50 Hz sine of ±2 V around 8 V swings the 4.8 kHz output (1.44 / ((RA + 2 RB) C) at the default 2/3 threshold) between 3.2 and 6.5 kHz, roughly ±35 % (frequency modulation).",
+  "sim": {"dt":2e-7,"speed":0.004,"vRange":13,"simulate":{"stop":0.04,"maxStep":4e-7}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,13],[8,17]],"p":{"v":12}},
+    {"id":"VB","type":"vdc","pins":[[8,33],[8,37]],"p":{"v":8}},
+    {"id":"VM","type":"vsin","pins":[[14,33],[14,37]],"p":{"amp":2,"freq":50}},
+    {"id":"U1","type":"timer555","pins":[[23,21],[20,13],[28,15],[23,9],[25,21],[20,15],[20,17],[25,9]]},
+    {"id":"RA","type":"res","pins":[[14,13],[14,17]],"p":{"r":10000}},
+    {"id":"RB","type":"res","pins":[[12,23],[16,23]],"p":{"r":10000}},
+    {"id":"CT","type":"cap","pins":[[8,23],[8,27]],"p":{"c":1e-8}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[8,37]]},
+    {"id":"GND3","type":"gnd","pins":[[23,21]]},
+    {"id":"GND4","type":"gnd","pins":[[8,27]]}
+  ],
+  "wires": [
+    [8,12,8,13], [23,8,23,9], [25,7,25,9], [14,12,14,13], [28,15,29,15], [8,33,10,33],
+    [10,33,10,37], [10,37,14,37], [14,17,20,17], [12,17,14,17], [12,17,12,23], [19,13,20,13],
+    [19,13,19,15], [19,15,20,15], [16,15,19,15], [16,15,16,23], [16,23,16,25], [10,25,16,25],
+    [10,23,10,25], [8,23,10,23], [14,33,25,33], [25,21,25,33]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,12]},
+    {"name":"VCC","at":[23,8]},
+    {"name":"VCC","at":[25,7]},
+    {"name":"VCC","at":[14,12]},
+    {"name":"OUT","at":[29,15]},
+    {"name":"CAP","at":[20,13]},
+    {"name":"CONTROL","at":[14,33]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[28,15]},
+    {"label":"V cap","kind":"v","at":[20,13]},
+    {"label":"V control","kind":"v","at":[14,33]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-19.54,6.27],"text":"WHAT IT DOES: makes a square wave whose frequency follows a control voltage, here between\\nabout 3.1 kHz and 6.7 kHz.\\n\\nHOW IT WORKS: this is the ordinary 555 oscillator with a small change: the control pin\\n(pin 5) can be driven. Normally the 555 flips when CT reaches 2/3 of the supply (8 V) and\\nwhen it falls to 1/3 (4 V). The control pin sets the upper threshold directly, and the\\nlower threshold is half of it. VM adds a 50 Hz sine of +/-2 V to VB (8 V), so CONTROL\\nmoves between 6 V and 10 V. A higher control voltage makes CT charge through RA and RB\\nover a longer range, which takes longer, so the frequency is lower. A lower control\\nvoltage shortens it and the frequency rises. The time CT takes to fall from the upper to\\nthe lower threshold, through RB, is the same whatever the control voltage, so only the\\ncharging time changes.\\n\\nWATCH: V control is a 50 Hz sine from 6 V to 10 V. V cap swings between thresholds that\\nmove with it. V out is a square wave whose pulses are 0.31 ms apart at the control peak,\\n10 V (3.2 kHz), and 0.15 ms apart at the trough, 6 V (6.7 kHz), averaging 4.8 kHz.\\n\\nTRY: change VB to 6 V so the control voltage averages 6 V. The average frequency rises\\nfrom 4.8 kHz to 6.7 kHz.","explain":true},
+    {"kind":"text","at":[14.18,36.46],"text":"VB sets the average\\ncontrol voltage and\\nVM adds a 50 Hz sine\\nto it.","explain":true},
+    {"kind":"text","at":[16.3,17.7],"text":"RA, RB and CT\\ncharge and\\ndischarge as in\\nthe plain\\nastable. The\\ncharging time\\ndepends on the\\nthresholds.","explain":true},
+    {"kind":"text","at":[25.25,19.86],"text":"U1 is the 555. Its\\ncontrol pin takes\\nCONTROL, which sets\\nthe upper threshold.","explain":true}
+  ]
+}
+`;export{e as default};

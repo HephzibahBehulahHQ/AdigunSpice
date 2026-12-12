@@ -1,0 +1,41 @@
+{
+  "bsc": 1,
+  "name": "Optocoupler 24 V digital input (PLC style)",
+  "category": "Interface",
+  "description": "Industrial inputs are 24 V and must be isolated from the logic. A 4.7 kΩ resistor limits the LED current of an optocoupler to about 5 mA when the 24 V field signal is on. The transistor side pulls the 5 V logic line low. The logic output is therefore the inverted, isolated copy of the input. A 1 MΩ resistor stands for the isolation barrier and gives the field side a reference.",
+  "sim": {"dt":0.00001,"speed":0.003,"vRange":5,"simulate":{"stop":0.03,"maxStep":0.000025}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[4,6],[4,10]],"p":{"v":5}},
+    {"id":"VF","type":"vsquare","pins":[[4,15],[4,19]],"p":{"vlo":0,"vhi":24,"freq":50}},
+    {"id":"RB","type":"res","pins":[[10,22],[10,26]],"p":{"r":1000000}},
+    {"id":"R1","type":"res","pins":[[16,14],[22,14]],"p":{"r":4700}},
+    {"id":"U1","type":"opto","variant":"transistor","pins":[[28,15],[28,17],[34,15],[34,17]],"p":{"ctr":1}},
+    {"id":"R2","type":"res","pins":[[40,6],[40,10]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[4,11]]},
+    {"id":"GND2","type":"gnd","pins":[[10,27]]},
+    {"id":"GND3","type":"gnd","pins":[[35,18]]}
+  ],
+  "wires": [
+    [4,10,4,11], [10,26,10,27], [34,17,35,17], [35,17,35,18], [4,4,4,6], [40,4,40,6],
+    [22,14,23,14], [23,14,23,15], [23,15,28,15], [34,15,40,15], [40,10,40,15], [4,14,4,15],
+    [4,14,16,14], [4,19,4,20], [4,20,10,20], [10,20,10,22], [10,17,10,20], [10,17,28,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[4,4]},
+    {"name":"VCC","at":[40,4]},
+    {"name":"LOGIC","at":[34,15]},
+    {"name":"FIELD","at":[4,15]}
+  ],
+  "probes": [
+    {"label":"FIELD","kind":"v","at":[4,15]},
+    {"label":"LOGIC","kind":"v","at":[34,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[49.3,3],"text":"WHAT IT DOES: reads a 24 V industrial signal\ninto 5 V logic with no electrical connection\nbetween the two circuits. LOGIC is an\ninverted copy of the input.\n\nHOW IT WORKS: wiring from the field, with 24\nV levels, long cables and noise, should not\nbe connected to a 5 V chip. R1 limits the\ncurrent from the 24 V signal through the LED\ninside the optocoupler U1: (24-1.2)/4.7k =\n4.9 mA. The light from the LED turns on the\nphototransistor on the logic side, which\npulls LOGIC down to ground. When the signal\nis 0 V, there is no light, the transistor is\noff, and R2 (10 kΩ) pulls LOGIC up to 5 V.\nSo 24 V in gives a logic low and 0 V in\ngives a logic high. RB (1 MΩ) gives the\nfield side a reference to ground, standing\nin for the barrier.","explain":true},
+    {"kind":"text","at":[49.3,17.9],"text":"WATCH: FIELD is a 24 V, 50 Hz square wave.\nWhile it is high, the LED carries 4.86 mA\nand LOGIC sits at 0.09 V. While it is low,\nLOGIC is 5 V. LOGIC falls within 0.1 µs when\nFIELD rises and rises 5 µs after FIELD\nfalls.\n\nTRY: set R1 to 100k. The LED only gets 0.23\nmA, and LOGIC only falls to 2.7 V instead of\n0.09 V.","explain":true},
+    {"kind":"text","at":[14,10.5],"text":"R1 sets the LED current from\nthe 24 V signal, so the LED\ngets 4.9 mA and not the full\n24 V.","explain":true},
+    {"kind":"text","at":[24,20.5],"text":"U1 carries the signal as light. Its\nphototransistor pulls LOGIC low when\nthe LED is on.","explain":true},
+    {"kind":"text","at":[41.5,8],"text":"R2 pulls LOGIC up to\n5 V when U1 is off.\nWhen U1 is on it\nwins and pulls LOGIC\nlow.","explain":true},
+    {"kind":"text","at":[11.5,22.5],"text":"RB stands in for the isolation\nbarrier. It gives the field\nside a ground reference\nwithout joining the two\ngrounds.","explain":true}
+  ]
+}

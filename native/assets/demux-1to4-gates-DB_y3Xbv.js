@@ -1,0 +1,73 @@
+var e=`{
+  "bsc": 1,
+  "name": "1-to-4 demultiplexer",
+  "category": "Combinational logic",
+  "description": "The data input DIN is steered to one of four outputs chosen by S1 S0: each output is an AND of DIN and a decoded select. Only the addressed output carries the 2 kHz data bursts, the others stay low.",
+  "sim": {"dt":0.000002,"speed":0.0004,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.000005}},
+  "parts": [
+    {"id":"VD","type":"vsquare","pins":[[5,10],[5,14]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"VS0","type":"vsquare","pins":[[5,23],[5,27]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VS1","type":"vsquare","pins":[[5,31],[5,35]],"p":{"vlo":0,"vhi":5,"freq":125}},
+    {"id":"N0","type":"gate","variant":"inv","pins":[[11,23],[17,23]]},
+    {"id":"N1","type":"gate","variant":"inv","pins":[[13,8],[19,8]]},
+    {"id":"A0","type":"gate","variant":"and3","pins":[[27,15],[27,13],[27,11],[33,13]]},
+    {"id":"RD0","type":"res","pins":[[36,13],[39,13]],"p":{"r":330}},
+    {"id":"D0","type":"led","pins":[[39,13],[43,13]],"p":{"color":"red"}},
+    {"id":"A1","type":"gate","variant":"and3","pins":[[27,18],[27,20],[27,22],[33,20]]},
+    {"id":"RD1","type":"res","pins":[[36,20],[39,20]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[39,20],[43,20]],"p":{"color":"green"}},
+    {"id":"A2","type":"gate","variant":"and3","pins":[[27,29],[27,27],[27,25],[33,27]]},
+    {"id":"RD2","type":"res","pins":[[36,27],[39,27]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[39,27],[43,27]],"p":{"color":"yellow"}},
+    {"id":"A3","type":"gate","variant":"and3","pins":[[27,32],[27,34],[27,36],[33,34]]},
+    {"id":"RD3","type":"res","pins":[[36,34],[39,34]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[39,34],[43,34]],"p":{"color":"blue"}},
+    {"id":"GND1","type":"gnd","pins":[[5,15]]},
+    {"id":"GND2","type":"gnd","pins":[[5,28]]},
+    {"id":"GND3","type":"gnd","pins":[[5,36]]},
+    {"id":"GND4","type":"gnd","pins":[[44,14]]},
+    {"id":"GND5","type":"gnd","pins":[[44,21]]},
+    {"id":"GND6","type":"gnd","pins":[[44,28]]},
+    {"id":"GND7","type":"gnd","pins":[[44,35]]}
+  ],
+  "wires": [
+    [33,13,36,13], [43,13,44,13], [44,13,44,14], [33,20,36,20], [43,20,44,20], [44,20,44,21],
+    [33,27,36,27], [43,27,44,27], [44,27,44,28], [33,34,36,34], [43,34,44,34], [44,34,44,35],
+    [5,14,5,15], [5,27,5,28], [5,35,5,36], [27,15,25,15], [25,15,25,18], [25,18,25,26], [25,26,25,29],
+    [25,29,25,32], [25,32,27,32], [25,18,27,18], [25,29,27,29], [25,26,22,26], [13,8,11,8], [19,8,19,13],
+    [19,13,19,20], [19,13,27,13], [19,20,27,20], [5,23,11,23], [17,23,17,25], [17,25,27,25],
+    [17,23,17,11], [17,11,27,11], [27,22,24,22], [27,36,24,36], [27,27,24,27], [24,27,24,34],
+    [24,34,27,34]
+  ],
+  "labels": [
+    {"name":"Y0","at":[33,13]},
+    {"name":"Y1","at":[33,20]},
+    {"name":"Y2","at":[33,27]},
+    {"name":"Y3","at":[33,34]},
+    {"name":"S1","at":[5,31]},
+    {"name":"S0","at":[5,23]},
+    {"name":"DIN","at":[5,10]},
+    {"name":"DIN","at":[22,26]},
+    {"name":"S1","at":[11,8]},
+    {"name":"S0","at":[24,22]},
+    {"name":"S0","at":[24,36]},
+    {"name":"S1","at":[24,27]}
+  ],
+  "probes": [
+    {"label":"DIN","kind":"v","at":[5,10]},
+    {"label":"S0","kind":"v","at":[5,23]},
+    {"label":"S1","kind":"v","at":[5,31]},
+    {"label":"Y0","kind":"v","at":[33,13]},
+    {"label":"Y1","kind":"v","at":[33,20]},
+    {"label":"Y2","kind":"v","at":[33,27]},
+    {"label":"Y3","kind":"v","at":[33,34]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.4,0.2],"text":"WHAT IT DOES: a demultiplexer\\n(demux) sends one input, DIN, to one\\nof four outputs, Y0 to Y3. The\\nselect inputs S1 and S0 are a 2-bit\\naddress that says which one. The\\nother three stay low.","explain":true},
+    {"kind":"text","at":[12.9,0.2],"text":"HOW IT WORKS: each output has a three-input AND gate: DIN plus the two select lines, in\\nthe form that is all 1s only for its own address (the inverters N0 and N1 supply the\\nNOTs). A3 sees S1 and S0 directly, so it is open only at S1S0=11. A0 sees both inverted,\\nso only at 00. A1 (S0 and NOT S1) opens at 01 and A2 (S1 and NOT S0) at 10. An open gate\\ncopies DIN. A closed gate outputs 0. At S1S0=11 with DIN=1 (0.1 ms) only A3 has all three\\ninputs high, so Y3 goes to 4.7 V and D3 lights, while Y0, Y1 and Y2 stay at 0 V.","explain":true},
+    {"kind":"text","at":[36.9,0.2],"text":"WATCH: DIN is a 2 kHz square wave. The address runs 11, 10, 01, 00 in 2 ms steps, so the\\nbursts move from Y3 (0 to 2 ms) to Y2, Y1 and Y0 (6 to 8 ms). At 2.1 ms Y2 is 4.6 V and\\nthe other three outputs are 0 V. Between DIN pulses (0.3 ms) all four are low.\\n\\nTRY: set VS0's vlo to 5 V so S0 stays 1. The address is then only 11 or 01, so the bursts\\nappear at Y3 and then at Y1. Y2 and Y0 never move.","explain":true},
+    {"kind":"text","at":[9,38],"text":"N0 and N1 invert S0 and S1, so every AND gate can be\\ngiven an input that is high exactly at its own address.","explain":true},
+    {"kind":"text","at":[47,10],"text":"A0 to A3 are the four output\\ngates, one per address (00, 01,\\n10, 11). Each LED shows one\\noutput through a 330 Ω resistor.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,5116 @@
+{
+ "jfet": {
+  "_doc": "JFET datasheet limits: idss [min,max] A at VGS=0, vgsoff [min,max] |V|. fetched=true: the PDF was fetched and the values read on 2026-10-31.",
+  "J111": {
+   "ch": "n",
+   "idss": [
+    0.02,
+    null
+   ],
+   "vgsoff": [
+    3,
+    10
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j111-d.pdf",
+   "fetched": true,
+   "mpn": "J111"
+  },
+  "J112": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    null
+   ],
+   "vgsoff": [
+    1,
+    5
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j111-d.pdf",
+   "fetched": true,
+   "mpn": "J112"
+  },
+  "J113": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    null
+   ],
+   "vgsoff": [
+    0.5,
+    3
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j111-d.pdf",
+   "fetched": true,
+   "mpn": "J113"
+  },
+  "J201": {
+   "ch": "n",
+   "idss": [
+    0.0002,
+    0.001
+   ],
+   "vgsoff": [
+    0.3,
+    1.5
+   ],
+   "url": "https://neurophysics.ucsd.edu/Manuals/Siliconix/J:SST 201 Series.pdf",
+   "fetched": true,
+   "mpn": "J201",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J202": {
+   "ch": "n",
+   "idss": [
+    0.0009,
+    0.0045
+   ],
+   "vgsoff": [
+    0.8,
+    4
+   ],
+   "url": "https://neurophysics.ucsd.edu/Manuals/Siliconix/J:SST 201 Series.pdf",
+   "fetched": true,
+   "mpn": "J202",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J210": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.015
+   ],
+   "vgsoff": [
+    1,
+    3
+   ],
+   "url": "https://www.mouser.com/datasheet/2/676/jfet_j210_j211_j212_interfet-2887995.pdf",
+   "fetched": true,
+   "mpn": "J210",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J211": {
+   "ch": "n",
+   "idss": [
+    0.007,
+    0.02
+   ],
+   "vgsoff": [
+    2.5,
+    4.5
+   ],
+   "url": "https://www.mouser.com/datasheet/2/676/jfet_j210_j211_j212_interfet-2887995.pdf",
+   "fetched": true,
+   "mpn": "J211",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J212": {
+   "ch": "n",
+   "idss": [
+    0.015,
+    0.04
+   ],
+   "vgsoff": [
+    4,
+    6
+   ],
+   "url": "https://www.mouser.com/datasheet/2/676/jfet_j210_j211_j212_interfet-2887995.pdf",
+   "fetched": true,
+   "mpn": "J212",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J308": {
+   "ch": "n",
+   "idss": [
+    0.012,
+    0.06
+   ],
+   "vgsoff": [
+    1,
+    6.5
+   ],
+   "url": "https://www.qsl.net/o/on7pc/datasheet/transistors/J308-D.pdf",
+   "fetched": true,
+   "mpn": "J308",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS 12-60 mA, VGS(off) -1 to -6.5 V"
+  },
+  "J309": {
+   "ch": "n",
+   "idss": [
+    0.012,
+    0.03
+   ],
+   "vgsoff": [
+    1,
+    4
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j309-d.pdf",
+   "fetched": true,
+   "mpn": "J309"
+  },
+  "J310": {
+   "ch": "n",
+   "idss": [
+    0.024,
+    0.06
+   ],
+   "vgsoff": [
+    2,
+    6.5
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j309-d.pdf",
+   "fetched": true,
+   "mpn": "J310"
+  },
+  "MMBFJ310": {
+   "ch": "n",
+   "idss": [
+    0.024,
+    0.06
+   ],
+   "vgsoff": [
+    2,
+    6.5
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbfj309lt1-d.pdf",
+   "fetched": true,
+   "mpn": "MMBFJ310",
+   "same_as": "J310",
+   "mfg": "ON Semiconductor"
+  },
+  "MMBFJ309": {
+   "ch": "n",
+   "idss": [
+    0.012,
+    0.03
+   ],
+   "vgsoff": [
+    1,
+    4
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbfj309lt1-d.pdf",
+   "fetched": true,
+   "mpn": "MMBFJ309",
+   "same_as": "J309",
+   "mfg": "ON Semiconductor"
+  },
+  "2N5457": {
+   "ch": "n",
+   "idss": [
+    0.001,
+    0.005
+   ],
+   "vgsoff": [
+    0.5,
+    6
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5457-d.pdf",
+   "fetched": true,
+   "mpn": "2N5457"
+  },
+  "2N5458": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.009
+   ],
+   "vgsoff": [
+    1,
+    7
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5457-d.pdf",
+   "fetched": true,
+   "mpn": "2N5458"
+  },
+  "2N5459": {
+   "ch": "n",
+   "idss": [
+    0.004,
+    0.016
+   ],
+   "vgsoff": [
+    2,
+    8
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5457-d.pdf",
+   "fetched": false,
+   "mpn": "2N5459",
+   "fetch_note": "datasheet fetched; values [16.0] not found in its table text (check by eye)",
+   "not_in_doc": true
+  },
+  "MMBF5457": {
+   "ch": "n",
+   "idss": [
+    0.001,
+    0.005
+   ],
+   "vgsoff": [
+    0.5,
+    6
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbf5457-d.pdf",
+   "fetched": false,
+   "mpn": "MMBF5457",
+   "mfg": "ON Semiconductor"
+  },
+  "2N5484": {
+   "ch": "n",
+   "idss": [
+    0.001,
+    0.005
+   ],
+   "vgsoff": [
+    0.3,
+    3
+   ],
+   "url": "https://www.next.gr/components-datasheets/2N5484.pdf",
+   "fetched": true,
+   "mpn": "2N5484",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N5485": {
+   "ch": "n",
+   "idss": [
+    0.004,
+    0.01
+   ],
+   "vgsoff": [
+    0.5,
+    4
+   ],
+   "url": "https://www.next.gr/components-datasheets/2N5484.pdf",
+   "fetched": true,
+   "mpn": "2N5485",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N5486": {
+   "ch": "n",
+   "idss": [
+    0.008,
+    0.02
+   ],
+   "vgsoff": [
+    2,
+    6
+   ],
+   "url": "https://www.next.gr/components-datasheets/2N5484.pdf",
+   "fetched": true,
+   "mpn": "2N5486",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "MPF102": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.02
+   ],
+   "vgsoff": [
+    null,
+    8
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mpf102-d.pdf",
+   "fetched": true,
+   "mpn": "MPF102"
+  },
+  "2N3819": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.02
+   ],
+   "vgsoff": [
+    3,
+    8
+   ],
+   "url": "https://www.dmf.unisalento.it/~panareo/Data_Sheet/2N3819.pdf",
+   "fetched": true,
+   "mpn": "2N3819",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N4416": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    0.015
+   ],
+   "vgsoff": [
+    2.5,
+    6
+   ],
+   "url": "https://physicscourses.colorado.edu/phys3330/phys3330_fa09/pdfdocs/2N4416a.pdf",
+   "fetched": true,
+   "mpn": "2N4416",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay 70242: IDSS 5-15 mA, VGS(off) -2.5 to -6 V"
+  },
+  "2N4416A": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    0.015
+   ],
+   "vgsoff": [
+    2.5,
+    6
+   ],
+   "url": "https://physicscourses.colorado.edu/phys3330/phys3330_fa09/pdfdocs/2N4416a.pdf",
+   "fetched": true,
+   "mpn": "2N4416A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay 70242: IDSS 5-15 mA, VGS(off) -2.5 to -6 V"
+  },
+  "2N4391": {
+   "ch": "n",
+   "idss": [
+    0.05,
+    0.15
+   ],
+   "vgsoff": [
+    4,
+    10
+   ],
+   "url": "https://pdf.direnc.net/upload/2n4393-datasheet.pdf",
+   "fetched": true,
+   "mpn": "2N4391",
+   "url_note": "Vishay Siliconix 2N/PN/SST4391 series datasheet (third-party copy; vishay.com no longer hosts it)"
+  },
+  "2N4392": {
+   "ch": "n",
+   "idss": [
+    0.025,
+    0.075
+   ],
+   "vgsoff": [
+    2,
+    5
+   ],
+   "url": "https://pdf.direnc.net/upload/2n4393-datasheet.pdf",
+   "fetched": true,
+   "mpn": "2N4392",
+   "url_note": "Vishay Siliconix 2N/PN/SST4391 series datasheet (third-party copy; vishay.com no longer hosts it)"
+  },
+  "2N4393": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    0.03
+   ],
+   "vgsoff": [
+    0.5,
+    3
+   ],
+   "url": "https://pdf.direnc.net/upload/2n4393-datasheet.pdf",
+   "fetched": true,
+   "mpn": "2N4393",
+   "url_note": "Vishay Siliconix 2N/PN/SST4391 series datasheet (third-party copy; vishay.com no longer hosts it)"
+  },
+  "MMBF4391": {
+   "ch": "n",
+   "idss": [
+    0.05,
+    0.15
+   ],
+   "vgsoff": [
+    4,
+    10
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbf4391lt1-d.pdf",
+   "fetched": true,
+   "mpn": "MMBF4391",
+   "same_as": "2N4391",
+   "mfg": "ON Semiconductor"
+  },
+  "MMBF4392": {
+   "ch": "n",
+   "idss": [
+    0.025,
+    0.075
+   ],
+   "vgsoff": [
+    2,
+    5
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbf4391lt1-d.pdf",
+   "fetched": true,
+   "mpn": "MMBF4392",
+   "mfg": "ON Semiconductor"
+  },
+  "MMBF4393": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    0.03
+   ],
+   "vgsoff": [
+    0.5,
+    3
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbf4391lt1-d.pdf",
+   "fetched": true,
+   "mpn": "MMBF4393",
+   "mfg": "ON Semiconductor"
+  },
+  "PMBF4393": {
+   "ch": "n",
+   "idss": [
+    0.005,
+    0.03
+   ],
+   "vgsoff": [
+    0.5,
+    3
+   ],
+   "url": "https://assets.nexperia.com/documents/data-sheet/PMBF4391_4392_4393.pdf",
+   "fetched": false,
+   "mpn": "PMBF4393"
+  },
+  "2N4117": {
+   "ch": "n",
+   "idss": [
+    3e-05,
+    9e-05
+   ],
+   "vgsoff": [
+    0.6,
+    1.8
+   ],
+   "url": "https://mouser.com/datasheet/2/676/InterFET_2N4117_19A r01 (2)-1217134.pdf",
+   "fetched": true,
+   "mpn": "2N4117",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET / Calogic: IDSS 0.03-0.09 mA (4117); VGS(off) 0.6-1.8 / 1-3 / 2-6 V; PN parts share the table"
+  },
+  "2N4118": {
+   "ch": "n",
+   "idss": [
+    8e-05,
+    0.00024
+   ],
+   "vgsoff": [
+    1,
+    3
+   ],
+   "url": "https://mouser.com/datasheet/2/676/InterFET_2N4117_19A r01 (2)-1217134.pdf",
+   "fetched": true,
+   "mpn": "2N4118",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET / Calogic: IDSS 0.03-0.09 mA (4117); VGS(off) 0.6-1.8 / 1-3 / 2-6 V; PN parts share the table"
+  },
+  "2N4119": {
+   "ch": "n",
+   "idss": [
+    0.0002,
+    0.0006
+   ],
+   "vgsoff": [
+    2,
+    6
+   ],
+   "url": "https://mouser.com/datasheet/2/676/InterFET_2N4117_19A r01 (2)-1217134.pdf",
+   "fetched": true,
+   "mpn": "2N4119",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET / Calogic: IDSS 0.03-0.09 mA (4117); VGS(off) 0.6-1.8 / 1-3 / 2-6 V; PN parts share the table"
+  },
+  "PN4117": {
+   "ch": "n",
+   "idss": [
+    3e-05,
+    9e-05
+   ],
+   "vgsoff": [
+    0.6,
+    1.8
+   ],
+   "url": "https://mouser.com/datasheet/2/676/InterFET_2N4117_19A r01 (2)-1217134.pdf",
+   "fetched": true,
+   "mpn": "PN4117",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET / Calogic: IDSS 0.03-0.09 mA (4117); VGS(off) 0.6-1.8 / 1-3 / 2-6 V; PN parts share the table"
+  },
+  "2N4338": {
+   "ch": "n",
+   "idss": [
+    0.0002,
+    0.0006
+   ],
+   "vgsoff": [
+    0.3,
+    1
+   ],
+   "url": "https://www.mouser.com/datasheet/2/676/jfet_2n4338_2n4339_interfet-2888176.pdf",
+   "fetched": true,
+   "mpn": "2N4338",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET: 2N4338 0.2-0.6 mA / -0.3 to -1 V; 2N4339 0.5-1.5 mA / -0.6 to -1.8 V"
+  },
+  "2N4339": {
+   "ch": "n",
+   "idss": [
+    0.0005,
+    0.0015
+   ],
+   "vgsoff": [
+    0.6,
+    1.8
+   ],
+   "url": "https://www.mouser.com/datasheet/2/676/jfet_2n4338_2n4339_interfet-2888176.pdf",
+   "fetched": true,
+   "mpn": "2N4339",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; InterFET: 2N4338 0.2-0.6 mA / -0.3 to -1 V; 2N4339 0.5-1.5 mA / -0.6 to -1.8 V"
+  },
+  "2N4856": {
+   "ch": "n",
+   "idss": [
+    0.05,
+    null
+   ],
+   "vgsoff": [
+    4,
+    10
+   ],
+   "url": "https://pccomponents.com/datasheets/SILIC-2N4856A.pdf",
+   "fetched": true,
+   "mpn": "2N4856",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS min 50 / 20 / 8 mA, VGS(off) 4-10 / 2-6 / 0.8-4 V"
+  },
+  "2N4857": {
+   "ch": "n",
+   "idss": [
+    0.02,
+    0.1
+   ],
+   "vgsoff": [
+    2,
+    6
+   ],
+   "url": "https://pccomponents.com/datasheets/SILIC-2N4856A.pdf",
+   "fetched": true,
+   "mpn": "2N4857",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS min 50 / 20 / 8 mA, VGS(off) 4-10 / 2-6 / 0.8-4 V"
+  },
+  "2N4858": {
+   "ch": "n",
+   "idss": [
+    0.008,
+    0.08
+   ],
+   "vgsoff": [
+    0.8,
+    4
+   ],
+   "url": "https://pccomponents.com/datasheets/SILIC-2N4856A.pdf",
+   "fetched": true,
+   "mpn": "2N4858",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS min 50 / 20 / 8 mA, VGS(off) 4-10 / 2-6 / 0.8-4 V"
+  },
+  "2N5911": {
+   "ch": "n",
+   "idss": [
+    0.007,
+    0.04
+   ],
+   "vgsoff": [
+    1,
+    5
+   ],
+   "url": "https://www.mouser.com/datasheet/2/1442/LS5911SeriesDSRevA9-3180093.pdf",
+   "fetched": true,
+   "mpn": "2N5911",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Linear Systems LS5911 series, the drop-in replacement for 2N5911/2N5912: IDSS 7-40 mA, VGS(off) -1 to -5 V"
+  },
+  "2N5912": {
+   "ch": "n",
+   "idss": [
+    0.007,
+    0.04
+   ],
+   "vgsoff": [
+    1,
+    5
+   ],
+   "url": "https://www.mouser.com/datasheet/2/1442/LS5911SeriesDSRevA9-3180093.pdf",
+   "fetched": true,
+   "mpn": "2N5912",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Linear Systems LS5911 series, the drop-in replacement for 2N5911/2N5912: IDSS 7-40 mA, VGS(off) -1 to -5 V"
+  },
+  "BF245A": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.0065
+   ],
+   "vgsoff": [
+    0.25,
+    8
+   ],
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Fet/BF245A-B-C_2.pdf",
+   "fetched": true,
+   "mpn": "BF245A",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "BF245B": {
+   "ch": "n",
+   "idss": [
+    0.006,
+    0.015
+   ],
+   "vgsoff": [
+    0.25,
+    8
+   ],
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Fet/BF245A-B-C_2.pdf",
+   "fetched": true,
+   "mpn": "BF245B",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "BF245C": {
+   "ch": "n",
+   "idss": [
+    0.012,
+    0.025
+   ],
+   "vgsoff": [
+    0.25,
+    8
+   ],
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Fet/BF245A-B-C_2.pdf",
+   "fetched": true,
+   "mpn": "BF245C",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "BF245": {
+   "ch": "n",
+   "idss": [
+    0.002,
+    0.025
+   ],
+   "vgsoff": [
+    0.25,
+    8
+   ],
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Fet/BF245A-B-C_2.pdf",
+   "fetched": true,
+   "mpn": "BF245",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "BF256A": {
+   "ch": "n",
+   "idss": [
+    0.003,
+    0.007
+   ],
+   "vgsoff": [
+    0.5,
+    8
+   ],
+   "url": "https://datasheetspdf.com/pdf/126093/FairchildSemiconductor/BF256A/1",
+   "fetched": true,
+   "mpn": "BF256A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS A 3-7, B 6-13, C 11-18 mA; VGS(off) -0.5 to -8 V"
+  },
+  "BF256B": {
+   "ch": "n",
+   "idss": [
+    0.006,
+    0.013
+   ],
+   "vgsoff": [
+    0.5,
+    8
+   ],
+   "url": "https://datasheetspdf.com/pdf/126093/FairchildSemiconductor/BF256A/1",
+   "fetched": true,
+   "mpn": "BF256B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS A 3-7, B 6-13, C 11-18 mA; VGS(off) -0.5 to -8 V"
+  },
+  "BF256C": {
+   "ch": "n",
+   "idss": [
+    0.011,
+    0.018
+   ],
+   "vgsoff": [
+    0.5,
+    8
+   ],
+   "url": "https://datasheetspdf.com/pdf/126093/FairchildSemiconductor/BF256A/1",
+   "fetched": true,
+   "mpn": "BF256C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS A 3-7, B 6-13, C 11-18 mA; VGS(off) -0.5 to -8 V"
+  },
+  "BF256": {
+   "ch": "n",
+   "idss": [
+    0.003,
+    0.018
+   ],
+   "vgsoff": [
+    0.5,
+    8
+   ],
+   "url": "https://datasheetspdf.com/pdf/126093/FairchildSemiconductor/BF256A/1",
+   "fetched": true,
+   "mpn": "BF256",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS A 3-7, B 6-13, C 11-18 mA; VGS(off) -0.5 to -8 V"
+  },
+  "2SK170": {
+   "ch": "n",
+   "idss": [
+    0.0026,
+    0.02
+   ],
+   "vgsoff": [
+    0.2,
+    1.5
+   ],
+   "url": "https://xdevs.com/doc/Keithley/2182A/doc/2SK170.pdf",
+   "fetched": true,
+   "mpn": "2SK170",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2SK170BL": {
+   "ch": "n",
+   "idss": [
+    0.006,
+    0.012
+   ],
+   "vgsoff": [
+    0.2,
+    1.5
+   ],
+   "url": "https://xdevs.com/doc/Keithley/2182A/doc/2SK170.pdf",
+   "fetched": true,
+   "mpn": "2SK170BL",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2SK170GR": {
+   "ch": "n",
+   "idss": [
+    0.0026,
+    0.0065
+   ],
+   "vgsoff": [
+    0.2,
+    1.5
+   ],
+   "url": "https://xdevs.com/doc/Keithley/2182A/doc/2SK170.pdf",
+   "fetched": true,
+   "mpn": "2SK170GR",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "LSK170A": {
+   "ch": "n",
+   "idss": [
+    0.0026,
+    0.0065
+   ],
+   "vgsoff": [
+    0.2,
+    2
+   ],
+   "url": "https://www.mouser.com/pdfDocs/LSK170SeriesDSRevA22.pdf",
+   "fetched": true,
+   "mpn": "LSK170A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; A 2.6-6.5, B 6-12, C 10-20 mA; VGS(off) -0.2 to -2 V"
+  },
+  "LSK170B": {
+   "ch": "n",
+   "idss": [
+    0.006,
+    0.012
+   ],
+   "vgsoff": [
+    0.2,
+    2
+   ],
+   "url": "https://www.mouser.com/pdfDocs/LSK170SeriesDSRevA22.pdf",
+   "fetched": true,
+   "mpn": "LSK170B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; A 2.6-6.5, B 6-12, C 10-20 mA; VGS(off) -0.2 to -2 V"
+  },
+  "LSK170C": {
+   "ch": "n",
+   "idss": [
+    0.01,
+    0.02
+   ],
+   "vgsoff": [
+    0.2,
+    2
+   ],
+   "url": "https://www.mouser.com/pdfDocs/LSK170SeriesDSRevA22.pdf",
+   "fetched": true,
+   "mpn": "LSK170C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; A 2.6-6.5, B 6-12, C 10-20 mA; VGS(off) -0.2 to -2 V"
+  },
+  "2SK30A": {
+   "ch": "n",
+   "idss": [
+    0.0003,
+    0.0065
+   ],
+   "vgsoff": [
+    0.4,
+    5
+   ],
+   "url": "https://www.retroamplis.com/WebRoot/StoreES2/Shops/62070367/MediaGallery/Datasheets/2SK30A_-_TGS.pdf",
+   "fetched": true,
+   "mpn": "2SK30A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; R 0.3-0.75 ... GR 2.6-6.5 mA; VGS(off) -0.4 to -5 V"
+  },
+  "2SK117": {
+   "ch": "n",
+   "idss": [
+    0.0012,
+    0.014
+   ],
+   "vgsoff": [
+    0.2,
+    1.5
+   ],
+   "url": "https://datasheetspdf.com/pdf/202192/ToshibaSemiconductor/2SK117/1",
+   "fetched": true,
+   "mpn": "2SK117",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Y 1.2-3, GR 2.6-6.5, BL 6-14 mA; VGS(off) -0.2 to -1.5 V"
+  },
+  "U309": {
+   "ch": "n",
+   "idss": [
+    0.012,
+    0.03
+   ],
+   "vgsoff": [
+    1,
+    4
+   ],
+   "url": "https://www.farnell.com/datasheets/19056.pdf",
+   "fetched": true,
+   "mpn": "U309",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay J/SST/U308 series: U309 12-30 mA / -1 to -4 V, U310 24-60 mA / -2.5 to -6 V"
+  },
+  "U310": {
+   "ch": "n",
+   "idss": [
+    0.024,
+    0.06
+   ],
+   "vgsoff": [
+    2.5,
+    6
+   ],
+   "url": "https://www.farnell.com/datasheets/19056.pdf",
+   "fetched": true,
+   "mpn": "U310",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay J/SST/U308 series: U309 12-30 mA / -1 to -4 V, U310 24-60 mA / -2.5 to -6 V"
+  },
+  "BF862": {
+   "ch": "n",
+   "idss": [
+    0.01,
+    0.025
+   ],
+   "vgsoff": [
+    0.3,
+    1.2
+   ],
+   "url": "https://datasheet.chipsmall.com/BF862-215/167519.pdf",
+   "fetched": true,
+   "mpn": "BF862",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; NXP: IDSS 10-25 mA, VGS(off) 0.3-1.2 V"
+  },
+  "J107": {
+   "ch": "n",
+   "idss": [
+    0.1,
+    null
+   ],
+   "vgsoff": [
+    0.5,
+    4.5
+   ],
+   "url": "https://www.onsemi.com/pdf/datasheet/j105-d.pdf",
+   "fetched": false,
+   "mpn": "J107"
+  },
+  "J108": {
+   "ch": "n",
+   "idss": [
+    0.08,
+    null
+   ],
+   "vgsoff": [
+    3,
+    10
+   ],
+   "url": "https://dtsheet.com/doc/203509/philips-j108",
+   "fetched": true,
+   "mpn": "J108",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J109": {
+   "ch": "n",
+   "idss": [
+    0.04,
+    null
+   ],
+   "vgsoff": [
+    2,
+    6
+   ],
+   "url": "https://dtsheet.com/doc/203509/philips-j108",
+   "fetched": true,
+   "mpn": "J109",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J110": {
+   "ch": "n",
+   "idss": [
+    0.01,
+    null
+   ],
+   "vgsoff": [
+    0.5,
+    4
+   ],
+   "url": "https://dtsheet.com/doc/203509/philips-j108",
+   "fetched": true,
+   "mpn": "J110",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N3820": {
+   "ch": "p",
+   "idss": [
+    0.0003,
+    0.015
+   ],
+   "vgsoff": [
+    null,
+    8
+   ],
+   "url": "https://datasheets.globalspec.com/ds/central-semiconductor/2n3820/6cbc2faf-3547-450f-add4-ab0c957ed475",
+   "fetched": true,
+   "mpn": "2N3820",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; IDSS 0.3-15 mA, VGS(off) up to 8 V (P-channel)"
+  },
+  "J174": {
+   "ch": "p",
+   "idss": [
+    0.02,
+    0.1
+   ],
+   "vgsoff": [
+    5,
+    10
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "J174",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J175": {
+   "ch": "p",
+   "idss": [
+    0.007,
+    0.07
+   ],
+   "vgsoff": [
+    3,
+    6
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "J175",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J176": {
+   "ch": "p",
+   "idss": [
+    0.002,
+    0.025
+   ],
+   "vgsoff": [
+    1,
+    4
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "J176",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J177": {
+   "ch": "p",
+   "idss": [
+    0.0015,
+    0.02
+   ],
+   "vgsoff": [
+    0.8,
+    2.5
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "J177",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "MMBFJ175": {
+   "ch": "p",
+   "idss": [
+    0.007,
+    0.07
+   ],
+   "vgsoff": [
+    3,
+    6
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "MMBFJ175",
+   "same_as": "J175",
+   "mfg": "ON Semiconductor",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "MMBFJ177": {
+   "ch": "p",
+   "idss": [
+    0.0015,
+    0.02
+   ],
+   "vgsoff": [
+    0.8,
+    2.5
+   ],
+   "url": "https://static.chipdip.ru/lib/310/DOC000310097.pdf",
+   "fetched": true,
+   "mpn": "MMBFJ177",
+   "same_as": "J177",
+   "mfg": "ON Semiconductor",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "J270": {
+   "ch": "p",
+   "idss": [
+    0.002,
+    0.015
+   ],
+   "vgsoff": [
+    0.5,
+    2
+   ],
+   "url": "https://www.ioa.s.u-tokyo.ac.jp/kibans/anir/detector/vishay_J270_70258.pdf",
+   "fetched": true,
+   "mpn": "J270",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay 70258: J270 2-15 mA / 0.5-2 V, J271 6-50 mA / 1.5-4.5 V"
+  },
+  "J271": {
+   "ch": "p",
+   "idss": [
+    0.006,
+    0.05
+   ],
+   "vgsoff": [
+    1.5,
+    4.5
+   ],
+   "url": "https://www.ioa.s.u-tokyo.ac.jp/kibans/anir/detector/vishay_J270_70258.pdf",
+   "fetched": true,
+   "mpn": "J271",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Vishay 70258: J270 2-15 mA / 0.5-2 V, J271 6-50 mA / 1.5-4.5 V"
+  },
+  "2N5460": {
+   "ch": "p",
+   "idss": [
+    0.001,
+    0.005
+   ],
+   "vgsoff": [
+    0.75,
+    6
+   ],
+   "url": "https://my.centralsemi.com/datasheets/2N5460-5462.PDF",
+   "fetched": true,
+   "mpn": "2N5460",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N5461": {
+   "ch": "p",
+   "idss": [
+    0.002,
+    0.009
+   ],
+   "vgsoff": [
+    1,
+    7.5
+   ],
+   "url": "https://my.centralsemi.com/datasheets/2N5460-5462.PDF",
+   "fetched": true,
+   "mpn": "2N5461",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2N5462": {
+   "ch": "p",
+   "idss": [
+    0.004,
+    0.016
+   ],
+   "vgsoff": [
+    1.8,
+    9
+   ],
+   "url": "https://my.centralsemi.com/datasheets/2N5460-5462.PDF",
+   "fetched": true,
+   "mpn": "2N5462",
+   "read_via": "web search 2026-10-31: the datasheet's IDSS / VGS(off) table rows quoted from this document"
+  },
+  "2SJ74": {
+   "ch": "p",
+   "idss": [
+    0.0026,
+    0.02
+   ],
+   "vgsoff": [
+    0.15,
+    2
+   ],
+   "url": "https://html.alldatasheet.vn/html-pdf/212909/TOSHIBA/2SJ74_07/295/1/2SJ74_07.html",
+   "fetched": true,
+   "mpn": "2SJ74",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; GR/BL/V 2.6-20 mA; VGS(off) 0.15-2 V"
+  }
+ },
+ "pnp": {
+  "_doc": "BJT datasheet limits: hfe = [[Ic A, |Vce| V, min, max], ...] (min/max null = not specified), vceo V. fetched=true: the PDF was fetched and the table read on 2026-10-31; otherwise the maker's limits as known, URL given.",
+  "2N3906": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf",
+   "fetched": true,
+   "mpn": "2N3906"
+  },
+  "MMBT3906": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1122/MMBT3906.pdf",
+   "fetched": true,
+   "mpn": "MMBT3906",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 100-300 at 10 mA / 1 V"
+  },
+  "PN3906": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf",
+   "fetched": false,
+   "mpn": "PN3906",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N2907A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2907a-d.pdf",
+   "fetched": true,
+   "mpn": "2N2907A"
+  },
+  "2N2907": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2907a-d.pdf",
+   "fetched": true,
+   "mpn": "2N2907"
+  },
+  "PN2907A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2907a-d.pdf",
+   "fetched": false,
+   "mpn": "PN2907A",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "MMBT2907A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/826/MMBT2907A.pdf",
+   "fetched": true,
+   "mpn": "MMBT2907A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 100-300 at 150 mA / 10 V, VCEO 60 V"
+  },
+  "2N2905A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2907a-d.pdf",
+   "fetched": false,
+   "mpn": "2N2905A",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N2905": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2907a-d.pdf",
+   "fetched": false,
+   "mpn": "2N2905",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N4403": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf",
+   "fetched": true,
+   "mpn": "2N4403"
+  },
+  "MMBT4403": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n4403-d.pdf",
+   "fetched": false,
+   "mpn": "MMBT4403",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N4125": {
+   "hfe": [
+    [
+     0.002,
+     1,
+     50,
+     150
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n4125-d.pdf",
+   "fetched": false,
+   "mpn": "2N4125"
+  },
+  "2N5086": {
+   "hfe": [
+    [
+     0.0001,
+     5,
+     150,
+     500
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5087-d.pdf",
+   "fetched": false,
+   "mpn": "2N5086",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N5087": {
+   "hfe": [
+    [
+     0.0001,
+     5,
+     250,
+     800
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5087-d.pdf",
+   "fetched": true,
+   "mpn": "2N5087"
+  },
+  "2N5400": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     40,
+     180
+    ]
+   ],
+   "vceo": 120,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5400-d.pdf",
+   "fetched": true,
+   "mpn": "2N5400"
+  },
+  "2N5401": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     60,
+     240
+    ]
+   ],
+   "vceo": 150,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5401-d.pdf",
+   "fetched": true,
+   "mpn": "2N5401"
+  },
+  "MMBT5401": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     60,
+     240
+    ]
+   ],
+   "vceo": 150,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5401-d.pdf",
+   "fetched": false,
+   "mpn": "MMBT5401",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N3702": {
+   "hfe": [
+    [
+     0.05,
+     5,
+     60,
+     300
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://static.rapidonline.com/pdf/81-0270.pdf",
+   "fetched": true,
+   "mpn": "2N3702",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; CDIL: 60-300 / 30-150 at 50 mA / 5 V"
+  },
+  "2N3703": {
+   "hfe": [
+    [
+     0.05,
+     5,
+     30,
+     150
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://static.rapidonline.com/pdf/81-0270.pdf",
+   "fetched": true,
+   "mpn": "2N3703",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; CDIL: 60-300 / 30-150 at 50 mA / 5 V"
+  },
+  "BC556": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     460
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC556",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC556A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     220
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC556A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC556B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     180,
+     460
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC556B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC557": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC557",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC557A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     220
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC557A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC557B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     180,
+     460
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC557B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC557C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC557C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC558": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC558",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC558A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     220
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC558A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC558B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     180,
+     460
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC558B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC558C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC558C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC559": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC559",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC559A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     220
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC559A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC559B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     180,
+     460
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC559B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC559C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC559C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC560": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC560",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC560A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     120,
+     220
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC560A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC560B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     180,
+     460
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC560B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC560C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://components101.com/sites/default/files/component_datasheet/BC557 Datasheet.pdf",
+   "fetched": true,
+   "mpn": "BC560C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC556-560: A 110-220, B 200-450, C 420-800 (onsemi BC556B sheet: A 120-220, B 180-460); limits kept at the onsemi values, both inside the check tolerance"
+  },
+  "BC327": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     630
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC327",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC327-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC327-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC327-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC327-25",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC327-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     630
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC327-40",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC328": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     630
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC328",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC328-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC328-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC328-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC328-25",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC328-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     630
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.mikrocontroller.net/attachment/18117/BC327.PDF",
+   "fetched": true,
+   "mpn": "BC328-40",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC807": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     600
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc807-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC807"
+  },
+  "BC807-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc807-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC807-16"
+  },
+  "BC807-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc807-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC807-25"
+  },
+  "BC807-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     600
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc807-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC807-40"
+  },
+  "BC856": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     475
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC856",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC856A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     250
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC856A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC856B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     220,
+     475
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC856B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC857": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC857",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC857A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC857A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC857B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     220,
+     475
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC857B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC857C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC857C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC858": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC858",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC858A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     250
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC858A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC858B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     220,
+     475
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC858B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC858C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC858C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC859": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC859",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC859A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     250
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC859A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC859B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     220,
+     475
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC859B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC859C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC859C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC860": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC860",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC860A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     125,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC860A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC860B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     220,
+     475
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC860B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BC860C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://docs.rs-online.com/3392/0900766b812cf61b.pdf",
+   "fetched": true,
+   "mpn": "BC860C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips / Semtech BC856-860: A 125-250, B 220-475, C 420-800 at 2 mA / 5 V (Fairchild uses 110-220 / 200-450 / 420-800)"
+  },
+  "BD136": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd136-d.pdf",
+   "fetched": true,
+   "mpn": "BD136"
+  },
+  "BD138": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd136-d.pdf",
+   "fetched": true,
+   "mpn": "BD138"
+  },
+  "BD140": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd136-d.pdf",
+   "fetched": true,
+   "mpn": "BD140"
+  },
+  "BD140-16": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     100,
+     250
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://pdf.direnc.net/upload/bd140-transistor-bjt-pnp-to-126-datasheet.pdf",
+   "fetched": true,
+   "mpn": "BD140-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; ST BD135-140: -10 63-160, -16 100-250 at 150 mA / 2 V"
+  },
+  "BD140-10": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     63,
+     160
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://pdf.direnc.net/upload/bd140-transistor-bjt-pnp-to-126-datasheet.pdf",
+   "fetched": true,
+   "mpn": "BD140-10",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; ST BD135-140: -10 63-160, -16 100-250 at 150 mA / 2 V"
+  },
+  "TIP32": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP32"
+  },
+  "TIP32A": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP32A"
+  },
+  "TIP32B": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP32B"
+  },
+  "TIP32C": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP32C"
+  },
+  "TIP42": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP42"
+  },
+  "TIP42A": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP42A"
+  },
+  "TIP42B": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP42B"
+  },
+  "TIP42C": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP42C"
+  },
+  "TIP125": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP125"
+  },
+  "TIP126": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP126"
+  },
+  "TIP127": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP127"
+  },
+  "TIP145": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP145",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "TIP146": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP146",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "TIP147": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP147",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "MJE2955T": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje2955t-d.pdf",
+   "fetched": true,
+   "mpn": "MJE2955T"
+  },
+  "MJ2955": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf",
+   "fetched": true,
+   "mpn": "MJ2955"
+  },
+  "TIP2955": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip3055-d.pdf",
+   "fetched": true,
+   "mpn": "TIP2955"
+  },
+  "MJE350": {
+   "hfe": [
+    [
+     0.05,
+     10,
+     30,
+     240
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje350-d.pdf",
+   "fetched": true,
+   "mpn": "MJE350"
+  },
+  "2SA1015": {
+   "hfe": [
+    [
+     0.002,
+     6,
+     70,
+     400
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://datasheetspdf.com/pdf/73224/ToshibaSemiconductor/2SA1015/1",
+   "fetched": true,
+   "mpn": "2SA1015",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "KSA1015": {
+   "hfe": [
+    [
+     0.002,
+     6,
+     70,
+     400
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://datasheetspdf.com/pdf/157042/FairchildSemiconductor/A1015/1",
+   "fetched": true,
+   "mpn": "KSA1015",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; O 70-140, Y 120-240, GR 200-400"
+  },
+  "2SA1943": {
+   "hfe": [
+    [
+     1,
+     5,
+     55,
+     160
+    ]
+   ],
+   "vceo": 230,
+   "url": "https://micros.com.pl/mediaserver/info-t2sa19432sc5200.pdf",
+   "fetched": true,
+   "mpn": "2SA1943",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "2SA1302": {
+   "hfe": [
+    [
+     1,
+     5,
+     55,
+     160
+    ]
+   ],
+   "vceo": 200,
+   "url": "https://www.audiolabga.com/pdf/2SA1302.pdf",
+   "fetched": true,
+   "mpn": "2SA1302",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE(1) R 55-110, O 80-160 at 1 A / 5 V"
+  },
+  "MPSA92": {
+   "hfe": [
+    [
+     0.01,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf",
+   "fetched": true,
+   "mpn": "MPSA92"
+  },
+  "MMBTA92": {
+   "hfe": [
+    [
+     0.01,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf",
+   "fetched": false,
+   "mpn": "MMBTA92",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "PZTA92": {
+   "hfe": [
+    [
+     0.01,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf",
+   "fetched": false,
+   "mpn": "PZTA92",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "MPSA56": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     null
+    ],
+    [
+     0.1,
+     1,
+     100,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://mouser.com/datasheet/2/68/MPSA05-220721.pdf",
+   "fetched": true,
+   "mpn": "MPSA56",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 100 at 10 and 100 mA / 1 V; VCEO 60 / 80 V"
+  },
+  "MPSA55": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     null
+    ],
+    [
+     0.1,
+     1,
+     100,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://mouser.com/datasheet/2/68/MPSA05-220721.pdf",
+   "fetched": true,
+   "mpn": "MPSA55",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 100 at 10 and 100 mA / 1 V; VCEO 60 / 80 V"
+  },
+  "MJ15004": {
+   "hfe": [
+    [
+     5,
+     2,
+     25,
+     150
+    ]
+   ],
+   "vceo": 140,
+   "url": "https://www.onsemi.com/pdf/datasheet/mj15003-d.pdf",
+   "fetched": true,
+   "mpn": "MJ15004"
+  },
+  "MJ15025": {
+   "hfe": [
+    [
+     8,
+     4,
+     15,
+     60
+    ]
+   ],
+   "vceo": 250,
+   "url": "https://www.farnell.com/datasheets/1912245.pdf",
+   "fetched": true,
+   "mpn": "MJ15025",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 15-60 at 8 A / 4 V (complement)"
+  },
+  "MJ11015": {
+   "hfe": [
+    [
+     20,
+     5,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 120,
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Transistor/MJ11016.pdf",
+   "fetched": true,
+   "mpn": "MJ11015",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; >= 1000 at 20 A / 5 V"
+  },
+  "2N6107": {
+   "hfe": [
+    [
+     2,
+     4,
+     30,
+     150
+    ]
+   ],
+   "vceo": 70,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n6107-d.pdf",
+   "fetched": true,
+   "mpn": "2N6107"
+  },
+  "BD244": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD244"
+  },
+  "BD244A": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": false,
+   "mpn": "BD244A",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "BD244B": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD244B"
+  },
+  "BD244C": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD244C"
+  },
+  "BD676": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": true,
+   "mpn": "BD676"
+  },
+  "BD678": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": false,
+   "mpn": "BD678",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "BD680": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": false,
+   "mpn": "BD680",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "BD682": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": false,
+   "mpn": "BD682",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  }
+ },
+ "npn": {
+  "_doc": "BJT datasheet limits: hfe = [[Ic A, |Vce| V, min, max], ...] (min/max null = not specified), vceo V. fetched=true: the PDF was fetched and the table read on 2026-10-31; otherwise the maker's limits as known, URL given.",
+  "2N3904": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "fetched": true,
+   "mpn": "2N3904"
+  },
+  "MMBT3904": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20230621/EAEE5008ACE1406BA351BEEE05084F0D.pdf",
+   "fetched": true,
+   "mpn": "MMBT3904",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 100-300 at 10 mA / 1 V"
+  },
+  "PN3904": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "fetched": false,
+   "mpn": "PN3904",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "PMBT3904": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "fetched": false,
+   "mpn": "PMBT3904",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "SMBT3904": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "fetched": false,
+   "mpn": "SMBT3904",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N3903": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     50,
+     150
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf",
+   "fetched": true,
+   "mpn": "2N3903"
+  },
+  "2N2222A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf",
+   "fetched": true,
+   "mpn": "2N2222A"
+  },
+  "2N2222": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf",
+   "fetched": true,
+   "mpn": "2N2222"
+  },
+  "PN2222A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://ee6131b.mit.edu/document/pn2222a.pdf",
+   "fetched": true,
+   "mpn": "PN2222A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild PN2222A / MMBT2222A / PZT2222A: 100-300 at 150 mA / 10 V"
+  },
+  "PN2222": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://ee6131b.mit.edu/document/pn2222a.pdf",
+   "fetched": true,
+   "mpn": "PN2222",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild PN2222A / MMBT2222A / PZT2222A: 100-300 at 150 mA / 10 V"
+  },
+  "MMBT2222A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://ee6131b.mit.edu/document/pn2222a.pdf",
+   "fetched": true,
+   "mpn": "MMBT2222A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild PN2222A / MMBT2222A / PZT2222A: 100-300 at 150 mA / 10 V"
+  },
+  "PZT2222A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://ee6131b.mit.edu/document/pn2222a.pdf",
+   "fetched": true,
+   "mpn": "PZT2222A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild PN2222A / MMBT2222A / PZT2222A: 100-300 at 150 mA / 10 V"
+  },
+  "PMBT2222A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf",
+   "fetched": false,
+   "mpn": "PMBT2222A",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "2N3019": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://ru.datasheetq.com/pdf-html/729916/Semelab/2page/2N3019.html",
+   "fetched": true,
+   "mpn": "2N3019",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Semelab: 100 min at 150 mA / 10 V (max not shown)"
+  },
+  "2N1711": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://ttelectronics.com/TTElectronics/media/ProductFiles/Datasheet/2N1711.pdf",
+   "fetched": true,
+   "mpn": "2N1711",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 100-300 at 150 mA / 10 V"
+  },
+  "2N2219A": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://datasheet.sic-components.com/2N2219A.pdf",
+   "fetched": true,
+   "mpn": "2N2219A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Central: 100-300 at 150 mA / 10 V"
+  },
+  "2N2219": {
+   "hfe": [
+    [
+     0.15,
+     10,
+     100,
+     300
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://datasheet.sic-components.com/2N2219A.pdf",
+   "fetched": true,
+   "mpn": "2N2219",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Central: 100-300 at 150 mA / 10 V"
+  },
+  "2N4401": {
+   "hfe": [
+    [
+     0.15,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n4401-d.pdf",
+   "fetched": true,
+   "mpn": "2N4401"
+  },
+  "MMBT4401": {
+   "hfe": [
+    [
+     0.15,
+     1,
+     100,
+     300
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.qsl.net/n/n4xy/PDFs/Semiconductor_Data_Sheets/mmbt4401.pdf",
+   "fetched": true,
+   "mpn": "MMBT4401",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 100-300 at 150 mA / 1 V"
+  },
+  "2N4124": {
+   "hfe": [
+    [
+     0.002,
+     1,
+     120,
+     360
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n4123-d.pdf",
+   "fetched": true,
+   "mpn": "2N4124"
+  },
+  "2N5088": {
+   "hfe": [
+    [
+     0.0001,
+     5,
+     300,
+     900
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5088-d.pdf",
+   "fetched": true,
+   "mpn": "2N5088"
+  },
+  "2N5089": {
+   "hfe": [
+    [
+     0.0001,
+     5,
+     400,
+     1200
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5088-d.pdf",
+   "fetched": true,
+   "mpn": "2N5089"
+  },
+  "2N5551": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     80,
+     250
+    ]
+   ],
+   "vceo": 160,
+   "url": "https://ge.voron.ua/files/pdf/ms-prod/fairchild_semiconductor/2N5551-1006444.pdf",
+   "fetched": true,
+   "mpn": "2N5551",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild 2N5551 / MMBT5551: 80 min at 1 mA, 80-250 at 10 mA / 5 V, VCEO 160 V"
+  },
+  "MMBT5551": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     80,
+     250
+    ]
+   ],
+   "vceo": 160,
+   "url": "https://ge.voron.ua/files/pdf/ms-prod/fairchild_semiconductor/2N5551-1006444.pdf",
+   "fetched": true,
+   "mpn": "MMBT5551",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild 2N5551 / MMBT5551: 80 min at 1 mA, 80-250 at 10 mA / 5 V, VCEO 160 V"
+  },
+  "2N5550": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     60,
+     250
+    ]
+   ],
+   "vceo": 140,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n5550-d.pdf",
+   "fetched": true,
+   "mpn": "2N5550"
+  },
+  "2N2369": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     40,
+     120
+    ]
+   ],
+   "vceo": 15,
+   "url": "https://chipfind.net/datasheet/pdf/boca/2n2369.pdf",
+   "fetched": true,
+   "mpn": "2N2369",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 40-120 at 10 mA / 1 V"
+  },
+  "2N2369A": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     40,
+     120
+    ]
+   ],
+   "vceo": 15,
+   "url": "https://chipfind.net/datasheet/pdf/boca/2n2369.pdf",
+   "fetched": true,
+   "mpn": "2N2369A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 40-120 at 10 mA / 1 V"
+  },
+  "2N3440": {
+   "hfe": [
+    [
+     0.02,
+     10,
+     40,
+     160
+    ]
+   ],
+   "vceo": 250,
+   "url": "https://www.st.com/resource/en/datasheet/2n3440.pdf",
+   "fetched": false,
+   "mpn": "2N3440"
+  },
+  "2N3055": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf",
+   "fetched": true,
+   "mpn": "2N3055"
+  },
+  "2N3773": {
+   "hfe": [
+    [
+     8,
+     4,
+     15,
+     60
+    ]
+   ],
+   "vceo": 140,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3771-d.pdf",
+   "fetched": false,
+   "mpn": "2N3773",
+   "not_in_doc": true
+  },
+  "2N3771": {
+   "hfe": [
+    [
+     15,
+     4,
+     15,
+     60
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/2n3771-d.pdf",
+   "fetched": true,
+   "mpn": "2N3771"
+  },
+  "BC546": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     450
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC546",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC546A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC546A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC546B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC546B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC547": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC547",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC547A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC547A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC547B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC547B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC547C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC547C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC548": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC548",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC548A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC548A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC548B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC548B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC548C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC548C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC549": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC549",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC549B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC549B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC549C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC549C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC550": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC550",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC550B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC550B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC550C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://extranet.mandieselturbo.com/electronics/datasheets/Fairchild/BC546_547_548_549_550/BC546-550.pdf",
+   "fetched": true,
+   "mpn": "BC550C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Fairchild BC546-550: groups A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC337": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     630
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC337",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC337-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC337-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC337-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC337-25",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC337-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     630
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC337-40",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC338": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     630
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC338",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC338-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC338-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC338-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC338-25",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC338-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     630
+    ]
+   ],
+   "vceo": 25,
+   "url": "https://k1.spdns.de/Develop/Hardware/Infomix/Transistoren%2C%20Triacs%2C%20Dioden%2C%20LEDs%2C%20XTAL/BC337%2C%20BC338%20NPN%20(Vishay).pdf",
+   "fetched": true,
+   "mpn": "BC338-40",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; onsemi / Diotec / Vishay: -16 100-250, -25 160-400, -40 250-630 at 100 mA / 1 V"
+  },
+  "BC817": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     600
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC817"
+  },
+  "BC817-16": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     100,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC817-16"
+  },
+  "BC817-25": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     160,
+     400
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC817-25"
+  },
+  "BC817-40": {
+   "hfe": [
+    [
+     0.1,
+     1,
+     250,
+     600
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bc817-16lt1-d.pdf",
+   "fetched": true,
+   "mpn": "BC817-40"
+  },
+  "BC846": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     450
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://assets.nexperia.com/documents/data_sheet/BC846_SER.pdf",
+   "fetched": true,
+   "mpn": "BC846",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "BC846A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://assets.nexperia.com/documents/data_sheet/BC846_SER.pdf",
+   "fetched": true,
+   "mpn": "BC846A",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "BC846B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 65,
+   "url": "https://assets.nexperia.com/documents/data_sheet/BC846_SER.pdf",
+   "fetched": true,
+   "mpn": "BC846B",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "BC847": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC847",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC847A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC847A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC847B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC847B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC847C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC847C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC848": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC848",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC848A": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     220
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC848A",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC848B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC848B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC848C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC848C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC849": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC849",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC849B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC849B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC849C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC849C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC850": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC850",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC850B": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     450
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC850B",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC850C": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     420,
+     800
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://sites.units.it/carrato/didatt/E_web/doc/datasheet_componenti_discreti/BC847.pdf",
+   "fetched": true,
+   "mpn": "BC850C",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Infineon / Philips BC847-850: A 110-220, B 200-450, C 420-800 at 2 mA / 5 V"
+  },
+  "BC107": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     450
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://web.iitd.ac.in/~shouri/ell304/labs/datasheets/bc107.pdf",
+   "fetched": true,
+   "mpn": "BC107",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips: 110-450 / 110-800 / 200-800 at 2 mA / 5 V; VCEO 45 / 20 / 20 V (Central and CDIL give 25 V for BC108/109)"
+  },
+  "BC108": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     110,
+     800
+    ]
+   ],
+   "vceo": 20,
+   "url": "https://web.iitd.ac.in/~shouri/ell304/labs/datasheets/bc107.pdf",
+   "fetched": true,
+   "mpn": "BC108",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips: 110-450 / 110-800 / 200-800 at 2 mA / 5 V; VCEO 45 / 20 / 20 V (Central and CDIL give 25 V for BC108/109)"
+  },
+  "BC109": {
+   "hfe": [
+    [
+     0.002,
+     5,
+     200,
+     800
+    ]
+   ],
+   "vceo": 20,
+   "url": "https://web.iitd.ac.in/~shouri/ell304/labs/datasheets/bc107.pdf",
+   "fetched": true,
+   "mpn": "BC109",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; Philips: 110-450 / 110-800 / 200-800 at 2 mA / 5 V; VCEO 45 / 20 / 20 V (Central and CDIL give 25 V for BC108/109)"
+  },
+  "BD135": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd135-d.pdf",
+   "fetched": true,
+   "mpn": "BD135"
+  },
+  "BD137": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd135-d.pdf",
+   "fetched": true,
+   "mpn": "BD137"
+  },
+  "BD139": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     40,
+     250
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd135-d.pdf",
+   "fetched": true,
+   "mpn": "BD139"
+  },
+  "BD139-16": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     100,
+     250
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://pdf.direnc.net/upload/bd140-transistor-bjt-pnp-to-126-datasheet.pdf",
+   "fetched": true,
+   "mpn": "BD139-16",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; ST BD135-140: -10 63-160, -16 100-250 at 150 mA / 2 V"
+  },
+  "BD139-10": {
+   "hfe": [
+    [
+     0.15,
+     2,
+     63,
+     160
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://pdf.direnc.net/upload/bd140-transistor-bjt-pnp-to-126-datasheet.pdf",
+   "fetched": true,
+   "mpn": "BD139-10",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; ST BD135-140: -10 63-160, -16 100-250 at 150 mA / 2 V"
+  },
+  "TIP31": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP31"
+  },
+  "TIP31A": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP31A"
+  },
+  "TIP31B": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP31B"
+  },
+  "TIP31C": {
+   "hfe": [
+    [
+     1,
+     4,
+     25,
+     null
+    ],
+    [
+     3,
+     4,
+     10,
+     50
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP31C"
+  },
+  "TIP41": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP41"
+  },
+  "TIP41A": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP41A"
+  },
+  "TIP41B": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP41B"
+  },
+  "TIP41C": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     75
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf",
+   "fetched": true,
+   "mpn": "TIP41C"
+  },
+  "TIP120": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP120"
+  },
+  "TIP121": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP121"
+  },
+  "TIP122": {
+   "hfe": [
+    [
+     0.5,
+     3,
+     1000,
+     null
+    ],
+    [
+     3,
+     3,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf",
+   "fetched": true,
+   "mpn": "TIP122"
+  },
+  "TIP140": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP140",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "TIP141": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP141",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "TIP142": {
+   "hfe": [
+    [
+     5,
+     4,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://onlinecomponents.com/productfiles/mf-on/tip140-d.pdf",
+   "fetched": true,
+   "mpn": "TIP142",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 1000 at 5 A / 4 V"
+  },
+  "TIP100": {
+   "hfe": [
+    [
+     3,
+     4,
+     1000,
+     20000
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip100-d.pdf",
+   "fetched": true,
+   "mpn": "TIP100"
+  },
+  "TIP101": {
+   "hfe": [
+    [
+     3,
+     4,
+     1000,
+     20000
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip100-d.pdf",
+   "fetched": true,
+   "mpn": "TIP101"
+  },
+  "TIP102": {
+   "hfe": [
+    [
+     3,
+     4,
+     1000,
+     20000
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip100-d.pdf",
+   "fetched": true,
+   "mpn": "TIP102"
+  },
+  "TIP3055": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/tip3055-d.pdf",
+   "fetched": true,
+   "mpn": "TIP3055"
+  },
+  "MJE3055T": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje3055t-d.pdf",
+   "fetched": true,
+   "mpn": "MJE3055T"
+  },
+  "MJE3055": {
+   "hfe": [
+    [
+     4,
+     4,
+     20,
+     70
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje3055t-d.pdf",
+   "fetched": true,
+   "mpn": "MJE3055"
+  },
+  "MJE340": {
+   "hfe": [
+    [
+     0.05,
+     10,
+     30,
+     240
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje340-d.pdf",
+   "fetched": true,
+   "mpn": "MJE340"
+  },
+  "MJE13003": {
+   "hfe": [
+    [
+     0.5,
+     2,
+     8,
+     40
+    ],
+    [
+     1,
+     2,
+     5,
+     25
+    ]
+   ],
+   "vceo": 400,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje13003-d.pdf",
+   "fetched": true,
+   "mpn": "MJE13003"
+  },
+  "13003": {
+   "hfe": [
+    [
+     0.5,
+     2,
+     8,
+     40
+    ],
+    [
+     1,
+     2,
+     5,
+     25
+    ]
+   ],
+   "vceo": 400,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje13003-d.pdf",
+   "fetched": true,
+   "mpn": "13003"
+  },
+  "MJE13005": {
+   "hfe": [
+    [
+     1,
+     5,
+     10,
+     60
+    ],
+    [
+     2,
+     5,
+     8,
+     40
+    ]
+   ],
+   "vceo": 400,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje13005-d.pdf",
+   "fetched": true,
+   "mpn": "MJE13005"
+  },
+  "MJE13007": {
+   "hfe": [
+    [
+     2,
+     5,
+     8,
+     40
+    ],
+    [
+     5,
+     5,
+     5,
+     30
+    ]
+   ],
+   "vceo": 400,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje13007-d.pdf",
+   "fetched": true,
+   "mpn": "MJE13007"
+  },
+  "MJE13009": {
+   "hfe": [
+    [
+     5,
+     5,
+     8,
+     40
+    ],
+    [
+     8,
+     5,
+     6,
+     30
+    ]
+   ],
+   "vceo": 400,
+   "url": "https://www.onsemi.com/pdf/datasheet/mje13009-d.pdf",
+   "fetched": true,
+   "mpn": "MJE13009"
+  },
+  "MJ15003": {
+   "hfe": [
+    [
+     5,
+     2,
+     25,
+     150
+    ]
+   ],
+   "vceo": 140,
+   "url": "https://www.onsemi.com/pdf/datasheet/mj15003-d.pdf",
+   "fetched": true,
+   "mpn": "MJ15003"
+  },
+  "MJ15024": {
+   "hfe": [
+    [
+     8,
+     4,
+     15,
+     60
+    ]
+   ],
+   "vceo": 250,
+   "url": "https://www.farnell.com/datasheets/1912245.pdf",
+   "fetched": true,
+   "mpn": "MJ15024",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 15-60 at 8 A / 4 V"
+  },
+  "MJ11016": {
+   "hfe": [
+    [
+     20,
+     5,
+     1000,
+     null
+    ]
+   ],
+   "vceo": 120,
+   "url": "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Transistor/MJ11016.pdf",
+   "fetched": true,
+   "mpn": "MJ11016",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; >= 1000 at 20 A / 5 V"
+  },
+  "2SC1815": {
+   "hfe": [
+    [
+     0.002,
+     6,
+     70,
+     700
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://ftp.unpad.ac.id/orari/library/library-sw-hw/community-broadcasting/fm-transmitter-by-inkom-lipi/datasheet/2sc1815.pdf",
+   "fetched": true,
+   "mpn": "2SC1815",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "KSC1815": {
+   "hfe": [
+    [
+     0.002,
+     6,
+     70,
+     700
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://www.onsemi.com/pdf/datasheet/ksc1815-d.pdf",
+   "fetched": true,
+   "mpn": "KSC1815",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; O 70-140, Y 120-240, GR 200-400, L 350-700"
+  },
+  "2SC945": {
+   "hfe": [
+    [
+     0.001,
+     6,
+     90,
+     600
+    ]
+   ],
+   "vceo": 50,
+   "url": "https://www.alldatasheet.com/datasheet-pdf/pdf/6342/NEC/C945.html",
+   "fetched": false,
+   "mpn": "2SC945"
+  },
+  "2SC5200": {
+   "hfe": [
+    [
+     1,
+     5,
+     55,
+     160
+    ]
+   ],
+   "vceo": 230,
+   "url": "https://akizukidenshi.com/goodsaffix/2sc5200.pdf",
+   "fetched": true,
+   "mpn": "2SC5200",
+   "read_via": "web search 2026-10-31: the datasheet's hFE table rows quoted from this document"
+  },
+  "2SC3281": {
+   "hfe": [
+    [
+     1,
+     5,
+     55,
+     160
+    ]
+   ],
+   "vceo": 200,
+   "url": "https://www.rigpix.com/components/2sc3281.pdf",
+   "fetched": true,
+   "mpn": "2SC3281",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE(1) R 55-110, O 80-160 at 1 A / 5 V"
+  },
+  "MPSA06": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     null
+    ],
+    [
+     0.1,
+     1,
+     100,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://mouser.com/datasheet/2/68/MPSA05-220721.pdf",
+   "fetched": true,
+   "mpn": "MPSA06",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 100 at 10 and 100 mA / 1 V; VCEO 60 / 80 V"
+  },
+  "MPSA05": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     null
+    ],
+    [
+     0.1,
+     1,
+     100,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://mouser.com/datasheet/2/68/MPSA05-220721.pdf",
+   "fetched": true,
+   "mpn": "MPSA05",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; hFE >= 100 at 10 and 100 mA / 1 V; VCEO 60 / 80 V"
+  },
+  "MMBTA06": {
+   "hfe": [
+    [
+     0.01,
+     1,
+     100,
+     null
+    ],
+    [
+     0.1,
+     1,
+     100,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa06-d.pdf",
+   "fetched": false,
+   "mpn": "MMBTA06"
+  },
+  "MPSA42": {
+   "hfe": [
+    [
+     0.001,
+     10,
+     25,
+     null
+    ],
+    [
+     0.01,
+     10,
+     40,
+     null
+    ],
+    [
+     0.03,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf",
+   "fetched": true,
+   "mpn": "MPSA42"
+  },
+  "MMBTA42": {
+   "hfe": [
+    [
+     0.001,
+     10,
+     25,
+     null
+    ],
+    [
+     0.01,
+     10,
+     40,
+     null
+    ],
+    [
+     0.03,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.diodes.com//assets/Datasheets/MMBTA42.pdf",
+   "fetched": true,
+   "mpn": "MMBTA42",
+   "read_via": "web search 2026-10-31 (follow-up): the datasheet's table rows quoted from this document; 25 min at 1 mA, 40 min at 10 and 30 mA, VCEO 300 V"
+  },
+  "PZTA42": {
+   "hfe": [
+    [
+     0.001,
+     10,
+     25,
+     null
+    ],
+    [
+     0.01,
+     10,
+     40,
+     null
+    ],
+    [
+     0.03,
+     10,
+     40,
+     null
+    ]
+   ],
+   "vceo": 300,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa42-d.pdf",
+   "fetched": false,
+   "mpn": "PZTA42",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "MPSA13": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     5000,
+     null
+    ],
+    [
+     0.1,
+     5,
+     10000,
+     null
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa13-d.pdf",
+   "fetched": true,
+   "mpn": "MPSA13"
+  },
+  "MPSA14": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     10000,
+     null
+    ],
+    [
+     0.1,
+     5,
+     20000,
+     null
+    ]
+   ],
+   "vceo": 30,
+   "url": "https://www.onsemi.com/pdf/datasheet/mpsa13-d.pdf",
+   "fetched": true,
+   "mpn": "MPSA14"
+  },
+  "BD675": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": true,
+   "mpn": "BD675"
+  },
+  "BD677": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": true,
+   "mpn": "BD677"
+  },
+  "BD679": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": true,
+   "mpn": "BD679"
+  },
+  "BD681": {
+   "hfe": [
+    [
+     1.5,
+     3,
+     750,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd675-d.pdf",
+   "fetched": true,
+   "mpn": "BD681"
+  },
+  "BD243": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 45,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD243"
+  },
+  "BD243A": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 60,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": false,
+   "mpn": "BD243A",
+   "fetch_note": "the fetched datasheet does not list this part number: limits carried over from the part it covers"
+  },
+  "BD243B": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 80,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD243B"
+  },
+  "BD243C": {
+   "hfe": [
+    [
+     0.3,
+     4,
+     30,
+     null
+    ],
+    [
+     3,
+     4,
+     15,
+     null
+    ]
+   ],
+   "vceo": 100,
+   "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf",
+   "fetched": true,
+   "mpn": "BD243C"
+  },
+  "2SC2532": {
+   "hfe": [
+    [
+     0.01,
+     5,
+     5000,
+     null
+    ],
+    [
+     0.1,
+     2,
+     10000,
+     null
+    ]
+   ],
+   "vceo": 40,
+   "url": "https://datasheetspdf.com/pdf/71088/ToshibaSemiconductor/2SC2532/1",
+   "fetched": true,
+   "mpn": "2SC2532",
+   "read_via": "web search 2026-10-31: Toshiba and MCC datasheet hFE rows quoted (an NPN Darlington)"
+  }
+ }
+}

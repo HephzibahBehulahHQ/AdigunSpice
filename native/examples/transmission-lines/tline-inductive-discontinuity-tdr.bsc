@@ -1,0 +1,38 @@
+{
+  "bsc": 1,
+  "name": "TDR of an inductive discontinuity (series L in the line)",
+  "category": "Transmission lines",
+  "description": "The same two-section line, but with 10 nH in series at the junction (a long via or a bond wire). The TDR trace at the source shows an upward bump 6 ns after the edge: the inductor first looks like an open circuit and then relaxes with time constant L/(2·Z0) = 0.1 ns.",
+  "sim": {"dt":2e-11,"speed":1.6666666666666665e-9,"vRange":2.5,"simulate":{"stop":5e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":1e-10,"fall":1e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[15,16],[15,18],[21,16],[21,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"LD","type":"ind","pins":[[16,9],[20,9]],"p":{"l":1e-8}},
+    {"id":"T2","type":"tline","variant":"ideal","pins":[[25,16],[25,18],[31,16],[31,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"RL","type":"res","pins":[[28,25],[28,29]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[15,18]]},
+    {"id":"GND3","type":"gnd","pins":[[21,18]]},
+    {"id":"GND4","type":"gnd","pins":[[25,18]]},
+    {"id":"GND5","type":"gnd","pins":[[31,18]]},
+    {"id":"GND6","type":"gnd","pins":[[28,29]]}
+  ],
+  "wires": [
+    [8,15,10,15], [8,9,8,15], [12,9,12,16], [12,16,15,16], [21,15,21,16], [16,15,21,15],
+    [16,9,16,15], [20,9,25,9], [25,9,25,16], [31,16,32,16], [32,16,32,25], [28,25,32,25]
+  ],
+  "labels": [
+    {"name":"NEAR_TDR","at":[12,9]},
+    {"name":"FAR","at":[31,16]}
+  ],
+  "probes": [
+    {"label":"V near (TDR)","kind":"v","at":[12,9]},
+    {"label":"V far","kind":"v","at":[31,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36,8],"text":"WHAT IT DOES: a TDR test, like the capacitor one, for the opposite kind of fault: a 10\nnH inductor in series with the line, as a long via or a bond wire would add. A step is\nsent in and the echo at the sending end (NEAR_TDR) shows what the inductor does.\n\nHOW IT WORKS: V1 and RS launch a 1 V step into T1, which reaches LD after 3 ns. An\ninductor resists a change of current, so at that moment LD passes no current and the\nline looks cut: it is an open circuit for an instant. The wave bounces back with the\nsame sign, so the echo pushes NEAR_TDR up. Then the current in LD builds up with a\ntime constant of L/(2 × 50 Ω) = 0.1 ns, the open circuit disappears, and the rest of\nthe step goes on to T2 and is absorbed by RL. The echo comes back after 3 ns more, so\nthe bump shows up 6 ns after the edge starts.\n\nWATCH: NEAR_TDR sits at 1.0 V, jumps to 1.63 V at 7.1 ns and is back to 1.01 V by 7.5\nns. FAR still gets the whole 1 V step, but its edge is slower: 0.24 ns from 10 % to 90\n%, against 0.1 ns at the source.\n\nTRY: set LD to 1 nH. The bump shrinks to 1.10 V. With 20 nH it grows to 1.79 V.","explain":true},
+    {"kind":"text","at":[14,3.5],"text":"LD is the discontinuity under\ntest: a little series\ninductance in the line.","explain":true},
+    {"kind":"text","at":[0,3],"text":"V1 and RS send the test\nstep. RS equals the line's\n50 Ω, so the echo is\nabsorbed here.","explain":true}
+  ]
+}

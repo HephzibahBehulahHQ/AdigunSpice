@@ -1,0 +1,41 @@
+{
+  "bsc": 1,
+  "name": "Three-stage RC ladder low-pass",
+  "category": "Filters",
+  "description": "Three cascaded RC sections (1 kΩ / 100 nF) roll off at about −60 dB/decade. The 200 Hz tone passes with some loss, the 20 kHz tone is almost gone. Compare with the single RC low-pass.",
+  "sim": {"dt":0.000001,"speed":0.0016666666666666668,"vRange":2,"simulate":{"stop":0.02,"maxStep":0.000002},"ac":{"source":"V1","fStart":1,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":200}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.3,"freq":20000}},
+    {"id":"R1","type":"res","pins":[[12,21],[16,21]],"p":{"r":1000}},
+    {"id":"C1","type":"cap","pins":[[14,27],[14,31]],"p":{"c":1e-7}},
+    {"id":"R2","type":"res","pins":[[20,21],[24,21]],"p":{"r":1000}},
+    {"id":"C2","type":"cap","pins":[[22,27],[22,31]],"p":{"c":1e-7}},
+    {"id":"R3","type":"res","pins":[[28,21],[32,21]],"p":{"r":1000}},
+    {"id":"C3","type":"cap","pins":[[30,27],[30,31]],"p":{"c":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[14,31]]},
+    {"id":"GND3","type":"gnd","pins":[[22,31]]},
+    {"id":"GND4","type":"gnd","pins":[[30,31]]}
+  ],
+  "wires": [
+    [8,13,8,19], [32,21,32,27], [30,27,32,27], [16,21,20,21], [16,21,16,27], [14,27,16,27],
+    [24,21,28,21], [24,21,24,27], [22,27,24,27], [8,9,12,9], [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"A","at":[16,21]},
+    {"name":"B","at":[24,21]},
+    {"name":"OUT","at":[32,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V A","kind":"v","at":[16,21]},
+    {"label":"V B","kind":"v","at":[24,21]},
+    {"label":"V out","kind":"v","at":[32,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[17.5,2],"text":"WHAT IT DOES: removes the fast 20 kHz sine (V2, 0.3 V) almost completely and\nkeeps the slow 200 Hz one (V1, 1 V), much more strongly than a single RC\nlow-pass. V1 and V2 are in series, so IN carries both.\n\nHOW IT WORKS: each R-C section is the divider of the single RC low-pass: the\ncapacitor to ground resists AC less as the frequency rises (1/(2*pi*f*C)), so\nit drains the fast signal away. Here three sections are in a row. What\nsurvives section 1 is the input to section 2, and what survives that goes into\nsection 3, so each stage shrinks the fast signal again and the shrinking\nmultiplies. Each section also draws current from the one before it, which\npulls the overall corner down to 310 Hz (a single section with the same parts\nhas 1.6 kHz), and the roll-off steepens to 60 dB per decade.\n\nWATCH: OUT carries 0.84 V of the 200 Hz sine (-1.5 dB) and only 0.09 mV of the\n20 kHz one, 66 dB down. Follow the probes at 20 kHz: A has 23 mV, B 1.9 mV and\nOUT 0.09 mV, so each stage cuts the fast signal by a further factor of 13 to\n20.\n\nTRY: change C1, C2 and C3 to 10 nF. Every capacitor now has ten times more\nreactance at a given frequency, the corner rises to 3.1 kHz and the 20 kHz\npart on OUT grows from 0.09 mV to 34 mV.","explain":true},
+    {"kind":"text","at":[8,33.5],"text":"Each R-C pair is one stage: R passes the signal on, C drains\nthe fast part to ground. Stage 2 loads stage 1 and stage 3\nloads stage 2.","explain":true}
+  ]
+}

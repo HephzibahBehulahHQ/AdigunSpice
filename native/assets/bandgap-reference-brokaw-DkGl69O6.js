@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "Bandgap voltage reference (Brokaw cell)",
+  "category": "Linear regulators",
+  "description": "Two diode-connected transistors with an 8:1 emitter-area ratio carry equal currents, forced by the op-amp. Their V_BE difference (ΔV_BE = V_T·ln 8 ≈ 54 mV) across R3 sets the current. V_ref = V_BE1 + (RA/R3)·ΔV_BE ≈ 0.65 + 0.54 = 1.19 V. The loop also has a dead state with no current at all (V ref about 0.1 V), so the 10 MΩ start-up resistor RSU pushes a few microamps into Q1 until the loop takes over. The supply ramps from 4 to 14 V and the output (1.179 to 1.184 V) moves by 5 mV, 0.4 %.",
+  "sim": {"dt":0.0001,"speed":0.004,"vRange":14,"simulate":{"stop":0.04,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[2,13],[2,17]],"p":{"wave":"triangle","freq":50,"vpp":10,"levels":"custom","offset":9}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[27,26],[27,24],[33,25],[30,23],[30,27]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1,"iq":0.0001}},
+    {"id":"RA","type":"res","pins":[[12,13],[12,17]],"p":{"r":10000}},
+    {"id":"RB","type":"res","pins":[[20,13],[20,17]],"p":{"r":10000}},
+    {"id":"RSU","type":"res","pins":[[7,13],[7,17]],"p":{"r":10000000}},
+    {"id":"R3","type":"res","pins":[[20,17],[20,21]],"p":{"r":1000}},
+    {"id":"Q1","type":"npn","pins":[[12,21],[9,23],[12,25]],"p":{"is":1e-15,"bf":150}},
+    {"id":"Q2","type":"npn","pins":[[20,21],[17,23],[20,25]],"p":{"is":8e-15,"bf":150}},
+    {"id":"GND1","type":"gnd","pins":[[2,17]]},
+    {"id":"GND2","type":"gnd","pins":[[30,27]]},
+    {"id":"GND3","type":"gnd","pins":[[12,25]]},
+    {"id":"GND4","type":"gnd","pins":[[20,25]]}
+  ],
+  "wires": [
+    [2,12,2,13], [30,22,30,23], [7,12,7,13], [33,25,35,25], [35,25,35,10], [35,10,20,10],
+    [20,10,20,13], [20,10,12,10], [12,10,12,13], [12,17,12,19], [12,19,12,21], [12,19,9,19],
+    [9,19,9,23], [9,19,7,19], [7,17,7,19], [7,19,7,29], [7,29,27,29], [27,29,27,26],
+    [20,17,24,17], [24,17,24,24], [24,24,27,24], [20,21,17,21], [17,21,17,23]
+  ],
+  "labels": [
+    {"name":"VCC","at":[2,12]},
+    {"name":"VCC","at":[30,22]},
+    {"name":"VCC","at":[7,12]},
+    {"name":"REF","at":[33,25]},
+    {"name":"A","at":[27,26]},
+    {"name":"B","at":[27,24]}
+  ],
+  "probes": [
+    {"label":"V supply","kind":"v","at":[2,13]},
+    {"label":"V ref","kind":"v","at":[33,25]},
+    {"label":"V a","kind":"v","at":[27,26]},
+    {"label":"V b","kind":"v","at":[27,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6,-4.8],"text":"WHAT IT DOES: makes a steady 1.18 V reference that barely moves while the supply sweeps\\nfrom 4 V to 14 V.\\n\\nHOW IT WORKS: a transistor's base-emitter voltage (Vbe, about 0.64 V here) rises by a\\nfixed 18 mV each time its current doubles, so Q2, with 8 times the emitter area of Q1,\\nneeds 54 mV less than Q1 at the same current. U1 moves REF until its inputs A and B are\\nequal. Because RA and RB are equal, equal voltages mean equal current in both branches,\\nand Q2's lower Vbe is left across R3 (1k): 54 mV / 1k = 54 µA in each branch. REF is\\nVbe1 plus that 54 µA through RA: 0.64 + 0.54 = 1.18 V. If REF rises, both currents rise,\\nB (Vbe2 + R3) climbs faster than A and U1's output swings down, pulling REF back. If REF\\nfalls, the reverse.\\n\\nWATCH: V ref moves only from 1.179 V to 1.184 V (5 mV) while V supply sweeps 4 V to 14\\nV. V a and V b stay equal at 0.64 V.\\n\\nTRY: set RSU to 1e13 (open): nothing starts and REF stays at 0.11 V. Set R3 to 2k: the\\ncurrent halves to 27 µA and REF drops to 0.89 V.","explain":true},
+    {"kind":"text","at":[2,32],"text":"V1 sweeps the supply from 4\\nV to 14 V and back, 50 times\\na second, to show that REF\\ndoes not follow it.","explain":true},
+    {"kind":"text","at":[38,13],"text":"Q1 and Q2 are\\ntransistors wired as\\ndiodes. Q2 has 8 times\\nthe emitter area, so at\\nthe same current it\\nneeds 54 mV less. R3\\nturns that into the\\ncurrent: 54 µA.","explain":true},
+    {"kind":"text","at":[16,32],"text":"U1 moves REF until A and B\\nare equal. With RA = RB\\n(10k), that means equal\\ncurrents.","explain":true},
+    {"kind":"text","at":[38,27],"text":"RSU (10 MΩ) feeds a\\ntrickle into A so the\\nloop can start.\\nWithout it nothing\\nconducts and REF stays\\nat 0.11 V.","explain":true}
+  ]
+}
+`;export{e as default};

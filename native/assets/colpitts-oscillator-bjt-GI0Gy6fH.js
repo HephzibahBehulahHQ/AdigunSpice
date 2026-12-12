@@ -1,0 +1,53 @@
+var e=`{
+  "bsc": 1,
+  "name": "Colpitts oscillator (common-base BJT, 1 MHz)",
+  "category": "Oscillators",
+  "description": "The tank L1 (10 µH) with the series pair C1 = C2 = 5.1 nF resonates at 1 MHz. The C1/C2 divider feeds part of the collector swing back to the emitter of a common-base stage. The turn-on step of the supply starts it, the amplitude grows over a few tens of cycles and is limited by the transistor.",
+  "sim": {"dt":5e-9,"speed":0.00001,"vRange":22,"simulate":{"stop":0.00006,"maxStep":1e-8}},
+  "parts": [
+    {"id":"VCC","type":"vpulse","pins":[[8,19],[8,23]],"p":{"v1":0,"v2":9,"rise":0.000001,"fall":0.000001,"width":10,"period":20}},
+    {"id":"R1","type":"res","pins":[[12,9],[12,13]],"p":{"r":47000}},
+    {"id":"R2","type":"res","pins":[[12,19],[12,23]],"p":{"r":15000}},
+    {"id":"CB","type":"cap","pins":[[16,19],[16,23]],"p":{"c":2.2e-9}},
+    {"id":"Q1","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"L1","type":"ind","pins":[[22,9],[22,13]],"p":{"l":0.00001}},
+    {"id":"C1","type":"cap","pins":[[28,17],[32,17]],"p":{"c":5.1e-9}},
+    {"id":"C2","type":"cap","pins":[[30,29],[30,33]],"p":{"c":5.1e-9}},
+    {"id":"RE","type":"res","pins":[[22,29],[22,33]],"p":{"r":1000}},
+    {"id":"CO","type":"cap","pins":[[28,11],[32,11]],"p":{"c":1e-10}},
+    {"id":"RL","type":"res","pins":[[36,9],[36,13]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[12,23]]},
+    {"id":"GND3","type":"gnd","pins":[[16,23]]},
+    {"id":"GND4","type":"gnd","pins":[[30,33]]},
+    {"id":"GND5","type":"gnd","pins":[[22,33]]},
+    {"id":"GND6","type":"gnd","pins":[[36,13]]}
+  ],
+  "wires": [
+    [8,18,8,19], [12,8,12,9], [22,8,22,9], [32,9,32,11], [32,9,36,9], [23,13,23,17],
+    [23,17,23,19], [22,13,23,13], [23,17,28,17], [28,11,28,17], [12,13,12,19], [12,19,16,19],
+    [16,19,18,19], [18,19,18,21], [18,21,20,21], [23,23,23,29], [22,29,23,29], [23,29,30,29],
+    [30,29,32,29], [32,17,32,29]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,18]},
+    {"name":"VCC","at":[12,8]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"COLLECTOR","at":[23,19]},
+    {"name":"EMITTER","at":[23,23]},
+    {"name":"OUT","at":[32,11]}
+  ],
+  "probes": [
+    {"label":"V collector","kind":"v","at":[23,19]},
+    {"label":"V emitter","kind":"v","at":[23,23]},
+    {"label":"V out","kind":"v","at":[32,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-19.2,7.91],"text":"WHAT IT DOES: makes a 1 MHz sine wave from a transistor and a tank (a coil and\\ncapacitors that resonate at one frequency).\\n\\nHOW IT WORKS: Q1 is a common-base amplifier: its base is held steady by R1, R2\\nand CB, the signal goes in at the emitter and comes out at the collector. L1 is\\nits collector load, and L1 with C1 and C2 in series form the tank, resonating at\\nabout 1 MHz (L1 = 10 µH, C1 and C2 in series give 2.55 nF). The collector swing\\nacross C1 and C2 is divided: the junction between them is the emitter, and so\\nthe emitter gets back part of the swing, in phase, which is the positive\\nfeedback an oscillator needs. As long as the amplifier's gain times the fraction\\nfed back is above 1, oscillation grows. The supply steps on at the start, and\\nthe step kicks the tank into ringing. The swing grows until the transistor's own\\nlimits hold it steady. CO takes the output sine off the collector.\\n\\nWATCH: V collector swings from about -1.7 V to 19.3 V around the 9 V supply (the\\ntank swings the collector above the supply). V emitter is a smaller swing. V\\nout, through CO, is a clean +/-10 V sine at 1.00 MHz.\\n\\nTRY: change L1 to 40u. Four times the inductance halves the resonant frequency:\\nV out now runs at 0.50 MHz.","explain":true},
+    {"kind":"text","at":[4.95,15.3],"text":"Q1 is the amplifier,\\nwith its base held\\nsteady by R1, R2 and CB.","explain":true},
+    {"kind":"text","at":[32.15,22.73],"text":"C1 and C2 split the\\nswing so that part of it\\ngoes back to the\\nemitter.","explain":true},
+    {"kind":"text","at":[15.64,10.2],"text":"L1 is the coil of the\\ntank. With C1 and C2 it\\nsets 1 MHz.","explain":true},
+    {"kind":"text","at":[24.79,8.8],"text":"CO and RL take\\nthe output\\noff.","explain":true}
+  ]
+}
+`;export{e as default};

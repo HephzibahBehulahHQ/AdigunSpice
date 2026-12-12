@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "PWM from a comparator and a triangle wave",
+  "category": "Digital and mixed",
+  "description": "The comparator outputs high whenever the slow 50 Hz control signal is above the 5 kHz triangle, so the duty cycle follows the control voltage. R1-C1 average the PWM back into a copy of the 50 Hz sine: the principle of every class-D amplifier.",
+  "sim": {"dt":2e-7,"speed":0.005,"vRange":5,"simulate":{"stop":0.04,"maxStep":5e-7}},
+  "parts": [
+    {"id":"U1","type":"comparator","pins":[[10,8],[10,10],[16,9],[13,11],[13,7]],"p":{"hyst":0.01,"tpd":1e-7}},
+    {"id":"VC","type":"vsin","pins":[[4,11],[4,15]],"p":{"amp":1.8,"freq":50,"offset":2.5}},
+    {"id":"VT","type":"vpulse","pins":[[8,13],[8,17]],"p":{"v1":0.3,"v2":4.7,"rise":0.0001,"fall":0.0001,"width":0,"period":0.0002}},
+    {"id":"GND1","type":"gnd","pins":[[13,5]]},
+    {"id":"R1","type":"res","pins":[[19,9],[23,9]],"p":{"r":33000}},
+    {"id":"C1","type":"cap","pins":[[24,12],[24,16]],"p":{"c":4.7e-8}},
+    {"id":"VDD","type":"vdc","pins":[[30,12],[30,16]],"p":{"v":5}},
+    {"id":"GND2","type":"gnd","pins":[[20,18]]}
+  ],
+  "wires": [
+    [4,8,4,11], [4,15,4,18], [4,8,10,8], [8,12,8,13], [8,17,8,18], [8,10,8,12],
+    [8,10,10,10], [13,11,13,12], [13,5,13,7], [16,9,18,9], [18,9,19,9], [23,9,24,9],
+    [24,9,24,12], [24,16,24,18], [30,9,30,12], [30,16,30,18], [4,18,8,18], [8,18,20,18],
+    [20,18,24,18], [24,18,30,18]
+  ],
+  "labels": [
+    {"name":"V5","at":[13,12]},
+    {"name":"V5","at":[30,9]},
+    {"name":"PWM","at":[18,9]},
+    {"name":"AVG","at":[24,9]},
+    {"name":"CONTROL","at":[4,8]},
+    {"name":"TRIANGLE","at":[8,12]}
+  ],
+  "probes": [
+    {"label":"Control","kind":"v","at":[4,8]},
+    {"label":"Triangle","kind":"v","at":[8,12]},
+    {"label":"PWM","kind":"v","at":[18,9]},
+    {"label":"Filtered","kind":"v","at":[24,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-10,-8.3],"text":"WHAT IT DOES: turns a slowly\\nchanging voltage into a stream of\\npulses whose width follows it, and\\nthen recovers the slow voltage again\\nby averaging the pulses. This is\\npulse-width modulation (PWM), the\\nidea behind every class-D audio\\namplifier.","explain":true},
+    {"kind":"text","at":[0.5,-8.3],"text":"HOW IT WORKS: VT is a 5 kHz triangle wave that rises and falls between 0.3 V and\\n4.7 V. The comparator U1 compares the 50 Hz control sine with it. Whenever the\\ncontrol is above the triangle, PWM is high (5 V). Whenever it is below, PWM is\\nlow. When the control is high, it stays above the triangle for most of each 0.2\\nms cycle, so the pulses are wide. When the control is low the pulses are narrow.\\nThe fraction of the time PWM is high is (control-0.3)/4.4. R1 and C1 form a\\nlow-pass filter (time constant 1.55 ms): the 5 kHz pulses are smoothed to their\\naverage, which is the slow sine again.\\nExample: at 5 ms the control is at its peak, 4.3 V, and PWM is high 87 % of each\\ncycle. At 10 ms it is 2.5 V and PWM is high 50 %. At 15 ms it is at its trough,\\n0.7 V, and PWM is high 13 %.","explain":true},
+    {"kind":"text","at":[22.4,-8.3],"text":"WATCH: AVG is a sine of 0.63 V to 4.38 V, like\\nControl (0.7 to 4.3 V) but arriving about 1.5 ms\\nlater, because the filter needs time to charge\\nand discharge. It carries a small 5 kHz ripple.\\n\\nTRY: raise VC's amp from 1.8 V to 2.5 V so the\\ncontrol reaches 0 V and 5 V, beyond the\\ntriangle's 0.3 to 4.7 V. Near each peak the\\ncontrol stays above the triangle all the time,\\nso PWM stops switching (no edges around 5 ms)\\nand the copy is clipped there.","explain":true},
+    {"kind":"text","at":[-10,12],"text":"Control: 50 Hz sine,\\n0.7 to 4.3 V.\\nTriangle: 5 kHz.","explain":true},
+    {"kind":"text","at":[-2,1],"text":"U1 compares the two. + input\\nis the control, - input is\\nthe triangle, so PWM is high\\nwhile control > triangle.","explain":true},
+    {"kind":"text","at":[22,3.2],"text":"R1 and C1 average the\\npulses back into the slow\\nsine.","explain":true}
+  ]
+}
+`;export{e as default};

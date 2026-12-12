@@ -1,0 +1,37 @@
+{
+  "bsc": 1,
+  "name": "Slotted photo-interrupter with Schmitt trigger",
+  "category": "Sensors",
+  "description": "The IR LED of the slotted interrupter U1 shines across the gap onto its phototransistor, which pulls the collector low (CTR 20 %). The Schmitt inverter U2 turns that into a clean high on OUT. Click U1 or set blocked = 1 to put a vane in the slot: the phototransistor turns off, the collector rises through RC and OUT goes low, as in a shaft encoder or paper sensor.",
+  "sim": {"dt":0.000001,"speed":0.001,"vRange":5,"simulate":{"stop":0.001,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,7],[2,11]],"p":{"v":5}},
+    {"id":"RF","type":"res","pins":[[7,3],[7,7]],"p":{"r":220}},
+    {"id":"U1","type":"opto","variant":"slot","pins":[[7,7],[7,9],[13,7],[13,9]],"p":{"ctr":0.2,"vf":1.2,"blocked":0}},
+    {"id":"RC","type":"res","pins":[[16,3],[16,7]],"p":{"r":10000}},
+    {"id":"U2","type":"gate","variant":"inv_st","pins":[[18,7],[24,7]],"p":{"vcc":5}},
+    {"id":"RL","type":"res","pins":[[27,10],[27,14]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[20,16]]}
+  ],
+  "wires": [
+    [2,2,2,7], [2,11,2,16], [2,2,7,2], [7,2,16,2], [7,2,7,3], [7,9,7,16],
+    [13,9,13,16], [13,7,16,7], [16,2,16,3], [16,7,18,7], [24,7,27,7], [27,7,27,10],
+    [27,14,27,16], [2,16,7,16], [7,16,13,16], [13,16,20,16], [20,16,27,16]
+  ],
+  "labels": [
+    {"name":"V5","at":[2,2]},
+    {"name":"COLL","at":[16,7]},
+    {"name":"OUT","at":[27,7]}
+  ],
+  "probes": [
+    {"label":"Collector","kind":"v","at":[16,7]},
+    {"label":"OUT","kind":"v","at":[27,7]},
+    {"label":"I IR LED","kind":"i","part":"RF"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[0.27,-10.11],"text":"WHAT IT DOES: detects when something passes through a slot, as in a shaft encoder or a\npaper sensor, and gives a clean high or low signal.\n\nHOW IT WORKS: U1 has an infrared LED on one side of a slot and a phototransistor on the\nother. RF sets the LED current: (5 V - 1.2 V) / 220 Ω = 17 mA. When the beam crosses the\ngap, the phototransistor turns on and can carry up to 20 % of the LED current (3.4 mA),\nfar more than the 0.5 mA that RC can supply, so it pulls Collector down to 0.10 V. When a\nvane blocks the beam, the phototransistor turns off, RC pulls Collector up to 5 V. U2 is a\nSchmitt inverter: it flips at two different thresholds, so a slow or noisy edge from the\nsensor gives one clean switch rather than a flicker. It also inverts, so OUT is high while\nthe beam passes and low while it is blocked.\n\nWATCH: with the slot clear, Collector is 0.10 V, OUT is 5.0 V and I IR LED is 17 mA.\n\nTRY: set U1's blocked to 1 (or click U1). Collector rises to 5.0 V and OUT falls to 0 V,\nwith the LED current unchanged.","explain":true},
+    {"kind":"text","at":[7.5,10.26],"text":"RF limits the\ninfrared LED to\nabout 17 mA. The\nphototransistor\ncan carry up to\n20 % of that.","explain":true},
+    {"kind":"text","at":[11.09,2.86],"text":"RC pulls\nCollector high\nwhen the\nphototransistor\nis off.","explain":true},
+    {"kind":"text","at":[27.8,8.28],"text":"U2 cleans up\nand inverts\nthe signal. RL\nis a load.","explain":true}
+  ]
+}

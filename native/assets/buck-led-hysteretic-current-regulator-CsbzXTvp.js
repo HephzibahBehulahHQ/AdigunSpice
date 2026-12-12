@@ -1,0 +1,57 @@
+var e=`{
+  "bsc": 1,
+  "name": "Hysteretic buck constant-current driver for 3 white LEDs",
+  "category": "Discrete switching regulators",
+  "description": "A comparator measures the voltage across a 0.5 Ω sense resistor in series with the LED string and chops the P-channel switch so that the current stays between 0.36 A and 0.44 A (0.2 V ± 20 mV): a 400 mA driver with no oscillator, regulating from a 24 V supply through a 100 µH inductor.",
+  "sim": {"dt":1e-7,"speed":0.0002,"vRange":28,"simulate":{"stop":0.003,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[10,18],[10,22]],"p":{"v":24}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[11,13],[8,11],[11,9]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"D1","type":"diode","pins":[[17,22],[17,18]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"L1","type":"ind","pins":[[17,11],[21,11]],"p":{"l":0.0001,"dcr":0.05}},
+    {"id":"C1","type":"cap","pins":[[21,18],[21,22]],"p":{"c":0.0000047}},
+    {"id":"LD1","type":"led","pins":[[25,9],[25,13]],"p":{"color":"white","rs":0.5}},
+    {"id":"LD2","type":"led","pins":[[25,18],[25,22]],"p":{"color":"white","rs":0.5}},
+    {"id":"LD3","type":"led","pins":[[25,28],[25,32]],"p":{"color":"white","rs":0.5}},
+    {"id":"RS","type":"res","pins":[[29,28],[29,32]],"p":{"r":0.5}},
+    {"id":"VREF","type":"vdc","pins":[[10,28],[10,32]],"p":{"v":0.2}},
+    {"id":"U1","type":"comparator","pins":[[14,31],[14,29],[20,30],[17,28],[17,32]],"p":{"hyst":0.04,"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[10,22]]},
+    {"id":"GND2","type":"gnd","pins":[[17,22]]},
+    {"id":"GND3","type":"gnd","pins":[[29,32]]},
+    {"id":"GND4","type":"gnd","pins":[[10,32]]},
+    {"id":"GND5","type":"gnd","pins":[[17,32]]}
+  ],
+  "wires": [
+    [10,17,10,18], [11,8,11,9], [17,27,17,28], [7,11,8,11], [20,30,21,30], [25,13,25,18],
+    [10,28,12,28], [12,28,12,29], [12,29,14,29], [25,22,25,28], [11,13,11,14], [11,14,17,14],
+    [17,11,17,14], [17,14,17,18], [21,9,21,11], [21,9,25,9], [21,11,21,18], [21,22,21,24],
+    [21,24,27,24], [27,24,27,28], [27,28,27,32], [25,32,27,32], [27,28,29,28], [25,32,25,35],
+    [13,35,25,35], [13,31,13,35], [13,31,14,31], [21,22,22,22]
+  ],
+  "labels": [
+    {"name":"VIN","at":[10,17]},
+    {"name":"VIN","at":[11,8]},
+    {"name":"VIN","at":[17,27]},
+    {"name":"GATE","at":[7,11]},
+    {"name":"GATE","at":[21,30]},
+    {"name":"CS","at":[22,22]},
+    {"name":"SW","at":[11,13]},
+    {"name":"LED","at":[21,11]}
+  ],
+  "probes": [
+    {"label":"V sense","kind":"v","at":[21,22]},
+    {"label":"V sw","kind":"v","at":[11,13]},
+    {"label":"V led+","kind":"v","at":[21,11]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[44.3,8],"text":"WHAT IT DOES: drives three white\\nLEDs in series with a steady 0.4 A\\nfrom a 24 V supply, wasting very\\nlittle as heat. It is a buck\\nconverter that regulates current,\\nnot voltage.","explain":true},
+    {"kind":"text","at":[44.3,13.3],"text":"HOW IT WORKS: M1 connects SW to 24 V or lets D1 pull\\nit to ground, and L1 smooths those pulses into the\\ncurrent for the LEDs. The current returns to ground\\nthrough RS, 0.5 Ω, so the voltage CS across RS is 0.5\\nV per amp. Comparator U1 compares CS with VREF = 0.2 V\\n(0.4 A) and has 40 mV of hysteresis: it switches at\\nslightly different levels going up and down, so it\\nflips at 0.18 V and at 0.22 V. When CS is below 0.18 V\\nU1's output goes low and pulls M1's gate to ground, so\\nM1 conducts and SW is at 24 V. L1 now has 24 V minus\\nthe 10.9 V of the LEDs across it, about 13 V, so its\\ncurrent climbs by about 0.13 A per microsecond. When\\nCS reaches 0.22 V, U1 flips high, M1 turns off and D1\\ncarries L1's current from ground. L1 now has the LEDs'\\n10.9 V across it the other way, so the current falls\\nuntil CS reaches 0.18 V and M1 turns on again. There\\nis no oscillator: the speed is just how long 100 µH\\ntakes to ramp the current across that 80 mA window.\\nThe LEDs set their own voltage and the duty cycle (46\\n%) adjusts to suit it. Only the current is regulated.\\nC1 across the LEDs soaks up the ripple, so the LEDs\\nsee a smoother current than L1.","explain":true},
+    {"kind":"text","at":[44.3,30.1],"text":"WATCH: V sense moves between 0.18 V and 0.23 V\\nand I L1 between 0.356 A and 0.454 A, 0.406 A on\\naverage (the extra 0.01 A is overshoot while\\nU1's 100 ns delay passes). V sw is a 0 to 24 V\\nsquare wave at 612 kHz. V led+ sits at 10.85 V,\\nthree LEDs at about 3.6 V.\\n\\nTRY: set VREF to 0.1 V. The comparator now holds\\nCS at 0.1 V, so the current halves to 0.21 A and\\nV led+ falls to 10.3 V. Raising V1 to 30 V\\ninstead leaves the current at 0.407 A: only the\\nduty falls, from 46 % to 37 %, and the frequency\\nrises to 665 kHz.","explain":true},
+    {"kind":"text","at":[31,9],"text":"Three white LEDs in series, 3.6 V each.\\nWhatever current L1 delivers flows through all\\nthree, so the current is what must be\\ncontrolled. C1 smooths it.","explain":true},
+    {"kind":"text","at":[31,26],"text":"RS turns the current into a voltage (0.5 V per\\namp). U1 compares it with VREF and keeps it\\nbetween 0.18 V and 0.22 V, so the current\\nstays between 0.36 A and 0.44 A.","explain":true},
+    {"kind":"text","at":[4,14.7],"text":"M1 on: L1 charges from 24 V. M1 off: D1\\ncarries L1's current from ground.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,147 @@
+// Generates docs/schema/bsc.schema.json and docs/schema/symbols.json from lib/devices.mjs.
+// Run: node tools/validate-examples/gen-schema.mjs
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { DEVICES, pinNames } from './lib/devices.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const point = { type: 'array', prefixItems: [{ type: 'integer' }, { type: 'integer' }], minItems: 2, maxItems: 2, description: '[x, y] in grid units' };
+const pinsOf = n => ({ type: 'array', items: { $ref: '#/$defs/point' }, minItems: n, maxItems: n });
+
+function paramSchema(t, d) {
+  const props = {};
+  for (const [k, [ty, def]] of Object.entries(d.p)) {
+    let s;
+    if (ty === 'number') s = { type: 'number' };
+    else if (ty === 'string') s = { type: 'string' };
+    else if (ty === 'bool') s = { type: ['number', 'boolean'] };
+    // 'any' takes any JSON value (filter coeffs are a list for fir/biquad and {b, a} for iir); everything else is a list
+    else s = ty === 'any' ? {} : { type: 'array' };
+    const dv = def === Infinity ? 'inf' : def === null ? 'none' : JSON.stringify(def);
+    s.description = `default ${dv}`;
+    if (t === 'reg' && k === 'kind') s.enum = d.kinds;
+    props[k] = s;
+  }
+  return { type: 'object', properties: props, description: 'Parameters in SI units. Unknown keys are kept and ignored (validator warns).' };
+}
+
+const allOf = [];
+for (const [t, d] of Object.entries(DEVICES)) {
+  const then = { properties: { p: paramSchema(t, d) } };
+  if (d.ext) { // extended type (docs/DEVICES_EXT.md): pin count depends on the variant, checked by the validator
+    if (d.variants.length && !d.anyVariant) then.properties.variant = { enum: d.variants };
+    then.properties.pins = { type: 'array', items: { $ref: '#/$defs/point' }, minItems: 1, description: 'pin order per variant: docs/DEVICES_EXT.md' };
+    then.description = `${t} (extended type, docs/DEVICES_EXT.md)`;
+    allOf.push({ if: { properties: { type: { const: t } }, required: ['type'] }, then });
+    continue;
+  }
+  if (d.variants) then.properties.variant = { enum: d.variants };
+  else if (t !== 'ctrl') then.properties.variant = { description: `${t} has no variants` };
+  if (t === 'nmos' || t === 'pmos') {
+    allOf.push({ if: { properties: { type: { const: t }, variant: { const: '4pin' } }, required: ['type', 'variant'] }, then: { properties: { pins: pinsOf(4) } },
+      else: { if: { properties: { type: { const: t } }, required: ['type'] }, then: { properties: { pins: pinsOf(3) } } } });
+  } else if (t === 'opamp') {
+    for (const [v, n] of [['3pin', 3], ['5pin', 5], ['8pin', 7], ['sd', 6]]) {
+      allOf.push({ if: { properties: { type: { const: t }, variant: { const: v } }, required: ['type', 'variant'] }, then: { properties: { pins: pinsOf(n) } } });
+    }
+    allOf.push({ if: { properties: { type: { const: t } }, required: ['type'], not: { required: ['variant'] } }, then: { properties: { pins: pinsOf(3) } } }); // no variant = 3pin (editor default)
+  } else if (t === 'vref') {
+    allOf.push({ if: { properties: { type: { const: t }, variant: { const: 'shunt' } }, required: ['type', 'variant'] }, then: { properties: { pins: pinsOf(3) } },
+      else: { if: { properties: { type: { const: t } }, required: ['type'] }, then: { properties: { pins: pinsOf(2) } } } });
+  } else if (['vcvs', 'vccs', 'ccvs', 'cccs'].includes(t)) {
+    // POLY sources: variant poly2 to poly4 has n control pairs (2 + 2n pins), the plain part one pair; `poly` holds the coefficients
+    then.properties.variant = { enum: ['poly2', 'poly3', 'poly4'] };
+    then.properties.p.properties.poly = { description: 'POLY coefficients p0 p1 p2 ... (list or text), docs/DEVICES.md' };
+    for (const n of [2, 3, 4]) {
+      allOf.push({ if: { properties: { type: { const: t }, variant: { const: 'poly' + n } }, required: ['type', 'variant'] }, then: { properties: { pins: pinsOf(2 + 2 * n) } } });
+    }
+    allOf.push({ if: { properties: { type: { const: t } }, required: ['type'], not: { required: ['variant'] } }, then: { properties: { pins: pinsOf(4) } } });
+  } else if (t === 'ctrl') {
+    then.properties.pins = { type: 'array', items: { $ref: '#/$defs/point' }, minItems: 2, description: 'inputs + outputs + 1 points: ain0.., out0.., gnd' };
+    then.properties.p.required = ['code'];
+  } else {
+    then.properties.pins = pinsOf(pinNames({ type: t }).length);
+  }
+  then.description = `${t}: pins ${(pinNames({ type: t, p: {} }) || []).join(', ')}`;
+  allOf.push({ if: { properties: { type: { const: t } }, required: ['type'] }, then });
+}
+
+const schema = {
+  $schema: 'https://json-schema.org/draft/2020-12/schema',
+  $id: 'https://betterspice.dev/schema/bsc.schema.json',
+  title: 'BetterSPICE circuit (.bsc) v1',
+  description: 'Contract: docs/ARCHITECTURE.md (.bsc) and docs/DEVICES.md (types, pin order, params). Symbol pin geometry: docs/SYMBOLS.md (editor pin table). Generated by tools/validate-examples/gen-schema.mjs; do not edit by hand.',
+  type: 'object',
+  required: ['bsc', 'parts'],
+  properties: {
+    bsc: { const: 1 },
+    name: { type: 'string' },
+    category: { type: 'string' },
+    description: { type: 'string' },
+    sim: {
+      type: 'object',
+      properties: {
+        dt: { type: 'number', exclusiveMinimum: 0, description: 'live-view time step, s' },
+        speed: { type: 'number', exclusiveMinimum: 0, description: 'simulated seconds per wall-clock second' },
+        vRange: { type: 'number', exclusiveMinimum: 0, description: 'voltage colour scale, V' },
+        window: { type: 'number', exclusiveMinimum: 0, description: 'scope window, simulated seconds (optional)' },
+        simulate: { type: 'object', properties: { stop: { type: 'number', exclusiveMinimum: 0 }, maxStep: { type: 'number', exclusiveMinimum: 0 } } },
+        ac: { type: 'object', required: ['source'], description: 'default AC sweep for the Bode view: AC 1 on part `source`',
+          properties: { source: { type: 'string' }, fStart: { type: 'number', exclusiveMinimum: 0 }, fStop: { type: 'number', exclusiveMinimum: 0 }, ppd: { type: 'integer', minimum: 1 } } },
+      },
+    },
+    parts: { type: 'array', items: { $ref: '#/$defs/part' } },
+    wires: { type: 'array', items: { type: 'array', items: { type: 'integer' }, minItems: 4, maxItems: 4, description: '[x1, y1, x2, y2]' } },
+    labels: { type: 'array', items: { type: 'object', required: ['name', 'at'], properties: { name: { type: 'string', minLength: 1 }, at: { $ref: '#/$defs/point' } } } },
+    power: { type: 'array', description: 'power flags: same net name = same net. A flag with v (a number or text such as "-3.3V") also drives its net as an ideal DC source to ground',
+      items: { type: 'object', required: ['net', 'at'], properties: { net: { type: 'string' }, at: { $ref: '#/$defs/point' }, style: { type: 'string', description: 'bar, arrow, gnd or chassis' }, rot: { type: 'integer', minimum: 0, maximum: 3 }, mirror: { type: 'boolean' }, v: { type: ['number', 'string'] } } } },
+    globals: { type: 'array', description: 'global labels (join across sheets)', items: { type: 'object', required: ['name', 'at'], properties: { name: { type: 'string' }, at: { $ref: '#/$defs/point' } } } },
+    graphics: { type: 'array', description: 'notes and frames with no electrical meaning', items: { type: 'object', required: ['kind', 'at'], properties: { kind: { enum: ['text', 'line', 'rect', 'circle', 'arc', 'polyline'] }, at: { type: 'array', items: { type: 'number' } }, to: { type: 'array', items: { type: 'number' } }, pts: { type: 'array', items: { type: 'array', items: { type: 'number' } } }, text: { type: 'string' }, size: { type: 'number' } } } },
+    sheets: { type: 'array', description: 'hierarchical sheets: a file or an embedded doc, with pins on the sheet box', items: { type: 'object', required: ['id'], properties: { id: { type: 'string' }, name: { type: 'string' }, file: { type: 'string' }, doc: { type: 'object' }, at: { type: 'array', items: { type: 'number' } }, size: { type: 'array', items: { type: 'number' } }, pins: { type: 'array', items: { type: 'object' } } } } },
+    logic: { type: 'object', description: 'Logic tab protocol decoders (UI only)' },
+    sliders: { type: 'object', description: 'Inspector slider range per parameter key (UI only)' },
+    measurements: { type: 'array', description: 'named measurements (docs/AGENT_API.md, Measurements)', items: { type: 'object', required: ['name', 'kind'], properties: { name: { type: 'string' }, kind: { type: 'string' }, signal: { type: 'string' }, min: { type: 'number' }, max: { type: 'number' } } } },
+    probes: {
+      type: 'array',
+      items: {
+        type: 'object', required: ['label', 'kind'],
+        properties: {
+          label: { type: 'string' }, kind: { enum: ['v', 'i', 'vd'] },
+          at: { $ref: '#/$defs/point' }, ref: { $ref: '#/$defs/point', description: 'negative point for kind vd' },
+          part: { type: 'string', description: 'part id for kind i' }, pin: { type: 'integer', minimum: 0, description: 'pin index for kind i (default 0)' },
+          name: { type: 'string', description: 'the own name of the probe, shown instead of the label in every view (absent: the automatic name)' },
+          color: { type: 'string', description: 'the trace colour of the probe, stored when the probe is made' },
+          tag: { type: 'array', items: { type: 'number' }, description: 'dragged position of the probe tag on the schematic' },
+          scope: { type: 'integer', minimum: 0, description: 'scope pane index (0 = first)' },
+          pair: { type: 'string', description: 'a voltage and a current probe with the same pair value share one tag' },
+        },
+        allOf: [
+          { if: { properties: { kind: { const: 'i' } } }, then: { required: ['part'] } },
+          { if: { properties: { kind: { const: 'v' } } }, then: { required: ['at'] } },
+          { if: { properties: { kind: { const: 'vd' } } }, then: { required: ['at', 'ref'] } },
+        ],
+      },
+    },
+  },
+  $defs: {
+    point,
+    part: {
+      type: 'object', required: ['id', 'type', 'pins'],
+      properties: {
+        id: { type: 'string', minLength: 1 },
+        type: { enum: Object.keys(DEVICES) },
+        variant: { type: 'string' },
+        pins: { type: 'array', items: { $ref: '#/$defs/point' } },
+        p: { type: 'object' },
+        bypass: { enum: ['open', 'short', null], description: 'left out of the simulation, kept in the drawing (docs/ARCHITECTURE.md): open = not fitted, short = a wire between the two pins of a two-pin part; absent or null = in the circuit' },
+      },
+      allOf,
+    },
+  },
+};
+
+const dumps = o => JSON.stringify(o, null, 2).replace(/\[\s+([^\[\]{}]*?)\s+\]/g, (m, inner) => '[' + inner.split(/,\s*\n\s*/).join(', ') + ']') + '\n';
+writeFileSync(join(root, 'docs/schema/bsc.schema.json'), dumps(schema));
+console.log('wrote docs/schema/bsc.schema.json');

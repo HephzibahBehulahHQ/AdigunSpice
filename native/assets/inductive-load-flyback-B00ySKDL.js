@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "Relay coil: flyback diode vs diode + zener",
+  "category": "Power and drives",
+  "description": "Two 100 mH relay coils are switched off together. D1 alone clamps coil 1 at about 12.9 V but lets its current decay slowly (τ = L/R = 1 ms). Adding the 24 V zener D3 to coil 2 lets the drain rise to about 37 V and kills the current about three times faster, so the relay releases sooner.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":40,"simulate":{"stop":0.02,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,9],[2,13]],"p":{"v":12}},
+    {"id":"L1","type":"ind","pins":[[12,2],[12,6]],"p":{"l":0.1}},
+    {"id":"R1","type":"res","pins":[[12,6],[12,10]],"p":{"r":100}},
+    {"id":"D1","type":"diode","variant":"signal","pins":[[8,10],[8,2]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[12,12],[9,14],[12,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"L2","type":"ind","pins":[[22,2],[22,6]],"p":{"l":0.1}},
+    {"id":"R2","type":"res","pins":[[22,6],[22,10]],"p":{"r":100}},
+    {"id":"D2","type":"diode","variant":"signal","pins":[[18,10],[18,6]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D3","type":"diode","variant":"zener","pins":[[18,2],[18,6]],"p":{"is":1e-14,"n":1.5,"rs":2,"bv":24,"ibv":0.005}},
+    {"id":"M2","type":"nmos","variant":"power","pins":[[22,12],[19,14],[22,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[5,14],[5,18]],"p":{"v1":0,"v2":5,"delay":0.001,"width":0.005,"period":0.01,"rise":0.000001,"fall":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[14,20]]}
+  ],
+  "wires": [
+    [2,2,2,9], [2,13,2,20], [2,2,8,2], [8,2,12,2], [12,2,18,2], [18,2,22,2],
+    [2,20,5,20], [5,20,12,20], [12,20,14,20], [14,20,22,20], [8,10,12,10], [12,10,12,12],
+    [12,16,12,20], [18,10,22,10], [22,10,22,12], [22,16,22,20], [5,12,5,14], [5,18,5,20],
+    [5,14,9,14], [17,14,19,14]
+  ],
+  "labels": [
+    {"name":"GATE","at":[17,14]},
+    {"name":"GATE","at":[5,12]},
+    {"name":"DRAIN1","at":[12,10]},
+    {"name":"DRAIN2","at":[22,10]}
+  ],
+  "probes": [
+    {"label":"Drain 1","kind":"v","at":[12,10]},
+    {"label":"Drain 2","kind":"v","at":[22,10]},
+    {"label":"I coil 1","kind":"i","part":"L1"},
+    {"label":"I coil 2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26,2],"text":"WHAT IT DOES: compares two ways of switching off a relay coil (100 mH,\\n100 Ω) with a MOSFET: a flyback diode alone (left) and a diode with a\\nzener (right).\\n\\nHOW IT WORKS: a coil resists any change of its current, so when M1 or M2\\nopens, the coil forces the same 0.12 A to keep flowing and lifts the\\ndrain as high as it has to for that. With no path the drain would shoot\\nup and destroy the MOSFET. Left: D1 starts conducting as soon as the\\ndrain passes 12 V (12.9 V). The current then has a loop back through the\\ncoil. Only 0.9 V is left to push against the coil's resistance, so the\\ncurrent dies away slowly, with a time constant of L/R = 1 ms. Right: D2\\nand the 24 V zener D3 in series let the drain rise to 37 V before they\\nconduct. That higher voltage drives the current down much faster, so it\\nreaches zero in 0.45 ms. The price is that M2 must survive 37 V.\\n\\nWATCH: VG turns both MOSFETs on from 1 ms to 6 ms, and both coils reach\\n0.12 A. At 6 ms Drain 1 jumps to 12.9 V and Drain 2 to 37 V. Two ms\\nlater coil 1 still carries 10 mA. Coil 2 is at zero after 0.45 ms.\\n\\nTRY: set D3 to 48 V: Drain 2 reaches 61 V and the coil current is gone\\nwithin 0.25 ms.","explain":true},
+    {"kind":"text","at":[2.6,3],"text":"Coil 1: 100\\nmH, 100 Ω,\\n0.12 A. D1\\nclamps at 12.9\\nV: slow decay.","explain":true},
+    {"kind":"text","at":[14,15],"text":"Coil 2 adds a 24 V\\nzener D3: the drain\\nreaches 37 V and the\\ncurrent dies faster.","explain":true},
+    {"kind":"text","at":[13.5,5.5],"text":"VG (5 V) turns both\\nMOSFETs on at 1 ms and\\noff at 6 ms.","explain":true}
+  ]
+}
+`;export{e as default};

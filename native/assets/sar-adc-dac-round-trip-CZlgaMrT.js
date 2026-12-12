@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "SAR ADC to DAC round trip (8 bit)",
+  "category": "Mixed-signal",
+  "description": "An 8-bit SAR ADC samples the 50 Hz sine on every rising edge of the 2 kHz clock and puts the code on D0–D7 (open the logic analyzer to see the bits count). The 8-bit DAC turns the code back into a voltage: V DAC is a 40-step staircase copy of the input, delayed by up to one clock period, and the RF-CF low-pass (160 Hz) smooths it back into a sine.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":5,"simulate":{"stop":0.04,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VIN","type":"vsin","pins":[[3,11],[3,15]],"p":{"amp":2,"freq":50,"offset":2.5}},
+    {"id":"VCLK","type":"vpulse","pins":[[7,13],[7,17]],"p":{"v1":0,"v2":5,"rise":1e-8,"fall":1e-8,"width":0.00025,"period":0.0005}},
+    {"id":"U1","type":"adc","pins":[[11,11],[11,13],[17,5],[17,7],[17,9],[17,11],[17,13],[17,15],[17,17],[17,19],[14,22]],"p":{"bits":8,"fs":0,"vref":5,"vhi":5,"arch":"sar"}},
+    {"id":"U2","type":"dac","pins":[[21,5],[21,7],[21,9],[21,11],[21,13],[21,15],[21,17],[21,19],[27,12],[24,23]],"p":{"bits":8,"vref":5,"vhi":5,"tsettle":0.000001}},
+    {"id":"RF","type":"res","pins":[[28,12],[32,12]],"p":{"r":10000}},
+    {"id":"CF","type":"cap","pins":[[33,17],[33,21]],"p":{"c":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[10,25]]}
+  ],
+  "wires": [
+    [3,11,11,11], [3,15,3,25], [7,13,11,13], [7,17,7,25], [17,5,19,5], [19,5,21,5],
+    [17,7,21,7], [17,9,21,9], [17,11,21,11], [17,13,21,13], [17,15,21,15], [17,17,21,17],
+    [17,19,19,19], [19,19,21,19], [14,22,14,25], [24,23,24,25], [27,12,28,12], [32,12,33,12],
+    [33,12,33,17], [33,21,33,25], [3,25,7,25], [7,25,10,25], [10,25,14,25], [14,25,24,25],
+    [24,25,33,25]
+  ],
+  "labels": [
+    {"name":"VIN","at":[11,11]},
+    {"name":"VDAC","at":[27,12]},
+    {"name":"VREC","at":[33,12]},
+    {"name":"CLOCK","at":[7,13]},
+    {"name":"D7_MSB","at":[19,19]},
+    {"name":"D0_LSB","at":[19,5]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[11,11]},
+    {"label":"V DAC","kind":"v","at":[27,12]},
+    {"label":"Reconstructed","kind":"v","at":[33,12]},
+    {"label":"Clock","kind":"v","at":[7,13]},
+    {"label":"D7 (MSB)","kind":"v","at":[19,19]},
+    {"label":"D0 (LSB)","kind":"v","at":[19,5]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,4],"text":"WHAT IT DOES: turns a 50 Hz sine into 8-bit\\nnumbers and back into a voltage, to show\\nwhat an ADC (analog-to-digital converter)\\nand a DAC (digital-to-analog converter) do\\nto a signal.\\n\\nHOW IT WORKS: at each rising edge of the 2\\nkHz CLOCK, U1 measures VIN and puts an 8-bit\\ncode on D0 to D7 (0 to 255 for 0 to 5 V,\\n19.5 mV per step). A SAR (successive\\napproximation) ADC finds it by binary\\nsearch: is VIN above half scale? Keep or\\ndrop the top bit, then test each lower bit\\nat half the step. U2 turns the code back\\ninto a voltage VDAC that holds until the\\nnext clock: a staircase of 40 steps per\\ncycle. RF and CF (a 160 Hz low-pass) smooth\\nit into VREC.","explain":true},
+    {"kind":"text","at":[35,18.2],"text":"WATCH: VIN swings 0.5 V to 4.5 V and D7 (the\\ntop bit) is high while VIN is above 2.5 V.\\nVDAC stays within 0.31 V of VIN. VREC is a\\nsmooth sine about 1 ms late, 4.40 V at the\\npeak (the filter takes a little off 50 Hz).\\n\\nTRY: set VCLK's period to 1m (width 0.5m).\\nWith half as many samples the steps double\\nfrom 0.31 V to 0.63 V.","explain":true},
+    {"kind":"text","at":[2.3,9],"text":"VIN is the 50 Hz sine.\\nVCLK sets when it is\\nsampled.","explain":true},
+    {"kind":"text","at":[7.8,22.9],"text":"U1 samples VIN at each\\nclock edge.","explain":true},
+    {"kind":"text","at":[24.6,22.6],"text":"U2 turns the number back\\ninto a voltage, VDAC.","explain":true},
+    {"kind":"text","at":[27,13.4],"text":"RF and CF smooth the\\nstaircase into VREC.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "PT100 RTD with current excitation",
+  "category": "Sensors",
+  "description": "A 1 mA current source excites the PT100 (138.5 Ω at 100 °C). It gives 138.5 mV. The amplifier computes 26·V_RTD − 25·V_OFS. VOFS = 104 mV cancels the 100 Ω a PT100 has at 0 °C, leaving 10 mV/°C, so V out ≈ 1.0 V at 100 °C.",
+  "sim": {"dt":0.00001,"speed":0.01,"vRange":2},
+  "parts": [
+    {"id":"I1","type":"idc","pins":[[4,2],[4,6]],"p":{"i":0.001}},
+    {"id":"RTD","type":"res","pins":[[10,2],[10,6]],"p":{"r":138.5}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[18,6],[18,8],[24,7]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"VOFS","type":"vdc","pins":[[12,10],[12,14]],"p":{"v":0.104}},
+    {"id":"RG","type":"res","pins":[[13,10],[17,10]],"p":{"r":1000}},
+    {"id":"RF","type":"res","pins":[[20,12],[24,12]],"p":{"r":25000}},
+    {"id":"GND1","type":"gnd","pins":[[8,14]]}
+  ],
+  "wires": [
+    [4,6,4,14], [4,2,10,2], [10,6,10,14], [10,2,14,2], [14,2,14,6], [14,6,18,6],
+    [12,10,13,10], [17,10,18,10], [18,8,18,10], [18,10,18,12], [18,12,20,12], [24,12,26,12],
+    [26,7,26,12], [24,7,26,7], [26,7,28,7], [4,14,8,14], [8,14,10,14], [10,14,12,14]
+  ],
+  "labels": [
+    {"name":"VRTD","at":[14,6]},
+    {"name":"VOUT","at":[28,7]}
+  ],
+  "probes": [
+    {"label":"V RTD","kind":"v","at":[14,6]},
+    {"label":"V out","kind":"v","at":[28,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[3.05,-9.66],"text":"WHAT IT DOES: reads temperature from a PT100 sensor (a platinum resistor) as a voltage: 10\\nmV per degree Celsius, 1.0 V at 100 degrees.\\n\\nHOW IT WORKS: a PT100 is 100 Ω at 0 degrees and about 0.385 Ω more for each degree, so\\nmeasuring the resistance gives the temperature. I1 pushes exactly 1 mA through it, and by\\nOhm's law V RTD is 1 mA × R, 138.5 mV at 100 degrees. Of that, 100 mV is just the\\nresistance it has at 0 degrees, and only 38.5 mV is the temperature part. The op-amp has\\ngain 1 + 25k / 1k = 26 but its input resistor RG is fed from VOFS = 0.104 V, which gives\\nit V out = 26 × V RTD - 25 × VOFS. The offset term subtracts 26 × 100 mV = 2.6 V, exactly\\nwhat the 100 Ω adds, so only the temperature part remains: 0.385 Ω × 1 mA × 26 = 10 mV per\\ndegree.\\n\\nWATCH: V RTD is 0.1385 V and V out is 1.001 V.\\n\\nTRY: change RTD to 119.4 (50 degrees) and V out is 0.504 V. Change it to 100 Ω (0 degrees)\\nand V out is 0 V.","explain":true},
+    {"kind":"text","at":[4.63,5.46],"text":"I1 forces 1 mA\\nthrough the PT100,\\nso the voltage\\nacross it is its\\nresistance in\\nmillivolts.","explain":true},
+    {"kind":"text","at":[15.93,13.16],"text":"The amplifier has gain 26.\\nRG is fed from VOFS to\\nsubtract the 100 Ω the\\nsensor has at 0 degrees.","explain":true},
+    {"kind":"text","at":[9.16,14.66],"text":"VOFS (0.104 V) cancels\\nthe sensor's 0 degree\\nvoltage.","explain":true}
+  ]
+}
+`;export{e as default};

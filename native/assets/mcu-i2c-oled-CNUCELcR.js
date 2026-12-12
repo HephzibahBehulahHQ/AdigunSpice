@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "MCU writes text to an I2C OLED",
+  "category": "Digital control",
+  "description": "U1 initialises an SSD1306 at address 0x3C and writes HELLO in a 5×7 font (send OLED 0x3C 0x40 font \\"HELLO\\"). SDA and SCL are open-drain: R1 and R2 pull them up (the display model is the bare panel: its r_pull is switched off, because a real OLED module carries its own 4.7 kΩ pull-ups, which would make R1 and R2 redundant). Delete a pull-up and the transfer fails with a diagnostic (W_MCU_BUS: SDA sits at 1.1 V when released).",
+  "sim": {"dt":2e-7,"speed":0.001,"vRange":3.3,"simulate":{"stop":0.004,"maxStep":5e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,2],[2,6]],"p":{"v":3.3}},
+    {"id":"GND1","type":"gnd","pins":[[2,7]]},
+    {"id":"U1","type":"mcu","pins":[[16,7],[16,17],[19,11],[19,13]],"p":{"code":"# SSD1306 OLED at 0x3C; SDA and SCL need pull-ups\\nbus OLED i2c SDA SCL 400kHz\\n\\nsend OLED 0x3C 0x00 0x8D 0x14 0x20 0x00 0xAF   # charge pump on, horizontal mode, display on\\nsend OLED 0x3C 0x40 font \\"HELLO\\"\\nif OLED.ack == 0\\n  print \\"no answer from the OLED: check the address and the pull-ups\\"\\nelse\\n  print \\"text written\\"\\nend\\n"}},
+    {"id":"GND2","type":"gnd","pins":[[14,17]]},
+    {"id":"R1","type":"res","pins":[[30,4],[30,8]],"p":{"r":4700}},
+    {"id":"R2","type":"res","pins":[[34,4],[34,8]],"p":{"r":4700}},
+    {"id":"U2","type":"display","variant":"oled_i2c","pins":[[46,17],[46,7],[43,11],[43,13]],"p":{"r_pull":1000000000000}},
+    {"id":"GND3","type":"gnd","pins":[[48,17]]}
+  ],
+  "wires": [
+    [2,1,2,2], [2,6,2,7], [14,7,16,7], [14,17,16,17], [30,11,30,9], [30,11,19,11], [30,9,30,8],
+    [19,13,21,13], [30,3,30,4], [34,3,34,4], [34,8,34,9], [34,9,34,11], [34,11,43,11], [46,17,48,17],
+    [46,7,48,7], [41,13,43,13]
+  ],
+  "labels": [
+    {"name":"3V3","at":[2,1]},
+    {"name":"3V3","at":[14,7]},
+    {"name":"SCL","at":[21,13]},
+    {"name":"3V3","at":[30,3]},
+    {"name":"SDA","at":[30,9]},
+    {"name":"3V3","at":[34,3]},
+    {"name":"SCL","at":[34,9]},
+    {"name":"3V3","at":[48,7]},
+    {"name":"SDA","at":[41,13]}
+  ],
+  "probes": [
+    {"label":"V SDA","kind":"v","at":[30,9],"logic":true,"thr":1.65},
+    {"label":"V SCL","kind":"v","at":[34,9],"logic":true,"thr":1.65}
+  ],
+  "logic": {"decoders":[{"kind":"i2c","ch":{"scl":"V SCL","sda":"V SDA"}}]},
+  "graphics": [
+    {"kind":"text","at":[3,22],"text":"WHAT IT DOES: writes the word HELLO on a small OLED display by\\nsending it commands and pixel data over an I2C bus, the two-wire\\nlink that many sensors and displays use.\\n\\nHOW IT WORKS: I2C has a clock wire SCL and a data wire SDA. Both\\nare open drain: a chip can only pull a wire low, never drive it\\nhigh. R1 and R2 (4.7 kΩ) pull both wires up to 3.3 V when nobody\\npulls, so both idle high. U1 is the controller. It makes SDA fall\\nwhile SCL is high (the start signal), then pulses SCL at 400 kHz,\\none pulse every 2.5 µs, putting one bit on SDA per pulse, 8 bits\\nper byte. After each byte the OLED pulls SDA low for one clock to\\nanswer (the acknowledge). The first transfer is the display's\\naddress 0x3C, then 0x00 (the bytes that follow are commands),\\nthen 0x8D 0x14 (switch the charge pump on, which makes the panel\\nvoltage), 0x20 0x00 (horizontal addressing) and 0xAF (display\\non). The second transfer is 0x3C, then 0x40 (what follows is\\npixel data) and the 30 bytes of the 5x7 font for HELLO. If the\\ndisplay answered, the program prints \\"text written\\".","explain":true},
+    {"kind":"text","at":[26.05,22],"text":"WATCH: V SDA and V SCL idle at 3.3 V. SDA falls at 0.6 µs, then\\nSCL pulses 400 kHz for about 350 clocks until 0.885 ms. After\\nthat both lines stay high for the rest of the 4 ms run.\\n\\nTRY: in the Code tab change 400 kHz to 100 kHz. The same transfer\\nnow takes 3.54 ms, four times longer, and still fits in the run.\\nOr delete R1 (the SDA pull-up): the engine warns \\"SDA sits at\\n1.102 V when released (a high needs 2.31 V)\\" and the transfer\\nfails. The OLED model's own 4.7 k module pull-ups are switched\\noff here (U2's r_pull), so they do not hide the missing R1.","explain":true},
+    {"kind":"text","at":[4,9],"text":"U1 is the controller: it\\ndrives SDA and SCL.","explain":true},
+    {"kind":"text","at":[37,5.5],"text":"R1 and R2 pull SDA and SCL\\nup to 3.3 V. Chips can\\nonly pull them down.","explain":true},
+    {"kind":"text","at":[51.5,10.5],"text":"U2 is the SSD1306\\nOLED at address\\n0x3C. It answers\\neach byte by pulling\\nSDA low.","explain":true}
+  ]
+}
+`;export{e as default};

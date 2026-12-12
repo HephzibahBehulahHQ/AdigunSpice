@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Turnstile controller",
+  "category": "State machines",
+  "description": "A coin unlocks the turnstile and a push locks it again. Pushing a locked turnstile or dropping more coins into an unlocked one changes nothing. Two states and two inputs: the classic first finite-state-machine example. The stimulus tries PUSH, COIN, COIN, PUSH, PUSH in turn.",
+  "sim": {"dt":0.00002,"speed":0.003,"vRange":5,"simulate":{"stop":0.03,"maxStep":0.00004}},
+  "parts": [
+    {"id":"VC","type":"vpwl","pins":[[13,13],[13,17]],"p":{"points":[[0,0],[0.008,0],[0.008002,5],[0.00805,5],[0.008052,0],[0.014,0],[0.014002,5],[0.01405,5],[0.014052,0],[0.03,0]]}},
+    {"id":"VP","type":"vpwl","pins":[[13,22],[13,26]],"p":{"points":[[0,0],[0.003,0],[0.003002,5],[0.00305,5],[0.003052,0],[0.02,0],[0.020002,5],[0.02005,5],[0.020051999999999997,0],[0.026,0],[0.026001999999999997,5],[0.02605,5],[0.026052,0],[0.03,0]]}},
+    {"id":"U1","type":"fsm","pins":[[19,15],[19,17],[25,15],[25,17],[22,20]],"p":{"vhi":5,"initial":"locked","clk":0,"states":[{"name":"locked","out":"10"},{"name":"unlocked","out":"01"}],"transitions":[{"from":"locked","to":"unlocked","when":"in0"},{"from":"unlocked","to":"locked","when":"in1"}],"inputs":2,"outputs":2}},
+    {"id":"RD1","type":"res","pins":[[31,14],[34,14]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[34,14],[38,14]],"p":{"color":"red"}},
+    {"id":"RD2","type":"res","pins":[[31,18],[34,18]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[34,18],[38,18]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[13,18]]},
+    {"id":"GND2","type":"gnd","pins":[[13,27]]},
+    {"id":"GND3","type":"gnd","pins":[[22,21]]},
+    {"id":"GND4","type":"gnd","pins":[[39,15]]},
+    {"id":"GND5","type":"gnd","pins":[[39,19]]}
+  ],
+  "wires": [
+    [13,17,13,18], [13,26,13,27], [22,20,22,21], [38,14,39,14], [39,14,39,15], [38,18,39,18],
+    [39,18,39,19], [25,15,26,15], [26,14,26,15], [26,14,31,14], [25,17,26,17], [26,17,26,18],
+    [26,18,31,18], [13,12,13,13], [13,12,14,12], [14,12,14,15], [14,15,19,15], [13,21,13,22],
+    [13,21,14,21], [14,17,14,21], [14,17,19,17]
+  ],
+  "labels": [
+    {"name":"LOCKED","at":[25,15]},
+    {"name":"UNLOCKED","at":[25,17]},
+    {"name":"COIN","at":[13,13]},
+    {"name":"PUSH","at":[13,22]}
+  ],
+  "probes": [
+    {"label":"COIN","kind":"v","at":[13,13]},
+    {"label":"PUSH","kind":"v","at":[13,22]},
+    {"label":"LOCKED","kind":"v","at":[25,15]},
+    {"label":"UNLOCKED","kind":"v","at":[25,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,29],"text":"WHAT IT DOES: the control of a coin-operated turnstile. It\\nstarts locked. A coin unlocks it and a push through it locks\\nit again. Anything else does nothing: pushing a locked\\nturnstile, or putting more coins into an unlocked one.\\n\\nHOW IT WORKS: PUSH has to do different things at different\\ntimes (nothing when locked, lock when unlocked), so the\\ncircuit has to remember which situation it is in. U1 does that\\nwith two states: locked (LOCKED output high, red lamp) and\\nunlocked (UNLOCKED output high, green lamp). Locked has one\\nrule: COIN moves to unlocked. Unlocked has one rule: PUSH\\nmoves to locked. An input with no rule in the current state\\nchanges nothing.\\nWalk-through: PUSH at 3 ms while locked: no rule, so LOCKED\\nstays at 4.6 V. COIN at 8 ms: LOCKED falls to 0 V and UNLOCKED\\nrises to 4.6 V. A second COIN at 14 ms changes nothing. PUSH\\nat 20 ms: back to locked. PUSH at 26 ms: nothing.","explain":true},
+    {"kind":"text","at":[30.06,29],"text":"TRY: add a transition from unlocked to locked with an after of\\n5 ms. If nobody pushes, the turnstile now locks itself 5 ms\\nafter the coin: LOCKED is high again at 13.5 ms, the coin at\\n14 ms unlocks it, and it relocks at about 19 ms.","explain":true},
+    {"kind":"text","at":[2,12],"text":"VC is the coin slot, VP the push\\nsensor: one short 5 V pulse for\\neach event.","explain":true},
+    {"kind":"text","at":[30,22.5],"text":"D1 (red) shows LOCKED, D2 (green)\\nshows UNLOCKED.","explain":true},
+    {"kind":"text","at":[20,8.5],"text":"U1 is the state machine: in0 is COIN,\\nin1 is PUSH. out0 is LOCKED, out1 is\\nUNLOCKED.","explain":true}
+  ]
+}
+`;export{e as default};

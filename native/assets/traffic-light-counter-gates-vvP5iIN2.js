@@ -1,0 +1,58 @@
+var e=`{
+  "bsc": 1,
+  "name": "Traffic light from a counter and gates",
+  "category": "State machines",
+  "description": "A two-bit counter steps through four states and three gates decode the lamps: green for states 0 and 1, yellow for state 2, red for state 3 (G = Q1′, Y = Q1·Q0′, R = Q1·Q0). The simplest sequencer: a counter plus decoding logic, with no state-machine block at all.",
+  "sim": {"dt":0.00001,"speed":0.002,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[7,12],[7,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"UC","type":"counter4","pins":[[13,20],[19,17],[19,19],[19,21],[19,23]]},
+    {"id":"NG","type":"gate","variant":"inv","pins":[[25,14],[31,14]]},
+    {"id":"NQ","type":"gate","variant":"inv","pins":[[25,22],[31,22]]},
+    {"id":"AY","type":"gate","variant":"and2","pins":[[37,21],[37,23],[43,22]]},
+    {"id":"AR","type":"gate","variant":"and2","pins":[[37,29],[37,31],[43,30]]},
+    {"id":"RDG","type":"res","pins":[[46,14],[49,14]],"p":{"r":330}},
+    {"id":"DG","type":"led","pins":[[49,14],[53,14]],"p":{"color":"green"}},
+    {"id":"RDY","type":"res","pins":[[46,22],[49,22]],"p":{"r":330}},
+    {"id":"DY","type":"led","pins":[[49,22],[53,22]],"p":{"color":"yellow"}},
+    {"id":"RDR","type":"res","pins":[[46,30],[49,30]],"p":{"r":330}},
+    {"id":"DR","type":"led","pins":[[49,30],[53,30]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[7,17]]},
+    {"id":"GND2","type":"gnd","pins":[[54,15]]},
+    {"id":"GND3","type":"gnd","pins":[[54,23]]},
+    {"id":"GND4","type":"gnd","pins":[[54,31]]}
+  ],
+  "wires": [
+    [7,16,7,17], [53,14,54,14], [54,14,54,15], [53,22,54,22], [54,22,54,23], [53,30,54,30],
+    [54,30,54,31], [19,21,21,21], [19,23,21,23], [43,22,46,22], [43,30,46,30], [31,22,32,22],
+    [32,22,32,23], [32,23,37,23], [7,11,7,12], [7,11,8,11], [8,11,8,20], [8,20,13,20],
+    [31,14,46,14], [19,17,22,17], [22,17,22,22], [22,22,24,22], [24,22,25,22], [24,22,24,31],
+    [24,31,37,31], [19,19,21,19], [21,14,21,16], [21,16,21,19], [21,14,25,14], [21,16,31,16],
+    [31,16,31,21], [31,21,35,21], [35,21,37,21], [35,21,35,29], [35,29,37,29]
+  ],
+  "labels": [
+    {"name":"NC_UC_q2","at":[21,21]},
+    {"name":"NC_UC_q3","at":[21,23]},
+    {"name":"Y","at":[43,22]},
+    {"name":"R","at":[43,30]},
+    {"name":"CLK","at":[7,12]},
+    {"name":"G","at":[31,14]},
+    {"name":"Q0","at":[19,17]},
+    {"name":"Q1","at":[19,19]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[7,12]},
+    {"label":"Q0","kind":"v","at":[19,17]},
+    {"label":"Q1","kind":"v","at":[19,19]},
+    {"label":"G","kind":"v","at":[31,14]},
+    {"label":"Y","kind":"v","at":[43,22]},
+    {"label":"R","kind":"v","at":[43,30]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,33],"text":"WHAT IT DOES: runs a three-lamp traffic light from a two-bit\\ncounter and three gates. There is no state-machine block: the\\ncounter remembers where in the cycle the light is, and the\\ngates turn that number into lamps.\\n\\nHOW IT WORKS: UC counts the clock pulses and its outputs Q1\\nand Q0 give the count 0, 1, 2, 3 and back to 0. Green is on\\nwhen Q1 is 0, which is counts 0 and 1: NG inverts Q1. Yellow\\nis on when Q1 is 1 and Q0 is 0, which is count 2: NQ inverts\\nQ0 and AY ANDs the result with Q1. Red is on when Q1 and Q0\\nare both 1, which is count 3: AR ANDs them. Exactly one lamp\\nis on at each count.\\nTake count 2 (Q1=1, Q0=0). NG sees 1 and outputs 0, so green\\nis off. NQ turns Q0=0 into 1, so AY sees 1 and 1 and goes\\nhigh: yellow is on. AR sees 1 and 0, so red is off. On the\\nnext clock Q0 rises: NQ now outputs 0 and yellow goes off,\\nwhile AR sees 1 and 1 and red goes on.","explain":true},
+    {"kind":"text","at":[30.06,33],"text":"WATCH: the counter takes a clock edge at 0 ms, so it starts at\\n1, not 0. At 0.3 ms the count is 1 and green is on, at 1.3 ms\\nyellow (count 2), at 2.3 ms red (count 3), at 3.3 ms green\\nagain (count 0). In steady state green lasts 2 ms, yellow 1 ms\\nand red 1 ms of each 4 ms.\\n\\nTRY: set VC's freq to 500. Each count lasts 2 ms: green 4 ms,\\nyellow 2 ms, red 2 ms, an 8 ms cycle.","explain":true},
+    {"kind":"text","at":[19.5,10],"text":"NG inverts Q1: green\\nlights when Q1 is low.","explain":true},
+    {"kind":"text","at":[27,25],"text":"AY needs Q1 high and Q0 low,\\nso it lights only at count 2.\\nAR needs both high: count 3.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "ADC-feedback LED current dimmer",
+  "category": "Digital control",
+  "description": "U1 measures the LED current on RS (10 Ω) and integrates the error into a DAC voltage on M1’s gate, so the current tracks a 2-second dimming ramp from 0 to 20 mA and back. The three LEDs fade together. The MOSFET absorbs the spare voltage.",
+  "sim": {"dt":0.00001,"speed":0.5,"vRange":12,"simulate":{"stop":4,"maxStep":0.0001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,10],[2,14]],"p":{"v":12}},
+    {"id":"D1","type":"led","pins":[[14,2],[14,5]],"p":{"color":"red"}},
+    {"id":"D2","type":"led","pins":[[14,5],[14,8]],"p":{"color":"red"}},
+    {"id":"D3","type":"led","pins":[[14,8],[14,11]],"p":{"color":"red"}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[14,12],[11,14],[14,16]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RS","type":"res","pins":[[14,16],[14,22]],"p":{"r":10}},
+    {"id":"RG","type":"res","pins":[[6,14],[10,14]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"U1","type":"ctrl","pins":[[24,6],[32,6],[28,9]],"p":{"inputs":1,"outputs":1,"fs":10000,"bits":12,"vref":3.3,"vhi":3.3,"code":"// LED current regulator with a slow dimming ramp.\\n// ain[0] = V(RS) = I_LED * 10 ohm. out0 = DAC voltage to the MOSFET gate (through RG).\\nfn init(s) {\\n    s.vg = 1.0;               // gate voltage, volts (starts below threshold)\\n    s.k = 2.0;                // integral gain: volts of gate per amp of error per sample\\n    s.n = 0;\\n}\\nfn step(s, t, ain) {\\n    // target: triangle 0 -> 20 mA -> 0 over 2 s\\n    let phase = (t % 2.0) / 2.0;\\n    let target = if phase < 0.5 { phase * 2.0 * 0.020 } else { (1.0 - phase) * 2.0 * 0.020 };\\n    let i_led = ain[0] / 10.0;                               // R_SENSE = 10 ohm\\n    s.vg = clamp(s.vg + s.k * (target - i_led), 0.0, 3.3);   // integrate the current error\\n    dac(0, s.vg);\\n    s.n += 1;\\n    if s.n >= 1000 { s.n = 0; log(\\"target \\" + target + \\" A  I_LED \\" + i_led + \\" A  gate \\" + s.vg + \\" V\\"); }   // every 0.1 s\\n}"}},
+    {"id":"GND2","type":"gnd","pins":[[28,9]]}
+  ],
+  "wires": [
+    [2,2,2,10], [2,14,2,22], [2,2,14,2], [14,11,14,12], [14,16,18,16], [5,14,6,14],
+    [10,14,11,14], [2,22,8,22], [8,22,14,22], [22,6,24,6], [32,6,34,6]
+  ],
+  "labels": [
+    {"name":"ISENSE","at":[18,16]},
+    {"name":"GATE","at":[5,14]},
+    {"name":"ISENSE","at":[22,6]},
+    {"name":"GATE","at":[34,6]},
+    {"name":"GATE_2","at":[11,14]}
+  ],
+  "probes": [
+    {"label":"V gate","kind":"v","at":[11,14]},
+    {"label":"V sense","kind":"v","at":[14,16]},
+    {"label":"I LED","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.1,25.1],"text":"WHAT IT DOES: fades three LEDs up to\\n20 mA and back down every 2 seconds\\nby controlling the current through\\nthem, not the voltage across them.","explain":true},
+    {"kind":"text","at":[37.8,2.4],"text":"HOW IT WORKS: the LEDs, M1 and the sense\\nresistor RS are in one series path, so one\\ncurrent flows through all of them. RS (10 Ω)\\nturns it into a voltage: 20 mA gives 0.2 V at\\nISENSE. M1 is a valve: the higher its gate\\nvoltage, the more current it passes. U1 is a\\nsmall program that runs 10,000 times a second.\\nIt reads ISENSE, divides by 10 Ω to get the LED\\ncurrent and compares it with a target that ramps\\nfrom 0 to 20 mA and back. If the current falls\\nshort it raises the gate by 2 V per amp of\\nshortfall, if it is too high it lowers it.\\nAdding up the shortfall every run is called\\nintegrating, and it keeps the gate moving until\\nthe current matches the target. Example: at t=1\\ns the target is 20 mA and ISENSE reads 0.200 V,\\nso the error is zero and the gate holds at 1.76\\nV. At t=0.5 s the target is 10 mA and the gate\\nsits lower, at 1.64 V. The LEDs drop about 1.9 V\\neach, 5.65 V in all, so at 20 mA M1 absorbs the\\nother 6.1 V.","explain":true},
+    {"kind":"text","at":[37.8,18.5],"text":"WATCH: I LED climbs from 0 to 20 mA\\nat 1 s and back to 0 at 2 s, then\\nrepeats. V sense follows it from 0\\nto 0.2 V. V gate moves only between\\n1.50 V (M1 just at its threshold)\\nand 1.76 V.\\n\\nTRY: lower V1 from 12 V to 5.5 V.\\nThe LEDs and RS alone need 5.85 V,\\nso M1 cannot pass the target: V gate\\nhits its 3.3 V limit and I LED\\nreaches only 7 mA at t=1 s. At 6.2 V\\nit still reaches 20 mA.","explain":true},
+    {"kind":"text","at":[4,4.5],"text":"D1 to D3 are in series,\\nso one current flows\\nthrough all three. Each\\ndrops about 1.9 V.","explain":true},
+    {"kind":"text","at":[4,18],"text":"RG feeds the gate voltage\\nfrom U1 to M1. M1 is the\\nvalve that takes up the\\nsupply voltage the LEDs do\\nnot.","explain":true},
+    {"kind":"text","at":[18,17.5],"text":"RS turns the LED current\\ninto a voltage U1 can\\nread: 10 Ω × 20 mA = 0.2\\nV.","explain":true},
+    {"kind":"text","at":[24,11],"text":"U1 reads ISENSE, compares the\\ncurrent with the triangle target\\nand moves the gate voltage up or\\ndown. Its output is the GATE net.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,35 @@
+{
+  "bsc": 1,
+  "name": "Varistor clamping a mains surge",
+  "category": "Protection",
+  "description": "A 2 kV, 1.2/50 µs-shaped surge (VS) is added to the 230 V mains peak at 5 ms through 10 Ω of line impedance. The MOV (430 V at 1 mA, S14K275 class) is invisible at 325 V peak but conducts tens of amps during the surge, holding the load voltage near 700 V instead of 2.3 kV. The absorbed energy is integrated (W_RATING above its rating).",
+  "sim": {"dt":1e-7,"speed":0.002,"vRange":800,"simulate":{"stop":0.02,"maxStep":2e-7}},
+  "parts": [
+    {"id":"VS","type":"vpwl","pins":[[2,4],[2,9]],"p":{"points":[[0,0],[0.005,0],[0.0050012,2000],[0.00502,1000],[0.0051,100],[0.0052,0],[0.02,0]]}},
+    {"id":"VAC","type":"vsin","pins":[[2,9],[2,14]],"p":{"amp":325,"freq":50}},
+    {"id":"RLINE","type":"res","pins":[[5,4],[9,4]],"p":{"r":10}},
+    {"id":"RV1","type":"mov","pins":[[12,9],[12,13]],"p":{"v1ma":430,"alpha":30,"c":1e-9,"r_bulk":0.5,"e_max":70}},
+    {"id":"RL","type":"res","pins":[[18,9],[18,13]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]}
+  ],
+  "wires": [
+    [2,14,2,18], [2,4,4,4], [4,4,5,4], [9,4,10,4], [10,4,12,4], [12,4,18,4],
+    [12,4,12,9], [12,13,12,18], [18,4,18,9], [18,13,18,18], [2,18,8,18], [8,18,12,18],
+    [12,18,18,18]
+  ],
+  "labels": [
+    {"name":"VLINE","at":[2,4]},
+    {"name":"VLOAD","at":[18,4]}
+  ],
+  "probes": [
+    {"label":"Line","kind":"v","at":[2,4]},
+    {"label":"V load","kind":"v","at":[18,4]},
+    {"label":"I MOV","kind":"i","part":"RV1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[22,3],"text":"WHAT IT DOES: protects a load on the 230 V mains from a 2 kV lightning-type surge, using\na varistor that conducts only when the voltage is too high.\n\nHOW IT WORKS: The mains supply (VAC, 325 V peak) feeds the load RL through 10 Ω of line\nimpedance RLINE. The MOV RV1 is a varistor: a resistor whose value collapses as the\nvoltage across it goes up. At 325 V it takes only 0.1 mA, as if it were not there. At 5\nms the surge VS adds 2000 V, and the line reaches 2325 V. RV1 starts to conduct and\ntakes a large current (160 A at the peak). That current flows through RLINE and drops\nalmost the whole surge there ((2325 V - 721 V)/10 Ω = 160 A), so the load sees 721 V\ninstead of 2300 V. After about 0.2 ms the surge is over, the MOV stops conducting again\nand the mains carries on. The MOV is absorbing energy each time, and it wears.\n\nWATCH: V line peaks at 2325 V. V load peaks at 721 V. I MOV is 0.1 mA before the surge,\n160 A at the peak, and nearly 0 again after 5.3 ms.\n\nTRY: set RLINE to 1 Ω, a stiffer supply. The MOV now has to take 1094 A and the load\nsees 1230 V: a varistor clamps well only when something limits its current.","explain":true},
+    {"kind":"text","at":[8.5,0],"text":"VS is the surge, VAC the\n325 V peak mains. RLINE\n(10 Ω) is the impedance\nof the supply that drops\nthe surge.","explain":true},
+    {"kind":"text","at":[18.5,16],"text":"RV1 is the MOV:\ninvisible at the mains\nvoltage, a low\nresistance at the surge.","explain":true},
+    {"kind":"text","at":[13,7.5],"text":"RL (1 kΩ) is the\nload: 0.3 A at the\nmains peak.","explain":true}
+  ]
+}

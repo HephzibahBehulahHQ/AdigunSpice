@@ -1,0 +1,64 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete boost regulator: op-amp, sawtooth and comparator",
+  "category": "Discrete switching regulators",
+  "description": "A 5 V to 12 V boost with a discrete voltage-mode loop: the op-amp integrator, the 100 kHz sawtooth and the comparator set the duty of the logic-level N-channel switch (about 58 %), and a 47 µH inductor, a Schottky diode and 100 µF give 12 V into 24 Ω. The slow integrator keeps the loop clear of the boost converter's right-half-plane zero.",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":16,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,24],[8,28]],"p":{"v":5}},
+    {"id":"L1","type":"ind","pins":[[12,22],[16,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[22,24],[19,26],[22,28]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"D1","type":"diode","pins":[[23,22],[27,22]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[31,24],[31,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[35,24],[35,28]],"p":{"r":24}},
+    {"id":"V5","type":"vdc","pins":[[8,34],[8,38]],"p":{"v":5}},
+    {"id":"VREF","type":"vpwl","pins":[[42,32],[42,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[39,22],[39,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[39,28],[39,32]],"p":{"r":2631.5789473684213}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[44,29],[44,27],[50,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[45,23],[49,23]],"p":{"c":6.8e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[52,32],[52,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[54,29],[54,27],[60,28],[57,26],[57,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,28]]},
+    {"id":"GND2","type":"gnd","pins":[[22,28]]},
+    {"id":"GND3","type":"gnd","pins":[[31,28]]},
+    {"id":"GND4","type":"gnd","pins":[[35,28]]},
+    {"id":"GND5","type":"gnd","pins":[[8,38]]},
+    {"id":"GND6","type":"gnd","pins":[[42,36]]},
+    {"id":"GND7","type":"gnd","pins":[[39,32]]},
+    {"id":"GND8","type":"gnd","pins":[[52,36]]},
+    {"id":"GND9","type":"gnd","pins":[[57,30]]}
+  ],
+  "wires": [
+    [18,26,19,26], [60,28,61,28], [8,33,8,34], [57,25,57,26], [42,29,42,32], [42,29,44,29],
+    [8,24,12,24], [12,22,12,24], [52,27,52,32], [52,27,54,27], [16,22,22,22], [22,22,23,22],
+    [22,22,22,24], [39,26,39,27], [39,27,39,28], [39,27,43,27], [43,27,44,27], [43,23,43,27],
+    [43,23,45,23], [50,28,51,28], [51,28,51,29], [51,29,54,29], [51,23,51,28], [49,23,51,23],
+    [27,22,31,22], [31,22,31,24], [31,24,35,24], [31,22,39,22]
+  ],
+  "labels": [
+    {"name":"GATE","at":[18,26]},
+    {"name":"GATE","at":[61,28]},
+    {"name":"VCC","at":[8,33]},
+    {"name":"VCC","at":[57,25]},
+    {"name":"OUT","at":[27,22]},
+    {"name":"SW","at":[16,22]},
+    {"name":"COMP","at":[50,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[27,22]},
+    {"label":"V sw","kind":"v","at":[16,22]},
+    {"label":"V comp","kind":"v","at":[50,28]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,9.4],"text":"WHAT IT DOES: raises 5 V to 12 V, a\\nhigher voltage than the source has,\\nand holds it at 12 V by adjusting\\nhow long the switch stays on, even\\nwhen the load changes.","explain":true},
+    {"kind":"text","at":[17.2,9.4],"text":"HOW IT WORKS: when M1 turns on, SW drops to 0 V, so the full 5 V from V1 sits across L1\\nand its current climbs (0.94 A to 1.58 A) while C1 alone feeds the 0.5 A load. When M1\\nturns off, L1 will not let its current stop, so SW flies up until D1 conducts at about\\n12.4 V, and L1's current now flows through D1 into C1 and the load, falling as it gives up\\nits stored energy. Energy stored at 5 V is delivered at 12 V, and the longer M1 stays on,\\nthe more is delivered: with the switch on for a fraction D of each period, OUT is about 5\\nV/(1-D), so 12 V needs D near 60 %. The loop finds D by itself. RFB1 and RFB2 scale OUT\\ndown to 2.5 V when it is 12 V. UEA is an integrator (an op-amp with a capacitor, CC, from\\nits output back to its input, so the output keeps climbing for as long as its two inputs\\ndiffer) comparing that with VREF. If OUT is low, COMP climbs. UPWM compares COMP with a 0\\nto 5 V sawtooth and turns M1 on while COMP is above it, so a higher COMP means a longer\\non-time, more energy and a higher OUT, until the two inputs of UEA match and COMP stops\\nmoving. That is why OUT lands on 12 V and not near it.","explain":true},
+    {"kind":"text","at":[42.3,9.4],"text":"WATCH: after the 3 ms soft start, V sw switches between 0 V\\nand 12.4 V (0.4 V above OUT, the diode drop), low for 60 %\\nof each 10 µs. I L1 is a triangle from 0.94 A to 1.58 A,\\n1.26 A on average. V out is 12.00 V with 60 mV of ripple,\\nand V comp sits flat at 2.99 V, which is 60 % of the 5 V\\nramp.\\n\\nTRY: set RFB2 to 2k. The divider now gives 2.5 V at 15 V, so\\nV out settles at 15.0 V, V comp rises to 3.40 V and the duty\\nto 68 %. Halving the load to 12 Ω instead leaves V out at\\n12.00 V: only the duty (61 %) and the inductor current (2.6\\nA average) change.","explain":true},
+    {"kind":"text","at":[12,31],"text":"M1 on: L1 charges from V1 and D1 blocks, so C1 alone feeds\\nthe load. M1 off: L1's current has nowhere else to go, so\\nSW rises until D1 conducts and sends it into C1 and RL. C1\\nsmooths those pulses.","explain":true},
+    {"kind":"text","at":[28,31],"text":"RFB1 and RFB2 scale OUT by 1/4.8, so\\n12 V becomes the 2.5 V of VREF. The\\nloop holds OUT wherever this\\nmidpoint equals VREF.","explain":true},
+    {"kind":"text","at":[42,38.5],"text":"UEA integrates VREF minus the\\nscaled OUT. While OUT is low,\\nCOMP keeps rising. VREF ramps\\nfrom 0 to 2.5 V over 3 ms, so\\nOUT rises gently at start-up.","explain":true},
+    {"kind":"text","at":[52,38.5],"text":"VRAMP is a 0 to 5 V sawtooth at\\n100 kHz. UPWM keeps GATE high\\nwhile COMP is above it, so the\\nfraction of time M1 is on is\\nCOMP/5 V.","explain":true}
+  ]
+}
+`;export{e as default};

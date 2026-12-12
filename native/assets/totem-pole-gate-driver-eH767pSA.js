@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Totem-pole gate driver vs resistor drive",
+  "category": "Power and drives",
+  "description": "Both MOSFETs get the same 0/12 V, 20 kHz signal through 1 kΩ. M1’s gate charges directly through the resistor (1 kΩ × 1.5 nF gives a 1.5 µs time constant) and its drain takes about 1 µs to fall. For M2 the Q1/Q2 emitter followers (TIP31 / TIP32 class: a 2N3904 / 2N3906 is rated 200 mA) supply 0.3 A of gate current and the drain falls in about 0.1 µs.",
+  "sim": {"dt":2e-8,"speed":0.00002,"vRange":12,"simulate":{"stop":0.0002,"maxStep":2e-8}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,10],[2,14]],"p":{"v":12}},
+    {"id":"VIN","type":"vpulse","pins":[[6,14],[6,18]],"p":{"v1":0,"v2":12,"width":0.000025,"period":0.00005,"rise":5e-8,"fall":5e-8}},
+    {"id":"RG1","type":"res","pins":[[9,10],[13,10]],"p":{"r":1000}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[17,8],[14,10],[17,12]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RL1","type":"res","pins":[[17,2],[17,8]],"p":{"r":12}},
+    {"id":"GND1","type":"gnd","pins":[[17,13]]},
+    {"id":"RB","type":"res","pins":[[12,15],[16,15]],"p":{"r":1000}},
+    {"id":"Q1","type":"npn","pins":[[23,11],[20,13],[23,15]],"p":{"is":1e-12,"bf":50,"vaf":100}},
+    {"id":"Q2","type":"pnp","pins":[[23,19],[20,17],[23,15]],"p":{"is":1e-12,"bf":50,"vaf":100}},
+    {"id":"RG2","type":"res","pins":[[23,15],[27,15]],"p":{"r":4.7}},
+    {"id":"M2","type":"nmos","variant":"power","pins":[[30,13],[27,15],[30,17]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"RL2","type":"res","pins":[[30,2],[30,13]],"p":{"r":12}},
+    {"id":"GND2","type":"gnd","pins":[[12,22]]}
+  ],
+  "wires": [
+    [2,2,2,10], [2,14,2,22], [2,2,17,2], [17,2,23,2], [23,2,30,2], [2,22,6,22],
+    [6,22,12,22], [12,22,23,22], [23,22,30,22], [6,10,6,14], [6,18,6,22], [6,10,8,10],
+    [8,10,9,10], [13,10,14,10], [17,12,17,13], [8,10,8,15], [8,15,12,15], [16,15,20,15],
+    [20,13,20,15], [20,15,20,17], [23,2,23,11], [23,19,23,22], [30,17,30,22]
+  ],
+  "labels": [
+    {"name":"G1","at":[14,10]},
+    {"name":"G2","at":[27,15]},
+    {"name":"D1","at":[17,8]},
+    {"name":"D2","at":[30,13]}
+  ],
+  "probes": [
+    {"label":"Gate M1","kind":"v","at":[14,10]},
+    {"label":"Gate M2","kind":"v","at":[27,15]},
+    {"label":"Drain M1","kind":"v","at":[17,8]},
+    {"label":"Drain M2","kind":"v","at":[30,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-11.4],"text":"WHAT IT DOES: compares driving a MOSFET gate through a resistor (top) with a\\ntwo-transistor totem-pole buffer (bottom), from the same signal.\\n\\nHOW IT WORKS: a MOSFET gate is a 1.5 nF capacitor: it must be charged to turn the MOSFET\\non and discharged to turn it off, so speed depends on the current the driver can supply.\\nTop: VIN charges the gate through RG1 (1k), at most 12 mA, a time constant of 1.5 µs.\\nBottom: Q1 (NPN) and Q2 (PNP) are emitter followers that multiply the 12 mA from RB by\\ntheir gain (about 50): up to 0.31 A reaches M2's gate through RG2 (4.7 Ω). VIN high\\nturns Q1 on and connects the gate to 12 V. VIN low turns on Q2 and pulls it to ground.\\n\\nWATCH: M2's drain is down within 50 ns of VIN rising. M1's stays at 12 V until 0.5 µs\\nand is down at 0.8 µs. When VIN falls M2's drain is back up in 0.15 µs, M1's after 2.8\\nµs.\\n\\nTRY: set RG2 to 100 Ω: M2's drain falls at 0.1 to 0.15 µs instead of within 50 ns.","explain":true},
+    {"kind":"text","at":[6,4.5],"text":"Top: VIN drives M1 straight through RG1\\n(1k). 1k x 1.5 nF = 1.5 µs, so the gate\\nand the drain edge are slow.","explain":true},
+    {"kind":"text","at":[11,17.8],"text":"Bottom: Q1 and Q2 are\\nemitter followers that\\nmultiply the 12 mA from RB\\nabout 50 times. RG2 (4.7 Ω)\\nlimits the peak.","explain":true},
+    {"kind":"text","at":[24,4],"text":"M2's drain falls in\\nunder 0.1 µs, M1's takes\\n0.8 µs. RL1 and RL2 are\\n12 Ω.","explain":true}
+  ]
+}
+`;export{e as default};

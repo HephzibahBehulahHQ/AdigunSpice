@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "TP4056 single-cell Li-ion charger",
+  "category": "Batteries and charging",
+  "description": "A TP4056-class linear charger: R_PROG = 1.2 kΩ sets 1 A (I = 1200/R). The discharged cell (10 % state of charge, 3.62 V at its terminal with 1 A flowing) is charged in constant current, then constant voltage at 4.2 V, and the CHRG output goes high (3.9 V) at 0.395 s, when the current falls below 10 % of the programmed value (STDBY is not wired in this example). The cell is a tiny 0.1 mAh model so that a full charge takes a fraction of a second of simulated time.",
+  "sim": {"dt":0.0002,"speed":0.04,"vRange":5,"simulate":{"stop":0.5,"maxStep":0.0004}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,13],[8,17]],"p":{"v":5}},
+    {"id":"U1","type":"charger","variant":"tp4056","pins":[[16,13],[16,15],[21,21],[21,9],[26,13],[26,15],[26,17],[16,17]],"p":{"vfloat":4.2}},
+    {"id":"RP","type":"res","pins":[[12,23],[12,27]],"p":{"r":1200}},
+    {"id":"RT","type":"res","pins":[[12,13],[12,17]],"p":{"r":10000}},
+    {"id":"B1","type":"battery","variant":"liion","pins":[[30,13],[30,17]],"p":{"capacity_ah":0.0001,"soc":0.1,"r":0.15}},
+    {"id":"RC","type":"res","pins":[[34,13],[34,17]],"p":{"r":1000}},
+    {"id":"LC","type":"led","pins":[[34,23],[34,27]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[21,21]]},
+    {"id":"GND3","type":"gnd","pins":[[12,27]]},
+    {"id":"GND4","type":"gnd","pins":[[12,17]]},
+    {"id":"GND5","type":"gnd","pins":[[30,17]]}
+  ],
+  "wires": [
+    [8,12,8,13], [21,8,21,9], [15,17,16,17], [34,12,34,13], [26,15,27,15], [12,13,16,13],
+    [26,13,30,13], [34,17,34,23], [14,15,16,15], [14,11,14,15], [6,11,14,11], [6,11,6,23],
+    [6,23,12,23], [26,17,27,17], [27,17,27,27], [27,27,34,27]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,12]},
+    {"name":"VCC","at":[21,8]},
+    {"name":"VCC","at":[15,17]},
+    {"name":"VCC","at":[34,12]},
+    {"name":"STDBY","at":[27,15]},
+    {"name":"BAT","at":[26,13]},
+    {"name":"CHRG","at":[26,17]}
+  ],
+  "probes": [
+    {"label":"V bat","kind":"v","at":[26,13]},
+    {"label":"V chrg","kind":"v","at":[26,17]},
+    {"label":"V stdby","kind":"v","at":[26,15]},
+    {"label":"I bat","kind":"i","part":"B1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36.5,6],"text":"WHAT IT DOES: charges a Li-ion cell from 5 V with the standard recipe: a constant\\ncurrent of 1 A until the cell is nearly full, then a constant voltage of 4.2 V while the\\ncurrent tapers, then a signal that it is done.\\n\\nHOW IT WORKS: U1 is a linear charger chip. RP (1.2 kΩ) on its PROG pin sets the current:\\n1200/1.2 kΩ = 1 A. The cell starts nearly empty. U1 forces 1 A into it (constant\\ncurrent, CC) and lets its own output voltage rise to whatever the cell needs. As the\\ncell fills its voltage rises: 3.62 V at the start, 4.04 V at 0.2 s. At 0.26 s the cell\\nreaches about 4.15 V, close to the 4.2 V limit, and U1 stops raising the voltage and\\nholds it at 4.2 V (constant voltage, CV). From here the cell takes less and less current\\nas it fills: 0.54 A at 0.3 s, 0.18 A at 0.36 s. When the current has fallen below 10 %\\nof the programmed 1 A, at 0.39 s, U1 releases its CHRG output (open drain, low while\\ncharging): RC and LC (red LED) are on while charging and off when done. The cell here is\\na tiny 0.1 mAh model so that this takes half a second.\\n\\nWATCH: I bat is 1.0 A until 0.26 s, then falls to 0.1 A at 0.39 s and 0 after that. V\\nbat rises from 3.62 V to 4.18 V. V chrg is 0.15 V (LED on) until 0.395 s and then 3.9 V\\n(LED off). V stdby stays at 0 V: nothing is connected to that pin.\\n\\nTRY: set RP to 2.4 kΩ. The charge current halves to 0.5 A (1200/2400).","explain":true},
+    {"kind":"text","at":[9,19.5],"text":"V1 is the 5 V supply\\n(USB). RT (10 kΩ) is a\\ntemperature sensing\\nresistor on the TEMP pin.","explain":true},
+    {"kind":"text","at":[13.5,26.5],"text":"RP (1.2 kΩ) sets the charge\\ncurrent: 1200/RP = 1 A.","explain":true},
+    {"kind":"text","at":[28,20],"text":"B1 is the Li-ion cell:\\n10 % charged at the\\nstart, 150 mΩ inside.","explain":true},
+    {"kind":"text","at":[30,28],"text":"RC and LC (red LED) are\\nthe charge indicator: lit\\nwhile CHRG is low.","explain":true}
+  ]
+}
+`;export{e as default};

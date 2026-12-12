@@ -1,0 +1,67 @@
+var e=`{
+  "bsc": 1,
+  "name": "Digital PWM generator from a counter",
+  "category": "Counters and registers",
+  "description": "A free-running 4-bit counter sets an SR latch when it wraps to 0 and a four-XNOR equality detector resets it when the count reaches the duty value N = 5. The output PWM is therefore high for 5 of every 16 clocks (31 % duty). Change the tie-offs on N for another duty cycle.",
+  "sim": {"dt":0.000002,"speed":0.0005,"vRange":5,"simulate":{"stop":0.005,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[9,12],[9,16]],"p":{"vlo":0,"vhi":5,"freq":16000}},
+    {"id":"VS","type":"vdc","pins":[[9,21],[9,25]],"p":{"v":5}},
+    {"id":"UC","type":"counter4","pins":[[15,24],[21,21],[21,23],[21,25],[21,27]]},
+    {"id":"E0","type":"gate","variant":"xnor2","pins":[[27,13],[27,15],[33,14]]},
+    {"id":"E1","type":"gate","variant":"xnor2","pins":[[27,19],[27,21],[33,20]]},
+    {"id":"E2","type":"gate","variant":"xnor2","pins":[[27,25],[27,27],[33,26]]},
+    {"id":"E3","type":"gate","variant":"xnor2","pins":[[27,31],[27,33],[33,32]]},
+    {"id":"EQ","type":"gate","variant":"and4","pins":[[39,17],[39,19],[39,21],[39,23],[45,20]]},
+    {"id":"ZR","type":"gate","variant":"nor4","pins":[[27,37],[27,39],[27,41],[27,43],[33,40]]},
+    {"id":"SR1","type":"gate","variant":"nor2","pins":[[51,35],[51,37],[57,36]],"p":{"tpd":8e-9}},
+    {"id":"SR2","type":"gate","variant":"nor2","pins":[[51,41],[51,43],[57,42]],"p":{"tpd":1.2e-8}},
+    {"id":"RD1","type":"res","pins":[[60,36],[63,36]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[63,36],[67,36]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[9,17]]},
+    {"id":"GND2","type":"gnd","pins":[[9,26]]},
+    {"id":"GND3","type":"gnd","pins":[[26,22]]},
+    {"id":"GND4","type":"gnd","pins":[[26,34]]},
+    {"id":"GND5","type":"gnd","pins":[[68,37]]}
+  ],
+  "wires": [
+    [9,16,9,17], [9,25,9,26], [26,21,27,21], [26,21,26,22], [26,33,27,33], [26,33,26,34], [67,36,68,36],
+    [68,36,68,37], [9,19,9,21], [25,15,27,15], [25,27,27,27], [33,20,34,20], [34,19,34,20],
+    [34,19,39,19], [33,14,34,14], [34,14,34,17], [34,17,39,17], [33,26,34,26], [34,21,34,26],
+    [34,21,39,21], [50,37,51,37], [50,37,50,39], [50,39,58,39], [58,39,58,42], [57,42,58,42],
+    [33,32,35,32], [35,23,35,32], [35,23,39,23], [9,11,9,12], [9,11,10,11], [10,11,10,24], [10,24,15,24],
+    [33,40,34,40], [34,40,34,41], [34,41,51,41], [45,20,46,20], [46,20,46,35], [46,35,51,35],
+    [57,36,59,36], [59,36,60,36], [59,36,59,45], [50,45,59,45], [50,43,50,45], [50,43,51,43],
+    [21,25,24,25], [24,25,27,25], [24,25,24,41], [24,41,27,41], [21,27,22,27], [22,27,22,31],
+    [22,31,23,31], [23,31,27,31], [23,31,23,43], [23,43,27,43], [23,19,23,23], [23,19,27,19],
+    [28,24,28,39], [28,24,23,24], [23,24,23,23], [27,39,28,39], [23,23,21,23], [21,21,22,21],
+    [22,13,22,21], [22,13,27,13], [26,37,27,37]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,19]},
+    {"name":"VCC","at":[25,15]},
+    {"name":"VCC","at":[25,27]},
+    {"name":"CLK","at":[9,12]},
+    {"name":"ZERO","at":[33,40]},
+    {"name":"HIT","at":[45,20]},
+    {"name":"PWM","at":[57,36]},
+    {"name":"C3","at":[21,27]},
+    {"name":"C0","at":[26,37]},
+    {"name":"C0","at":[21,21]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[9,12]},
+    {"label":"C3","kind":"v","at":[21,27]},
+    {"label":"HIT","kind":"v","at":[45,20]},
+    {"label":"ZERO","kind":"v","at":[33,40]},
+    {"label":"PWM","kind":"v","at":[57,36]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[44.5,11.4],"text":"WHAT IT DOES: makes a PWM\\n(pulse-width modulated) signal: a\\nsquare wave whose high time is a\\nchosen fraction of each period. Here\\nPWM is high for 5 of every 16 clock\\npulses, 31 percent duty, at 16 kHz /\\n16 = 1 kHz.","explain":true},
+    {"kind":"text","at":[48,17.4],"text":"HOW IT WORKS: counter UC counts 0, 1 ... 15 and wraps to 0,\\nover and over. Two detectors watch the count. ZR is a NOR4\\nthat outputs 1 only when all four count bits are 0, which is\\ncount 0. The four XNOR gates E0 to E3 each output 1 when a\\ncount bit equals the matching bit of the number N, which is\\nwired as 0101 (5) with VCC and ground ties. When all four\\nmatch, the AND gate EQ raises HIT. SR1 and SR2 are a latch\\nmade of two NOR gates that remembers which came last. At\\ncount 0, ZERO goes high and sets PWM high. It stays high\\nthrough counts 1, 2, 3 and 4. At count 5 every XNOR agrees,\\nHIT goes high and PWM drops low. It stays low through counts\\n6 to 15 until the counter wraps to 0 and the cycle repeats.\\n\\nWATCH: at 0.19 ms the count is 4 and PWM is 4.6 V (the LED\\nloads it from 5 V). At 0.31 ms the count is 5, HIT is 5 V\\nand PWM falls to 0 V, and it stays low to 0.5 ms and beyond.\\nPWM is high for 312 µs out of every 1000 µs. ZERO, HIT and\\nPWM each rise 5 times in the 5 ms run.\\n\\nTRY: set VC's freq to 8000. The cycle takes twice as long,\\nso PWM falls to 500 Hz, but the duty is still 5 of 16.","explain":true},
+    {"kind":"text","at":[8,31.5],"text":"UC is a 4-bit counter\\nthat counts 0 to 15 and\\nwraps, once per 16\\nclocks.","explain":true},
+    {"kind":"text","at":[36.5,27.5],"text":"E0 to E3 each compare one\\ncount bit with one bit of\\nN = 0101 (set by the VCC\\nand ground ties). EQ\\nraises HIT when all four\\nagree, which is count 5.","explain":true},
+    {"kind":"text","at":[36,42.2],"text":"ZR (NOR4) raises ZERO only at\\ncount 0. SR1 and SR2 are the\\nlatch: ZERO sets PWM high, HIT\\nresets it low. D1 shows the PWM\\nthrough RD1.","explain":true}
+  ]
+}
+`;export{e as default};

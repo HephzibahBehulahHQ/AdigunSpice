@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Widlar current source",
+  "category": "Transistor amplifiers",
+  "description": "The emitter resistor RE (1 kΩ) in the mirror output transistor lets a 1 mA reference produce only about 65 µA: V_T·ln(Iref/Iout) = Iout·RE. While the supply sweeps 5 V to 15 V the reference current changes by 3:1 but the output current only by about ±20 %.",
+  "sim": {"dt":0.0001,"speed":0.002,"vRange":15,"simulate":{"stop":0.02,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[8,9],[8,13]],"p":{"wave":"triangle","freq":100,"vpp":10,"levels":"custom","offset":10}},
+    {"id":"RREF","type":"res","pins":[[12,9],[12,13]],"p":{"r":11300}},
+    {"id":"Q1","type":"npn","pins":[[13,19],[10,21],[13,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"Q2","type":"npn","pins":[[21,19],[18,21],[21,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[20,29],[20,33]],"p":{"r":1000}},
+    {"id":"RL","type":"res","pins":[[20,9],[20,13]],"p":{"r":47000}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[13,23]]},
+    {"id":"GND3","type":"gnd","pins":[[20,33]]}
+  ],
+  "wires": [
+    [8,8,8,9], [12,8,12,9], [20,8,20,9], [21,13,21,19], [20,13,21,13], [21,23,21,29],
+    [20,29,21,29], [12,13,13,13], [13,13,13,18], [13,18,13,19], [9,18,13,18], [9,18,9,21],
+    [9,21,10,21], [13,19,14,19], [14,19,14,21], [14,21,18,21]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[12,8]},
+    {"name":"VCC","at":[20,8]},
+    {"name":"REF","at":[12,13]},
+    {"name":"LOAD","at":[21,19]}
+  ],
+  "probes": [
+    {"label":"V supply","kind":"v","at":[8,9]},
+    {"label":"V ref","kind":"v","at":[12,13]},
+    {"label":"V load","kind":"v","at":[21,19]},
+    {"label":"I load","kind":"i","part":"RL"},
+    {"label":"I ref","kind":"i","part":"RREF"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-21.2,7.91],"text":"WHAT IT DOES: makes a very small, steady current (about 55 µA) from a much\\nlarger reference current (about 0.4 to 1.3 mA), without needing a huge resistor.\\n\\nHOW IT WORKS: Q1 is connected as a diode and Q2 has the same base voltage, as in\\nan ordinary current mirror. But Q2 has a resistor RE (1 k) in its emitter. The\\ncurrent in RE makes a voltage, and this lowers the base-emitter voltage of Q2\\ncompared with Q1's: V_BE of Q2 = V_BE of Q1 - I_out x RE. A transistor's current\\nfalls exponentially when its V_BE falls, and just 60 mV less makes the current\\nten times smaller. So with RE of 1 k, Q2 settles at a current of 52 µA for a 390\\nµA reference: the two values must agree on both the exponential law and Ohm's\\nlaw. The output current then depends on the logarithm of the reference current,\\nso it hardly changes when the supply changes.\\n\\nWATCH: V supply ramps from 5 V to 15 V. I ref changes by a factor of 3.2 (0.39\\nmA to 1.26 mA), but I load only changes by a factor of 1.45, from 52 µA to 76\\nµA.\\n\\nTRY: change RE to 2k. A bigger emitter resistor drops more, and the output\\ncurrent falls to 32 µA (at a 5 V supply), 0.6 times the 1 k value.","explain":true},
+    {"kind":"text","at":[4.77,15.3],"text":"RREF sets the reference\\ncurrent through the\\ndiode-connected Q1.","explain":true},
+    {"kind":"text","at":[21.4,24.36],"text":"RE lowers Q2's\\nV_BE, so Q2's\\ncurrent is\\nmuch smaller\\nthan Q1's.","explain":true},
+    {"kind":"text","at":[15,13.7],"text":"RL is the load. The\\nsame small current,\\nabout 55 µA, flows\\nthrough it even when\\nits voltage changes.","explain":true}
+  ]
+}
+`;export{e as default};

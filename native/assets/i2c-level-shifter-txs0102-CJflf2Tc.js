@@ -1,0 +1,60 @@
+var e=`{
+  "bsc": 1,
+  "name": "I2C level shifter 3.3 V ↔ 5 V (TXS0102)",
+  "category": "Interface",
+  "description": "A 3.3 V master (M1 on SDA, M2 on SCL, open drain) talks to a 5 V device through a TXS0102. Each line is bidirectional: when the master pulls SDA or SCL low on the A side the B side follows to 0 V, and when the 5 V device acknowledges (M3 pulls SDA_5V low at 25 µs) the 3.3 V side follows too. Released lines float up to their own rail through the shifter’s internal pull-ups.",
+  "sim": {"dt":1e-9,"speed":0.000005,"vRange":5,"simulate":{"stop":0.00005,"maxStep":2e-8}},
+  "parts": [
+    {"id":"U1","type":"lvlshift","variant":"txs2","pins":[[15,4],[17,4],[13,8],[16,16],[13,10],[13,12],[19,9],[19,11]],"p":{"r_pu":10000}},
+    {"id":"M1","type":"nmos","pins":[[7,11],[4,13],[7,15]],"p":{"vto":1.3,"kp":0.2,"lambda":0.02,"cgs":2.1e-11,"cgd":6e-12}},
+    {"id":"GND1","type":"gnd","pins":[[7,15]]},
+    {"id":"VSDA","type":"vpulse","pins":[[2,13],[2,17]],"p":{"v1":0,"v2":3.3,"delay":0.000002,"rise":1e-8,"fall":1e-8,"width":0.000015,"period":1}},
+    {"id":"GND2","type":"gnd","pins":[[2,17]]},
+    {"id":"M2","type":"nmos","pins":[[11,15],[8,17],[11,19]],"p":{"vto":1.3,"kp":0.2,"lambda":0.02,"cgs":2.1e-11,"cgd":6e-12}},
+    {"id":"GND3","type":"gnd","pins":[[11,19]]},
+    {"id":"VSCL","type":"vpulse","pins":[[8,19],[8,23]],"p":{"v1":0,"v2":3.3,"delay":0.000001,"rise":1e-8,"fall":1e-8,"width":0.000005,"period":0.00001}},
+    {"id":"GND4","type":"gnd","pins":[[8,23]]},
+    {"id":"M3","type":"nmos","pins":[[26,9],[23,11],[26,13]],"p":{"vto":1.3,"kp":0.2,"lambda":0.02,"cgs":2.1e-11,"cgd":6e-12}},
+    {"id":"GND5","type":"gnd","pins":[[26,13]]},
+    {"id":"GND6","type":"gnd","pins":[[16,18]]},
+    {"id":"VACK","type":"vpulse","pins":[[31,6],[31,10]],"p":{"v1":0,"v2":5,"delay":0.000025,"rise":1e-8,"fall":1e-8,"width":0.000008,"period":1}},
+    {"id":"GND7","type":"gnd","pins":[[31,12]]},
+    {"id":"V3","type":"vdc","pins":[[35,6],[35,10]],"p":{"v":3.3}},
+    {"id":"GND8","type":"gnd","pins":[[35,12]]},
+    {"id":"V5S","type":"vdc","pins":[[39,6],[39,10]],"p":{"v":5}},
+    {"id":"GND9","type":"gnd","pins":[[39,12]]}
+  ],
+  "wires": [
+    [15,3,15,4], [17,3,17,4], [12,8,13,8], [7,10,10,10], [10,10,13,10], [7,10,7,11],
+    [2,13,4,13], [11,12,13,12], [11,12,11,13], [11,13,11,15], [8,17,8,19], [19,9,26,9],
+    [22,11,23,11], [19,11,20,11], [20,11,20,15], [20,15,28,15], [16,16,16,18], [31,4,31,6],
+    [31,10,31,12], [35,4,35,6], [35,10,35,12], [39,4,39,6], [39,10,39,12]
+  ],
+  "labels": [
+    {"name":"V33","at":[15,3]},
+    {"name":"V5","at":[17,3]},
+    {"name":"V33","at":[12,8]},
+    {"name":"ACK","at":[22,11]},
+    {"name":"SCL5","at":[28,15]},
+    {"name":"ACK","at":[31,4]},
+    {"name":"V33","at":[35,4]},
+    {"name":"V5","at":[39,4]},
+    {"name":"SDA33","at":[10,10]},
+    {"name":"SCL33","at":[11,13]},
+    {"name":"SDA5","at":[26,9]}
+  ],
+  "probes": [
+    {"label":"SDA 3.3 V","kind":"v","at":[10,10]},
+    {"label":"SDA 5 V","kind":"v","at":[26,9]},
+    {"label":"SCL 3.3 V","kind":"v","at":[11,13]},
+    {"label":"SCL 5 V","kind":"v","at":[28,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[41,2],"text":"WHAT IT DOES: lets a 3.3 V I2C master talk\\nto a 5 V I2C device, in both directions on\\nthe same two wires.\\n\\nHOW IT WORKS: an I2C line is open drain:\\ndevices only pull it low and a pull-up\\nresistor makes the high. A shifter for it\\ntherefore has to pass lows in both\\ndirections and make each side's high from\\nits own supply. U1 does that. When M1 (the\\nmaster pulling SDA low) or M2 (pulling SCL\\nlow) pulls the 3.3 V side low, U1 pulls the\\nmatching 5 V line low too. When M3, the 5 V\\ndevice, pulls SDA low to acknowledge, U1\\npulls the 3.3 V side low as well. When\\nnobody pulls, a 10 kΩ pull-up inside U1 on\\neach side takes it to that side's own\\nsupply, 3.3 V on one and 5 V on the other.\\nThe direction never needs to be told.","explain":true},
+    {"kind":"text","at":[41,16.9],"text":"WATCH: SDA 3.3 V and SDA 5 V fall together\\nat 2.0 µs (M1) and rise together at about 17\\nµs. At 25 µs M3 pulls the 5 V side low, and\\nthe 3.3 V side follows within 10 ns. SCL\\ndoes the same in short pulses. The low sides\\nread 0 V, the high sides 3.3 V and 5 V.\\n\\nTRY: set U1's r_pu (the internal pull-up) to\\n100k. The 5 V side now takes 1.6 µs to rise\\nfrom 0.5 V to 4.5 V instead of 0.15 µs.","explain":true},
+    {"kind":"text","at":[19.8,3.2],"text":"U1 joins each 3.3 V line to its 5\\nV line. It passes a low in either\\ndirection and lifts each side to\\nits own supply.","explain":true},
+    {"kind":"text","at":[2,25.5],"text":"M1 and M2 stand for the 3.3 V master\\npulling SDA and SCL low. They are\\nopen-drain transistors, so they can only\\npull low.","explain":true},
+    {"kind":"text","at":[22,17],"text":"M3 stands for the 5 V\\ndevice. It pulls SDA low at\\n25 µs to acknowledge, and U1\\ncarries that low back to the\\n3.3 V side.","explain":true}
+  ]
+}
+`;export{e as default};

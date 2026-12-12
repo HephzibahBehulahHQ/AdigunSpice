@@ -1,0 +1,39 @@
+{
+  "bsc": 1,
+  "name": "CLC pi filter on a 12 V rail",
+  "category": "Filters",
+  "description": "C1 = 100 µF, L1 = 100 µH and C2 = 100 µF clean a 12 V rail carrying 1 V of 20 kHz switching ripple behind a 0.3 Ω source resistance RS (resonance near 1.6 kHz, far below the ripple). RD (4 Ω across L1) damps the inductor: the 1.6 kHz peak is 3.1 dB instead of 6.1 dB without it (RD of 100 Ω, as in an earlier version, changed nothing: the L1 / C2 resonance has Q = RD / sqrt(L / C) = 100), while the ripple still falls by about 40 dB (hand: L1 || RD about 4 Ω against the 0.13 Ω of C2 and its ESR at 20 kHz, with C1 and RS ahead).",
+  "sim": {"dt":2e-7,"speed":0.00016666666666666666,"vRange":14,"simulate":{"stop":0.002,"maxStep":4e-7},"ac":{"source":"V2","fStart":100,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[10,25],[10,29]],"p":{"v":12}},
+    {"id":"V2","type":"vsin","pins":[[10,15],[10,19]],"p":{"amp":0.5,"freq":20000}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":0.3}},
+    {"id":"C1","type":"cap","pins":[[10,35],[10,39]],"p":{"c":0.0001,"esr":0.1}},
+    {"id":"L1","type":"ind","pins":[[14,27],[18,27]],"p":{"l":0.0001,"dcr":0.05}},
+    {"id":"RD","type":"res","pins":[[14,15],[18,15]],"p":{"r":4}},
+    {"id":"C2","type":"cap","pins":[[16,35],[16,39]],"p":{"c":0.0001,"esr":0.1}},
+    {"id":"RL","type":"res","pins":[[20,35],[20,39]],"p":{"r":24}},
+    {"id":"GND1","type":"gnd","pins":[[10,29]]},
+    {"id":"GND2","type":"gnd","pins":[[10,39]]},
+    {"id":"GND3","type":"gnd","pins":[[16,39]]},
+    {"id":"GND4","type":"gnd","pins":[[20,39]]}
+  ],
+  "wires": [
+    [10,19,10,25], [8,15,10,15], [8,9,8,15], [18,27,18,35], [16,35,18,35], [18,35,20,35],
+    [18,15,18,27], [12,9,14,9], [14,9,14,15], [14,15,14,27], [14,27,14,35], [10,35,14,35]
+  ],
+  "labels": [
+    {"name":"RAW","at":[12,9]},
+    {"name":"FILTERED","at":[18,27]}
+  ],
+  "probes": [
+    {"label":"V raw","kind":"v","at":[12,9]},
+    {"label":"V filtered","kind":"v","at":[18,27]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26,8],"text":"WHAT IT DOES: cleans a 12 V supply rail that has 20 kHz\nswitching ripple on it, so the load RL (24 Ω, drawing 0.5 A)\ngets a steady voltage. V1 is the 12 V rail and V2 is the ripple\n(1 V peak to peak), added in series: that is RAW.\n\nHOW IT WORKS: it is a capacitor, a coil and a capacitor (a pi\nfilter). A coil resists changes in current, so its resistance to\nAC rises with frequency (2*pi*f*L), and a capacitor's falls\n(1/(2*pi*f*C)). L1 is in series with the load and C2 sits across\nit, so L1 and C2 form a voltage divider that is very uneven for\nfast ripple and not at all for steady voltage. At 20 kHz L1 is\n12.6 Ω and C2 only 0.08 Ω (plus its 0.1 Ω internal resistance),\nso C2 takes about 1/100 of the ripple. At 0 Hz (the 12 V itself)\nL1 is just 0.05 Ω of wire and C2 is open, so the 12 V goes\nstraight through, minus a drop of 0.02 V. C1 on the input side\ntakes the sharp current pulses of a real supply. RS (0.3 Ω)\nstands for that supply's own resistance, so C1 has something to\nwork against.","explain":true},
+    {"kind":"text","at":[26,21.5],"text":"WATCH: V raw swings between 11.7 V and 12.0 V. V filtered sits\nat 11.83 V with only 10 mV peak to peak (-40 dB at 20 kHz). The\nsweep also shows a bump of +3 dB at 1.4 kHz: that is where L1\nand the capacitors resonate, and ripple at that frequency would\nbe made a little worse, not better.\n\nTRY: change V2's frequency to 1365 Hz. The ripple now sits on\nthe resonance, and V filtered swings from 11.1 V to 12.5 V: 1.4\ntimes the 1 V peak to peak that went in.","explain":true},
+    {"kind":"text","at":[18.5,12.5],"text":"RD (4 Ω) is in parallel with\nL1, a second path around the\ncoil. It damps the\nresonance: the peak is 3.1\ndB with it and 6.1 dB\nwithout it.","explain":true},
+    {"kind":"text","at":[20,29],"text":"RL is the load. It draws\n0.5 A of DC through L1.","explain":true}
+  ]
+}

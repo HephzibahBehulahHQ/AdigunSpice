@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Lossy integrator: a resistor across the capacitor limits the DC gain",
+  "category": "Op-amp circuits",
+  "description": "A real integrator drifts into the rails because DC offsets integrate forever. A 100 kΩ resistor across the 1.59 nF feedback capacitor makes it a first-order low-pass with a DC gain of -10 (20 dB) and a corner at 1 / (2π · 100 k · 1.59 nF) = 1 kHz: above the corner it integrates (-20 dB per decade), below it it is a plain amplifier and cannot saturate on offset.",
+  "sim": {"dt":0.00001,"speed":0.0004,"vRange":1.5,"simulate":{"stop":0.004,"maxStep":0.00002},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,20],[8,24]],"p":{"amp":0.1,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,22],[16,22]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,23],[20,21],[26,22]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[21,14],[25,14]],"p":{"r":100000}},
+    {"id":"CF","type":"cap","pins":[[21,9],[25,9]],"p":{"c":1.59e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[20,23]]}
+  ],
+  "wires": [
+    [8,20,12,20], [12,20,12,22], [26,22,27,22], [27,14,27,22], [25,14,27,14], [25,9,25,14],
+    [16,21,16,22], [16,21,19,21], [19,21,20,21], [19,14,19,21], [19,14,21,14], [21,9,21,14]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,20]},
+    {"name":"OUT","at":[26,22]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,20]},
+    {"label":"V out","kind":"v","at":[26,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1,2],"text":"WHAT IT DOES: acts as an integrator for signals above 1 kHz and as\\na plain amplifier of -10 for slow signals and DC. A plain\\nintegrator drifts to its supply limit on any DC offset. This one\\ncan't.\\n\\nHOW IT WORKS: R1 turns the input into a current. In the feedback,\\nCF and RF are in parallel and both take that current. At high\\nfrequencies CF is easy to pass current through and RF is a small\\nshare, so the circuit acts like an integrator: its gain falls as\\nfrequency rises. At low frequencies CF stops passing current, so\\nRF takes it all and the circuit is an inverting amplifier with\\ngain RF/R1 = 10. The crossover is where CF's resistance equals RF,\\nat 1/(2 x pi x 100k x 1.59 nF) = 1 kHz. There the gain is 3 dB\\ndown from the maximum and the phase is 135 degrees.\\n\\nWATCH: V in is 0.1 V at 1 kHz. V out is 0.71 V peak (10 × 0.1 ×\\n0.707, because 1 kHz is the corner) and inverted and delayed. In\\nthe AC analysis the gain is +20 dB up to about 100 Hz, 17 dB at 1\\nkHz and then -20 dB per decade down.\\n\\nTRY: change RF to 1M. The DC gain is now 100 (40 dB) and the\\ncorner moves down to 100 Hz, at which the gain is 37 dB.","explain":true},
+    {"kind":"text","at":[1,18.5],"text":"R1 turns the input\\ninto a current.","explain":true},
+    {"kind":"text","at":[21,2.5],"text":"CF and RF share the feedback. CF\\nacts at high frequencies\\n(integrating), RF at low ones (a\\nfixed gain), so the DC gain cannot\\ngrow without limit.","explain":true}
+  ]
+}
+`;export{e as default};

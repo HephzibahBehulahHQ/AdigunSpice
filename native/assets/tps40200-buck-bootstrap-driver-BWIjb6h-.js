@@ -1,0 +1,76 @@
+var e=`{
+  "bsc": 1,
+  "name": "Buck controller with a bootstrapped high-side NMOS",
+  "category": "Power management",
+  "description": "A TPS40200-class voltage-mode controller (U1, 200 kHz, 0.7 V reference) drives an N-channel high-side switch through U2, a high-side gate driver (high_boot): HO swings between HS (= SW) and VB, and CB is recharged by U2’s internal bootstrap diode from VDD each time SW falls below ground while D1 freewheels. R1/R2 set 0.7 × (1 + 37.4k/10k) = 3.32 V at 1 A. Compare V(HO) with V(SW): the gate rides 11 V above the switch node.",
+  "sim": {"dt":5e-8,"speed":0.0005,"vRange":25,"simulate":{"stop":0.008,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VIN","type":"vdc","pins":[[2,7],[2,11]],"p":{"v":12}},
+    {"id":"GND1","type":"gnd","pins":[[2,14]]},
+    {"id":"U1","type":"pwmctl","variant":"vmode","pins":[[9,5],[12,18],[9,7],[9,9],[15,9],[15,11],[9,11],[9,13],[9,15]],"p":{"fsw":200000,"vref":0.7}},
+    {"id":"GND2","type":"gnd","pins":[[12,19]]},
+    {"id":"GND3","type":"gnd","pins":[[16,9]]},
+    {"id":"U2","type":"gatedrv","variant":"high_boot","pins":[[23,14],[25,9],[26,19],[29,13],[29,15],[27,9]]},
+    {"id":"GND4","type":"gnd","pins":[[26,20]]},
+    {"id":"CB","type":"cap","pins":[[35,4],[39,4]],"p":{"c":1e-7}},
+    {"id":"M1","type":"nmos","pins":[[46,8],[43,10],[46,12]],"p":{"vto":2,"kp":20}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[46,20],[46,16]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"GND5","type":"gnd","pins":[[46,22]]},
+    {"id":"L1","type":"ind","pins":[[47,14],[51,14]],"p":{"l":0.000022,"dcr":0.02}},
+    {"id":"C1","type":"cap","pins":[[52,16],[52,20]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"GND6","type":"gnd","pins":[[52,22]]},
+    {"id":"RL","type":"res","pins":[[55,16],[55,20]],"p":{"r":3.3}},
+    {"id":"GND7","type":"gnd","pins":[[55,22]]},
+    {"id":"R1","type":"res","pins":[[58,15],[58,19]],"p":{"r":37400}},
+    {"id":"R2","type":"res","pins":[[58,21],[58,25]],"p":{"r":10000}},
+    {"id":"GND8","type":"gnd","pins":[[58,26]]},
+    {"id":"CC","type":"cap","pins":[[4,21],[4,25]],"p":{"c":0.000001}},
+    {"id":"GND9","type":"gnd","pins":[[4,26]]}
+  ],
+  "wires": [
+    [2,4,2,7], [2,11,2,14], [8,5,9,5], [8,7,9,7], [8,9,9,9], [8,11,9,11],
+    [8,13,9,13], [8,15,9,15], [15,9,16,9], [15,11,16,11], [12,18,12,19], [22,14,23,14],
+    [25,8,25,9], [26,19,26,20], [27,7,27,9], [29,13,30,13], [29,15,30,15], [34,4,35,4],
+    [39,4,40,4], [46,7,46,8], [42,10,43,10], [46,12,46,14], [46,14,46,16], [46,20,46,22],
+    [46,14,47,14], [51,14,52,14], [52,14,52,16], [52,20,52,22], [55,14,55,16], [55,20,55,22],
+    [52,14,55,14], [58,14,58,15], [58,19,58,20], [55,14,58,14], [58,20,58,21], [58,25,58,26],
+    [58,20,59,20], [4,20,4,21], [4,25,4,26], [16,11,22,11], [22,11,22,14], [27,7,34,7],
+    [34,7,34,4]
+  ],
+  "labels": [
+    {"name":"VCC","at":[2,4]},
+    {"name":"VCC","at":[8,5]},
+    {"name":"FB","at":[8,7]},
+    {"name":"COMP","at":[8,9]},
+    {"name":"SS","at":[8,11]},
+    {"name":"VCC","at":[8,13]},
+    {"name":"RT","at":[8,15]},
+    {"name":"GATE","at":[16,11]},
+    {"name":"VCC","at":[25,8]},
+    {"name":"VB","at":[27,7]},
+    {"name":"HO","at":[30,13]},
+    {"name":"SW","at":[30,15]},
+    {"name":"SW","at":[40,4]},
+    {"name":"VCC","at":[46,7]},
+    {"name":"HO","at":[42,10]},
+    {"name":"SW","at":[46,14]},
+    {"name":"VOUT","at":[52,14]},
+    {"name":"FB","at":[59,20]},
+    {"name":"COMP","at":[4,20]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[52,14]},
+    {"label":"SW","kind":"v","at":[46,14]},
+    {"label":"HO","kind":"v","at":[30,13]},
+    {"label":"VB","kind":"v","at":[27,7]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[24,24.5],"text":"WHAT IT DOES: steps 12 V down to 3.3 V at 1 A, and shows how a high-side N-channel\\nswitch gets a gate voltage above the supply: the bootstrap.\\n\\nHOW IT WORKS: An N-channel MOSFET needs its gate about 10 V above its source to be on.\\nWith M1 on, its source (SW) is at 12 V, so the gate must reach 22 V or more: higher than\\nany rail on the board. CB makes it. While M1 is off, L1 and D1 hold SW at about -0.3 V\\nand U2's internal diode charges CB from VCC to about 11.9 V. When U1 asks for M1 on, U2\\nconnects HO to VB, the top of CB. As SW rises, CB's lower plate rises with it, VB\\nreaches 23.9 V, and HO keeps about 11.9 V across M1's gate for the whole on-time. When\\nM1 turns off, L1 drags SW below ground, D1 conducts and CB recharges. The rest is an\\nordinary buck: M1 is on 30 % of each 5 µs (200 kHz), adjusted by U1 until FB = 0.7 V:\\n0.7x(1+37.4k/10k) = 3.32 V.\\n\\nWATCH: V SW swings from -0.3 V to 12 V and V HO from -0.3 V to 23.9 V. V out is 3.32 V\\nwith 12 mV of ripple. I L1 runs 0.71 A to 1.30 A.\\n\\nTRY: set VIN to 18 V. The duty falls to 20 %, V out stays 3.32 V and HO reaches 35.9 V:\\nthe driver is powered from VIN, so the gate rides 18 V above SW.","explain":true},
+    {"kind":"text","at":[16,21],"text":"U1 is the controller:\\n200 kHz, with a 0.7 V\\nreference. CC (1 µF)\\nsoftens the loop. The\\ncontroller soft-starts\\nitself and sets its own\\n200 kHz clock (its SS\\nand RT pins are not\\nused).","explain":true},
+    {"kind":"text","at":[31,5.5],"text":"U2 is the driver of the high-side\\nswitch M1. It charges CB (100 nF)\\nfrom VCC when SW is low, then uses\\nCB as a floating supply for the\\ngate.","explain":true},
+    {"kind":"text","at":[47,8.5],"text":"M1 is on while HO is about 11.9 V\\nabove SW. When M1 turns off, L1\\npulls SW below ground and D1 carries\\nthe current.","explain":true},
+    {"kind":"text","at":[50,24.5],"text":"R1 and R2 divide Vout by\\n4.74 down to FB = 0.7 V.\\nRL (3.3 Ω) draws 1 A.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS transmission gate",
+  "category": "Logic families",
+  "description": "An NMOS and a PMOS in parallel form an analog switch that passes the full 0 to 5 V range: the NMOS passes low voltages well and the PMOS high ones. EN switches the 1 kHz sine through to the load every 2.5 ms. An inverter makes the complementary gate drive.",
+  "sim": {"dt":0.00001,"speed":0.0005,"vRange":5,"simulate":{"stop":0.005,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VIN","type":"vsin","pins":[[9,14],[9,18]],"p":{"amp":2.3,"freq":1000,"offset":2.5}},
+    {"id":"VE","type":"vsquare","pins":[[9,23],[9,27]],"p":{"vlo":0,"vhi":5,"freq":200}},
+    {"id":"VS","type":"vdc","pins":[[9,32],[9,36]],"p":{"v":5}},
+    {"id":"GI","type":"gate","variant":"inv","pins":[[15,22],[21,22]]},
+    {"id":"TN","type":"nmos","variant":"4pin","pins":[[30,14],[27,16],[30,18],[31,16]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"TP","type":"pmos","variant":"4pin","pins":[[30,28],[27,26],[30,24],[31,26]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"RL","type":"res","pins":[[37,20],[37,24]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[9,19]]},
+    {"id":"GND2","type":"gnd","pins":[[9,28]]},
+    {"id":"GND3","type":"gnd","pins":[[9,37]]},
+    {"id":"GND4","type":"gnd","pins":[[32,17]]},
+    {"id":"GND5","type":"gnd","pins":[[37,25]]}
+  ],
+  "wires": [
+    [9,18,9,19], [9,27,9,28], [9,36,9,37], [31,16,32,16], [32,16,32,17], [37,24,37,25],
+    [9,30,9,32], [31,26,33,26], [21,22,22,22], [22,22,22,26], [22,26,27,26], [30,18,30,19],
+    [30,19,34,19], [34,19,37,19], [37,19,37,20], [34,19,34,29], [30,29,34,29], [30,28,30,29],
+    [9,22,9,23], [9,22,14,22], [14,22,15,22], [14,16,14,22], [14,16,27,16], [9,13,9,14],
+    [9,13,25,13], [25,13,30,13], [30,13,30,14], [25,13,25,20], [25,20,30,20], [30,20,30,24]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,30]},
+    {"name":"VCC","at":[33,26]},
+    {"name":"OUT","at":[30,18]},
+    {"name":"EN","at":[9,23]},
+    {"name":"IN","at":[9,14]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[9,14]},
+    {"label":"EN","kind":"v","at":[9,23]},
+    {"label":"OUT","kind":"v","at":[30,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[41,3],"text":"WHAT IT DOES: an analog switch. While EN is high it passes IN to\\nOUT unchanged, over the whole 0 to 5 V range. While EN is low it\\ndisconnects OUT, and RL pulls it to 0 V.\\n\\nHOW IT WORKS: an NMOS transistor alone passes a low voltage well\\nbut a high one poorly: it stops conducting when its source rises\\nto within 1 V of its gate, so with its gate at 5 V it can only\\npass up to about 4 V. A PMOS is the opposite: it passes high\\nvoltages but stops near 1 V. TN and TP are connected in parallel,\\nTN with its gate on EN and TP with its gate on the opposite of EN\\n(made by GI), so both are on together. Near 0 V TN does the work,\\nnear 5 V TP does, and in the middle both help, so the switch\\npasses everything.\\nExample: EN is high from 0 to 2.5 ms. IN is a 1 kHz sine from 0.2\\nV to 4.8 V, and OUT follows it: 4.799 V when IN is 4.800 V, 0.200\\nV when IN is 0.200 V. At 2.5 ms EN falls, both transistors turn\\noff, and OUT drops to 0 V through RL.\\n\\nWATCH: OUT sits on top of IN until 2.5 ms, then goes flat at 0 V\\nuntil 5 ms. The 100 k load RL takes almost no current, so the drop\\nacross the switch is only about 1 mV.","explain":true},
+    {"kind":"text","at":[41,19.02],"text":"TRY: set TP's kp to 1e-9 to take the PMOS away. With only the\\nNMOS, OUT follows IN near the bottom (0.200 V) but tops out at\\n3.94 V when IN is 4.8 V. With TN taken away instead, the top is\\nfine (4.799 V) but 0.2 V in becomes 0.000 V out.","explain":true},
+    {"kind":"text","at":[14,26.5],"text":"GI makes the opposite of\\nEN for TP.","explain":true},
+    {"kind":"text","at":[38.5,24],"text":"TN, the NMOS (top): passes low\\nvoltages well.","explain":true},
+    {"kind":"text","at":[38.5,27],"text":"TP, the PMOS (below it):\\npasses high voltages well.","explain":true}
+  ]
+}
+`;export{e as default};

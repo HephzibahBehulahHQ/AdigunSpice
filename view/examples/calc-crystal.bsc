@@ -1,0 +1,307 @@
+{
+ "bsc": 1,
+ "name": "16 MHz crystal with 18 pF load capacitors (calculator example)",
+ "category": "Calculators",
+ "description": "Crystal for CL = 12.5 pF, C0 = 3 pF, Cm = 7 fF, ESR = 40 ohm, with C1 = C2 = 18 pF and 4 pF of stray capacitance. The load is 13.0 pF, so the crystal runs 7.1 ppm (about 113 Hz) below 16 MHz. The AC sweep shows the current peak there.",
+ "sim": {
+  "dt": 1e-09,
+  "speed": 2e-08,
+  "vRange": 2,
+  "simulate": {
+   "stop": 2e-05,
+   "maxStep": 1e-09
+  },
+  "ac": {
+   "source": "V1",
+   "fStart": 15998500,
+   "fStop": 16000500,
+   "ppd": 5000000
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vsin",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "amp": 1,
+    "freq": 15999887
+   }
+  },
+  {
+   "id": "Y1",
+   "type": "xtal",
+   "variant": "2pin",
+   "pins": [
+    [
+     8,
+     4
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "p": {
+    "freq": 16000000.0,
+    "cl": 1.25e-11,
+    "esr": 40,
+    "c0": 3e-12,
+    "cm": 7e-15
+   }
+  },
+  {
+   "id": "CS",
+   "type": "cap",
+   "pins": [
+    [
+     18,
+     4
+    ],
+    [
+     18,
+     8
+    ]
+   ],
+   "p": {
+    "c": 4e-12
+   }
+  },
+  {
+   "id": "C1",
+   "type": "cap",
+   "pins": [
+    [
+     24,
+     4
+    ],
+    [
+     24,
+     8
+    ]
+   ],
+   "p": {
+    "c": 1.8e-11
+   }
+  },
+  {
+   "id": "C2",
+   "type": "cap",
+   "pins": [
+    [
+     24,
+     10
+    ],
+    [
+     24,
+     14
+    ]
+   ],
+   "p": {
+    "c": 1.8e-11
+   }
+  },
+  {
+   "id": "RB",
+   "type": "res",
+   "pins": [
+    [
+     30,
+     4
+    ],
+    [
+     30,
+     8
+    ]
+   ],
+   "p": {
+    "r": 1000000.0
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     36,
+     16
+    ],
+    [
+     36,
+     20
+    ]
+   ],
+   "p": {
+    "r": 1
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     4,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "GND2",
+   "type": "gnd",
+   "pins": [
+    [
+     36,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "RM",
+   "type": "res",
+   "pins": [
+    [
+     27,
+     9
+    ],
+    [
+     27,
+     13
+    ]
+   ],
+   "p": {
+    "r": 100000000.0
+   }
+  }
+ ],
+ "wires": [
+  [
+   4,
+   4,
+   8,
+   4
+  ],
+  [
+   12,
+   4,
+   18,
+   4
+  ],
+  [
+   18,
+   4,
+   24,
+   4
+  ],
+  [
+   24,
+   4,
+   30,
+   4
+  ],
+  [
+   18,
+   8,
+   18,
+   16
+  ],
+  [
+   30,
+   8,
+   30,
+   16
+  ],
+  [
+   18,
+   16,
+   24,
+   16
+  ],
+  [
+   30,
+   16,
+   36,
+   16
+  ],
+  [
+   24,
+   8,
+   24,
+   9
+  ],
+  [
+   24,
+   9,
+   24,
+   10
+  ],
+  [
+   24,
+   9,
+   27,
+   9
+  ],
+  [
+   27,
+   13,
+   27,
+   16
+  ],
+  [
+   24,
+   14,
+   24,
+   16
+  ],
+  [
+   24,
+   16,
+   27,
+   16
+  ],
+  [
+   27,
+   16,
+   30,
+   16
+  ]
+ ],
+ "labels": [
+  {
+   "name": "SENSE",
+   "at": [
+    36,
+    16
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "I (V across R1, 1 ohm)",
+   "kind": "v",
+   "at": [
+    36,
+    16
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -12
+   ],
+   "text": "WHAT IT DOES: the calculator's 16 MHz crystal (CL = 12.5 pF, C0 = 3 pF, Cm = 7 fF,\nESR = 40 ohm) with its load. C1 = C2 = 18 pF in series, plus CS = 4 pF of board and\npin stray capacitance. R1 is 1 ohm, so V(SENSE) in volts is the crystal current in amps.\n\nWATCH: the load is 18 x 18 / 36 + 4 = 13.0 pF, 0.5 pF above the 12.5 pF the crystal\nasks for. The current peaks at 15 999 887 Hz, 113 Hz (7.1 ppm) below 16 MHz.\n\nTRY: set C1 and C2 to 17 pF. The load is 12.5 pF and the peak moves to 16 000 000 Hz.",
+   "explain": true
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+  "bsc": 1,
+  "name": "MOSFET current mirror",
+  "category": "Transistor amplifiers",
+  "description": "M1 is diode-connected and M2 shares its V_GS, so a 1 mA reference is copied to the output (to within the channel-length modulation) while the output terminal sweeps 2 V to 14 V. The small ramp in the output current is the λ·V_DS term.",
+  "sim": {"dt":0.0001,"speed":0.002,"vRange":15,"simulate":{"stop":0.02,"maxStep":0.0002}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":15}},
+    {"id":"RREF","type":"res","pins":[[12,9],[12,13]],"p":{"r":13300}},
+    {"id":"M1","type":"nmos","pins":[[19,9],[16,11],[19,13]],"p":{"vto":2,"kp":0.1,"lambda":0.01}},
+    {"id":"M2","type":"nmos","pins":[[26,9],[23,11],[26,13]],"p":{"vto":2,"kp":0.1,"lambda":0.01}},
+    {"id":"V2","type":"vfunc","pins":[[30,19],[30,23]],"p":{"wave":"triangle","freq":100,"vpp":12,"levels":"custom","offset":8}},
+    {"id":"RL","type":"res","pins":[[30,9],[30,13]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[19,13]]},
+    {"id":"GND3","type":"gnd","pins":[[26,13]]},
+    {"id":"GND4","type":"gnd","pins":[[30,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [12,8,12,9], [26,9,27,9], [27,9,27,13], [27,13,30,13], [30,19,32,19],
+    [32,9,32,19], [30,9,32,9], [12,13,14,13], [14,11,14,13], [14,11,16,11], [14,13,14,16],
+    [14,16,20,16], [20,9,20,11], [20,11,20,16], [19,9,20,9], [20,11,23,11]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[12,8]},
+    {"name":"GATE","at":[12,13]},
+    {"name":"OUT_NODE","at":[26,9]}
+  ],
+  "probes": [
+    {"label":"V gate","kind":"v","at":[12,13]},
+    {"label":"V out node","kind":"v","at":[26,9]},
+    {"label":"I out","kind":"i","part":"RL"},
+    {"label":"I ref","kind":"i","part":"RREF"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.05,-4.83],"text":"WHAT IT DOES: copies a reference current of about 1 mA, and delivers it to the load\nwhatever the voltage at the output (2 V to 14 V).\n\nHOW IT WORKS: M1 has its gate joined to its drain, so the current from RREF, (15 V - 2.14\nV) / 13.3 k = 0.97 mA, sets M1's gate-source voltage to 2.14 V. M2 has the same\ngate-source voltage, because their gates and sources are joined, so with equal transistors\nit passes the same current. M2 therefore draws about 0.97 mA from OUT NODE, wherever OUT\nNODE is connected. A MOSFET's gate draws no current, so the copy is more exact than with\nbipolar transistors, where the base currents take a little. The load RL is fed from V2,\nwhich ramps from 2 V to 14 V. The current rises slightly with the voltage, because of\nchannel-length modulation, the MOSFET equivalent of the Early effect.\n\nWATCH: V gate is 2.14 V. I ref is 0.967 mA. I out is 0.968 mA when V out node is 2.2 V and\n1.078 mA at 13.8 V: an increase of 11 % over a 12 V change.\n\nTRY: change RREF to 6.65k. The reference current doubles to 1.93 mA and I out follows at\n2.14 mA at the highest voltage.","explain":true},
+    {"kind":"text","at":[8.9,14.5],"text":"RREF sets the\nreference\ncurrent through\nthe\ndiode-connected\nM1.","explain":true},
+    {"kind":"text","at":[32.4,9.56],"text":"M2 copies the\ncurrent, since\nit has the same\ngate-source\nvoltage as M1.","explain":true},
+    {"kind":"text","at":[32.35,15.3],"text":"RL and V2 are the\nload, swept from 2\nV to 14 V.","explain":true}
+  ]
+}

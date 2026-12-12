@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTspice alternative: Adigun Spice vs LTspice</title>
+<meta name="description" content="A free LTspice alternative that runs while you draw and opens LTspice files. Side by side with LTspice, with sources and where LTspice wins.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="LTspice alternative: Adigun Spice vs LTspice">
+<meta property="og:description" content="A free LTspice alternative that runs while you draw and opens LTspice files. Side by side with LTspice, with sources and where LTspice wins.">
+<meta property="og:url" content="https://bspicesim.com/vs-ltspice">
+<meta property="og:image" content="https://bspicesim.com/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LTspice alternative: Adigun Spice vs LTspice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LTspice alternative: Adigun Spice vs LTspice">
+<meta name="twitter:description" content="A free LTspice alternative that runs while you draw and opens LTspice files. Side by side with LTspice, with sources and where LTspice wins.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/default.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Adigun Spice","url":"https://bspicesim.com/","applicationCategory":"DesignApplication","applicationSubCategory":"Circuit simulator","operatingSystem":"Windows 10, Windows 11, macOS 11 or later, Linux","softwareVersion":"1.1.0","license":"https://bspicesim.com/license","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A circuit simulator that runs while you draw, checked against ngspice. Imports KiCad, EasyEDA Pro, LTspice, Altium and Multisim schematics."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adigun Spice vs LTspice","datePublished":"2026-11-18","dateModified":"2026-12-05","url":"https://bspicesim.com/vs-ltspice","about":[{"@type":"SoftwareApplication","name":"Adigun Spice"},{"@type":"SoftwareApplication","name":"LTspice","creator":{"@type":"Organization","name":"Analog Devices"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Adigun Spice vs LTspice","item":"https://bspicesim.com/vs-ltspice"}]}</script>
+<style>.faq h3{font-size:19px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);margin:26px 0 8px}.faq h3:first-of-type{margin-top:6px}.art ol.stl{margin:0 0 16px;padding-left:22px}.art ol.stl li{margin:0 0 10px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good LTspice alternative?","acceptedAnswer":{"@type":"Answer","text":"It depends on why you want one. For a free simulator that runs while you draw and opens LTspice schematics, Adigun Spice (which I make). For netlist work, ngspice. For an open-source schematic front end, Qucs-S or KiCad. Best SPICE simulators in 2026 compares nine tools with sources."}},{"@type":"Question","name":"Is there an open-source LTspice alternative?","acceptedAnswer":{"@type":"Answer","text":"Yes. ngspice and Qucs-S are open source, KiCad has ngspice built in, and Adigun Spice is free and open source with its source on GitHub. The table above and the ngspice and Qucs-S section give licences with sources."}},{"@type":"Question","name":"Is there an LTspice alternative for Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"Analog Devices lists LTspice downloads for Windows and macOS and none for Linux (page archived on 17 September 2026). Adigun Spice has a native build for Apple Silicon Macs and packages for Ubuntu and Debian, Arch, NixOS and an AppImage. See the Mac page and the Linux page."}},{"@type":"Question","name":"Can Adigun Spice open LTspice files?","acceptedAnswer":{"@type":"Answer","text":"Yes. File > Import reads LTspice .asc schematics, with the parts, wiring and models they name. On LTspice’s 61 example schematics the imported connections match LTspice’s own netlists. Hierarchical blocks and digital gates come in as boxes."}},{"@type":"Question","name":"Is there an online LTspice alternative?","acceptedAnswer":{"@type":"Answer","text":"The full Adigun Spice app runs in a browser at app.bspicesim.com, free and with nothing to install. It runs about 600 open-licensed models, and the vendor library needs the desktop app."}}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero vs-hero">
+  <div class="wrap">
+    <p class="eyebrow">Compare</p>
+    <h1 class="h1-sm">Adigun Spice vs LTspice: a free LTspice alternative</h1>
+    <div class="art">
+      <p class="lede">LTspice is the free SPICE simulator from Analog Devices. Adigun Spice is a newer free simulator that runs while you draw. This page puts the two side by side, says where LTspice is the better choice, and names the source of every fact about LTspice.</p>
+      <p class="art-date">Checked on 28 November 2026 against Adigun Spice 1.0.0. LTspice facts are from Analog Devices' LTspice page as archived on 17 September 2026. The sources are listed at the bottom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec vs-top">
+  <div class="wrap vs-two">
+    <div class="art">
+      <h2>The short answer</h2>
+      <div class="vs-pick"><p><b>Choose LTspice</b> when you want a mature, released program you can download today, when your design is built on Analog Devices parts and you want ADI’s own models and ready-to-run demo circuits, or when you start from one of ADI’s design tools that export LTspice schematics.</p></div>
+      <div class="vs-pick"><p><b>Try Adigun Spice</b> when you want to see the circuit answer while you change it, when you need Linux packages, when you want to open a KiCad or EasyEDA Pro schematic as it is, or when you want the numbers checked against ngspice signal by signal. LTspice schematics import too, so you don’t have to choose for good.</p></div>
+      <p><a class="btn pri" href="/#studio" target="_blank" rel="noopener">Open an LTspice schematic in your browser</a></p>
+      <p><a href="/best-spice-simulator">Best SPICE simulators in 2026</a> sets nine tools side by side.</p>
+    </div>
+    <div>
+      <h2>At a glance</h2>
+      <table class="t vs-glance">
+        <thead><tr><th scope="col"></th><th scope="col">Adigun Spice 1.1.0</th><th scope="col">LTspice 26.0.2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>Free, also at work</td><td>Free</td></tr>
+          <tr><th scope="row">Systems</th><td>Windows 10 and 11 x64, macOS 11 or later on Apple Silicon, Ubuntu and Debian, Arch, NixOS, AppImage</td><td>Windows 10/11 x64, Windows 11 ARM64 and macOS. No Linux download is listed.</td></tr>
+          <tr><th scope="row">How it runs</th><td>Runs while you draw, and F5 runs the full analysis on the same schematic</td><td>You run a simulation and explore the results in the built-in waveform viewer</td></tr>
+          <tr><th scope="row">Models</th><td>160,784 vendor models from Texas Instruments, Analog Devices, Infineon, Vishay and more than 60 other makers</td><td>Models and macromodels for select Analog Devices products</td></tr>
+          <tr><th scope="row">Opens</th><td>KiCad 6 to 10, EasyEDA Pro, LTspice .asc, Altium, Multisim, SPICE netlists</td><td>LTspice schematics</td></tr>
+          <tr><th scope="row">Checked against</th><td>ngspice, 455 test circuits: 4,647 of 4,647 signals pass</td><td>Not stated on ADI’s page</td></tr>
+        </tbody>
+      </table>
+      <p class="fine"><a href="#side-by-side">The full table with every row</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <h2 id="side-by-side">Side by side</h2>
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="Adigun Spice and LTspice compared">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Adigun Spice</th><th scope="col">LTspice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Made by</th><td data-label="Adigun Spice">The Adigun Spice project, open source, <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">on GitHub</a></td><td data-label="LTspice">Analog Devices</td></tr>
+          <tr><th scope="row">Price</th><td data-label="Adigun Spice">Free, also at work</td><td data-label="LTspice">Free (ADI: "Fast, Free, Unlimited")</td></tr>
+          <tr><th scope="row">License</th><td data-label="Adigun Spice">GNU AGPL v3.0 with the Commons Clause: use it for any purpose, change and share it. Selling Adigun Spice itself is not allowed (<a href="/license">license</a>)</td><td data-label="LTspice">Free download from Analog Devices</td></tr>
+          <tr><th scope="row">Version</th><td data-label="Adigun Spice">1.1.0, 6 December 2026</td><td data-label="LTspice">26.0.2 for Windows 10/11 x64, macOS and Windows 11 ARM64</td></tr>
+          <tr><th scope="row">Systems</th><td data-label="Adigun Spice">Windows 10 and 11 x64. macOS 11 or later on Apple Silicon. Ubuntu and Debian, Arch, NixOS and an AppImage for other Linux</td><td data-label="LTspice">Windows 10/11 x64, Windows 11 ARM64 and macOS. No Linux download is listed.</td></tr>
+          <tr><th scope="row">Download</th><td data-label="Adigun Spice">Available now in the <a href="/#download">download section</a>, version 1.1.0</td><td data-label="LTspice">Available now from analog.com</td></tr>
+          <tr><th scope="row">How it runs</th><td data-label="Adigun Spice">The circuit runs while you draw: wire colours follow the voltage, dots show the current, values change while it runs. <kbd>F5</kbd> runs the full analysis on the same schematic.</td><td data-label="LTspice">You run a simulation and explore the results in the built-in waveform viewer.</td></tr>
+          <tr><th scope="row">Analyses</th><td data-label="Adigun Spice">Transient, AC, DC sweep, operating point, parameter step, FFT, noise, pole-zero, loop gain, Monte Carlo, worst case</td><td data-label="LTspice">ADI’s tutorials cover transient, AC and noise, with <code>.step</code> and <code>.meas</code> directives</td></tr>
+          <tr><th scope="row">Engine</th><td data-label="Adigun Spice">Own engine in Rust (the live view compiled to WebAssembly), with ngspice 47 for vendor models</td><td data-label="LTspice">A SPICE simulator that ADI describes as fast and free</td></tr>
+          <tr><th scope="row">Models</th><td data-label="Adigun Spice">160,784 vendor models from Texas Instruments, Analog Devices, Infineon, Vishay and more than 60 other makers. LTspice, PSpice and HSPICE dialects are converted on the way in.</td><td data-label="LTspice">Models and macromodels for select Analog Devices products, and ready-to-run demo circuits</td></tr>
+          <tr><th scope="row">Checked against</th><td data-label="Adigun Spice">ngspice, on 455 test circuits every release: 4,647 of 4,647 signals pass</td><td data-label="LTspice">Not stated on ADI’s page</td></tr>
+          <tr><th scope="row">Opens</th><td data-label="Adigun Spice">KiCad 6 to 10, EasyEDA Pro, LTspice <code>.asc</code>, Altium, Multisim and SPICE netlists. Exports SPICE netlists</td><td data-label="LTspice">LTspice schematics. ADI’s Signal Chain Designer, Analog Filter Wizard, Photodiode Wizard, Precision ADC Driver Tool and LTpowerCAD export them</td></tr>
+          <tr><th scope="row">Also in the box</th><td data-label="Adigun Spice">17 design calculators, a microcontroller part that runs code against the pin voltages, an energy meter, a command line and an MCP server for AI agents</td><td data-label="LTspice">Schematic capture and waveform viewer</td></tr>
+          <tr><th scope="row">Help</th><td data-label="Adigun Spice">A 715-page manual, online and as PDF</td><td data-label="LTspice">Video tutorials, articles and the EngineerZone forum</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">The LTspice column holds only what Analog Devices' LTspice page says. Where it says nothing, the cell reads Not stated on ADI’s page.</p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>Where LTspice is stronger</h2>
+      <ul class="limits">
+        <li>It is a released, mature program that you can download now. Adigun Spice is new (1.1.0).</li>
+        <li>Analog Devices makes it, with models for its own parts and a library of ready-to-run demo circuits for them.</li>
+        <li>ADI’s design tools, LTpowerCAD among them, export LTspice schematics directly.</li>
+        <li>It has a Windows 11 ARM64 build. Adigun Spice runs on x64 Windows and on Apple Silicon Macs.</li>
+        <li>It has a large set of video tutorials and articles, some going back to 2015, and a support forum on ADI EngineerZone.</li>
+        <li>ADI calls it fast. I have not measured Adigun Spice against LTspice, so this page gives no speed comparison.</li>
+      </ul>
+    </div>
+    <div class="art">
+      <h2>Where Adigun Spice is different</h2>
+      <ul class="plus">
+        <li><b>It runs while you draw.</b> Change a part and the circuit answers. There is no edit, run, plot loop. The full app also runs in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>.</li>
+        <li><b>The numbers are checked.</b> Operating points agree with ngspice to better than 1 part in 10<sup>11</sup> on 95 % of values, on 455 test circuits. See <a href="/#accuracy">Accuracy</a>.</li>
+        <li><b>It opens other tools' files.</b> KiCad 6 to 10, EasyEDA Pro, LTspice, Altium and Multisim. <a href="/kicad-simulation">How the KiCad import works</a>.</li>
+        <li><b>It runs on Linux</b> with packages for Ubuntu and Debian, Arch and NixOS, and an AppImage.</li>
+        <li><b>It designs as well as simulates.</b> <a href="/calculators">17 calculators</a> place the circuit they designed and check it in simulation.</li>
+        <li><b>Its source is open</b> under the AGPL v3.0 with the Commons Clause, <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">on GitHub</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>Bring your LTspice files</h2>
+      <p>File &gt; Import reads LTspice <code>.asc</code> schematics, and dropping one on the window does the same. Each part gets the model LTspice itself would use: the <code>.model</code> lines on the schematic, the files it includes and LTspice’s standard libraries. Symbols come from the <code>.asy</code> files next to the schematic or from an installed LTspice. A value such as 200 is 200 &Omega;, as in LTspice.</p>
+      <p>On LTspice’s 61 example schematics, the imported connections match LTspice’s own netlists. Hierarchical blocks and digital gates come in as boxes.</p>
+    </div>
+    <figure class="art-fig">
+      <div class="shot"><img data-zoom src="/assets/img/ltspice-import.jpg?v=83acbe32b2" width="1600" height="1000" loading="lazy" alt="LTspice alternative in use: LTspice’s astable multivibrator imported into Adigun Spice: its symbols and wiring, two 2N3904 transistors, and a transient where the oscillation starts"></div>
+      <figcaption class="cap">LTspice’s astable multivibrator example, imported and simulated with its two 2N3904s.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="art-sec" id="ngspice-qucs">
+  <div class="wrap">
+    <div class="art">
+      <h2>And ngspice and Qucs-S?</h2>
+      <p><b>ngspice</b> is the open source SPICE simulator. Its own site says it does not provide schematic entry: you give it a netlist on the command line or in a file, and third-party programs add a schematic. Adigun Spice uses ngspice 47 under Simulate for vendor models, and checks its own engine against ngspice on every release. When the two disagree, the job is to find out which one is right.</p>
+      <p><b>Qucs-S</b> is a schematic program with a Qt GUI that drives an outside simulation kernel: ngspice (the one its makers recommend), Xyce, QucsatorRF or SpiceOpus. It is GPL-2.0 open source, at version 26.1.1, with packages for Linux, Windows and FreeBSD and Homebrew for macOS.</p>
+    </div>
+    <div class="tbl-scroll" tabindex="0" role="region" aria-label="Adigun Spice, ngspice and Qucs-S compared">
+      <table class="t vs-t">
+        <thead><tr><th scope="col"></th><th scope="col">Adigun Spice</th><th scope="col">ngspice</th><th scope="col">Qucs-S</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td data-label="Adigun Spice">Schematic editor with its own live engine, and ngspice for the full analysis of vendor models</td><td data-label="ngspice">Simulator, netlist in, results out</td><td data-label="Qucs-S">Schematic GUI for outside simulators</td></tr>
+          <tr><th scope="row">Schematic editor</th><td data-label="Adigun Spice">Yes</td><td data-label="ngspice">No, third-party front ends</td><td data-label="Qucs-S">Yes</td></tr>
+          <tr><th scope="row">Runs while you draw</th><td data-label="Adigun Spice">Yes</td><td data-label="ngspice">No</td><td data-label="Qucs-S">No</td></tr>
+          <tr><th scope="row">License</th><td data-label="Adigun Spice">AGPL v3.0 with the Commons Clause</td><td data-label="ngspice">Open source</td><td data-label="Qucs-S">GPL-2.0</td></tr>
+          <tr><th scope="row">Systems</th><td data-label="Adigun Spice">Windows, macOS, Linux</td><td data-label="ngspice">Windows binaries. Linux, Cygwin, FreeBSD and Homebrew for macOS</td><td data-label="Qucs-S">Linux, Windows, FreeBSD, Homebrew for macOS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Sources</h2>
+      <ol class="srcs">
+        <li>Analog Devices, <a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" rel="noopener">LTspice</a> (product and download page), as archived on 17 September 2026: description, versions and systems, demo circuits, models, design tools that export LTspice schematics, tutorials and forum.</li>
+        <li>ngspice, <a href="https://ngspice.sourceforge.io/" rel="noopener">ngspice.sourceforge.io</a>, read on 18 November 2026: open source, no schematic entry, operating systems.</li>
+        <li>Qucs-S, <a href="https://ra3xdh.github.io/" rel="noopener">ra3xdh.github.io</a> and the <a href="https://github.com/ra3xdh/qucs_s" rel="noopener">GitHub repository</a> (license GPL-2.0), read on 18 November 2026.</li>
+        <li>Adigun Spice: the <a href="/manual/">user manual</a>, its <a href="/manual/s67">import chapter</a> and <a href="/manual/s76">verification chapter</a>, and the <a href="/license">license</a>.</li>
+      </ol>
+      <p class="fine">LTspice is a registered trademark of Analog Devices, Inc. Adigun Spice is not affiliated with Analog Devices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <div class="cx-note">
+      <div><h2>See it run</h2><p>Open the full app in your browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, or <a href="/#download">download the desktop app</a>.</p></div>
+      <div class="art-more"><a class="btn pri sm" href="/#download">Download Adigun Spice 1.1.0</a> <a class="btn sm" href="/#studio" target="_blank" rel="noopener">Run in browser</a></div>
+    </div>
+  </div>
+</section>
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art faq">
+      <h2>Questions people ask</h2>
+<h3>What is a good LTspice alternative?</h3>
+<p>It depends on why you want one. For a free simulator that runs while you draw and opens LTspice schematics, Adigun Spice (which I make). For netlist work, ngspice. For an open-source schematic front end, Qucs-S or KiCad. <a href="/best-spice-simulator">Best SPICE simulators in 2026</a> compares nine tools with sources.</p>
+<h3>Is there an open-source LTspice alternative?</h3>
+<p>Yes. ngspice and Qucs-S are open source, KiCad has ngspice built in, and Adigun Spice is free and open source with its source on GitHub. The table above and the ngspice and Qucs-S section give licences with sources.</p>
+<h3>Is there an LTspice alternative for Mac or Linux?</h3>
+<p>Analog Devices lists LTspice downloads for Windows and macOS and none for Linux (page archived on 17 September 2026). Adigun Spice has a native build for Apple Silicon Macs and packages for Ubuntu and Debian, Arch, NixOS and an AppImage. See the <a href="/circuit-simulator-mac">Mac page</a> and the <a href="/spice-simulator-linux">Linux page</a>.</p>
+<h3>Can Adigun Spice open LTspice files?</h3>
+<p>Yes. File > Import reads LTspice .asc schematics, with the parts, wiring and models they name. On LTspice’s 61 example schematics the imported connections match LTspice’s own netlists. Hierarchical blocks and digital gates come in as boxes.</p>
+<h3>Is there an online LTspice alternative?</h3>
+<p>The full Adigun Spice app runs in a browser at <a href="/#studio" target="_blank" rel="noopener">app.bspicesim.com</a>, free and with nothing to install. It runs about 600 open-licensed models, and the vendor library needs the desktop app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Related guides</h2>
+      <ul class="plus"><li><a href="/pspice-alternative">PSpice alternative</a>: the same comparison for PSpice</li><li><a href="/spice-simulator-windows">SPICE simulator for Windows</a></li><li><a href="/ngspice-gui">ngspice GUI</a>: front ends for ngspice</li></ul>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

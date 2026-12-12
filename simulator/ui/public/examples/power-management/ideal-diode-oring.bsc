@@ -1,0 +1,42 @@
+{
+  "bsc": 1,
+  "name": "Ideal-diode OR-ing: adapter and battery",
+  "category": "Power management",
+  "description": "U1 and U2 (LM66100-class ideal diodes) each connect their source to the output while it is the higher one, with only a few mV drop instead of a Schottky’s 0.4 V, and block reverse current. The 12 V adapter powers the load until it is unplugged at 10 ms. The 11.1 V battery takes over at once (U2 turns on, U1 blocks so the battery cannot back-feed the adapter). At 20 ms the adapter returns.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":12,"simulate":{"stop":0.03,"maxStep":0.000005}},
+  "parts": [
+    {"id":"VAD","type":"vpwl","pins":[[2,5],[2,9]],"p":{"points":[[0,12],[0.01,12],[0.0101,0],[0.02,0],[0.0201,12],[0.03,12]]}},
+    {"id":"U1","type":"loadsw","variant":"ideal_diode","pins":[[7,5],[13,6],[7,7],[10,11]]},
+    {"id":"GND1","type":"gnd","pins":[[10,11]]},
+    {"id":"B1","type":"battery","pins":[[4,15],[4,19]],"p":{"v":11.1,"r":0.05,"capacity_ah":2}},
+    {"id":"U2","type":"loadsw","variant":"ideal_diode","pins":[[7,15],[13,16],[7,17],[10,21]]},
+    {"id":"COUT","type":"cap","pins":[[19,18],[19,22]],"p":{"c":0.000047}},
+    {"id":"RL","type":"res","pins":[[22,18],[22,22]],"p":{"r":12}},
+    {"id":"GND2","type":"gnd","pins":[[14,23]]}
+  ],
+  "wires": [
+    [2,9,2,23], [2,5,5,5], [5,5,7,5], [5,7,7,7], [5,5,5,7], [4,15,5,15],
+    [5,15,7,15], [4,19,4,23], [5,17,7,17], [5,15,5,17], [10,21,10,23], [13,6,16,6],
+    [13,16,16,16], [16,6,16,16], [16,16,19,16], [19,16,22,16], [19,16,19,18], [19,22,19,23],
+    [22,16,22,18], [22,22,22,23], [2,23,4,23], [4,23,10,23], [10,23,14,23], [14,23,19,23],
+    [19,23,22,23]
+  ],
+  "labels": [
+    {"name":"VADAPT","at":[7,5]},
+    {"name":"VBAT","at":[7,15]},
+    {"name":"VOUT","at":[22,16]}
+  ],
+  "probes": [
+    {"label":"Adapter","kind":"v","at":[7,5]},
+    {"label":"Battery","kind":"v","at":[7,15]},
+    {"label":"V out","kind":"v","at":[22,16]},
+    {"label":"I adapter","kind":"i","part":"U1","pin":0},
+    {"label":"I battery","kind":"i","part":"U2","pin":0}
+  ],
+  "graphics": [
+    {"kind":"text","at":[16.5,1.5],"text":"WHAT IT DOES: powers a 12 Ω load from whichever source is higher, a 12 V adapter or an\n11.1 V battery, swaps between them without losing the output, and never lets current\nflow back into either source.\n\nHOW IT WORKS: U1 and U2 are ideal diodes: a transistor switch that closes while its\ninput is higher than the output and opens otherwise. With the adapter in, U1 carries the\nwhole 1 A with only 30 mV across it (a Schottky diode would drop 400 mV and waste 0.4 W)\nand VOUT is 11.97 V. The battery is lower than VOUT, so U2 stays open. At 10 ms the\nadapter is unplugged: U1 opens, VOUT falls to the battery level and U2 closes, passing\n0.92 A. U1 blocks, so the battery cannot push current back into the dead adapter. At 20\nms the adapter returns, but U1 takes about 0.75 ms to close, and the battery carries the\nload until then.\n\nWATCH: V out is 11.97 V, steps to 11.02 V at 10 ms, never reaches zero, and returns to\n11.97 V at 20.8 ms. I adapter falls from 1.0 A to 0 as I battery rises from 0 to 0.92 A.\n\nTRY: set B1 to 12.5 V. The battery is now the higher source: V out becomes 12.42 V, the\nbattery carries all 1.03 A, and U1 blocks the adapter with no current in it.","explain":true},
+    {"kind":"text","at":[-9,6],"text":"VAD is the 12 V adapter.\nIt unplugs at 10 ms and\nreturns at 20 ms. U1\npasses it to VOUT only\nwhile it is the higher\nsource.","explain":true},
+    {"kind":"text","at":[-9,16],"text":"B1 is an 11.1 V battery\nwith 50 mΩ inside. U2\ncloses when VADAPT falls\nunder it, and U1 opens\nso the battery cannot\nfeed the adapter.","explain":true},
+    {"kind":"text","at":[17,24],"text":"COUT (47 µF) and RL (12\nΩ) are the load: 1 A at\n12 V.","explain":true}
+  ]
+}

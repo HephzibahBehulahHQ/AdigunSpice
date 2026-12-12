@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Schottky versus silicon forward drop",
+  "category": "Diode circuits",
+  "description": "About 10 mA flows through a 1N4007, a 1N4148 and a Schottky from a 5 V supply through 470 Ω. The Schottky drops about 0.3 V against 0.65 V to 0.75 V for silicon. That is why it is used in low-voltage rectifiers and OR-ing.",
+  "sim": {"dt":0.0001,"speed":0.001,"vRange":1.2,"simulate":{"stop":0.005,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":5}},
+    {"id":"RA","type":"res","pins":[[12,11],[16,11]],"p":{"r":470}},
+    {"id":"DA","type":"diode","variant":"rectifier","pins":[[14,17],[14,21]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"RB","type":"res","pins":[[20,11],[24,11]],"p":{"r":470}},
+    {"id":"DB","type":"diode","variant":"signal","pins":[[22,17],[22,21]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RC","type":"res","pins":[[28,11],[32,11]],"p":{"r":470}},
+    {"id":"DC","type":"diode","variant":"schottky","pins":[[30,17],[30,21]],"p":{"is":2e-7,"n":1.05,"rs":0.03,"bv":40,"cj0":1e-10}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[14,21]]},
+    {"id":"GND3","type":"gnd","pins":[[22,21]]},
+    {"id":"GND4","type":"gnd","pins":[[30,21]]}
+  ],
+  "wires": [
+    [8,8,8,9], [11,11,12,11], [19,11,20,11], [27,11,28,11], [16,11,16,17], [14,17,16,17],
+    [24,11,24,17], [22,17,24,17], [32,11,32,17], [30,17,32,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[11,11]},
+    {"name":"VCC","at":[19,11]},
+    {"name":"VCC","at":[27,11]},
+    {"name":"RECTIFIER","at":[16,11]},
+    {"name":"SIGNAL","at":[24,11]},
+    {"name":"SCHOTTKY","at":[32,11]}
+  ],
+  "probes": [
+    {"label":"V rectifier","kind":"v","at":[16,11]},
+    {"label":"V signal","kind":"v","at":[24,11]},
+    {"label":"V schottky","kind":"v","at":[32,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.05,-5.05],"text":"WHAT IT DOES: compares the voltage that three diodes drop when the same current flows\\nthrough them: a Schottky diode wastes much less than a silicon one.\\n\\nHOW IT WORKS: each branch is a 470 Ω resistor and a diode from the 5 V supply to ground,\\nso each carries about 9 mA. The current is set mostly by the resistor, because the diode's\\nvoltage is nearly constant once it conducts. A silicon diode junction needs about 0.7 V\\nbefore it conducts, set by the physics of the p-n junction. A Schottky diode is a\\nmetal-to-semiconductor junction, with a lower barrier, so it conducts at about 0.3 V. Less\\nvoltage lost means less power wasted as heat and more voltage left for the load, which is\\nwhy Schottky diodes are used in low-voltage rectifiers and in power OR-ing.\\n\\nWATCH: V rectifier (a 1N4007) is 0.72 V, V signal (a 1N4148) is 0.69 V and V schottky is\\n0.29 V.\\n\\nTRY: change all three resistors, RA, RB and RC, to 47. Ten times the current raises each\\ndrop: 0.84 V, 0.84 V and 0.36 V. The diode's voltage rises only a little, while the\\ncurrent is ten times higher.","explain":true},
+    {"kind":"text","at":[16.3,14.82],"text":"A rectifier diode\\n(silicon, built to\\ncarry current) drops\\n0.72 V at this\\ncurrent.","explain":true},
+    {"kind":"text","at":[24.3,14.82],"text":"A small-signal silicon\\ndiode drops 0.69 V at\\nthe same current.","explain":true},
+    {"kind":"text","at":[32.3,14.82],"text":"A Schottky\\ndiode (a\\nmetal-to-semiconductor\\njunction)\\ndrops only\\n0.29 V, so it\\nwastes far\\nless power.","explain":true}
+  ]
+}
+`;export{e as default};

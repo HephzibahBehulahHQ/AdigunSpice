@@ -1,0 +1,5 @@
+/* Native calculator layout, sized to its educational iframe instead of a Studio modal. */
+body.calc-site .backdrop{position:static;background:none;padding:0;width:100%;height:100%;display:block}
+body.calc-site .calc-win,body.calc-site .calc-win.full{position:static;width:100%;height:100%;max-width:none;max-height:none;min-width:0;margin:0;border:0}
+body.calc-site .calc-bar .calc-hk,body.calc-site .calc-fs{display:none}
+body.calc-site .calc-body{min-height:0}

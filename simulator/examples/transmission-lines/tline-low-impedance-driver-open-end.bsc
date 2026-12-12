@@ -1,0 +1,31 @@
+{
+  "bsc": 1,
+  "name": "Low-impedance driver into an open line: reflection staircase",
+  "category": "Transmission lines",
+  "description": "A 10 Ω driver sends a 2 V step into a 50 Ω, 5 ns line left open. The far end doubles each arriving wave, the near end re-reflects it with Γ = (10 − 50)/(10 + 50) = −0.67, and the far-end voltage climbs in steps of 10 ns round trips (3.3 V, then back down to 1.1 V, up again to 2.6 V...) ringing toward the final 2 V.",
+  "sim": {"dt":2e-11,"speed":3.9999999999999994e-9,"vRange":4,"simulate":{"stop":1.2e-7,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":2e-10,"fall":2e-10,"width":1.1e-7,"period":2.4e-7}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":10}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,16],[14,18],[20,16],[20,18]],"p":{"len":0.989,"z0":50,"td":5e-9}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,18]]},
+    {"id":"GND3","type":"gnd","pins":[[20,18]]}
+  ],
+  "wires": [
+    [20,16,21,16], [8,15,10,15], [8,9,8,15], [12,9,14,9], [14,9,14,16]
+  ],
+  "labels": [
+    {"name":"FAR","at":[21,16]},
+    {"name":"NEAR","at":[12,9]}
+  ],
+  "probes": [
+    {"label":"V near","kind":"v","at":[12,9]},
+    {"label":"V far (open)","kind":"v","at":[20,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[27,4],"text":"WHAT IT DOES: shows what happens when a low-impedance driver (10 Ω) feeds a 50 Ω line\nwhose far end is open: the wave bounces between the two ends, each time smaller, so\nthe far end moves in steps up and down toward its final value of 2 V.\n\nHOW IT WORKS: RS and the line share the 2 V, so 2 × 50/60 = 1.67 V is launched. The\nopen end cannot take any current, so the wave is reflected with the same sign, and FAR\ndoubles to 3.33 V. That echo returns after 10 ns (the 5 ns line, there and back) to\nthe 10 Ω driver. A source much lower than the line is almost a fixed voltage, which\nmakes the echo reflect with the opposite sign and a size of (10-50)/(10+50) = -0.67 of\nits height. That sends a negative wave back, FAR is pulled down to 1.11 V, the next\ntrip reflects it up again, and so on. Each trip is two thirds of the last, so the\nsteps get smaller, and the end approaches the DC value of 2 V.\n\nWATCH: FAR goes to 3.33 V at about 6 ns, then 1.11 V at about 16 ns, 2.59 V at 26 ns,\n1.61 V at 36 ns, 2.26 V at 46 ns. NEAR steps up and down by the same rule, between\n1.67 V and 2.22 V.\n\nTRY: set RS to 50 Ω, matching the line. There is no echo from the source, FAR is 2.0 V\nin one step and stays.","explain":true},
+    {"kind":"text","at":[-7,8],"text":"RS is the driver's output\nresistance. At 10 Ω it is far\nbelow the line's 50 Ω, so it\nbounces echoes back instead of\nabsorbing them.","explain":true},
+    {"kind":"text","at":[13,24],"text":"T1 is the line. It is left open at the\nfar end, so there is nothing there to\ntake the wave's current.","explain":true}
+  ]
+}

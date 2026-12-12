@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "Zener clipper, 5.1 V both ways",
+  "category": "Diode circuits",
+  "description": "Two back-to-back 5.1 V Zeners across the output: one conducts as a Zener and the other as an ordinary diode, so the signal is limited at about ±6 V. A 12 V-peak 1 kHz sine becomes a trapezoid.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":14,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":12,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,11],[16,11]],"p":{"r":1000}},
+    {"id":"Z1","type":"diode","variant":"zener","pins":[[20,9],[20,13]],"p":{"is":1e-14,"n":1.5,"rs":8,"bv":5.1,"ibv":0.005}},
+    {"id":"Z2","type":"diode","variant":"zener","pins":[[20,19],[20,23]],"p":{"is":1e-14,"n":1.5,"rs":8,"bv":5.1,"ibv":0.005}},
+    {"id":"RL","type":"res","pins":[[24,9],[24,13]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[20,23]]},
+    {"id":"GND3","type":"gnd","pins":[[24,13]]}
+  ],
+  "wires": [
+    [8,9,12,9], [12,9,12,11], [20,9,22,9], [22,9,22,19], [20,19,22,19], [16,11,16,13],
+    [16,13,20,13], [16,7,16,11], [16,7,24,7], [24,7,24,9]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[16,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[16,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-12.57,7.36],"text":"WHAT IT DOES: limits a signal to about +/-6.2 V with two back-to-back\\nZener diodes, so a 12 V peak sine turns into a trapezoid.\\n\\nHOW IT WORKS: a Zener diode conducts like an ordinary diode in the\\nforward direction (about 0.7 V) and, in reverse, conducts once the\\nvoltage reaches its breakdown voltage, here 5.1 V, and holds it there.\\nZ1 and Z2 are connected back to back, in series, so whichever way the\\nsignal pushes, one is forward and one is in breakdown. For a positive\\nsignal, Z1 is in breakdown (5.1 V) and Z2 is forward (0.7 V and more),\\nso OUT can go up to about 6.2 V and no further. For a negative signal,\\nthe roles swap. R1 takes the rest of the voltage: at the peak, (12 −\\n6.2) V across 1 kΩ. Below the limit, neither Zener conducts and OUT\\nfollows the input.\\n\\nWATCH: V in is a 12 V peak, 1 kHz sine. V out follows it up to +6.23 V\\nand down to -6.23 V, and is flat at those levels for the rest of each\\npeak.\\n\\nTRY: change V1's amplitude to 5. The signal is now under the limit, so\\nnothing clips and V out is a plain sine of 4.5 V peak (the divider R1\\nand RL takes a little).","explain":true},
+    {"kind":"text","at":[11.27,5.68],"text":"R1 absorbs the\\nextra voltage\\nwhen the Zeners\\nconduct.","explain":true},
+    {"kind":"text","at":[16.56,24.66],"text":"Z1 and Z2 are back to\\nback: one is in breakdown\\nand the other is forward,\\nin each direction.","explain":true},
+    {"kind":"text","at":[26.8,10.52],"text":"RL is the\\nload: the\\nZeners keep\\nthe signal\\nacross it\\ninside about\\n+/-6.2 V.","explain":true}
+  ]
+}
+`;export{e as default};

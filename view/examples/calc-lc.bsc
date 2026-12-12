@@ -1,0 +1,176 @@
+{
+ "bsc": 1,
+ "name": "LC series resonance, 50.33 kHz (calculator example)",
+ "category": "Calculators",
+ "description": "Series circuit with L = 100 uH, C = 100 nF and R = 10 ohm. f0 = 50.33 kHz, Z0 = 31.62 ohm, Q = 3.16, bandwidth 15.9 kHz. The output is taken across R, so it peaks at f0.",
+ "sim": {
+  "dt": 2e-07,
+  "speed": 0.0004,
+  "vRange": 2,
+  "simulate": {
+   "stop": 0.001,
+   "maxStep": 4e-07
+  },
+  "ac": {
+   "source": "V1",
+   "fStart": 1000,
+   "fStop": 1000000,
+   "ppd": 50
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vsin",
+   "pins": [
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     10
+    ]
+   ],
+   "p": {
+    "amp": 1,
+    "freq": 50329
+   }
+  },
+  {
+   "id": "L1",
+   "type": "ind",
+   "pins": [
+    [
+     8,
+     6
+    ],
+    [
+     12,
+     6
+    ]
+   ],
+   "p": {
+    "l": 0.0001
+   }
+  },
+  {
+   "id": "C1",
+   "type": "cap",
+   "pins": [
+    [
+     14,
+     6
+    ],
+    [
+     18,
+     6
+    ]
+   ],
+   "p": {
+    "c": 1e-07
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     22,
+     10
+    ],
+    [
+     22,
+     6
+    ]
+   ],
+   "p": {
+    "r": 10
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     13,
+     14
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   6,
+   8,
+   6
+  ],
+  [
+   12,
+   6,
+   14,
+   6
+  ],
+  [
+   18,
+   6,
+   22,
+   6
+  ],
+  [
+   22,
+   10,
+   22,
+   14
+  ],
+  [
+   4,
+   10,
+   4,
+   14
+  ],
+  [
+   4,
+   14,
+   13,
+   14
+  ],
+  [
+   13,
+   14,
+   22,
+   14
+  ]
+ ],
+ "labels": [
+  {
+   "name": "OUT",
+   "at": [
+    22,
+    6
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V out (across R1)",
+   "kind": "v",
+   "at": [
+    22,
+    6
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -12
+   ],
+   "text": "WHAT IT DOES: the calculator's series circuit, L = 100 uH, C = 100 nF, R = 10 ohm.\nOUT is the voltage across R1, so it is a band pass that peaks at f0.\n\nWATCH: the AC sweep peaks at 50.33 kHz with gain 1 (0 dB). The -3 dB band is\n15.9 kHz wide, so Q = 3.16. V1 runs at f0, so the live view settles to 1 V at OUT.\n\nTRY: change R1 to 100 ohm. Q falls to 0.316 and the peak widens.",
+   "explain": true
+  }
+ ]
+}

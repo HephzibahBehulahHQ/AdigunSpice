@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "LED driver: op-amp and NPN current sink set by a control voltage",
+  "category": "Op-amp circuits",
+  "description": "The op-amp drives an NPN transistor until the voltage across the 100 Ω emitter resistor equals the control voltage, so the LED current is Vctl / 100 Ω whatever the LED's forward voltage or the supply: 5, 10 and 20 mA for 0.5, 1 and 2 V. At 20 mA it needs 2 V (RE) + about 1.9 V (LED) + 3 V (150 Ω) + 0.2 V (transistor) = 7.1 V, so the supply is 9 V. From 5 V the current would stop near 7.7 mA. The collector current differs from the emitter current only by the base current (under 1 %).",
+  "sim": {"dt":0.00001,"speed":0.0009,"vRange":6,"simulate":{"stop":0.009,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[8,18],[8,22]],"p":{"points":[[0,0.5],[0.003,0.5],[0.0030001,1],[0.006,1],[0.0060001,2],[1,2]]}},
+    {"id":"VS","type":"vdc","pins":[[8,28],[8,32]],"p":{"v":9}},
+    {"id":"RLED","type":"res","pins":[[15,9],[15,13]],"p":{"r":150}},
+    {"id":"LD","type":"led","pins":[[15,18],[15,22]],"p":{"color":"red"}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[12,31],[12,29],[18,30]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"Q1","type":"npn","pins":[[23,18],[20,20],[23,22]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[22,28],[22,32]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,32]]},
+    {"id":"GND3","type":"gnd","pins":[[22,32]]}
+  ],
+  "wires": [
+    [15,13,15,18], [15,22,17,22], [17,17,17,22], [17,17,23,17], [23,17,23,18], [18,30,19,30],
+    [19,20,19,30], [19,20,20,20], [8,18,10,18], [10,18,10,31], [10,31,12,31], [11,29,12,29],
+    [11,27,11,29], [11,27,22,27], [22,27,22,28], [22,27,23,27], [23,22,23,27], [6,28,8,28],
+    [6,9,6,28], [6,9,15,9]
+  ],
+  "labels": [
+    {"name":"CTL","at":[8,18]},
+    {"name":"SENSE","at":[12,29]},
+    {"name":"LED","at":[15,22]}
+  ],
+  "probes": [
+    {"label":"V ctl","kind":"v","at":[8,18]},
+    {"label":"V sense","kind":"v","at":[12,29]},
+    {"label":"V led","kind":"v","at":[15,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-14,9.5],"text":"WHAT IT DOES: sets the LED current with a control voltage: LED current\\n= Vctl/100 Ω, whatever the LED's own voltage is. 0.5 V, 1 V and 2 V\\ngive 5 mA, 10 mA and 20 mA.\\n\\nHOW IT WORKS: the current through the LED has to come back through the\\nNPN and out of its emitter into RE (100 Ω). The op-amp compares RE's\\nvoltage (SENSE) with V ctl and drives Q1's base. If SENSE is low it\\ndrives harder, so more current flows, until SENSE equals V ctl and the\\ncurrent is Vctl/100. If the LED's voltage changed, Q1 would take up\\nthe difference, and the current would stay the same. RLED (150 Ω) only\\nshares the supply voltage between the LED and Q1.\\n\\nWATCH: V ctl steps 0.5, 1 and 2 V and I RLED follows: 5.0, 10.0 and\\n19.9 mA. VS is 9 V because 20 mA needs 2 V (RE) + 1.9 V (LED) + 3 V\\n(RLED) + 0.2 V (Q1) = 7.1 V.\\n\\nTRY: change VS to 5 V. There is no longer enough voltage for the third\\nstep: Q1 saturates and the op-amp can no longer hold the current, so I\\nRLED stops at 7.7 mA instead of 20 mA.","explain":true},
+    {"kind":"text","at":[18,9.5],"text":"RLED and the LED: RLED drops\\nthe extra supply voltage, so\\nQ1 does not have to.","explain":true},
+    {"kind":"text","at":[-2,26],"text":"U1 and Q1: the op-amp drives\\nQ1's base until RE's voltage\\nequals V ctl. Q1 is the\\nadjustable valve for the\\ncurrent.","explain":true},
+    {"kind":"text","at":[23.5,27],"text":"RE measures the\\ncurrent: 100 Ω, 1 V\\nper 10 mA.","explain":true}
+  ]
+}
+`;export{e as default};

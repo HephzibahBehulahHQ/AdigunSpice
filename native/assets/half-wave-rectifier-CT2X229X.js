@@ -1,0 +1,35 @@
+var e=`{
+  "bsc": 1,
+  "name": "Half-wave rectifier with reservoir cap",
+  "category": "Diode circuits",
+  "description": "D1 conducts only on the positive peaks and tops up C1. Between peaks RL drains it. The result is a 50 Hz sawtooth ripple of about I/(f·C) ≈ 2.7 V. Watch the short, tall diode current pulses.",
+  "sim": {"dt":0.00001,"speed":0.02,"vRange":15,"simulate":{"stop":0.2,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[4,4],[4,8]],"p":{"amp":15,"freq":50}},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[7,2],[11,2]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"C1","type":"cap","pins":[[14,4],[14,8]],"p":{"c":0.0001}},
+    {"id":"RL","type":"res","pins":[[20,4],[20,8]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[9,10]]}
+  ],
+  "wires": [
+    [4,10,9,10], [9,10,14,10], [14,10,20,10], [4,2,4,4], [4,8,4,10], [4,2,6,2],
+    [6,2,7,2], [11,2,12,2], [12,2,14,2], [14,2,20,2], [14,2,14,4], [14,8,14,10],
+    [20,2,20,4], [20,8,20,10]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[20,2]},
+    {"name":"IN","at":[4,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,2]},
+    {"label":"V out","kind":"v","at":[20,2]},
+    {"label":"I D1","kind":"i","part":"D1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-13.89,0.11],"text":"WHAT IT DOES: turns a 15 V peak, 50 Hz sine into about 13 V\\nof DC with a small ripple, with one diode, a capacitor and\\nnothing else.\\n\\nHOW IT WORKS: D1 passes current only when the input is\\nhigher than the voltage on C1, so it conducts only for a\\nshort time around each positive peak, and tops up C1 to\\nabout 14.2 V. In the rest of the cycle D1 is reversed and C1\\nsupplies the 1 kΩ load by itself, so its voltage falls\\nsteadily, by about I x t / C = 13 mA × 20 ms / 100 µF = 2.6\\nV in the worst case. Then the next peak arrives and charges\\nC1 back up. The longer the capacitor has to carry the load,\\nand the less it can hold, the bigger the ripple.\\n\\nWATCH: V in is a 15 V peak sine. V out is a sawtooth between\\n11.9 V and 14.2 V, 50 Hz. I D1 is a short, tall pulse up to\\n0.25 A once per cycle: the diode is working only briefly,\\nand the load takes 13 mA all the time.\\n\\nTRY: change C1 to 470u. The capacitor holds 4.7 times more\\ncharge, so the ripple falls from 2.3 V to 0.55 V (13.6 V to\\n14.2 V).","explain":true},
+    {"kind":"text","at":[6.1,3.6],"text":"D1 lets current through\\nonly on positive peaks.","explain":true},
+    {"kind":"text","at":[8.73,5.18],"text":"C1 holds the\\nvoltage between\\npeaks. Its size\\nsets the ripple.","explain":true},
+    {"kind":"text","at":[22.8,5.52],"text":"RL (1 kΩ) is\\nthe load. It\\ndraws current\\nthrough the\\ndiode and,\\nbetween peaks,\\nfrom the\\ncapacitor, so\\nits size\\ndecides how\\nfar the output\\nsags.","explain":true}
+  ]
+}
+`;export{e as default};

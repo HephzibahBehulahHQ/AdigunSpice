@@ -1,0 +1,41 @@
+var e=`{
+  "bsc": 1,
+  "name": "Supercapacitor backup (ride-through) with diode OR",
+  "category": "Batteries and charging",
+  "description": "A 10 F-class supercapacitor (scaled to 1 F here) charges through a 10 Ω resistor and a diode D3 from the 5 V rail (D3 stops the resistor from draining it into the dead rail) and powers the load through a second diode when the rail disappears at 40 ms: the load voltage sags only by the discharge slope I/C and the diode drop instead of dropping out.",
+  "sim": {"dt":0.0001,"speed":0.015,"vRange":6,"simulate":{"stop":0.15,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[10,15],[10,19]],"p":{"points":[[0,5],[0.04,5],[0.0401,0],[1,0]]}},
+    {"id":"D1","type":"diode","pins":[[8,9],[12,9]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1e-10}},
+    {"id":"RC","type":"res","pins":[[8,25],[12,25]],"p":{"r":10}},
+    {"id":"D3","type":"diode","pins":[[8,35],[12,35]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1e-10}},
+    {"id":"CS","type":"cap","pins":[[16,33],[16,37]],"p":{"c":1,"ic":5}},
+    {"id":"D2","type":"diode","pins":[[14,17],[18,17]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1e-10}},
+    {"id":"RL","type":"res","pins":[[16,23],[16,27]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[16,37]]},
+    {"id":"GND3","type":"gnd","pins":[[16,27]]}
+  ],
+  "wires": [
+    [12,25,12,27], [8,27,12,27], [8,27,8,35], [8,15,10,15], [8,9,8,15], [8,15,8,25],
+    [12,9,18,9], [18,9,18,17], [18,17,18,23], [16,23,18,23], [12,33,12,35], [12,33,14,33],
+    [14,33,16,33], [14,17,14,33]
+  ],
+  "labels": [
+    {"name":"RAIL","at":[10,15]},
+    {"name":"SUPERCAP","at":[12,35]},
+    {"name":"LOAD","at":[12,9]}
+  ],
+  "probes": [
+    {"label":"V rail","kind":"v","at":[10,15]},
+    {"label":"V supercap","kind":"v","at":[12,35]},
+    {"label":"V load","kind":"v","at":[12,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[21,7],"text":"WHAT IT DOES: keeps a 100 Ω load powered for a while after the 5 V supply disappears,\\nusing a supercapacitor as a small reserve.\\n\\nHOW IT WORKS: While the rail is present, D1 passes it to the load, and D3 with RC (10 Ω)\\ncharges the supercapacitor CS from the rail (here it starts at 5 V, so it is already\\ncharged). D2 connects the capacitor to the load in the other direction. The load sits at\\n4.81 V, the rail minus a diode drop, with D1 and D2 sharing the current. At 40 ms the\\nrail drops to 0 V. D1 blocks, so the load is not pulled to 0 V, and D2 now feeds the\\nload from CS, which has 1 F stored. D3 blocks too, so CS cannot drain into the dead rail\\nthrough RC: the only drain is the load's 48 mA, and 48 mA / 1 F = 48 mV per second. The\\nload voltage steps from 4.81 V to 4.79 V and then slides down very slowly.\\n\\nWATCH: V rail falls from 5 V to 0 at 40 ms. V load goes from 4.81 V to 4.79 V and then\\nfalls only 5 mV, to 4.78 V at 149 ms. V supercap falls from 5.0 V to 4.99 V. I D1 stops.\\nI D2 is 48 mA.\\n\\nTRY: set CS to 0.1 F. The same 48 mA now takes 0.48 V per second off the capacitor, ten\\ntimes faster: the load falls from 4.78 V at 41 ms to 4.73 V at 149 ms.","explain":true},
+    {"kind":"text","at":[13.5,4.5],"text":"D1 passes the rail to the\\nload, and blocks when the\\nrail dies. RL (100 Ω) is\\nthe load.","explain":true},
+    {"kind":"text","at":[1,22],"text":"RC (10 Ω) and D3 charge\\nthe capacitor from the\\nrail. D3 stops the\\ncapacitor from\\ndischarging back into a\\ndead rail.","explain":true},
+    {"kind":"text","at":[14.5,30],"text":"CS (1 F) is the\\nsupercapacitor: the reserve\\nthat D2 passes to the load\\nwhen the rail has gone.","explain":true}
+  ]
+}
+`;export{e as default};

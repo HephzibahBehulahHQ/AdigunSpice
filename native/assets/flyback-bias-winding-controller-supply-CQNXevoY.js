@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Flyback with a bias winding that powers the controller (start-up resistor, 24 V to 12 V)",
+  "category": "Transformers",
+  "description": "A 24-turn primary, a 12-turn secondary for the 12 V output and a 20-turn bias winding: one turn carries about 1 V (12 V out on 12 turns), so the bias winding gives about 20 V, and the peak charging of the leakage spike lifts the rail to about 22 V once the converter runs. Until then a 22 kΩ start-up resistor from the 24 V input charges the 10 µF bias capacitor. The controller is a 1 kΩ load (about 22 mA at the 22 V rail). At t = 0 the resistor and the load hold the rail at 1 V (24 V × 1 kΩ / 23 kΩ). The gate source runs from t = 0 here, so the bias winding lifts the rail to 19 V in 0.15 ms and to about 22 V by 2 ms, and R5 then carries only 0.1 mA. Charging 10 µF through 22 kΩ alone would take about 0.15 s, so a real start-up is not shown. Design: DCM, 100 kHz, D = 0.4, 6 W out.",
+  "sim": {"dt":5e-8,"speed":0.0002,"vRange":30,"simulate":{"stop":0.002,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[6,18],[6,22]],"p":{"v":24}},
+    {"id":"T1","type":"xfmr_wdg","pins":[[21,18],[21,20],[27,18],[27,20],[27,22],[27,24]],"p":{"windings":[{"name":"Pri","pins":["P1","P2"],"turns":[24],"side":"l","r":0.05,"llk":6e-7},{"name":"Sec","pins":["S1","S2"],"turns":[12],"side":"r","r":0.02,"llk":1.5e-7},{"name":"Bias","pins":["B1","B2"],"turns":[20],"side":"r","r":0.15,"llk":4e-7}],"lp":0.00006,"ae":0.00004,"bsat":0.32,"lsat":0.03,"rc":20000,"calc_mode":"unipolar","calc_v":24,"calc_f":100000,"calc_d":0.4,"calc_i":1.6}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[18,24],[15,26],[18,28]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VG","type":"vpulse","pins":[[11,26],[11,30]],"p":{"v1":0,"v2":10,"delay":0,"width":0.000004000000000000001,"period":0.00001,"rise":2e-8,"fall":2e-8}},
+    {"id":"D4","type":"diode","pins":[[17,22],[13,22]],"p":{"is":1e-9,"n":1.1,"rs":0.1,"bv":200,"cj0":2e-11,"tt":5e-9}},
+    {"id":"R9","type":"res","pins":[[10,22],[10,18]],"p":{"r":4700}},
+    {"id":"C9","type":"cap","pins":[[13,22],[13,18]],"p":{"c":1e-8}},
+    {"id":"D1","type":"diode","pins":[[30,20],[34,20]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[38,22],[38,26]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[42,22],[42,26]],"p":{"r":24}},
+    {"id":"D2","type":"diode","pins":[[30,28],[34,28]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C2","type":"cap","pins":[[38,30],[38,34]],"p":{"c":0.00001,"esr":0.1}},
+    {"id":"R5","type":"res","pins":[[46,24],[46,28]],"p":{"r":22000}},
+    {"id":"RC","type":"res","pins":[[42,30],[42,34]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[6,22]]},
+    {"id":"GND2","type":"gnd","pins":[[27,18]]},
+    {"id":"GND3","type":"gnd","pins":[[27,22]]},
+    {"id":"GND4","type":"gnd","pins":[[18,28]]},
+    {"id":"GND5","type":"gnd","pins":[[11,30]]},
+    {"id":"GND6","type":"gnd","pins":[[38,26]]},
+    {"id":"GND7","type":"gnd","pins":[[42,26]]},
+    {"id":"GND8","type":"gnd","pins":[[38,34]]},
+    {"id":"GND9","type":"gnd","pins":[[42,34]]}
+  ],
+  "wires": [
+    [27,20,30,20], [10,22,13,22], [11,26,15,26], [27,24,27,28], [27,28,30,28], [17,20,18,20],
+    [18,20,21,20], [17,20,17,22], [18,20,18,24], [34,20,38,20], [38,20,38,22], [38,22,42,22],
+    [34,28,34,30], [34,30,38,30], [38,30,42,30], [42,30,46,30], [46,28,46,30], [6,18,10,18],
+    [10,18,13,18], [13,18,21,18], [21,17,21,18], [21,17,46,17], [46,17,46,24]
+  ],
+  "labels": [
+    {"name":"DRAIN","at":[21,20]},
+    {"name":"OUT","at":[34,20]},
+    {"name":"BIAS","at":[34,28]}
+  ],
+  "probes": [
+    {"label":"V drain","kind":"v","at":[21,20]},
+    {"label":"V out","kind":"v","at":[34,20]},
+    {"label":"V bias","kind":"v","at":[34,28]},
+    {"label":"I primary","kind":"i","part":"T1","pin":0},
+    {"label":"I bias","kind":"i","part":"D2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6,6],"text":"WHAT IT DOES: a flyback converter that turns 24 V into 12.4 V at 0.5 A and, from\\nan extra winding on the same transformer, also makes a second supply of about 22 V\\nto power a controller (RC) once the converter is running.\\n\\nHOW IT WORKS: M1 is on for 4 µs of every 10 µs. The 24 V input is across the\\n24-turn primary, so its current climbs 0.4 A per us from zero to 1.6 A and stores\\nenergy in the core. When M1 opens, that energy has to leave through the other\\nwindings, and each turn of the core carries about 1 V: the 12-turn secondary\\ndelivers 12.4 V through D1 into C1 and the load, and the 20-turn bias winding, on\\nthe same core, delivers about 21 V through D2 into C2. That is V bias, and it\\nfeeds the 1 kΩ controller (22 mA) without any extra converter. VG runs at a fixed\\nduty here, so nothing regulates the output: V out is whatever the energy per cycle\\ngives into 24 Ω.","explain":true},
+    {"kind":"text","at":[37.5,7],"text":"WATCH: V drain is 0 V while M1 is on and about 50 V while\\nit is off (24 V + twice 12.4 V reflected), with a spike to\\n65 V. I primary is a ramp to 1.6 A. V out creeps up to\\n12.4 V at 2 ms and V bias to 22.0 V. V bias starts at 1 V\\n(the 22k start-up resistor and the 1k load make a divider\\nacross 24 V) and is above 19 V within 0.15 ms, because the\\nconverter starts switching at once.\\n\\nTRY: set R5 to 1e9 (remove the start-up resistor). V bias\\nstarts at 0 V instead of 1 V but follows nearly the same\\nrise and is 22.0 V at 2 ms: here R5 is not needed, because\\nVG runs without waiting for the controller supply.","explain":true},
+    {"kind":"text","at":[6,32],"text":"VG gives M1 40 % duty (4 µs of 10 µs),\\nwith no feedback. T1: 24 turns on the\\nprimary, 12 on the 12 V secondary and 20\\non the bias winding.","explain":true},
+    {"kind":"text","at":[7,23],"text":"D4, R9 (4.7k) and C9 (10 nF)\\ncatch the spike from the\\ntransformer's leakage and send\\nit back to the 24 V input.","explain":true},
+    {"kind":"text","at":[31,22],"text":"D1 and C1 (47 µF)\\nmake the 12 V\\noutput. RL (24 Ω)\\ndraws 0.5 A: 6 W.","explain":true},
+    {"kind":"text","at":[30,36],"text":"The bias winding (20 turns) feeds D2 and C2 (10 µF): V\\nbias. RC (1k) stands for the controller: 22 mA at 22\\nV. R5 (22k) is the start-up path from the 24 V input\\nfor a controller that must be powered before the\\nconverter runs.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Differentiator: triangle in, square out",
+  "category": "Op-amp circuits",
+  "description": "The output is −RF·C1·dV/dt: a ±1 V, 1 kHz triangle (slope ±4 V/ms) gives a ±4 V square. RS limits the high-frequency gain so the circuit does not ring on fast edges.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.000001},"ac":{"source":"V1","fStart":1,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[2,7],[2,11]],"p":{"v1":-1,"v2":1,"rise":0.0005,"fall":0.0005,"width":0,"period":0.001}},
+    {"id":"RS","type":"res","pins":[[3,6],[7,6]],"p":{"r":1000}},
+    {"id":"C1","type":"cap","pins":[[9,6],[13,6]],"p":{"c":1e-7}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[16,8],[16,6],[22,7]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"RF","type":"res","pins":[[16,3],[20,3]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[9,12]]}
+  ],
+  "wires": [
+    [2,6,2,7], [2,11,2,12], [2,6,3,6], [7,6,8,6], [8,6,9,6], [13,6,14,6],
+    [14,6,16,6], [14,3,14,6], [14,3,16,3], [20,3,22,3], [22,3,22,7], [22,7,26,7],
+    [16,8,16,12], [2,12,9,12], [9,12,16,12]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[26,7]},
+    {"name":"IN","at":[2,6]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,6]},
+    {"label":"V out","kind":"v","at":[26,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[21.5,9],"text":"WHAT IT DOES: makes an output proportional to how fast the\\ninput is changing. A triangle going up and down at 4 V per ms\\nbecomes a square wave of -4 V while it rises and +4 V while it\\nfalls.\\n\\nHOW IT WORKS: the op-amp keeps its - input at 0 V, so the\\ninput voltage lands across C1 and RS. A capacitor passes a\\ncurrent proportional to how fast its voltage changes: here 100\\nnF × 4 V/ms = 0.4 mA while the triangle rises, and nothing\\nwhen it is flat. The current cannot enter the op-amp, so it\\ngoes through RF, and U1 moves OUT until RF carries it: OUT =\\n-RF x current = -10k x 0.4 mA = -4 V. RS is a small resistor\\nin series with the capacitor. Without it the gain would keep\\ngrowing with frequency, so any fast edge or noise would make\\nthe circuit ring. With RS the gain levels off at RF/RS = 10.\\n\\nWATCH: V out is a square wave near +/-3.95 V that flips at\\neach peak of the triangle. Its edges round off slightly,\\nbecause RS × C1 = 0.1 ms.\\n\\nTRY: change RS to 100 Ω. The output now overshoots to +/-4.4 V\\nat each corner, because less of the fast edge is held back.","explain":true},
+    {"kind":"text","at":[13,13],"text":"C1 turns the changing input\\ninto a current. RS limits\\nhow much the circuit\\namplifies fast edges.","explain":true},
+    {"kind":"text","at":[22.5,1.5],"text":"RF turns the capacitor's\\ncurrent back into a\\nvoltage: 10 kΩ × 0.4 mA =\\n4 V.","explain":true}
+  ]
+}
+`;export{e as default};

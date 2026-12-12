@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Buck constant-current LED driver",
+  "category": "Switching converters",
+  "description": "A fixed-frequency (300 kHz) peak-current LED-driver controller turns S1 on at every clock edge and off when the voltage across the 0.4 Ω sense resistor reaches 0.2 V (0.5 A peak), so the string of three LEDs carries an average current of about 0.40 A at 24 V in (0.38 A at 20 V, 0.39 A at 28 V as simulated). The inductor current is a triangle from the peak down to a valley of 0.28 to 0.33 A, which depends on the input voltage. The controller is not hysteretic.",
+  "sim": {"dt":1e-7,"speed":0.0001,"vRange":30,"simulate":{"stop":0.0015,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vfunc","pins":[[8,20],[8,24]],"p":{"wave":"triangle","freq":1000,"vpp":8,"levels":"custom","offset":24}},
+    {"id":"U1","type":"ledctl","variant":"buck_cc","pins":[[12,21],[15,26],[18,21],[18,23],[12,23]],"p":{"vcs":0.2,"fsw":300000}},
+    {"id":"S1","type":"vswitch","pins":[[13,11],[17,11],[14,13],[16,13]],"p":{"ron":0.1,"roff":100000000,"von":4,"voff":3}},
+    {"id":"D1","type":"diode","pins":[[23,20],[23,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"L1","type":"ind","pins":[[21,11],[25,11]],"p":{"l":0.0001,"dcr":0.05}},
+    {"id":"C1","type":"cap","pins":[[27,20],[27,24]],"p":{"c":0.0000047}},
+    {"id":"LD1","type":"led","pins":[[31,9],[31,13]],"p":{"color":"white","rs":0.5}},
+    {"id":"LD2","type":"led","pins":[[31,20],[31,24]],"p":{"color":"white","rs":0.5}},
+    {"id":"LD3","type":"led","pins":[[35,20],[35,24]],"p":{"color":"white","rs":0.5}},
+    {"id":"RS","type":"res","pins":[[39,20],[39,24]],"p":{"r":0.4}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[15,26]]},
+    {"id":"GND3","type":"gnd","pins":[[16,13]]},
+    {"id":"GND4","type":"gnd","pins":[[23,20]]},
+    {"id":"GND5","type":"gnd","pins":[[39,24]]}
+  ],
+  "wires": [
+    [31,13,31,20], [31,24,33,24], [33,20,33,24], [33,20,35,20], [18,23,20,23], [20,19,20,23],
+    [14,19,20,19], [14,13,14,19], [8,20,10,20], [10,20,10,21], [10,21,11,21], [11,21,12,21],
+    [11,21,11,23], [11,23,12,23], [10,11,10,20], [10,11,13,11], [25,9,25,11], [25,9,27,9],
+    [27,9,31,9], [27,9,27,20], [17,11,21,11], [21,11,21,24], [21,24,23,24], [18,21,19,21],
+    [19,18,19,21], [19,18,25,18], [25,18,25,24], [25,24,27,24], [27,24,27,26], [27,26,35,26],
+    [35,24,35,26], [35,24,37,24], [37,20,37,24], [37,20,39,20]
+  ],
+  "labels": [
+    {"name":"SW","at":[17,11]},
+    {"name":"LED","at":[25,11]},
+    {"name":"SENSE","at":[18,21]}
+  ],
+  "probes": [
+    {"label":"V sw","kind":"v","at":[17,11]},
+    {"label":"V led+","kind":"v","at":[25,11]},
+    {"label":"V sense","kind":"v","at":[18,21]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I RS","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-3],"text":"WHAT IT DOES: drives three LEDs in series at a steady 0.4 A from a supply that wanders\\nbetween 20 V and 28 V, by controlling the current instead of the voltage. RS (0.4 Ω)\\ntells the controller U1 how much current flows.\\n\\nHOW IT WORKS: at every tick of a 3.3 µs clock (300 kHz), U1 turns S1 on. SW jumps to the\\ninput voltage and L1's current climbs through the LEDs and RS. That makes a voltage\\nacross RS (V sense = I × 0.4 Ω). When that reaches 0.2 V, which is 0.5 A, U1 turns S1\\noff. L1 keeps the current flowing through D1 and the LEDs, and it falls until the next\\ntick. The peak is therefore always 0.5 A, and only the on-time changes: 1.8 µs at 20 V\\nin, 1.3 µs at 28 V in (higher input, steeper climb, earlier stop). The valley is 0.33 A\\nat 20 V and 0.28 A at 28 V, so the average moves only from 0.42 A to 0.39 A for a 40 %\\nchange of input. C1 takes the ripple.","explain":true},
+    {"kind":"text","at":[40,0],"text":"WATCH: V sense peaks at 0.2 V every cycle, I RS\\nbetween 0.28 A and 0.5 A, while V1 sweeps 20 V to\\n28 V and back at 1 kHz. V sw is a pulse train\\nwhose width shrinks as V1 climbs. The LED string\\nsits at 10.8 V.\\n\\nTRY: set RS to 0.2 Ω. U1 still stops at 0.2 V\\nacross RS, but that is now 1.0 A: the LED current\\ndoubles to about 0.87 A.","explain":true},
+    {"kind":"text","at":[8,29],"text":"S1 is the switch, U1 the controller. V1\\nis a triangle wave sweeping the input\\nfrom 20 V to 28 V and back at 1 kHz, to\\nshow that the LED current does not\\nfollow it.","explain":true},
+    {"kind":"text","at":[22.5,29],"text":"While S1 is off, D1 lets L1 keep\\ndriving the LEDs. C1 (4.7 µF) across\\nthe LED string takes the ripple.","explain":true},
+    {"kind":"text","at":[36,26.5],"text":"Three white LEDs in series\\n(10.8 V). RS turns their\\ncurrent into the voltage U1\\nwatches.","explain":true}
+  ]
+}
+`;export{e as default};

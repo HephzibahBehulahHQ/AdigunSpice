@@ -1,0 +1,34 @@
+{
+  "bsc": 1,
+  "name": "Precision limiter: back-to-back zeners in the feedback path",
+  "category": "Op-amp circuits",
+  "description": "An inverting amplifier of gain -2 with two zener diodes in series opposition across the feedback resistor: below the zener voltage the stage is linear, above it the zeners conduct and the output clamps at about ±(Vz + Vf), here near ±5.9 V. A 5 V, 1 kHz input (10 V output unclipped) is flattened on both peaks.",
+  "sim": {"dt":0.000001,"speed":0.0004,"vRange":8,"simulate":{"stop":0.004,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,20],[8,24]],"p":{"amp":5,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,22],[16,22]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,23],[20,21],[26,22]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[21,14],[25,14]],"p":{"r":20000}},
+    {"id":"Z1","type":"diode","pins":[[12,9],[16,9]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":5.1,"ibv":0.005}},
+    {"id":"Z2","type":"diode","pins":[[21,9],[25,9]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":5.1,"ibv":0.005}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[20,23]]}
+  ],
+  "wires": [
+    [8,20,12,20], [12,20,12,22], [16,7,16,9], [16,7,25,7], [25,7,25,9], [26,22,27,22],
+    [27,14,27,22], [25,14,27,14], [25,12,25,14], [21,12,25,12], [21,9,21,12], [16,21,16,22],
+    [16,21,19,21], [19,21,20,21], [19,14,19,21], [19,14,21,14], [12,14,19,14], [12,9,12,14]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,20]},
+    {"name":"OUT","at":[26,22]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,20]},
+    {"label":"V out","kind":"v","at":[26,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-7.8],"text":"WHAT IT DOES: amplifies and inverts the input by 2, but never lets the output go beyond\nabout +5.9 V or -5.9 V. A 5 V peak input (which would give 10 V peaks) is flattened on\nboth peaks.\n\nHOW IT WORKS: R1 (10k) and RF (20k) make an inverting amplifier: the op-amp holds its -\ninput at 0 V, so the current from IN through R1 has to flow through RF, and OUT = -2 ×\nIN. Two zener diodes (5.1 V) are wired back to back, in series, across RF. A zener\nblocks current in both directions until the voltage across it reaches its breakdown\nvoltage. The second one of the pair is forward-biased and drops about 0.8 V. So the pair\nis off until about 5.1+0.8 = 5.9 V is across it. Below that the zeners do nothing and\nthe gain is -2. When OUT would go further, the zeners start to conduct and take the\nextra current that RF cannot carry, with hardly any more voltage across them, so OUT\nstops at 5.9 V. They sit inside the feedback loop, so the op-amp, with its low output\nresistance, holds the limit firmly.\n\nWATCH: V in is a 5 V peak sine. V out follows -2 × V in until it reaches 5.9 V (when V\nin reaches about 3 V), then stays flat at +5.9 V or -5.9 V for the rest of each peak.\n\nTRY: set V1 amplitude to 1 V. The output is only 2 V peak, below the limit, so it is a\nclean inverted sine at twice the size.","explain":true},
+    {"kind":"text","at":[12.8,10.2],"text":"Z1 and Z2 set the limit:\nthe pair only conducts\nwhen OUT is about 5.9 V\nfrom the - input. Below\nthat it is invisible.","explain":true}
+  ]
+}

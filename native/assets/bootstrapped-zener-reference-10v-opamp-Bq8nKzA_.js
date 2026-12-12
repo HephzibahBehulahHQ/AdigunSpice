@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Precision 10 V reference: bootstrapped zener and a gain-1.6 op-amp",
+  "category": "Op-amp circuits",
+  "description": "A 6.2 V zener is biased from the amplifier's own, stable, 10 V output instead of the raw supply, so its current (3.8 mA) hardly changes when the supply moves. The op-amp multiplies the zener voltage by 1 + 6.1k / 10k = 1.61 to make 10 V. The op-amp runs from the same supply (output limited to 0 V and up) and a start-up resistor takes the loop away from its dead state at 0 V. The supply is swept from 12 V to 18 V and the output (9.997 V) moves by only 1.5 mV, 0.015 %.",
+  "sim": {"dt":0.00001,"speed":0.0006,"vRange":14,"simulate":{"stop":0.006,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[8,21],[8,25]],"p":{"points":[[0,15],[0.001,15],[0.0015,12],[0.003,12],[0.0045,18],[1,18]]}},
+    {"id":"RSU","type":"res","pins":[[8,12],[8,16]],"p":{"r":100000}},
+    {"id":"DZ","type":"diode","pins":[[12,25],[12,21]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":6.2,"ibv":0.005}},
+    {"id":"RB","type":"res","pins":[[12,14],[16,14]],"p":{"r":1000}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[16,24],[16,22],[22,23],[19,21],[19,25]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R2","type":"res","pins":[[17,9],[21,9]],"p":{"r":6100}},
+    {"id":"R1","type":"res","pins":[[14,31],[14,35]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,25]]},
+    {"id":"GND2","type":"gnd","pins":[[12,25]]},
+    {"id":"GND3","type":"gnd","pins":[[19,25]]},
+    {"id":"GND4","type":"gnd","pins":[[14,35]]}
+  ],
+  "wires": [
+    [8,16,12,16], [12,16,12,21], [12,16,16,16], [16,14,16,16], [12,21,14,21], [14,21,14,24],
+    [14,24,16,24], [6,21,8,21], [6,12,6,21], [6,12,8,12], [8,12,19,12], [19,12,19,21],
+    [12,11,12,14], [12,11,21,11], [21,9,21,11], [21,11,23,11], [23,11,23,23], [22,23,23,23],
+    [15,22,16,22], [15,19,15,22], [10,19,15,19], [10,19,10,28], [10,28,10,31], [10,31,14,31],
+    [5,28,10,28], [5,9,5,28], [5,9,17,9], [8,16,8,17]
+  ],
+  "labels": [
+    {"name":"ZN","at":[8,17]},
+    {"name":"OUT","at":[12,14]},
+    {"name":"SUPPLY","at":[8,21]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[12,14]},
+    {"label":"V zener","kind":"v","at":[8,16]},
+    {"label":"V supply","kind":"v","at":[8,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-13.5,7.5],"text":"WHAT IT DOES: makes a very steady 10 V from a supply that wanders\\n(here 12 to 18 V). When the supply moves 6 V, the output moves only\\n1.5 mV, 0.015 %.\\n\\nHOW IT WORKS: a zener diode holds a steady voltage (6.2 V) only if\\nthe current through it is steady. If a resistor from the supply fed\\nit, every wiggle of the supply would change that current. Here RB\\nfeeds the zener from OUT instead: OUT is steady, so the current, (10\\nV - 6.2 V)/1k = 3.8 mA, is steady and so is the zener voltage. The\\nop-amp multiplies that 6.2 V by 1+R2/R1 = 1.61 to make the 10 V. In\\neffect the output holds up the thing that sets the output. The catch\\nis start-up: with everything at 0 V there is no zener current and\\nnothing to amplify. RSU (100k) trickles a small current from the\\nsupply to give it a first push. Once OUT rises, RB takes over.\\n\\nWATCH: SUPPLY goes 15, 12, then 18 V while V out stays at 9.997 V.\\nRB carries 3.79 mA all the time, and RSU only 0.06 to 0.12 mA, which\\nis the small supply effect left.\\n\\nTRY: change RSU to 1k so the supply feeds the zener directly. The\\nsame sweep now moves OUT by 78 mV instead of 1.5 mV, and the level\\nrises to about 10.14 V.","explain":true},
+    {"kind":"text","at":[8,6.5],"text":"R1 and R2 set the amplifier's gain\\nto 1.61, so the zener's 6.2 V\\nbecomes 10 V.","explain":true},
+    {"kind":"text","at":[-8,5],"text":"RSU only starts the\\ncircuit. RB takes over\\nonce OUT is up.","explain":true},
+    {"kind":"text","at":[11,27.5],"text":"The zener DZ is fed through RB\\nfrom OUT, not from the supply.\\nThat keeps its current, and so its\\nvoltage, steady.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,47 @@
+{
+  "bsc": 1,
+  "name": "LVDS 100 Ω pair: right and wrong termination",
+  "category": "Transmission lines",
+  "description": "A differential driver (20 Ω per side, ±0.2 V around 1.2 V, about ±0.29 V across 100 Ω) runs 15 cm of edge-coupled microstrip (0.15 mm traces, 0.2 mm gap on 0.1 mm FR4: Zdiff ≈ 100 Ω, Zcm ≈ 29 Ω). Top: 100 Ω across the receiver, the differential edge arrives once and stays clean. Bottom: no termination (10 kΩ input), the wave doubles at the receiver and bounces between the open end and the low-impedance driver. Probe the differential voltage (V diff) at both receivers.",
+  "sim": {"dt":2e-11,"speed":2e-9,"vRange":2,"simulate":{"stop":3e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"VP","type":"vpulse","pins":[[2,7],[2,11]],"p":{"v1":1,"v2":1.4,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":5e-9,"period":1e-8}},
+    {"id":"VN","type":"vpulse","pins":[[6,8],[6,12]],"p":{"v1":1.4,"v2":1,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":5e-9,"period":1e-8}},
+    {"id":"RP","type":"res","pins":[[4,4],[8,4]],"p":{"r":20}},
+    {"id":"RN","type":"res","pins":[[6,6],[10,6]],"p":{"r":20}},
+    {"id":"T1","type":"tline_diff","variant":"microstrip","pins":[[13,4],[13,6],[19,4],[19,6],[14,7],[18,7]],"p":{"len":0.15}},
+    {"id":"RT","type":"res","pins":[[23,4],[23,8]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[10,14]]},
+    {"id":"VP2","type":"vpulse","pins":[[2,23],[2,27]],"p":{"v1":1,"v2":1.4,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":5e-9,"period":1e-8}},
+    {"id":"VN2","type":"vpulse","pins":[[6,24],[6,28]],"p":{"v1":1.4,"v2":1,"delay":1e-9,"rise":3e-10,"fall":3e-10,"width":5e-9,"period":1e-8}},
+    {"id":"RP2","type":"res","pins":[[4,20],[8,20]],"p":{"r":20}},
+    {"id":"RN2","type":"res","pins":[[6,22],[10,22]],"p":{"r":20}},
+    {"id":"T2","type":"tline_diff","variant":"microstrip","pins":[[13,20],[13,22],[19,20],[19,22],[14,23],[18,23]],"p":{"len":0.15}},
+    {"id":"RT2","type":"res","pins":[[23,20],[23,24]],"p":{"r":10000}},
+    {"id":"GND2","type":"gnd","pins":[[10,30]]}
+  ],
+  "wires": [
+    [2,4,2,7], [2,11,2,14], [6,6,6,8], [6,12,6,14], [2,4,4,4], [8,4,10,4],
+    [10,4,13,4], [10,6,13,6], [14,7,14,14], [18,7,18,14], [19,4,23,4], [19,6,21,6],
+    [21,6,21,8], [21,8,23,8], [2,14,6,14], [6,14,10,14], [10,14,14,14], [14,14,18,14],
+    [2,20,2,23], [2,27,2,30], [6,22,6,24], [6,28,6,30], [2,20,4,20], [8,20,10,20],
+    [10,20,13,20], [10,22,13,22], [14,23,14,30], [18,23,18,30], [19,20,23,20], [19,22,21,22],
+    [21,22,21,24], [21,24,23,24], [2,30,6,30], [6,30,10,30], [10,30,14,30], [14,30,18,30]
+  ],
+  "labels": [
+    {"name":"RXP_OK","at":[23,4]},
+    {"name":"RXN_OK","at":[23,8]},
+    {"name":"RXP_OPEN","at":[23,20]},
+    {"name":"RXN_OPEN","at":[23,24]}
+  ],
+  "probes": [
+    {"label":"V diff ok","kind":"vd","at":[23,4],"ref":[23,8]},
+    {"label":"V diff open","kind":"vd","at":[23,20],"ref":[23,24]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,4],"text":"WHAT IT DOES: sends a differential signal (the information is the voltage difference\nbetween two wires, not the voltage on either one) down 15 cm of coupled PCB traces.\nThe top receiver has the correct 100 Ω resistor across it, the bottom one has none.\n\nHOW IT WORKS: VP and VN swing in opposite directions around 1.2 V through RP and RN\n(20 Ω each, 40 Ω in all). The two close traces act as one line with a differential\nimpedance of 100 Ω (the voltage-to-current ratio of a wave driven with opposite\npolarity on the pair), so the driver's 0.8 V swing is shared 40:100 and a 0.57 V step\nis launched. RT (100 Ω) takes exactly the current that wave carries, so nothing is\nreflected and the receiver sees one clean edge, from -0.28 V to +0.28 V. A 10 kΩ RT2\nis practically an open end, so the wave bounces back with the same sign and the\ndifference jumps to 0.73 V. The 40 Ω driver is lower than 100 Ω, so when the echo gets\nback it is reflected with the opposite sign, and the receiver voltage steps down 1.7\nns later (the round trip), up again, and so on until it settles at 0.40 V.\n\nWATCH: V diff ok goes from -0.28 V to +0.28 V at about 2 ns and stays flat. V diff\nopen climbs from -0.40 V to +0.73 V, drops to 0.26 V at about 3.7 ns, rises to 0.46 V\nat about 5.5 ns and keeps ringing toward 0.40 V.\n\nTRY: set RT to 200 Ω. Half of the wave bounces back as an echo, the receiver edge\npeaks at 0.43 V and then settles at about 0.32 V.","explain":true},
+    {"kind":"text","at":[26.5,2],"text":"RP and RN are the\ndriver's output\nresistance. In total\n(40 Ω) it is lower\nthan the line's 100\nΩ, so a wave that\ncomes back to the\ndriver is reflected\nagain.","explain":true},
+    {"kind":"text","at":[26,10],"text":"RT across the receiver\npins is the\ntermination: it equals\nthe pair's 100 Ω, so\nit absorbs the wave.","explain":true},
+    {"kind":"text","at":[26,23],"text":"RT2 is 10 kΩ, so there\nis effectively no\ntermination. The same\ntraces now show what a\nbare receiver does to\nthe signal.","explain":true}
+  ]
+}

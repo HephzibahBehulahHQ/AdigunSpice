@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "High-side P-channel load switch with logic-level control",
+  "category": "Electromechanical",
+  "description": "To switch the positive side of a 12 V load, a PMOS is pulled off by a resistor to the supply and turned on by pulling its gate down. A small NPN lets a 3.3 V logic signal do that: EN high saturates the NPN, the gate falls to near ground and the PMOS connects the 12 V rail to the load. The 3.3 V signal cannot drive the PMOS gate directly because the gate sits at 12 V when off.",
+  "sim": {"dt":0.000005,"speed":0.001,"vRange":12,"simulate":{"stop":0.01,"maxStep":0.0000125}},
+  "parts": [
+    {"id":"V12","type":"vdc","pins":[[4,8],[4,12]],"p":{"v":12}},
+    {"id":"VE","type":"vsquare","pins":[[4,17],[4,21]],"p":{"vlo":0,"vhi":3.3,"freq":200}},
+    {"id":"Q1","type":"pmos","variant":"power","pins":[[31,22],[28,20],[31,18]],"p":{"vto":-2,"kp":10,"lambda":0.01,"bodyDiode":1}},
+    {"id":"R1","type":"res","pins":[[22,8],[22,14]],"p":{"r":100000}},
+    {"id":"Q2","type":"npn","pins":[[23,32],[20,34],[23,36]]},
+    {"id":"R2","type":"res","pins":[[10,34],[18,34]],"p":{"r":2200}},
+    {"id":"RL","type":"res","pins":[[39,28],[39,34]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[4,13]]},
+    {"id":"GND2","type":"gnd","pins":[[4,22]]},
+    {"id":"GND3","type":"gnd","pins":[[23,37]]},
+    {"id":"GND4","type":"gnd","pins":[[39,35]]}
+  ],
+  "wires": [
+    [4,12,4,13], [4,21,4,22], [23,36,23,37], [39,34,39,35], [4,6,4,8], [31,16,31,18],
+    [22,6,22,8], [18,34,20,34], [31,22,31,23], [31,23,39,23], [39,23,39,28], [4,16,4,17],
+    [4,16,5,16], [5,16,5,34], [5,34,10,34], [22,20,23,20], [23,20,28,20], [22,14,22,20],
+    [23,20,23,32]
+  ],
+  "labels": [
+    {"name":"V12","at":[4,6]},
+    {"name":"V12","at":[31,16]},
+    {"name":"V12","at":[22,6]},
+    {"name":"LOAD","at":[31,22]},
+    {"name":"EN","at":[4,17]},
+    {"name":"GATE","at":[28,20]}
+  ],
+  "probes": [
+    {"label":"EN","kind":"v","at":[4,17]},
+    {"label":"GATE","kind":"v","at":[28,20]},
+    {"label":"LOAD","kind":"v","at":[31,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[41.1,5.86],"text":"WHAT IT DOES: lets a 3.3 V logic signal switch the positive side of a 12 V load.\\nThe load's other end stays on ground.\\n\\nHOW IT WORKS: Q1 is a P-channel MOSFET. It conducts when its gate is at least 2\\nV below its source, and its source is on the 12 V rail. R1 pulls the gate up to\\n12 V, so Q1 is off. To turn it on, the gate must be pulled below 10 V. A 3.3 V\\nsignal on the gate directly could never turn Q1 off, because even its high level\\nleaves the gate 8.7 V below the source, which is still on. So Q2, an NPN\\ntransistor, does the pulling instead. EN high pushes about 1.2 mA into Q2\\nthrough R2, Q2 saturates and drags GATE down to 0.02 V. Q1 turns on and passes\\n12 V to RL. When EN falls, Q2 turns off and R1 pulls GATE back up to 12 V.\\n\\nWATCH: GATE moves opposite to EN: 12 V while EN is low, 0.02 V while EN is high.\\nLOAD follows EN, between 0 V and 12 V, and RL (100 Ω) carries 120 mA when on.\\n\\nTRY: set R1 to 10k. While on, R1 now passes 1.2 mA from 12 V through Q2 instead\\nof 0.12 mA, ten times more current wasted.","explain":true},
+    {"kind":"text","at":[24.5,9.5],"text":"R1 holds GATE at the\\nsame 12 V as the source,\\nso Q1 is off. It also\\npulls the gate back up\\nafter Q2 stops.","explain":true},
+    {"kind":"text","at":[26.5,31],"text":"Q2 is the pull-down. R2\\n(2.2 kΩ) limits the base\\ncurrent it takes from the\\n3.3 V signal.","explain":true},
+    {"kind":"text","at":[24.5,25],"text":"Q1 is the switch. With\\nthe gate near 0 V and\\nthe source at 12 V it is\\nfully on.","explain":true}
+  ]
+}
+`;export{e as default};

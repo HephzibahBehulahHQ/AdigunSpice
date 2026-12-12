@@ -1,0 +1,4178 @@
+{
+ "comparator": {
+  "0327b842d7425861": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "0507a68124c80358": {
+   "mpn": "ADCMP601",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "07730fd088d1d189": {
+   "mpn": "TLV7011",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.997,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "08773bc10093b441": {
+   "mpn": "TL331",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.985,
+    "high_pu": 5.0,
+    "low_nopu": 0.158,
+    "low_pu": 0.164
+   }
+  },
+  "0cacf5d3d8ef9804": {
+   "mpn": "LT1671",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "0d932825e45f57d9": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "0ebc8c2845e825d9": {
+   "mpn": "LT1671",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "11514a54b350f39c": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "15bc1dd4d78a5b37": {
+   "mpn": "LM2903",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "15d1727490c4a498": {
+   "mpn": "LM2901",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "168744fbaf2b32f3": {
+   "mpn": "LTC1440",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1a604b099e1acc51": {
+   "mpn": "MCP6541",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "1bc38ef8b5cdb103": {
+   "mpn": "ADCMP601",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1c8a60e406ecdc97": {
+   "mpn": "MAX909",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1cf1e762d81e9fd4": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "2367376c401d8c17": {
+   "mpn": "MAX907",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.921,
+    "high_pu": 4.93,
+    "low_nopu": 0.018,
+    "low_pu": 0.057
+   }
+  },
+  "2397083949f13695": {
+   "mpn": "TLV9022",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "261ca9a770797032": {
+   "mpn": "LT1715",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "266675cb16213d1d": {
+   "mpn": "lmv339",
+   "result": "oc",
+   "v": {
+    "high_nopu": -0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.153,
+    "low_pu": 0.16
+   }
+  },
+  "298a362603c174af": {
+   "mpn": "TLV1701",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.075
+   }
+  },
+  "2ca8a1a1da7db4ec": {
+   "mpn": "LM319",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "32de9aafdb5e7e56": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "3448595c7e3c017f": {
+   "mpn": "MCP6561",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "3476937288a8b0a9": {
+   "mpn": "LT1719",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "36f3ac8a0cc19e5b": {
+   "mpn": "TLV7021",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "395fd0265b5cd060": {
+   "mpn": "LTC1440",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "3c10d7f1bd048505": {
+   "mpn": "MCP6561",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.999,
+    "high_pu": 5.001,
+    "low_nopu": 0.0,
+    "low_pu": 0.01
+   }
+  },
+  "3de63e33aa37417b": {
+   "mpn": "LMV331",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "41b608660fd94d63": {
+   "mpn": "TLV3201",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.997,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "4a069fca9e2943df": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "4a5872267cf805cc": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "4b8a347ccd624003": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "4c2b096417ff7a34": {
+   "mpn": "NCS2200",
+   "result": null,
+   "v": {
+    "high_nopu": 0.266,
+    "high_pu": 0.334,
+    "low_nopu": 0.266,
+    "low_pu": 0.334
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "4c5cce3c2232d3ef": {
+   "mpn": "NCS2200",
+   "result": null,
+   "v": {
+    "high_nopu": 0.266,
+    "high_pu": 0.334,
+    "low_nopu": 0.266,
+    "low_pu": 0.334
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "5b00609c28eaa313": {
+   "mpn": "TLV3501",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5cf48a4a7020216c": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "5f75d522e233fec7": {
+   "mpn": "ADCMP601",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "601368bebff20b7d": {
+   "mpn": "LM311",
+   "result": "oc",
+   "roles": [
+    "inp",
+    "inn",
+    "vp",
+    "vn",
+    "open",
+    "out",
+    "vn"
+   ],
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.075
+   }
+  },
+  "6a260d8c78ccabfd": {
+   "mpn": "LT1016",
+   "result": null,
+   "roles": [
+    "vp",
+    "inp",
+    "inn",
+    "vn",
+    "vn",
+    "vn",
+    "out",
+    "open"
+   ],
+   "v": {
+    "high_nopu": 0.604,
+    "high_pu": 0.616,
+    "low_nopu": 2.064,
+    "low_pu": 2.078
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "6a4862803e94a5dd": {
+   "mpn": "lmv331",
+   "result": "oc",
+   "v": {
+    "high_nopu": -0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.153,
+    "low_pu": 0.16
+   }
+  },
+  "6c0ec8b729777e01": {
+   "mpn": "ADCMP601",
+   "result": "pp",
+   "roles": [
+    "inp",
+    "inn",
+    "vp",
+    "vp",
+    "vn",
+    "out"
+   ],
+   "v": {
+    "high_nopu": 4.866,
+    "high_pu": 4.868,
+    "low_nopu": 0.12,
+    "low_pu": 0.126
+   }
+  },
+  "6c2cca83a8bfac19": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "6c5f3069a68be9aa": {
+   "mpn": "AD8561",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "6ff5c3fd285a53f8": {
+   "mpn": "tlv9022",
+   "result": "oc",
+   "roles": [
+    "inp",
+    "inn",
+    "out",
+    "vp",
+    "vn"
+   ],
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.028
+   }
+  },
+  "7526ebbbbc811fa1": {
+   "mpn": "LT1394",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7585fedf0760d92b": {
+   "mpn": "LT1715",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "76c816b00be2dffa": {
+   "mpn": "LM2901",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7d68c62adde284bb": {
+   "mpn": "TLV3012",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.997,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "7fdeaa879b2643e8": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "822f02af21dd3b6d": {
+   "mpn": "LT1715",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "830cca78a01be843": {
+   "mpn": "TLV3201",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.999,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.01
+   }
+  },
+  "8342420b563eac22": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.02,
+    "low_pu": 0.062
+   }
+  },
+  "84a9270f42111ef0": {
+   "mpn": "LT1720",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.811,
+    "high_pu": 4.959,
+    "low_nopu": 0.171,
+    "low_pu": 0.191
+   }
+  },
+  "88d45435ad2b10f1": {
+   "mpn": "TLV3501",
+   "result": null,
+   "roles": [
+    "inp",
+    "out",
+    "inn",
+    "vn",
+    "vp",
+    "vp"
+   ],
+   "v": {
+    "high_nopu": -0.0,
+    "high_pu": 5.0,
+    "low_nopu": -0.0,
+    "low_pu": 5.0
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "8f6fb1b27c87104f": {
+   "mpn": "max961",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "91d77d3570b61a18": {
+   "mpn": "LT1720",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.793,
+    "high_pu": 4.796,
+    "low_nopu": 0.21,
+    "low_pu": 0.224
+   }
+  },
+  "9233ea400b6d4989": {
+   "mpn": "LM393",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "92ed1f8f77f08f45": {
+   "mpn": "LT1394",
+   "result": null,
+   "roles": [
+    "vp",
+    "inp",
+    "inn",
+    "vn",
+    "vn",
+    "vn",
+    "out",
+    "open"
+   ],
+   "v": {
+    "high_nopu": 0.884,
+    "high_pu": 0.899,
+    "low_nopu": 1.883,
+    "low_pu": 2.141
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "961154718e93d897": {
+   "mpn": "TLV3011",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "967c964de001cc08": {
+   "mpn": "LT1719",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "972e941cc6b319ac": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "98027c29a4c71de5": {
+   "mpn": "TLV1805",
+   "result": "pp",
+   "roles": [
+    "inp",
+    "inn",
+    "vn",
+    "vp",
+    "vn",
+    "out"
+   ],
+   "v": {
+    "high_nopu": 4.997,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "9a5f1199eb58c916": {
+   "mpn": "tlv9032",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "9dac258248b1b28d": {
+   "mpn": "AD8561",
+   "result": "pp",
+   "roles": [
+    "inp",
+    "inn",
+    "vp",
+    "vn",
+    "vn",
+    "vn",
+    "out",
+    "open"
+   ],
+   "v": {
+    "high_nopu": 3.85,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.256
+   }
+  },
+  "a4c4dcbb3103cc4b": {
+   "mpn": "LMV331",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "a6ba403248731ec4": {
+   "mpn": "LT1016",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "ab0f7187f3249902": {
+   "mpn": "lmv331",
+   "result": "oc",
+   "v": {
+    "high_nopu": -0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.153,
+    "low_pu": 0.16
+   }
+  },
+  "ab523a5ce14356bf": {
+   "mpn": "LT1671",
+   "result": null,
+   "roles": [
+    "vp",
+    "inp",
+    "inn",
+    "vn",
+    "vn",
+    "vn",
+    "out",
+    "open"
+   ],
+   "v": {
+    "high_nopu": 3.196,
+    "high_pu": 3.202,
+    "low_nopu": 0.253,
+    "low_pu": 0.266
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "ade75bb7388473e3": {
+   "mpn": "TLC3702",
+   "result": "pp",
+   "v": {
+    "high_nopu": 5.006,
+    "high_pu": 5.006,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "b1d966db40564b5e": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "b2c5e692a421d7f5": {
+   "mpn": "LT1394",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "b61b8ab4a2c128e0": {
+   "mpn": "LT1011",
+   "result": "oc",
+   "roles": [
+    "vn",
+    "inp",
+    "inn",
+    "vn",
+    "open",
+    "open",
+    "out",
+    "vp"
+   ],
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.009
+   }
+  },
+  "b74f0b19e184580f": {
+   "mpn": "TLC372",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "ba96e6c03c787781": {
+   "mpn": "TLC339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.051
+   }
+  },
+  "bf7bc93bf551701b": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "c28f0272bf584fc5": {
+   "mpn": "LT1671",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "c4ae547a21f19f7e": {
+   "mpn": "MCP6541",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "c5c3c48adedd1100": {
+   "mpn": "ADCMP601",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "c77c1c8d54f8341b": {
+   "mpn": "LTC6752",
+   "result": null,
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 0.007,
+    "low_nopu": 5.0,
+    "low_pu": 5.0
+   },
+   "why": "does not switch with the pull-up"
+  },
+  "c7f835646096f75e": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "cce71ca112425dca": {
+   "mpn": "LT1720",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.811,
+    "high_pu": 4.959,
+    "low_nopu": 0.171,
+    "low_pu": 0.191
+   }
+  },
+  "cd68abab1d4dc5d9": {
+   "mpn": "MCP6541",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "d47814d0ba308f11": {
+   "mpn": "LM2903",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "d706fe3b7d832749": {
+   "mpn": "LM311",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "dbf9f07056f5ce41": {
+   "mpn": "MCP6541",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.998,
+    "high_pu": 5.0,
+    "low_nopu": -0.0,
+    "low_pu": 0.026
+   }
+  },
+  "dc1125fbad21fffe": {
+   "mpn": "LM339",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "dd587aa2aaf6e591": {
+   "mpn": "LM2901",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "dded3c69dc39272c": {
+   "mpn": "LM2901",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "e0f37dbffe03437b": {
+   "mpn": "TLC393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.051
+   }
+  },
+  "e1082d6e7117f120": {
+   "mpn": "max961",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e349253f2b637195": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "e3bb4656c1698634": {
+   "mpn": "LTC1440",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e5c2b9e4011a0c37": {
+   "mpn": "LT1719",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.798,
+    "high_pu": 4.801,
+    "low_nopu": 0.2,
+    "low_pu": 0.217
+   }
+  },
+  "e738e57234f785b0": {
+   "mpn": "TL331",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.019
+   }
+  },
+  "e979cb98d0a2d412": {
+   "mpn": "TLV3012",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.999,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.015
+   }
+  },
+  "e9d625e11f8aee84": {
+   "mpn": "lmv393",
+   "result": "oc",
+   "v": {
+    "high_nopu": -0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.153,
+    "low_pu": 0.16
+   }
+  },
+  "ebbc81d158522fec": {
+   "mpn": "LT1720",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.793,
+    "high_pu": 4.796,
+    "low_nopu": 0.21,
+    "low_pu": 0.224
+   }
+  },
+  "f0602a59b3dff4e5": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  },
+  "f217b00c4a1d79bd": {
+   "mpn": "TLV9032",
+   "result": "pp",
+   "v": {
+    "high_nopu": 4.997,
+    "high_pu": 5.0,
+    "low_nopu": 0.0,
+    "low_pu": 0.031
+   }
+  },
+  "f4b33fc5e20f5975": {
+   "mpn": "LM393",
+   "result": "oc",
+   "v": {
+    "high_nopu": 0.0,
+    "high_pu": 5.0,
+    "low_nopu": 0.018,
+    "low_pu": 0.05
+   }
+  }
+ },
+ "logic": {
+  "681560c7dc88b081": {
+   "fails": [],
+   "function": "NAND",
+   "gates": {
+    "11": [
+     0,
+     1,
+     12
+    ],
+    "5": [
+     2,
+     3,
+     4
+    ],
+    "7": [
+     8,
+     9,
+     10
+    ]
+   },
+   "mpn": "SN5410",
+   "n_gates": 3,
+   "result": "ok",
+   "roles": [
+    [
+     13
+    ],
+    [
+     6
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     8,
+     9,
+     10,
+     12
+    ],
+    [
+     5,
+     7,
+     11
+    ]
+   ]
+  },
+  "7d6de7d5137b3a83": {
+   "function": "INV",
+   "mpn": "74C04",
+   "result": "fail",
+   "roles": [
+    [
+     13
+    ],
+    [
+     6
+    ],
+    [
+     0,
+     2,
+     4,
+     8,
+     10,
+     12
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ]
+   ],
+   "why": "no output responds to any input"
+  },
+  "8ac2055f96207a42": {
+   "fails": [],
+   "function": "NAND",
+   "gates": {
+    "12": [
+     10,
+     11
+    ],
+    "2": [
+     0,
+     1
+    ],
+    "5": [
+     3,
+     4
+    ],
+    "9": [
+     7,
+     8
+    ]
+   },
+   "mpn": "SN74LS38",
+   "n_gates": 4,
+   "result": "ok",
+   "roles": [
+    [
+     13
+    ],
+    [
+     6
+    ],
+    [
+     0,
+     1,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11
+    ],
+    [
+     2,
+     5,
+     9,
+     12
+    ]
+   ]
+  },
+  "94755657ec2c357a": {
+   "function": "INV",
+   "mpn": "CD4049",
+   "result": "fail",
+   "roles": [
+    [
+     0
+    ],
+    [
+     7
+    ],
+    [
+     2,
+     4,
+     6,
+     8,
+     10,
+     13
+    ],
+    [
+     1,
+     3,
+     5,
+     9,
+     11,
+     14
+    ]
+   ],
+   "why": "no output responds to any input"
+  },
+  "9548ef3e0fd19912": {
+   "fails": [],
+   "function": "INV",
+   "gates": {
+    "12": [
+     10
+    ],
+    "13": [
+     11
+    ],
+    "2": [
+     0
+    ],
+    "3": [
+     1
+    ],
+    "8": [
+     4
+    ],
+    "9": [
+     5
+    ]
+   },
+   "mpn": "SN7404_Subcircuit",
+   "n_gates": 6,
+   "result": "ok",
+   "roles": [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     0,
+     1,
+     4,
+     5,
+     10,
+     11
+    ],
+    [
+     2,
+     3,
+     8,
+     9,
+     12,
+     13
+    ]
+   ]
+  },
+  "bfe0256f00fb4cfa": {
+   "fails": [],
+   "function": "OR",
+   "gates": {
+    "4": [
+     0,
+     1
+    ],
+    "5": [
+     2,
+     3
+    ],
+    "8": [
+     10,
+     11
+    ],
+    "9": [
+     12,
+     13
+    ]
+   },
+   "mpn": "SN7432_Subcirrcuit",
+   "n_gates": 4,
+   "result": "ok",
+   "roles": [
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     10,
+     11,
+     12,
+     13
+    ],
+    [
+     4,
+     5,
+     8,
+     9
+    ]
+   ]
+  },
+  "f6ffd004b338a47b": {
+   "fails": [],
+   "function": "NAND",
+   "gates": {
+    "5": [
+     0,
+     1,
+     3,
+     4
+    ],
+    "7": [
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   "mpn": "SN7420",
+   "n_gates": 2,
+   "result": "ok",
+   "roles": [
+    [
+     13
+    ],
+    [
+     2,
+     6,
+     10
+    ],
+    [
+     0,
+     1,
+     3,
+     4,
+     8,
+     9,
+     11,
+     12
+    ],
+    [
+     5,
+     7
+    ]
+   ]
+  },
+  "fix:audit/logic/74C04.lib": {
+   "fails": [],
+   "gates": {
+    "1": [
+     0
+    ],
+    "11": [
+     12
+    ],
+    "3": [
+     2
+    ],
+    "5": [
+     4
+    ],
+    "7": [
+     8
+    ],
+    "9": [
+     10
+    ]
+   },
+   "mpn": "74C04 (fix)",
+   "n_gates": 6,
+   "result": "ok",
+   "roles": [
+    [
+     13
+    ],
+    [
+     6
+    ],
+    [
+     0,
+     2,
+     4,
+     8,
+     10,
+     12
+    ],
+    [
+     1,
+     3,
+     5,
+     7,
+     9,
+     11
+    ]
+   ]
+  }
+ },
+ "opamp": {
+  "90a20352d4c4091e": {
+   "aol_db": 95.9,
+   "gbw": 7030263,
+   "mpn": "OPA604B",
+   "pm": 44.7,
+   "slew": 25191873,
+   "vout_hi": 5.177
+  },
+  "fix:audit/opamp/OPA350.lib": {
+   "aol_db": 126.3,
+   "gbw": 38777357,
+   "mpn": "OPA350",
+   "pm": 67.2,
+   "slew": 23433973,
+   "vout_hi": 1.008
+  },
+  "fix:audit/opamp/OPA604.lib": {
+   "aol_db": 100.0,
+   "gbw": 19860072,
+   "mpn": "OPA604",
+   "pm": 68.2,
+   "slew": 25567060,
+   "vout_hi": 5.008
+  }
+ },
+ "reference": {
+  "01683538fe9e0b1e": {
+   "mpn": "AD587U/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "016fc4ee747f5312": {
+   "mpn": "REF01H/AD",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "01d5b8344a947749": {
+   "mpn": "AD581K",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "034118cdece123c1": {
+   "mpn": "ATL431B_TRANS",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "036d6adebbd6978d": {
+   "mpn": "REF01C_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "03e2f6e60645ab27": {
+   "mpn": "TL431A",
+   "result": "v",
+   "vref": 2.4953
+  },
+  "04a804befe54272b": {
+   "mpn": "REF02",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "065a366b61551e12": {
+   "mpn": "REF05B",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "066131f1c59be23f": {
+   "mpn": "REF05",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "069b835d32921691": {
+   "mpn": "REF02",
+   "result": "v",
+   "vref": 5.006
+  },
+  "081ecfbd85f95046": {
+   "mpn": "REF02E/AD",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "08351190819cbbba": {
+   "mpn": "REF05A/AD",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "083cfbfe0a519767": {
+   "mpn": "LM385",
+   "result": "v",
+   "vref": 4.966
+  },
+  "099e3640d35d73ad": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "09c2b26428ad924c": {
+   "mpn": "TL431_TI",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "09fb1043fb9070bf": {
+   "mpn": "AD584/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "0b4a9ec0c13b51e6": {
+   "mpn": "AD584L_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "0dee43b703d5be26": {
+   "mpn": "REF01A_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "1098ac19be0c689b": {
+   "mpn": "AD587J",
+   "result": "v",
+   "vref": 9.9903
+  },
+  "10ebba099e7fc532": {
+   "mpn": "AD584S",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "110fb1155acfb637": {
+   "mpn": "AD584/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "11cbe2f75df01a34": {
+   "mpn": "LT1004",
+   "result": "v",
+   "vref": 0.7133
+  },
+  "149331f9ce4999b8": {
+   "mpn": "REF01E/AD",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "1665e92077265df7": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1813849fcec36e2b": {
+   "mpn": "AD581J_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1a9ffc6e5a56b42f": {
+   "mpn": "AD587",
+   "result": "v",
+   "vref": 10.0006
+  },
+  "1cc050a17e6d9ccd": {
+   "mpn": "AD584",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "1db8d878378efff3": {
+   "mpn": "REF195",
+   "result": "v",
+   "vref": 5.0004
+  },
+  "1fb49cd003c41483": {
+   "mpn": "REF02D_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "215dc72667c38b3a": {
+   "mpn": "REF02A",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "22a2c87c5bbb7be0": {
+   "mpn": "AD587T",
+   "result": "v",
+   "vref": 9.9951
+  },
+  "23ad611ce0e811d5": {
+   "mpn": "REF02C",
+   "result": "v",
+   "vref": 4.9496
+  },
+  "23efa164eca0162f": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "263f7f77dec48861": {
+   "mpn": "AD587J/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "29cd1318934350bf": {
+   "mpn": "TL431_A",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "35874d0c016e48aa": {
+   "mpn": "LM385",
+   "result": "v",
+   "vref": 4.966
+  },
+  "35e4349a2a1bd30a": {
+   "mpn": "REF05A",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "362261f538046aff": {
+   "mpn": "TL431ED",
+   "result": "v",
+   "vref": 2.506
+  },
+  "3655b580bba74e12": {
+   "mpn": "TL431AH",
+   "result": "v",
+   "vref": 2.4993
+  },
+  "36813ad220373ac6": {
+   "mpn": "REF05A",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "36b8000880a31e22": {
+   "mpn": "AD584K",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "379630878d16544d": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "386b34b41599e6c7": {
+   "mpn": "REF01E",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "3c917c54bdc96d83": {
+   "mpn": "AD587U",
+   "result": "v",
+   "vref": 9.9951
+  },
+  "3cdc6baab5fba7ef": {
+   "mpn": "REF01C",
+   "result": "v",
+   "vref": 9.8983
+  },
+  "3cfd170183fe454e": {
+   "mpn": "REF01C/AD",
+   "result": "v",
+   "vref": 9.8983
+  },
+  "3fa12dff8b2b1c40": {
+   "mpn": "AD587S/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "3fc615bfb7479e76": {
+   "mpn": "REF10/AD",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "400c1d83123dcb8d": {
+   "mpn": "REF02H/AD",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "40545f3666817458": {
+   "mpn": "AD584L/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "4244f7db72ae5ea5": {
+   "mpn": "REF01_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "42a06b990e78a87d": {
+   "mpn": "AD587L_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "43ca4a3056be3c85": {
+   "mpn": "AD581K_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "44c7d4db40859a56": {
+   "mpn": "REF01H_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "4a1d6eab283c858a": {
+   "mpn": "REF10",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "4ac8add7d0991b8e": {
+   "mpn": "REF02/AD",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "4aef71d4730970e0": {
+   "mpn": "ATL431A_TRANS",
+   "result": "v",
+   "vref": 2.5003
+  },
+  "4b03c451606998f0": {
+   "mpn": "REF10B",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "4b96d5da61c76ba3": {
+   "mpn": "AD581K/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "4d8e3cfc3dece4ab": {
+   "mpn": "AD587U_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "4e7580443093acde": {
+   "mpn": "ATL431B",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "4e8a69ff069797c8": {
+   "mpn": "AD581T_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "505c487450b5957f": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "51935eb1fb7da743": {
+   "mpn": "REF02E",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "53c6b77d6da6001c": {
+   "mpn": "REF01A",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "55718a7dab44eadb": {
+   "mpn": "REF05_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "56194795b5aab0c7": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5724925a8efc4cd1": {
+   "mpn": "REF10B",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "58a952703166e57e": {
+   "mpn": "REF5050",
+   "result": "v",
+   "vref": 5.0024
+  },
+  "594b1b64f205eef3": {
+   "mpn": "tl431_sub",
+   "result": "v",
+   "vref": 1.9192
+  },
+  "5a23e4cbebaeb861": {
+   "mpn": "REF02H",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "5a7f54a73d498d4e": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5bc80622431923c5": {
+   "mpn": "REF05B/AD",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "5c024e018e7ee8d9": {
+   "mpn": "tlv431_my",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5d3bce556c76ebdf": {
+   "mpn": "AD581S_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5e75dfd5a11a2bdd": {
+   "mpn": "ATL431B_TRANS",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5fbfea9905b0513d": {
+   "mpn": "REF05A_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "60bc58e792d7eadf": {
+   "mpn": "TL431A",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "6129f8ab61e8ece9": {
+   "mpn": "AD581J/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "6208abb1bfe4c655": {
+   "mpn": "TL431ED",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "6459376798d8c736": {
+   "mpn": "AD587K/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "65c91eb1a6358a1b": {
+   "mpn": "REF01A",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "66449817d1cbb35a": {
+   "mpn": "REF10B/AD",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "66e8e2edffd486dd": {
+   "mpn": "REF192",
+   "result": "v",
+   "vref": 2.5001
+  },
+  "68c83b88fca22003": {
+   "mpn": "TL431-R",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "692ec5c722d87941": {
+   "mpn": "AD581T",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "6ef9905232c9cf12": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "717f2cd9eff5a996": {
+   "mpn": "REF01C",
+   "result": "v",
+   "vref": 9.8983
+  },
+  "77afc1ab1622df00": {
+   "mpn": "AD584L",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "79bcd734f888ace0": {
+   "mpn": "AD581T/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7a68483af30c66c5": {
+   "mpn": "AD584T/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "7a6f8f65d0081dfe": {
+   "mpn": "REF02E",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "7cb49e0927d76e07": {
+   "mpn": "REF01",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "7de07c3920bfb0da": {
+   "mpn": "AD581L_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "8048f4b959059455": {
+   "mpn": "AD587L/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "81827fa2489accc7": {
+   "mpn": "AD584K_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "818b81ca320268cd": {
+   "mpn": "AD584_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "81adf00548d88bfe": {
+   "mpn": "TL431",
+   "result": "v",
+   "vref": 1.7233
+  },
+  "82000fd79291349b": {
+   "mpn": "AD584J_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "84a721eee6cc667e": {
+   "mpn": "REF02H_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "881e714f1ae5d4db": {
+   "mpn": "AD587S_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "88f93e48af0f6247": {
+   "mpn": "AD584S/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "89ad1bfb1c93af85": {
+   "mpn": "REF02A",
+   "result": "v",
+   "vref": 13.3226
+  },
+  "89da9e2460c50430": {
+   "mpn": "REF02C",
+   "result": "v",
+   "vref": 4.9496
+  },
+  "8bf0dcd98c7d4cbc": {
+   "mpn": "AD587J_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "8c1fe49a3c4be264": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "8cabe290c28b9a85": {
+   "mpn": "TLV431_TI",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "8dce6406e5560d6e": {
+   "mpn": "REF05B_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "8e073bc7e56d4976": {
+   "mpn": "AD581U_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "8edccdc575749e5e": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "8f5ef41e96d090e8": {
+   "mpn": "TL431/TI",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "903c77d99b23ae04": {
+   "mpn": "REF02C_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "90f22336812b17bf": {
+   "mpn": "TL431A",
+   "result": "v",
+   "vref": 2.4993
+  },
+  "9297eef843c8d051": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "93c95ac66ae515b3": {
+   "mpn": "AD584L/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "9572b69bed510bd8": {
+   "mpn": "REF05",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "96f51dc27f0d8241": {
+   "mpn": "REF02A_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "96f89c900f4f3bb8": {
+   "mpn": "AD581U/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "975ef448c7222adc": {
+   "mpn": "REF01H",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "97c3edd6e4c1615c": {
+   "mpn": "AD581",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "98954f106df6b138": {
+   "mpn": "AD587J",
+   "result": "v",
+   "vref": 9.9903
+  },
+  "9a97b855016adef7": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "9a9ce4b5dceb4f20": {
+   "mpn": "TL431_G",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "9aac9a4c2e80aa40": {
+   "mpn": "TL431",
+   "result": "v",
+   "vref": 2.4697
+  },
+  "9ae2321c73f355c1": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "9b367c11c7519fb6": {
+   "mpn": "AD581U",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "9bdcc610fb29b122": {
+   "mpn": "LT1009",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "9c4fd7f3a2dde24f": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "9fd223117f149794": {
+   "mpn": "TL431-PORT",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "a0a8f8ef8e049922": {
+   "mpn": "TL431_ON",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "a169a6a50ca5d461": {
+   "mpn": "AD584K/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "a2cc85e08814f5d6": {
+   "mpn": "TL431_MC",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "a2f9e93eade40712": {
+   "mpn": "AD587K_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "a36efeaa1301f08d": {
+   "mpn": "AD587/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "a453a9a232a36fad": {
+   "mpn": "REF01E",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "a8955bafeb45c9e4": {
+   "mpn": "AD584J/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "aa00c4e84b1cab50": {
+   "mpn": "AD587",
+   "result": "v",
+   "vref": 10.0006
+  },
+  "acd1bd1dcc985890": {
+   "mpn": "REF10",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "adba1073dc407c7c": {
+   "mpn": "REF10A",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "ae0d0a0156c46c86": {
+   "mpn": "REF05/AD",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "af9bbf789f542ba2": {
+   "mpn": "REF02C/AD",
+   "result": "v",
+   "vref": 4.9496
+  },
+  "b111b4b740592528": {
+   "mpn": "REF02H",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "b118fe33096f7f51": {
+   "mpn": "REF02",
+   "result": "v",
+   "vref": 4.9998
+  },
+  "b2f3f5f75a78fc8b": {
+   "mpn": "REF10_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "b3221ab87c8ece5b": {
+   "mpn": "AD581L/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "b4e6eb4fada64759": {
+   "mpn": "REF02A/AD",
+   "result": "v",
+   "vref": 4.9847
+  },
+  "b5245e3db535a474": {
+   "mpn": "TL431ED",
+   "result": "v",
+   "vref": 2.506
+  },
+  "b7d9a0b35ece1d76": {
+   "mpn": "AD581S",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "b88534941d82de96": {
+   "mpn": "REF02D",
+   "result": "v",
+   "vref": 4.8989
+  },
+  "b8e2f215e1cbc7fd": {
+   "mpn": "TL431LI_AVG",
+   "result": "v",
+   "vref": 2.4957
+  },
+  "bbd55121f54e68d5": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "bc650c399278895b": {
+   "mpn": "AD581J",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "bebb9b4b776bd5a7": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "bee6616850cbeb50": {
+   "mpn": "REF10A_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "beffb7cf22d1b4be": {
+   "mpn": "REF01H",
+   "result": "v",
+   "vref": 9.9488
+  },
+  "c318f479168ba77b": {
+   "mpn": "TLV431_ON",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "c3be6262d0fe3e9e": {
+   "mpn": "AD584T",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "c3cb53fb91859f23": {
+   "mpn": "AD584T_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "c5319cf15db69a2e": {
+   "mpn": "REF01A/AD",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "c766f7395d0e25bb": {
+   "mpn": "TL431",
+   "result": "v",
+   "vref": 2.4697
+  },
+  "ccdcbac71928d682": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "cd1fe9ba03880338": {
+   "mpn": "AD587_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ce4b283bc7a07da1": {
+   "mpn": "AD581/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "cefc681ac67f1536": {
+   "mpn": "REF02D",
+   "result": "v",
+   "vref": 4.8989
+  },
+  "cfdcb98e9a326fd7": {
+   "mpn": "AD584S_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "d040958d17addf1c": {
+   "mpn": "AD587K",
+   "result": "v",
+   "vref": 9.9951
+  },
+  "d0d2b45e46915b84": {
+   "mpn": "ATL431LI_TRANS",
+   "result": "v",
+   "vref": 2.5003
+  },
+  "d0df84793d0fa17c": {
+   "mpn": "AD780",
+   "result": "v",
+   "vref": 2.5001
+  },
+  "d217c25b5e59a6a4": {
+   "mpn": "TL431_A",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "d3c00152b235a021": {
+   "mpn": "TL431AB",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "d619d1f3ac887e26": {
+   "mpn": "TL431X",
+   "result": "v",
+   "vref": 2.4944
+  },
+  "d6ee9c3a9419f054": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "d7c28f0537cb1c8d": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "da21f7022ecc2a46": {
+   "mpn": "TL431A-Transient",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "daf4a0464ab50d56": {
+   "mpn": "AD581L",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "dbde2a5c7056a75b": {
+   "mpn": "TL431LI_TRANS",
+   "result": "v",
+   "vref": 2.4953
+  },
+  "ddb695705d8aa994": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "dddf210d8e3af573": {
+   "mpn": "REF02E_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ddf37c6a5dc4ca4c": {
+   "mpn": "REF10A/AD",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "e2f5dab4a38dd064": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e38d9cf889ed0ea6": {
+   "mpn": "AD587T/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "e600efba7c9cdf35": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e68156e0a06e9236": {
+   "mpn": "TLV431_ON",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e7dfd690d41bdd7c": {
+   "mpn": "TL431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e8336eaa41642da3": {
+   "mpn": "REF01E_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ea50fa612dc05f1a": {
+   "mpn": "TL431A",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "eb1fc66638bf34da": {
+   "mpn": "REF02_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "eb607ee8029d9225": {
+   "mpn": "AD584T/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "eb843c906dfdde32": {
+   "mpn": "REF05B",
+   "result": "v",
+   "vref": 4.9747
+  },
+  "ec1d0f2f219ad459": {
+   "mpn": "REF01",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "ec5db0143280a432": {
+   "mpn": "AD587K",
+   "result": "v",
+   "vref": 9.9951
+  },
+  "ed5a5d1ebbe3f3b0": {
+   "mpn": "AD587S",
+   "result": "v",
+   "vref": 9.9903
+  },
+  "ef6ca5a9976a0e35": {
+   "mpn": "TLV431AS",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ef8d4239f9f2eb45": {
+   "mpn": "AD584S/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "f102fc45b42b9171": {
+   "mpn": "AD584J",
+   "result": "v",
+   "vref": 2.7898
+  },
+  "f1b7195911804700": {
+   "mpn": "TL431-R",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f31a9b51f9c0a5ca": {
+   "mpn": "TLV431",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f40634849a740e91": {
+   "mpn": "TL431ED",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f4ebdbaafb7ae72e": {
+   "mpn": "REF10A",
+   "result": "v",
+   "vref": 9.9689
+  },
+  "f5348bb79287132b": {
+   "mpn": "AD581S/AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f542db57c6a8abcf": {
+   "mpn": "TLV431_TI",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f558c717aab0b271": {
+   "mpn": "AD587T_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "f59a3b7fe174f13f": {
+   "mpn": "TL431",
+   "result": "v",
+   "vref": 2.4958
+  },
+  "f612c986de56f065": {
+   "mpn": "REF01/AD",
+   "result": "v",
+   "vref": 9.9992
+  },
+  "f66731bb0bf3a677": {
+   "mpn": "AD587L",
+   "result": "v",
+   "vref": 9.9951
+  },
+  "f6dbdb142745a3a5": {
+   "mpn": "REF10B_AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "f71097b8ef97c65b": {
+   "mpn": "TL431v",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "fa45dcd988ad99a7": {
+   "mpn": "TL431ED",
+   "result": "v",
+   "vref": 2.506
+  },
+  "fb72308e25addb34": {
+   "mpn": "AD584K/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "fc8e170fd547a693": {
+   "mpn": "AD581_AD",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "fce7a033546a5b2a": {
+   "mpn": "TL431ED",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "fdb7cdbd9c0929a0": {
+   "mpn": "AD584J/AD",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "fe6d46c61cbbc35d": {
+   "mpn": "REF02D/AD",
+   "result": "v",
+   "vref": 4.8989
+  },
+  "ff3f64bf3d6b27c5": {
+   "mpn": "LM385",
+   "result": "v",
+   "vref": 1.2359
+  },
+  "ffe8052f86d59b54": {
+   "mpn": "REF5025",
+   "result": "v",
+   "vref": 2.5012
+  }
+ },
+ "regulator": {
+  "0318d112015605a9": {
+   "expected": 5.0,
+   "mpn": "LM78L05",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 8.0,
+   "vout": 5.4249,
+   "vout_hi_in": 5.4288
+  },
+  "06a31ba546c6fd7a": {
+   "expected": 1.5,
+   "mpn": "LT1763_15",
+   "result": "ok",
+   "rload": 75.0,
+   "roles": {
+    "1": "out",
+    "2": "out",
+    "3": "gnd",
+    "4": "open",
+    "5": "en_hi",
+    "8": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.5001,
+   "vout_hi_in": 1.5002
+  },
+  "0baa517f00347227": {
+   "expected": -5.0,
+   "mpn": "LM7905",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -8.0,
+   "vout": -4.9956,
+   "vout_hi_in": -4.9967
+  },
+  "0e798bfa0a8b5370": {
+   "expected": 15.0,
+   "mpn": "7815",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "Aj": "gnd",
+    "In": "in",
+    "Out": "out"
+   },
+   "vin": 18.0,
+   "vout": 15.0,
+   "vout_hi_in": 15.0
+  },
+  "10ec204a284bd1f6": {
+   "expected": 10.0,
+   "mpn": "LM7810",
+   "result": "fail",
+   "rload": 500.0,
+   "roles": {
+    "net-_d1-pad1_": "gnd",
+    "net-_q14-pad3_": "out",
+    "net-_q16-pad1_": "in"
+   },
+   "vin": 13.0,
+   "vout": 0.0,
+   "vout_hi_in": 0.0
+  },
+  "1201b1bc2f6cfd2b": {
+   "expected": 5.0,
+   "mpn": "LP2951_N_5P0_TRANS",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "ERROR_BAR": "pull",
+    "FB": "tap",
+    "GND": "gnd",
+    "IN": "in",
+    "OUT": "out",
+    "SENSE": "out",
+    "SHUTDOWN": "en_lo",
+    "VTAP": "tap"
+   },
+   "vin": 8.0,
+   "vout": 5.0003,
+   "vout_hi_in": 5.0015
+  },
+  "1211cf7f0ae6b6d1": {
+   "expected": 15.0,
+   "mpn": "LM7815C",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 18.0,
+   "vout": 15.1105,
+   "vout_hi_in": 15.111
+  },
+  "142ad8e33e463897": {
+   "expected": -15.0,
+   "mpn": "MC7915C",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -18.0,
+   "vout": -15.0,
+   "vout_hi_in": -15.0003
+  },
+  "151442add68ad9c1": {
+   "expected": 1.25,
+   "mpn": "LT1086",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 62.5,
+   "roles": {
+    "1": "gnd",
+    "2": "out",
+    "3": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.2414,
+   "vout_hi_in": 1.2416
+  },
+  "155a888ba85bfa33": {
+   "mpn": "LP2950",
+   "result": null,
+   "why": "no voltage in the name"
+  },
+  "1ea2dee46b52803d": {
+   "expected": -5.0,
+   "mpn": "MC7905_Sub",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "net-_d1-pad1_": "gnd",
+    "net-_j1-pad2_": "in",
+    "net-_q27-pad1_": "out"
+   },
+   "vin": -8.0,
+   "vout": -5.015,
+   "vout_hi_in": -5.018
+  },
+  "21a0a84dc35a21f2": {
+   "expected": 12.0,
+   "mpn": "LM78L12",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": 15.0,
+   "vout": 11.8428,
+   "vout_hi_in": 11.8616
+  },
+  "2254849327c29d17": {
+   "expected": -8.0,
+   "mpn": "LM7908",
+   "result": "fail",
+   "rload": 400.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -11.0,
+   "vout": -10.3824,
+   "vout_hi_in": -12.3821
+  },
+  "2433ab08cda1b7e2": {
+   "expected": 3.3,
+   "mpn": "LT1764_33",
+   "result": "ok",
+   "rload": 165.0,
+   "roles": {
+    "1": "en_hi",
+    "2": "in",
+    "3": "gnd",
+    "4": "out",
+    "5": "out"
+   },
+   "vin": 6.3,
+   "vout": 3.3005,
+   "vout_hi_in": 3.3011
+  },
+  "2b567fb3230ba500": {
+   "expected": 3.3,
+   "mpn": "7833",
+   "result": "ok",
+   "rload": 165.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 6.3,
+   "vout": 3.2978,
+   "vout_hi_in": 3.2979
+  },
+  "3032084ffcb55937": {
+   "expected": 5.0,
+   "mpn": "LM78M05_IC",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "net-_q1-pad1_": "in",
+    "net-_q16-pad3_": "out",
+    "net-_r17-pad1_": "gnd"
+   },
+   "vin": 8.0,
+   "vout": 0.0634,
+   "vout_hi_in": 0.0693
+  },
+  "30de6cf40974f6d3": {
+   "expected": 1.8,
+   "mpn": "ncp1117_18-x",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 90.0,
+   "roles": {
+    "1": "out",
+    "2": "gnd",
+    "3": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.8019,
+   "vout_hi_in": 1.8017
+  },
+  "337e7069e32bd77b": {
+   "expected": -5.0,
+   "mpn": "MC7905C",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -8.0,
+   "vout": -5.0165,
+   "vout_hi_in": -5.0176
+  },
+  "393ed2d8d0745606": {
+   "expected": -5.0,
+   "mpn": "LM7905",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -8.0,
+   "vout": -5.3218,
+   "vout_hi_in": -6.4913
+  },
+  "3ef49dbc2fb6b022": {
+   "expected": -12.0,
+   "mpn": "LM7912",
+   "result": "fail",
+   "rload": 600.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -15.0,
+   "vout": -1.5023,
+   "vout_hi_in": -12.3208
+  },
+  "45143d4f9d54255b": {
+   "expected": 5.0,
+   "mpn": "UA78M05",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "1": "in",
+    "2": "out",
+    "3": "gnd",
+    "99": "gnd"
+   },
+   "vin": 8.0,
+   "vout": 4.994,
+   "vout_hi_in": 4.9942
+  },
+  "4775f1ed95e13f12": {
+   "expected": -15.0,
+   "mpn": "LM7915",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -18.0,
+   "vout": -15.0088,
+   "vout_hi_in": -15.0003
+  },
+  "4ad7e4ddd8bbc16c": {
+   "expected": 10.0,
+   "mpn": "7810",
+   "result": "ok",
+   "rload": 500,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 13,
+   "vout": 9.982,
+   "vout_hi_in": 9.9824
+  },
+  "525e8b202822e6b7": {
+   "expected": -8.0,
+   "mpn": "LM7908",
+   "result": "ok",
+   "rload": 400.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -11.0,
+   "vout": -7.8289,
+   "vout_hi_in": -7.8311
+  },
+  "54960d89f8ea269c": {
+   "expected": 1.25,
+   "mpn": "LM317_sub",
+   "result": "fail",
+   "rload": 62.5,
+   "roles": {
+    "net-_c1-pad2_": "gnd",
+    "net-_j1-pad1_": "in",
+    "net-_r16-pad2_": "out"
+   },
+   "vin": 5.0,
+   "vout": 0.0,
+   "vout_hi_in": 0.0
+  },
+  "566f985e4158b0f3": {
+   "expected": 3.3,
+   "mpn": "LT1763_33",
+   "result": "ok",
+   "rload": 165.0,
+   "roles": {
+    "1": "out",
+    "2": "out",
+    "3": "gnd",
+    "4": "open",
+    "5": "en_hi",
+    "8": "in"
+   },
+   "vin": 6.3,
+   "vout": 3.3,
+   "vout_hi_in": 3.3002
+  },
+  "56f5ac06f794fa62": {
+   "expected": -18.0,
+   "mpn": "LM7918",
+   "result": "ok",
+   "rload": 900.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -21.0,
+   "vout": -17.957,
+   "vout_hi_in": -17.9394
+  },
+  "59d01a3a5a3056de": {
+   "expected": 9.0,
+   "mpn": "LM78L09",
+   "result": "fail",
+   "rload": 450.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 12.0,
+   "vout": 9.7943,
+   "vout_hi_in": 9.8012
+  },
+  "600fa14ba3ccc8c3": {
+   "expected": 12.0,
+   "mpn": "LM78L12",
+   "result": "fail",
+   "rload": 600.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 15.0,
+   "vout": 12.9513,
+   "vout_hi_in": 12.9612
+  },
+  "62ace6d4b9e61908": {
+   "mpn": "LM78L82",
+   "result": null,
+   "why": "no voltage in the name"
+  },
+  "62bd6b5b33b9ea49": {
+   "expected": -18.0,
+   "mpn": "LM7918",
+   "result": "fail",
+   "rload": 900.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -21.0,
+   "vout": -20.2131,
+   "vout_hi_in": -22.2063
+  },
+  "677f6f3d81e390cd": {
+   "expected": -15.0,
+   "mpn": "LM7915",
+   "result": "fail",
+   "rload": 750.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -18.0,
+   "vout": -17.1925,
+   "vout_hi_in": -19.2065
+  },
+  "735924eb6cd17ee5": {
+   "expected": -15.0,
+   "mpn": "LM7915",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -18.0,
+   "vout": -14.9804,
+   "vout_hi_in": -14.9719
+  },
+  "7bc0b155ddf48633": {
+   "expected": 12.0,
+   "mpn": "78L12",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": 15.0,
+   "vout": 11.8428,
+   "vout_hi_in": 11.8616
+  },
+  "7d8ba0db1bb9d91a": {
+   "expected": 12.0,
+   "mpn": "LM7812C",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 15.0,
+   "vout": 11.9789,
+   "vout_hi_in": 11.9794
+  },
+  "7e9a9fc5dbc93f67": {
+   "expected": -9.0,
+   "mpn": "LM7909",
+   "result": "fail",
+   "rload": 450.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -12.0,
+   "vout": -9.7253,
+   "vout_hi_in": -12.1299
+  },
+  "7ed19494687b2568": {
+   "expected": 12.0,
+   "mpn": "7812",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Aj": "gnd",
+    "In": "in",
+    "Out": "out"
+   },
+   "vin": 15.0,
+   "vout": 12.0,
+   "vout_hi_in": 12.0
+  },
+  "7ffa9893df5b25f1": {
+   "expected": -12.0,
+   "mpn": "MC7912C",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -15.0,
+   "vout": -11.9956,
+   "vout_hi_in": -11.9959
+  },
+  "807efb5cef5a0267": {
+   "expected": 1.8,
+   "mpn": "LT1762_18",
+   "result": "ok",
+   "rload": 90.0,
+   "roles": {
+    "1": "out",
+    "2": "out",
+    "3": "open",
+    "4": "gnd",
+    "5": "en_hi",
+    "8": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.7998,
+   "vout_hi_in": 1.7999
+  },
+  "88dedd7fb71ec588": {
+   "expected": 15.0,
+   "mpn": "78L15",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": 18.0,
+   "vout": 14.8255,
+   "vout_hi_in": 14.8438
+  },
+  "89d9914603858006": {
+   "expected": 12.0,
+   "mpn": "LM2940-N_12P0_TRANS",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "GND_0": "gnd",
+    "GND_1": "gnd",
+    "IN": "in",
+    "OUT": "out"
+   },
+   "vin": 15.0,
+   "vout": 12.0011,
+   "vout_hi_in": 12.0021
+  },
+  "8e8e9d4718dabf75": {
+   "expected": 12.0,
+   "mpn": "LM7812",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 15.0,
+   "vout": 12.0215,
+   "vout_hi_in": 12.0219
+  },
+  "92546b58d6d765de": {
+   "expected": 12.0,
+   "mpn": "MC7812C",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 15.0,
+   "vout": 11.9789,
+   "vout_hi_in": 11.9794
+  },
+  "94ce0278a5df9b29": {
+   "expected": 12.0,
+   "mpn": "UA7812C",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 15.0,
+   "vout": 11.9789,
+   "vout_hi_in": 11.9794
+  },
+  "983b23b9ff8de933": {
+   "expected": -24.0,
+   "mpn": "LM7924",
+   "result": "ok",
+   "rload": 1200.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -27.0,
+   "vout": -23.5921,
+   "vout_hi_in": -23.5576
+  },
+  "9900e23318f29f95": {
+   "expected": 2.5,
+   "mpn": "ncp1117_25-x",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 125.0,
+   "roles": {
+    "1": "out",
+    "2": "gnd",
+    "3": "in"
+   },
+   "vin": 5.5,
+   "vout": 2.5001,
+   "vout_hi_in": 2.5002
+  },
+  "9a68a22239b09745": {
+   "expected": -10.0,
+   "mpn": "LM7910",
+   "result": "fail",
+   "rload": 500.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -13.0,
+   "vout": -12.1304,
+   "vout_hi_in": -1.2594
+  },
+  "9d0b725c42c735af": {
+   "expected": -15.0,
+   "mpn": "LM7915",
+   "result": "fail",
+   "rload": 750.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -18.0,
+   "vout": -5.3676,
+   "vout_hi_in": -5.3825
+  },
+  "9e153e871df9efd9": {
+   "expected": 5.0,
+   "mpn": "ncp1117_50-x",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "1": "out",
+    "2": "gnd",
+    "3": "in"
+   },
+   "vin": 8.0,
+   "vout": 5.0003,
+   "vout_hi_in": 5.0005
+  },
+  "a31a889cc9dd6ac4": {
+   "expected": 15.0,
+   "mpn": "LM78L15",
+   "result": "fail",
+   "rload": 750.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 18.0,
+   "vout": 16.0758,
+   "vout_hi_in": 16.1797
+  },
+  "a48c0d2aa51fc7e3": {
+   "expected": -1.25,
+   "mpn": "LM337",
+   "result": "ok",
+   "rload": 62.5,
+   "roles": {
+    "ADJ": "gnd",
+    "IN": "in",
+    "OUT": "out"
+   },
+   "vin": -5.0,
+   "vout": -1.2639,
+   "vout_hi_in": -1.265
+  },
+  "aa79a4823b124a2c": {
+   "expected": 15.0,
+   "mpn": "LM7815",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": 18.0,
+   "vout": 15.0072,
+   "vout_hi_in": 15.0077
+  },
+  "b161bfc38c6a9ee1": {
+   "expected": 5.2,
+   "mpn": "7852",
+   "result": "ok",
+   "rload": 260.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 8.2,
+   "vout": 5.1961,
+   "vout_hi_in": 5.1963
+  },
+  "b68d6191697c2315": {
+   "expected": -5.0,
+   "mpn": "LM7905X",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -8.0,
+   "vout": -5.2929,
+   "vout_hi_in": -5.3078
+  },
+  "b92834578be07b0d": {
+   "expected": 1.25,
+   "mpn": "LT1084",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 62.5,
+   "roles": {
+    "1": "gnd",
+    "2": "out",
+    "3": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.2501,
+   "vout_hi_in": 1.2502
+  },
+  "ba4485385061a5ac": {
+   "expected": -12.0,
+   "mpn": "LM7912",
+   "result": "fail",
+   "rload": 600.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -15.0,
+   "vout": -5.3436,
+   "vout_hi_in": -5.3586
+  },
+  "baf3d1767bced4e5": {
+   "expected": 1.25,
+   "mpn": "LT1085",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 62.5,
+   "roles": {
+    "1": "gnd",
+    "2": "out",
+    "3": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.2501,
+   "vout_hi_in": 1.2501,
+   "why": "ngspice: None"
+  },
+  "bcebcfa60e9068ad": {
+   "expected": -6.0,
+   "mpn": "LM7906",
+   "result": "fail",
+   "rload": 300.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -9.0,
+   "vout": -7.0969,
+   "vout_hi_in": -8.5008
+  },
+  "c2cc41dba1002a99": {
+   "expected": -12.0,
+   "mpn": "LM7912C",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -15.0,
+   "vout": -11.9956,
+   "vout_hi_in": -11.9959
+  },
+  "c3c5bc7da889dca4": {
+   "expected": -12.0,
+   "mpn": "LM7912",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -15.0,
+   "vout": -11.9882,
+   "vout_hi_in": -11.9854
+  },
+  "c90d0e22c4e58987": {
+   "expected": 3.3,
+   "mpn": "ncp1117_33-x",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 165.0,
+   "roles": {
+    "1": "out",
+    "2": "gnd",
+    "3": "in"
+   },
+   "vin": 6.3,
+   "vout": 3.3003,
+   "vout_hi_in": 3.3004
+  },
+  "cf49a3028c5f23e0": {
+   "expected": 15.0,
+   "mpn": "MC7815C",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": 18.0,
+   "vout": 15.1105,
+   "vout_hi_in": 15.111
+  },
+  "d7d389f3ce1fac71": {
+   "expected": -9.0,
+   "mpn": "LM7909",
+   "result": "ok",
+   "rload": 450.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -12.0,
+   "vout": -8.8764,
+   "vout_hi_in": -8.8783
+  },
+  "d8824883b28b6bed": {
+   "expected": 12.0,
+   "mpn": "UA78M12/27C",
+   "result": "ok",
+   "rload": 600,
+   "roles": {
+    "1": "in",
+    "2": "out",
+    "3": "gnd",
+    "99": "gnd"
+   },
+   "vin": 15,
+   "vout": 11.9706,
+   "vout_hi_in": 11.9726
+  },
+  "da2dbe891e9261e7": {
+   "expected": -24.0,
+   "mpn": "LM7924",
+   "result": "fail",
+   "rload": 1200.0,
+   "roles": {
+    "IN": "in",
+    "OUT": "out",
+    "VGND": "gnd"
+   },
+   "vin": -27.0,
+   "vout": -26.2106,
+   "vout_hi_in": -28.2055
+  },
+  "dd9deee8cc71c517": {
+   "expected": -15.0,
+   "mpn": "LM7915C",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -18.0,
+   "vout": -15.0,
+   "vout_hi_in": -15.0003
+  },
+  "e0ed66e6a332b6e0": {
+   "expected": 15.0,
+   "mpn": "UA78M15",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 750.0,
+   "roles": {
+    "1": "in",
+    "2": "out",
+    "3": "gnd"
+   },
+   "vin": 18.0,
+   "vout": 14.8788,
+   "vout_hi_in": 14.9175,
+   "why": "ngspice: None"
+  },
+  "e59e9ba626e3f54a": {
+   "expected": 2.5,
+   "mpn": "LT1762_25",
+   "result": "ok",
+   "rload": 125.0,
+   "roles": {
+    "1": "out",
+    "2": "out",
+    "3": "open",
+    "4": "gnd",
+    "5": "en_hi",
+    "8": "in"
+   },
+   "vin": 5.5,
+   "vout": 2.4997,
+   "vout_hi_in": 2.4999
+  },
+  "e5f3b0486227e43b": {
+   "expected": -5.0,
+   "mpn": "LM7905",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -8.0,
+   "vout": -5.2929,
+   "vout_hi_in": -5.3078
+  },
+  "e65d4c1d8c15e770": {
+   "expected": -12.0,
+   "mpn": "LM7912",
+   "result": "fail",
+   "rload": 600.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -15.0,
+   "vout": -5.3453,
+   "vout_hi_in": -5.3602
+  },
+  "e67215ab2f3f695e": {
+   "expected": -5.0,
+   "mpn": "LM7905-PORT",
+   "result": "fail",
+   "rload": 250.0,
+   "roles": {
+    "net-_j1-pad1_": "gnd",
+    "net-_q14-pad1_": "in",
+    "net-_q19-pad1_": "out"
+   },
+   "vin": -8.0,
+   "vout": -0.1782,
+   "vout_hi_in": -0.2267
+  },
+  "e89fb67fe2c77dc6": {
+   "expected": -12.0,
+   "mpn": "LM7912",
+   "result": "ok",
+   "rload": 600.0,
+   "roles": {
+    "GROUND": "gnd",
+    "INPUT": "in",
+    "OUTPUT": "out"
+   },
+   "vin": -15.0,
+   "vout": -11.9956,
+   "vout_hi_in": -11.9959
+  },
+  "e8abccd81a3258a4": {
+   "expected": 1.5,
+   "mpn": "ncp1117_15-x",
+   "note": "pin order found by trying every order",
+   "result": "ok",
+   "rload": 75.0,
+   "roles": {
+    "1": "out",
+    "2": "gnd",
+    "3": "in"
+   },
+   "vin": 5.0,
+   "vout": 1.5014,
+   "vout_hi_in": 1.5017
+  },
+  "eb12efd0c8913e64": {
+   "expected": 2.5,
+   "mpn": "LT1761_25",
+   "result": "ok",
+   "rload": 125.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "en_hi",
+    "4": "open",
+    "5": "out"
+   },
+   "vin": 5.5,
+   "vout": 2.4962,
+   "vout_hi_in": 2.4963
+  },
+  "ef8271e11e843635": {
+   "mpn": "LM78L62",
+   "result": null,
+   "why": "no voltage in the name"
+  },
+  "f2ede66b74605b07": {
+   "expected": -6.0,
+   "mpn": "LM7906",
+   "result": "ok",
+   "rload": 300.0,
+   "roles": {
+    "1": "in",
+    "2": "gnd",
+    "3": "out"
+   },
+   "vin": -9.0,
+   "vout": -5.6957,
+   "vout_hi_in": -5.6987
+  },
+  "f3caae2517c05ecc": {
+   "expected": 2.5,
+   "mpn": "LT1763_25",
+   "result": "ok",
+   "rload": 125.0,
+   "roles": {
+    "1": "out",
+    "2": "out",
+    "3": "gnd",
+    "4": "open",
+    "5": "en_hi",
+    "8": "in"
+   },
+   "vin": 5.5,
+   "vout": 2.5001,
+   "vout_hi_in": 2.5002
+  },
+  "fb72054671d6bf34": {
+   "expected": -5.0,
+   "mpn": "LM7905C",
+   "result": "ok",
+   "rload": 250.0,
+   "roles": {
+    "Ground": "gnd",
+    "Input": "in",
+    "Output": "out"
+   },
+   "vin": -8.0,
+   "vout": -5.0165,
+   "vout_hi_in": -5.0176
+  },
+  "fix:audit/regulator/LM7810.lib": {
+   "expected": 10.0,
+   "line": {
+    "13V": 9.9963,
+    "15V": 9.9967,
+    "25V": 9.9995
+   },
+   "load": {
+    "10mA": 9.9963,
+    "500mA": 9.9953
+   },
+   "mpn": "LM7810 (fix)",
+   "result": "ok",
+   "vout": 9.9963
+  },
+  "new:AMS1117-1.2": {
+   "12V_10mA": 1.2005,
+   "12V_800mA": 1.1966,
+   "drop1.1_800mA": 1.1673,
+   "drop1.3_800mA": 1.1961,
+   "expected": 1.2,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 1.2,
+   "min_in_800mA": 1.1961,
+   "mpn": "AMS1117-1.2 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-1.5": {
+   "12V_10mA": 1.5005,
+   "12V_800mA": 1.4965,
+   "drop1.1_800mA": 1.4667,
+   "drop1.3_800mA": 1.4961,
+   "expected": 1.5,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 1.5,
+   "min_in_800mA": 1.4961,
+   "mpn": "AMS1117-1.5 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-1.8": {
+   "12V_10mA": 1.8005,
+   "12V_800mA": 1.7965,
+   "drop1.1_800mA": 1.7662,
+   "drop1.3_800mA": 1.7961,
+   "expected": 1.8,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 1.8,
+   "min_in_800mA": 1.7961,
+   "mpn": "AMS1117-1.8 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-2.5": {
+   "12V_10mA": 2.5004,
+   "12V_800mA": 2.4965,
+   "drop1.1_800mA": 2.4655,
+   "drop1.3_800mA": 2.4961,
+   "expected": 2.5,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 2.5,
+   "min_in_800mA": 2.4961,
+   "mpn": "AMS1117-2.5 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-2.85": {
+   "12V_10mA": 2.8504,
+   "12V_800mA": 2.8465,
+   "drop1.1_800mA": 2.8153,
+   "drop1.3_800mA": 2.8461,
+   "expected": 2.85,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 2.85,
+   "min_in_800mA": 2.8461,
+   "mpn": "AMS1117-2.85 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-3.3": {
+   "12V_10mA": 3.3004,
+   "12V_800mA": 3.2964,
+   "drop1.1_800mA": 3.2651,
+   "drop1.3_800mA": 3.2961,
+   "expected": 3.3,
+   "ilim_A": 1.1,
+   "iq_mA": 5.0,
+   "min_in_10mA": 3.3,
+   "min_in_800mA": 3.2961,
+   "mpn": "AMS1117-3.3 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-5.0": {
+   "12V_10mA": 5.0003,
+   "12V_800mA": 4.9964,
+   "drop1.1_800mA": 4.9646,
+   "drop1.3_800mA": 4.9961,
+   "expected": 5.0,
+   "ilim_A": 1.1,
+   "iq_mA": 5.001,
+   "min_in_10mA": 5.0,
+   "min_in_800mA": 4.9961,
+   "mpn": "AMS1117-5.0 (new)",
+   "result": "ok"
+  },
+  "new:AMS1117-ADJ": {
+   "10mA": 5.0207,
+   "10mA_vref": 1.25,
+   "12V_800mA": 5.0059,
+   "12V_800mA_vref": 1.2463,
+   "800mA": 5.0049,
+   "800mA_vref": 1.2461,
+   "drop1.3_800mA": 5.0048,
+   "drop1.3_800mA_vref": 1.246,
+   "expected": 5.0206,
+   "mpn": "AMS1117-ADJ (new)",
+   "result": "ok"
+  },
+  "new:LM78L06": {
+   "14V_10mA": 6.0189,
+   "9V_10mA": 6.009,
+   "9V_80mA": 5.9811,
+   "expected": 6.0,
+   "mpn": "LM78L06 (new)",
+   "result": "ok"
+  },
+  "new:LM78L10": {
+   "13V_10mA": 10.0427,
+   "13V_80mA": 9.9957,
+   "18V_10mA": 10.0589,
+   "expected": 10.0,
+   "mpn": "LM78L10 (new)",
+   "result": "ok"
+  },
+  "new:LM78L18": {
+   "21V_10mA": 18.1315,
+   "21V_80mA": 18.046,
+   "26V_10mA": 18.1608,
+   "expected": 18.0,
+   "mpn": "LM78L18 (new)",
+   "result": "ok"
+  },
+  "new:LM78L24": {
+   "27V_10mA": 24.2085,
+   "27V_80mA": 24.133,
+   "32V_10mA": 24.247,
+   "expected": 24.0,
+   "mpn": "LM78L24 (new)",
+   "result": "ok"
+  },
+  "new:UA78M06": {
+   "14V_20mA": 5.9924,
+   "9V_20mA": 5.9915,
+   "9V_300mA": 5.9914,
+   "expected": 6.0,
+   "mpn": "UA78M06 (new)",
+   "result": "ok"
+  },
+  "new:UA78M08": {
+   "11V_20mA": 7.9853,
+   "11V_300mA": 7.9851,
+   "16V_20mA": 7.9872,
+   "expected": 8.0,
+   "mpn": "UA78M08 (new)",
+   "result": "ok"
+  },
+  "new:UA78M09": {
+   "12V_20mA": 8.9819,
+   "12V_300mA": 8.9816,
+   "17V_20mA": 8.9844,
+   "expected": 9.0,
+   "mpn": "UA78M09 (new)",
+   "result": "ok"
+  },
+  "new:UA78M10": {
+   "13V_20mA": 9.9782,
+   "13V_300mA": 9.9779,
+   "18V_20mA": 9.9815,
+   "expected": 10.0,
+   "mpn": "UA78M10 (new)",
+   "result": "ok"
+  },
+  "new:UA78M18": {
+   "21V_20mA": 17.949,
+   "21V_300mA": 17.9484,
+   "26V_20mA": 17.9613,
+   "expected": 18.0,
+   "mpn": "UA78M18 (new)",
+   "result": "ok"
+  },
+  "new:UA78M24": {
+   "27V_20mA": 23.9383,
+   "27V_300mA": 23.9376,
+   "32V_20mA": 23.9612,
+   "expected": 24.0,
+   "mpn": "UA78M24 (new)",
+   "result": "ok"
+  }
+ },
+ "timer": {
+  "0064f29b2d33a106": {
+   "mpn": "TS555M_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "01c8376031b63be9": {
+   "deck": "converted",
+   "mpn": "555",
+   "result": null,
+   "vmax": 0.0,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "01d8306c600ad3b3": {
+   "deck": "converted",
+   "mpn": "555",
+   "result": null,
+   "vmax": 0.0,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "02a3adb096450f07": {
+   "deck": "converted",
+   "f": 6729.1,
+   "f_expected": 6857.1,
+   "mpn": "555",
+   "result": "ok"
+  },
+  "09e433294d449fcb": {
+   "mpn": "n555_timer_TLC555ng",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "0d3eb8878944ab14": {
+   "deck": "converted",
+   "mpn": "NE555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "0df5e676d105775c": {
+   "deck": "converted",
+   "f": 6569.6,
+   "f_expected": 6857.1,
+   "mpn": "NE555N",
+   "result": "ok"
+  },
+  "0efac20cef0fb456": {
+   "deck": "converted",
+   "mpn": "TLC555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "1055d3d738bd78f1": {
+   "deck": "converted",
+   "mpn": "7555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "138add715e787a48": {
+   "f": 7738.6,
+   "f_expected": 6857.1,
+   "mpn": "LM555",
+   "result": "ok"
+  },
+  "15db130c7143f422": {
+   "f": 6727.6,
+   "f_expected": 6857.1,
+   "mpn": "MyLMC555",
+   "result": "ok"
+  },
+  "191afe9006c5d6cb": {
+   "mpn": "UA555",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "1ac9d6704ac8d957": {
+   "mpn": "TS555H_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "20dce320489a4b08": {
+   "mpn": "TS555H",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "247d61cac3f6f180": {
+   "mpn": "TS555L_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "2a86df40ce17d000": {
+   "deck": "converted",
+   "f": 6793.5,
+   "f_expected": 6857.1,
+   "mpn": "5B1Sw556",
+   "result": "ok"
+  },
+  "2b6c401b5235e9ae": {
+   "mpn": "TS555M_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "301a9e8f0eb5ac1b": {
+   "deck": "converted",
+   "f": 6802.7,
+   "f_expected": 6857.1,
+   "mpn": "NE555",
+   "result": "ok"
+  },
+  "3396f6549230ef5c": {
+   "deck": "converted",
+   "f": 6342.4,
+   "f_expected": 6857.1,
+   "mpn": "ne555_ab",
+   "result": "ok"
+  },
+  "36f8525e3eb358db": {
+   "deck": "converted",
+   "f": 8381.8,
+   "f_expected": 6857.1,
+   "mpn": "555C",
+   "result": "ok"
+  },
+  "377b538a4a9e900e": {
+   "f": 6727.6,
+   "f_expected": 6857.1,
+   "mpn": "MyLMC555",
+   "result": "ok"
+  },
+  "39ab50a082f82d51": {
+   "mpn": "TS556L_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "3af920b15197766e": {
+   "deck": "converted",
+   "mpn": "5b1sw555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "3be777d3bdf01503": {
+   "deck": "converted",
+   "f": 6646.5,
+   "f_expected": 6857.1,
+   "mpn": "555d",
+   "result": "ok"
+  },
+  "3d24dab4cf93c097": {
+   "deck": "converted",
+   "f": 7540.3,
+   "f_expected": 6857.1,
+   "mpn": "NE555S",
+   "result": "ok"
+  },
+  "3e08f081673ed091": {
+   "mpn": "TS556M_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "49aef0b09a352b88": {
+   "deck": "converted",
+   "f": 6801.8,
+   "f_expected": 6857.1,
+   "mpn": "NE555",
+   "result": "ok"
+  },
+  "4eabe315dbf7eb7c": {
+   "mpn": "TS555L_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5a9b844e5c877f76": {
+   "mpn": "TS556H_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5cc805d22cc69610": {
+   "mpn": "TS556H_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "5d83d51f58ee9298": {
+   "f": 6771.9,
+   "f_expected": 6857.1,
+   "mpn": "555sw",
+   "result": "ok"
+  },
+  "5f3254d8bfe373f6": {
+   "deck": "converted",
+   "mpn": "ne555h3",
+   "result": null,
+   "vmax": 4.997,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "5f72bb826d1d4967": {
+   "deck": "converted",
+   "mpn": "556Bcf",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "6086c286088d500a": {
+   "deck": "converted",
+   "mpn": "TLC555X",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "688bff68af99fadd": {
+   "deck": "converted",
+   "f": 7334.1,
+   "f_expected": 6857.1,
+   "mpn": "LM555",
+   "result": "ok"
+  },
+  "6c3c99ed3991f023": {
+   "f": 7484.8,
+   "f_expected": 6857.1,
+   "mpn": "LM555",
+   "result": "ok"
+  },
+  "6e1e7dbf1e7b0283": {
+   "deck": "converted",
+   "mpn": "TLC551X",
+   "result": null,
+   "vmax": 4.774,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "6e6a6932c5fe1fdb": {
+   "mpn": "ICM7555",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7043fed7ae94b13d": {
+   "deck": "converted",
+   "mpn": "5b1sw555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "747ed6d2090f5cc7": {
+   "deck": "converted",
+   "mpn": "7555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "7581d6f4767b6408": {
+   "deck": "converted",
+   "mpn": "556Swf",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "75a502002c3882dc": {
+   "mpn": "TS555L",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7bca407b0772f0e8": {
+   "mpn": "n555_timer_NE555_bipolar",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "7decd2ac61ed21d1": {
+   "f": 7044.6,
+   "f_expected": 6857.1,
+   "mpn": "NE555_R",
+   "result": "ok"
+  },
+  "7e5a212fe465b850": {
+   "f": 6783.2,
+   "f_expected": 6857.1,
+   "mpn": "LMC555",
+   "result": "ok"
+  },
+  "803471ab009c95c9": {
+   "f": 6844.9,
+   "f_expected": 6857.1,
+   "mpn": "TLC556",
+   "result": "ok"
+  },
+  "80ea976acf886254": {
+   "deck": "converted",
+   "mpn": "TLC551",
+   "result": null,
+   "vmax": 4.774,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "810683c398271794": {
+   "f": 6799.3,
+   "f_expected": 6857.1,
+   "mpn": "4b3sw555",
+   "result": "ok"
+  },
+  "880c9eb4ed868ea5": {
+   "f": 6772.1,
+   "f_expected": 6857.1,
+   "mpn": "555sw",
+   "result": "ok"
+  },
+  "92437c789cf07b5f": {
+   "mpn": "BTS555",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "984e0a0ce4be7441": {
+   "f": 6606.5,
+   "f_expected": 6857.1,
+   "mpn": "555/ALD",
+   "result": "ok"
+  },
+  "9caac9a93aaac11e": {
+   "f": 7493.5,
+   "f_expected": 6857.1,
+   "mpn": "555",
+   "result": "ok"
+  },
+  "a6d4a7c950762d3c": {
+   "deck": "converted",
+   "f": 6772.0,
+   "f_expected": 6857.1,
+   "mpn": "555bc",
+   "result": "ok"
+  },
+  "b2a7a57645ba38e8": {
+   "f": 6781.1,
+   "f_expected": 6857.1,
+   "mpn": "lm555n",
+   "result": "ok"
+  },
+  "b3f1577585f9d0ae": {
+   "deck": "converted",
+   "f": 6569.6,
+   "f_expected": 6857.1,
+   "mpn": "NE555",
+   "result": "ok"
+  },
+  "b59006e5255448b6": {
+   "deck": "converted",
+   "f": 6802.7,
+   "f_expected": 6857.1,
+   "mpn": "NE556",
+   "result": "ok"
+  },
+  "b672e868fddef8e7": {
+   "deck": "converted",
+   "mpn": "TLC556",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ba81c3e5527d02d9": {
+   "mpn": "556",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "bb69166e7b0c1f2e": {
+   "mpn": "BTS555/INF",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "be7382f45252738b": {
+   "f": 7739.9,
+   "f_expected": 6857.1,
+   "mpn": "LM556",
+   "result": "ok"
+  },
+  "c111ba7f4f1e1145": {
+   "mpn": "TS555H_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "c11d08ebd12b44e1": {
+   "f": 6844.3,
+   "f_expected": 6857.1,
+   "mpn": "TLC555_6",
+   "result": "ok"
+  },
+  "c91a3238fbcd2827": {
+   "f": 6793.5,
+   "f_expected": 6857.1,
+   "mpn": "4B3Sw556",
+   "result": "ok"
+  },
+  "cd7790ec7651033e": {
+   "deck": "converted",
+   "mpn": "ICM7555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "ce0281d9c5af8707": {
+   "mpn": "TS556M_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "cf32d4e41816295c": {
+   "f": 6793.5,
+   "f_expected": 6857.1,
+   "mpn": "4b3sw555",
+   "result": "ok"
+  },
+  "d07421c847349815": {
+   "deck": "converted",
+   "mpn": "TLC555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "d111cf4d4f3b567b": {
+   "deck": "converted",
+   "f": 7042.8,
+   "f_expected": 6857.1,
+   "mpn": "NE555_R",
+   "result": "ok"
+  },
+  "d27b5accd4492d9f": {
+   "deck": "converted",
+   "mpn": "555xspice",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "d38e9be7427cb4e5": {
+   "mpn": "TS555M",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "d6fc7b98a4495163": {
+   "deck": "converted",
+   "f": 8535.7,
+   "f_expected": 6857.1,
+   "mpn": "TLC555_TI",
+   "result": "ok"
+  },
+  "d7891f57f7a9a2e3": {
+   "f": 6430.5,
+   "f_expected": 6857.1,
+   "mpn": "LM555_",
+   "result": "ok"
+  },
+  "d96d9bd9ebd1b11e": {
+   "mpn": "BTS555/INF",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "e03d02491de6d6cc": {
+   "deck": "converted",
+   "mpn": "555",
+   "result": null,
+   "vmax": 0.0,
+   "why": "the converted deck does not oscillate (its digital primitives run only in the app engine, not in plain ngspice)"
+  },
+  "e314c530b0a8493b": {
+   "deck": "converted",
+   "mpn": "TLC555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "e78d7b9f47456249": {
+   "deck": "converted",
+   "f": 8251.0,
+   "f_expected": 6857.1,
+   "mpn": "555d",
+   "result": "ok"
+  },
+  "eb810d2bcd663b36": {
+   "deck": "converted",
+   "f": 6793.0,
+   "f_expected": 6857.1,
+   "mpn": "555bc",
+   "result": "ok"
+  },
+  "eb8cad940b955818": {
+   "deck": "converted",
+   "f": 5986.2,
+   "f_expected": 6857.1,
+   "mpn": "555b",
+   "result": "ok"
+  },
+  "f101f726b1794f8a": {
+   "mpn": "LM555",
+   "result": null,
+   "why": "pin roles unknown"
+  },
+  "f1078e08b97fccbb": {
+   "f": 7998.6,
+   "f_expected": 6857.1,
+   "mpn": "TLC555",
+   "result": "ok"
+  },
+  "f119f037fc4d828b": {
+   "f": 6844.9,
+   "f_expected": 6857.1,
+   "mpn": "TLC555",
+   "result": "ok"
+  },
+  "f4ace65b87717faa": {
+   "deck": "converted",
+   "mpn": "LMC555",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "f7f34aa9bb3f0a80": {
+   "deck": "converted",
+   "mpn": "TLC556",
+   "result": null,
+   "why": "ngspice: no output"
+  },
+  "f83c582d430b1ed6": {
+   "deck": "converted",
+   "f": 6801.8,
+   "f_expected": 6857.1,
+   "mpn": "NE555",
+   "result": "ok"
+  },
+  "fbf997dd725c3826": {
+   "mpn": "TS556L_ST",
+   "result": null,
+   "why": "pin roles unknown"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "bs-ngspice"
+version.workspace = true
+edition.workspace = true
+description = "Runtime-loaded ngspice shared library (ngspice.dll / libngspice.so) for vendor-model runs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+bs-cols = { path = "../bs-cols" }
+libloading = "0.8"
+workspace-hack = { version = "0.1", path = "../workspace-hack" }
+
+[lints]
+workspace = true

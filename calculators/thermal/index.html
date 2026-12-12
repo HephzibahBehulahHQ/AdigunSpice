@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junction temperature calculator, heatsink | Adigun Spice</title>
+<meta name="description" content="Free online junction temperature and thermal resistance calculator: Tj, case and heatsink temperatures, or the heatsink you need. 5 W to 125 °C: 18 °C/W.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Junction temperature calculator, heatsink | Adigun Spice">
+<meta property="og:description" content="Free online junction temperature and thermal resistance calculator: Tj, case and heatsink temperatures, or the heatsink you need. 5 W to 125 °C: 18 °C/W.">
+<meta property="og:url" content="https://bspicesim.com/calculators/thermal">
+<meta property="og:image" content="https://bspicesim.com/assets/og/calculators.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Junction temperature calculator, heatsink | Adigun Spice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Junction temperature calculator, heatsink | Adigun Spice">
+<meta name="twitter:description" content="Free online junction temperature and thermal resistance calculator: Tj, case and heatsink temperatures, or the heatsink you need. 5 W to 125 °C: 18 °C/W.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/calculators.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://bspicesim.com/calculators"},{"@type":"ListItem","position":3,"name":"Junction temperature and heatsink calculator","item":"https://bspicesim.com/calculators/thermal"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Junction temperature and heatsink calculator","url":"https://bspicesim.com/calculators/thermal","description":"Free online junction temperature and thermal resistance calculator: Tj, case and heatsink temperatures, or the heatsink you need. 5 W to 125 °C: 18 °C/W.","applicationCategory":"EngineeringApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Junction, case and heatsink temperatures","Heatsink thermal resistance needed for a junction limit","Power limit for a given heatsink"],"isPartOf":{"@type":"WebSite","name":"Adigun Spice","url":"https://bspicesim.com/"},"publisher":{"@type":"Organization","name":"Adigun Spice","url":"https://bspicesim.com/"}}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/calculators">Calculators</a> <span aria-hidden="true">/</span> Parts</p>
+    <h1 class="h1-sm">Junction temperature calculator online (thermal resistance and heatsink)</h1>
+    <div class="art">
+      <p>This is a free online junction temperature calculator and thermal resistance calculator. It also gives the heatsink you need. It runs in your browser.</p><p>Enter the power, the thermal resistances junction to case, case to heatsink and heatsink to ambient, and the ambient temperature. The resistances add in series: T<sub>j</sub> = T<sub>a</sub> + P (&theta;<sub>JC</sub> + &theta;<sub>CS</sub> + &theta;<sub>SA</sub>), and the case and heatsink temperatures follow the same way.</p><p>Turned around, the calculator gives the heatsink you need: the &theta;<sub>SA</sub> that keeps the junction at its limit, (T<sub>j,max</sub> &minus; T<sub>a</sub>) / P minus &theta;<sub>JC</sub> and &theta;<sub>CS</sub>. This is the series thermal resistance model of JEDEC JESD51-1 and the semiconductor makers’ thermal notes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <h2 class="vh">The calculator</h2>
+    <div class="calc-embed"><iframe title="Heatsink and junction calculator, Adigun Spice" src="/calc/?c=thermal" loading="lazy"></iframe></div>
+    <p class="calc-embed-note">The app’s own calculator window, built from the Adigun Spice 1.1.0 source. What needs a schematic is greyed out here: placing the circuit, running it, applying values to parts and picking parts from the library. <a href="/calc/?c=thermal" target="_blank" rel="noopener">Open it in its own window</a>.</p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Worked example: a TO-220 part dissipating 2 W</h2>
+<p>P = 2 W, ambient 25 &deg;C, maximum junction temperature 125 &deg;C. The thermal resistances are the calculator&#8217;s starting values: &theta;<sub>JC</sub> = 1.5 K/W (case: take yours from the part datasheet), &theta;<sub>CS</sub> = 0.5 K/W (paste or pad: the calculator gives 0.2 to 1 as typical), &theta;<sub>SA</sub> = 8 K/W (the heatsink: take it from the maker).</p>
+<ul class="fx-math"><li><b>Total</b> &theta; = 1.5 + 0.5 + 8 = <b>10 K/W</b></li><li><b>T<sub>j</sub></b> = T<sub>a</sub> + P (&theta;<sub>JC</sub> + &theta;<sub>CS</sub> + &theta;<sub>SA</sub>) = 25 + 2 &times; 10 = <b>45 &deg;C</b></li><li><b>T<sub>c</sub></b> = T<sub>a</sub> + P (&theta;<sub>CS</sub> + &theta;<sub>SA</sub>) = 25 + 2 &times; 8.5 = <b>42 &deg;C</b></li><li><b>T<sub>s</sub></b> = T<sub>a</sub> + P &theta;<sub>SA</sub> = 25 + 2 &times; 8 = <b>41 &deg;C</b></li><li><b>Power limit</b> at T<sub>j,max</sub> = (125 &#8722; 25) / 10 = <b>10 W</b></li></ul>
+<p>The heatsink needed at the limit, from the formula below: &theta;<sub>SA</sub> = (125 &#8722; 25) / 2 &#8722; 1.5 &#8722; 0.5 = <b>48 K/W</b>. A heatsink up to that value keeps the junction at 125 &deg;C at 2 W. Leave margin.</p>
+      <p class="art-more"><a class="btn pri sm" href="/#studio" target="_blank" rel="noopener">Run this in the browser</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Thermal resistance and the heatsink you need</h2>
+<p>These are the calculator’s start values: P = 5 W, &theta;<sub>JC</sub> = 1.5 &deg;C/W, &theta;<sub>CS</sub> = 0.5 &deg;C/W, ambient 25 &deg;C and a junction limit of 125 &deg;C. The calculator solves &theta;<sub>SA</sub>.</p>
+<ul class="fx-math"><li><b>Heatsink needed</b> &theta;<sub>SA</sub> = (125 &#8722; 25) / 5 &#8722; 1.5 &#8722; 0.5 = <b>18 &deg;C/W</b></li><li><b>Total</b> &theta; = 1.5 + 0.5 + 18 = <b>20 &deg;C/W</b>. A thermal resistance is the temperature rise divided by the power: 100 &deg;C / 5 W = 20 &deg;C/W</li><li><b>T<sub>j</sub></b> = 125 &deg;C, <b>T<sub>c</sub></b> = 117.5 &deg;C, <b>T<sub>s</sub></b> = 115 &deg;C</li><li><b>Power limit</b> = 5 W. The calculator warns that a heatsink above 90 &deg;C is hot enough to burn skin and to heat the parts around it</li></ul>
+<p>So the answer to &quot;what is the junction temperature&quot; is the ambient plus the power times every resistance in the path. Choose a heatsink well under 18 &deg;C/W to keep margin below the limit.</p>
+      <p class="art-more"><a class="btn pri sm" href="/#studio" target="_blank" rel="noopener">Run this in the browser</a></p><p class="art-src">In the web app, Add the result as a note puts the numbers on your schematic.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>The formulas it uses</h2>
+      <p>These are the formulas the calculator shows, copied from its source code. The results in the window above come from the same code as the app.</p>
+      <h3>Formulas</h3>
+<ul class="fx-math"><li><b>T<sub>j</sub></b> = T<sub>a</sub> + P · (θ<sub>JC</sub> + θ<sub>CS</sub> + θ<sub>SA</sub>)</li><li><b>T<sub>c</sub></b> = T<sub>a</sub> + P · (θ<sub>CS</sub> + θ<sub>SA</sub>)</li><li><b>T<sub>s</sub></b> = T<sub>a</sub> + P · θ<sub>SA</sub></li><li><b>θ<sub>SA</sub></b> = (T<sub>j,max</sub> − T<sub>a</sub>) / P</li><li>minus θJC and θCS for the heatsink needed at the limit.</li></ul>
+      <p class="art-src"><b>Sources.</b> Series thermal resistance model (JEDEC JESD51-1 and semiconductor thermal application notes such as TI SPRA953): the resistances add, temperature rise is power times resistance.</p>
+    </div>
+    <div class="art">
+      <h2>Simple and Advanced</h2>
+      <p><b>Simple</b> is the main values, one set of results and a plot. <b>Advanced</b> is the full design view: the operating range with its corners, tolerance and temperature, checks with their margin (a green tick, an amber warning or a red cross), the parts to order with the ratings they need, warnings that give the fact, the number and the fix, and plots over the whole range. A value typed in one view is the same in the other.</p>
+      
+      <h2>In the app it also places the circuit and checks it</h2>
+      <p>In the app, the buttons under the result act on your circuit: <b>Add the result as a note</b>.</p>
+      <p>The last tab of the Advanced view, <b>Verify in simulation</b>, places the calculator’s circuit and runs it, with measurements whose pass limits are the calculator’s own numbers. A row the simulator cannot check shows the reason. More in the manual: <a href="/manual/s60">Heatsink and junction</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <h2>Goes with this one</h2><ul class="cx-rel"><li><a href="/calculators/led">LED resistor</a></li><li><a href="/calculators/buck">Buck and boost stage</a></li><li><a href="/calculators/opamp">Op-amp gain</a></li></ul>
+    <h2>All 17 calculators</h2>
+    <div class="cx-all"><div><h3>Circuit</h3><ul><li><a href="/calculators/divider">Voltage divider</a></li><li><a href="/calculators/filter">Low pass / high pass filter</a></li><li><a href="/calculators/lc">LC resonance and Q</a></li><li><a href="/calculators/reactance">Reactance</a></li><li><a href="/calculators/tau">Time constant</a></li><li><a href="/calculators/atten">Attenuator pads</a></li></ul></div><div><h3>Parts</h3><ul><li><a href="/calculators/led">LED resistor</a></li><li><a href="/calculators/opamp">Op-amp gain</a></li><li><a href="/calculators/timer555">555 timer</a></li><li><a href="/calculators/buck">Buck and boost stage</a></li><li><a href="/calculators/crystal">Crystal load capacitors</a></li><li><span aria-current="page">Heatsink and junction</span></li></ul></div><div><h3>PCB</h3><ul><li><a href="/calculators/trace">Trace current and width</a></li><li><a href="/calculators/via">Via current and parasitics</a></li><li><a href="/calculators/impedance">Trace impedance</a></li><li><a href="/calculators/wire">Wire gauge and fusing</a></li></ul></div><div><h3>Units</h3><ul><li><a href="/calculators/db">dB and unit converter</a></li></ul></div></div>
+    <p class="art-more"><a class="btn sm" href="/calculators">All calculators in one window</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></p>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

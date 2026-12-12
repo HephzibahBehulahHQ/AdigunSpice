@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 4,
+  "brandKey": "elektroniker",
+  "product": {
+    "name": "Adigun Spice",
+    "description": "Native schematic editor and live Rust/WebAssembly SPICE circuit simulator, derived from BetterSPICE.",
+    "repository": "https://github.com/HephzibahBehulahHQ/AdigunSpice",
+    "legacyRepository": null
+  },
+  "features": {
+    "languages": [
+      "en"
+    ],
+    "defaultLanguage": "en",
+    "themeSwitcher": true,
+    "adigunBot": {
+      "enabled": false,
+      "displayName": "Adigun BOT",
+      "mode": null,
+      "actionsRequireConfirmation": true
+    },
+    "accounts": {
+      "enabled": false,
+      "provider": null,
+      "emailPassword": false,
+      "profileAvatar": false,
+      "guestAccess": {
+        "enabled": false,
+        "trialMinutes": null,
+        "permanentSaving": false
+      }
+    },
+    "projects": {
+      "localSaving": true,
+      "cloudSaving": false,
+      "ownerScopedAccess": false
+    },
+    "administration": {
+      "owner": "Hephzibah Behulah",
+      "serverAuthorizedRoles": false
+    }
+  },
+  "links": {
+    "documentation": "simulator/docs/GETTING_STARTED.md",
+    "support": "https://github.com/HephzibahBehulahHQ/AdigunSpice/issues"
+  },
+  "integrations": {
+    "assistantEndpoint": null,
+    "productActionAdapter": null,
+    "supabaseProject": null,
+    "cloudflareDeployment": null
+  },
+  "branding": {
+    "logoPolicy": "single-corporate-logo",
+    "corporateLogo": {
+      "asset": "assets/hephzibah-behulah-official.jpg",
+      "status": "uploaded",
+      "source": "user-supplied official logo image",
+      "alt": "Hephzibah Behulah"
+    },
+    "header": {
+      "productWordmark": true,
+      "divisionTextLabel": true,
+      "additionalBrandLogos": false,
+      "profilePosition": "top-right"
+    }
+  },
+  "publicShowcase": {
+    "schemaVersion": 1,
+    "status": "unpublished",
+    "landingUrl": null,
+    "workspaceUrl": null,
+    "content": null,
+    "media": {
+      "poster": null,
+      "posterAlt": null,
+      "snapshotVideo": null,
+      "comingSoonAdVideo": null,
+      "fallbackVideo": null,
+      "videoCaption": null,
+      "pointerVisible": false
+    }
+  },
+  "requirements": {
+    "guestDurationMs": 240000,
+    "guestStart": "studio-entry",
+    "landingFree": true,
+    "productAccountsIndependent": true,
+    "studioBodyScroll": false,
+    "componentDefaultZoom": 1.0
+  },
+  "guidance": {
+    "mode": "notes-only",
+    "runtimeDependency": false,
+    "remoteImports": false,
+    "localProductInstructions": true
+  }
+}

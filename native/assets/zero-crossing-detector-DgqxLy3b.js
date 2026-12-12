@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Zero-crossing detector",
+  "category": "Op-amp circuits",
+  "description": "A comparator with its reference at ground turns a 200 mV, 1 kHz sine into a clean 0 V to 5 V square wave whose edges mark each zero crossing. The result is a timing reference for phase meters and PLLs.",
+  "sim": {"dt":0.000001,"speed":0.0003333333333333333,"vRange":6,"simulate":{"stop":0.004,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":0.2,"freq":1000}},
+    {"id":"VCC","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":5}},
+    {"id":"U1","type":"comparator","pins":[[12,22],[12,20],[18,21],[15,19],[15,23]],"p":{"tpd":5e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,13]]},
+    {"id":"GND3","type":"gnd","pins":[[12,20]]},
+    {"id":"GND4","type":"gnd","pins":[[15,23]]}
+  ],
+  "wires": [
+    [8,8,8,9], [15,18,15,19], [18,21,19,21], [8,19,10,19], [10,19,10,22], [10,22,12,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[15,18]},
+    {"name":"OUT","at":[19,21]},
+    {"name":"IN","at":[8,19]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V out","kind":"v","at":[18,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[21,9],"text":"WHAT IT DOES: tells whether a signal is above or below 0 V: OUT is 5 V while the\\nsignal is positive and 0 V while it is negative, so each edge marks a zero\\ncrossing. This is a timing reference for phase meters and PLLs.\\n\\nHOW IT WORKS: a comparator is an amplifier with a huge gain and no feedback. It\\ncompares its + input (IN) with its - input (ground). Any difference, even\\nmicrovolts, pushes its output as far as it can go: to the 5 V supply while IN is\\nabove ground and to 0 V while IN is below it. So the 200 mV sine becomes a clean\\nsquare wave at the same frequency, with edges at the moments the sine crosses 0\\nV (delayed by 0.5 µs, the comparator's response time).\\n\\nWATCH: V out is high exactly during the positive half-cycles, from 0 to 0.5 ms,\\n1.0 to 1.5 ms and so on, and low in between.\\n\\nTRY: set V1 amplitude to 1 mV. V out is still a full 0 to 5 V square wave,\\nbecause the comparator needs no extra gain. The weakness is that noise near zero\\ncan make the output chatter: see the Schmitt trigger examples.","explain":true},
+    {"kind":"text","at":[10,15],"text":"U1 compares V1 with ground and\\ngoes to the supply or to 0 V,\\ndepending on which is higher.","explain":true}
+  ]
+}
+`;export{e as default};

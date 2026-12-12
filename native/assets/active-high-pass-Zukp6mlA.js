@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Sallen-Key high-pass, 100 Hz",
+  "category": "Filters",
+  "description": "Unity-gain Sallen-Key high-pass (C1 = C2 = 100 nF, R1 = 11.3 kΩ, R2 = 22.5 kΩ, Butterworth at 100 Hz) removes the 10 Hz drift under a 1 kHz signal.",
+  "sim": {"dt":0.000005,"speed":0.02,"vRange":2,"simulate":{"stop":0.3,"maxStep":0.00001},"ac":{"source":"V1","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,6],[2,10]],"p":{"amp":0.3,"freq":1000}},
+    {"id":"V2","type":"vsin","pins":[[2,12],[2,16]],"p":{"amp":1,"freq":10}},
+    {"id":"C1","type":"cap","pins":[[5,6],[9,6]],"p":{"c":1e-7}},
+    {"id":"C2","type":"cap","pins":[[11,6],[15,6]],"p":{"c":1e-7}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[20,6],[20,8],[26,7],[23,9],[23,5]],"p":{"gain":100000,"gbw":1000000,"slew":500000,"rail":0.1}},
+    {"id":"R1","type":"res","pins":[[10,6],[10,2]],"p":{"r":11300}},
+    {"id":"R2","type":"res","pins":[[16,6],[16,10]],"p":{"r":22500}},
+    {"id":"GND1","type":"gnd","pins":[[8,16]]},
+    {"id":"VP","type":"vdc","pins":[[34,6],[34,10]],"p":{"v":12}},
+    {"id":"VN","type":"vdc","pins":[[34,10],[34,14]],"p":{"v":12}},
+    {"id":"GND2","type":"gnd","pins":[[36,10]]}
+  ],
+  "wires": [
+    [2,10,2,12], [2,6,4,6], [4,6,5,6], [9,6,10,6], [10,6,11,6], [15,6,16,6],
+    [16,6,20,6], [10,2,28,2], [28,2,28,7], [26,7,28,7], [28,7,30,7], [16,10,16,16],
+    [20,8,20,12], [20,12,26,12], [26,7,26,12], [23,9,23,10], [23,4,23,5], [2,16,8,16],
+    [8,16,16,16], [34,10,36,10]
+  ],
+  "labels": [
+    {"name":"VCC","at":[23,10]},
+    {"name":"VEE","at":[23,4]},
+    {"name":"VCC","at":[34,6]},
+    {"name":"VEE","at":[34,14]},
+    {"name":"VOUT","at":[30,7]},
+    {"name":"IN","at":[2,6]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,6]},
+    {"label":"V out","kind":"v","at":[30,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-13],"text":"WHAT IT DOES: removes a slow 10 Hz drift (V2, 1 V) from a 1 kHz signal (V1, 0.3 V) that\\nrides on it, so OUT is the 1 kHz signal on its own, centred on 0 V. V1 and V2 are in\\nseries, so IN carries both. This is what you do to a sensor or audio signal whose baseline\\nwanders.\\n\\nHOW IT WORKS: U1 is a follower: its output is wired to its - input, so OUT copies the +\\ninput exactly. C1 and C2 carry IN to the + input and R2 ties that input to ground. A\\ncapacitor resists slow signals and passes fast ones (1/(2*pi*f*C)). At 1 kHz C1 and C2 are\\nsmall (1.6 kΩ each), much less than R2, so the + input equals IN and OUT follows it. At 10\\nHz they are 160 kΩ each, so almost nothing reaches the + input. R2 holds it at 0 V and OUT\\nstays near 0. R1 sharpens the knee: it feeds a copy of OUT back to the junction of C1 and\\nC2, which near the corner lifts the junction and lets the signal in a little more easily,\\nso the gain reaches full size right at 100 Hz. Below the corner the gain falls twice as\\nfast as a single RC (40 dB per tenfold drop). The R2/R1 ratio of 2 sets Q=0.71 (Q is how\\nmuch bump there is at the corner): the flattest passband with no bump.","explain":true},
+    {"kind":"text","at":[27.62,-7.5],"text":"WATCH: V out is the 1 kHz sine at 0.2999 V peak (V1 was 0.3 V) and the 1 V drift is cut to\\n9.5 mV (-40 dB). In the AC sweep the gain is -3 dB at 100 Hz, -21 dB at 30 Hz and -40 dB\\nat 10 Hz.\\n\\nTRY: change R2 to 90 kΩ. The lift grows (Q=1.4), so the gain now peaks at +3.6 dB near 56\\nHz instead of staying flat, and the 10 Hz drift on OUT rises from 9.5 mV to 41 mV: a\\nbigger bump at the corner is paid for with less rejection just below it.","explain":true},
+    {"kind":"text","at":[5,9.5],"text":"C1 and C2 let only fast signals\\nthrough toward the + input. R2\\nties that input to 0 V, so it sits\\nthere when they let nothing\\nthrough.","explain":true},
+    {"kind":"text","at":[13,-1.2],"text":"R1 sends a copy of OUT back to the middle of C1\\nand C2. This is the lift that sharpens the knee.","explain":true},
+    {"kind":"text","at":[20,12.8],"text":"U1 repeats the + input at OUT and\\nsupplies the load's current, so the\\ncapacitors and resistors stay\\nunloaded.","explain":true},
+    {"kind":"text","at":[30,17],"text":"VP and VN give U1 +12 V and -12 V, so\\nits output can swing above and below 0 V\\nwith the AC signal.","explain":true}
+  ]
+}
+`;export{e as default};

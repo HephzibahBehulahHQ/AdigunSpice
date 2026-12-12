@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "RC integrator and differentiator on a square wave",
+  "category": "Basics",
+  "description": "The same 1 kHz square wave through two RC networks with τ = 5 ms (top: output across C, an integrator giving a nearly triangular ramp) and τ = 20 µs (bottom: output across R, a differentiator giving sharp spikes at each edge). Changing τ moves each between its \\"ideal\\" limit and a plain filter.",
+  "sim": {"dt":0.000002,"speed":0.0005,"vRange":6,"simulate":{"stop":0.005,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[10,15],[10,19]],"p":{"vlo":-2.5,"vhi":2.5,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[8,9],[12,9]],"p":{"r":50000}},
+    {"id":"C1","type":"cap","pins":[[14,15],[14,19]],"p":{"c":1e-7}},
+    {"id":"C2","type":"cap","pins":[[8,25],[12,25]],"p":{"c":2e-8}},
+    {"id":"R2","type":"res","pins":[[14,31],[14,35]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,19]]},
+    {"id":"GND3","type":"gnd","pins":[[14,35]]}
+  ],
+  "wires": [
+    [12,9,14,9], [14,9,14,15], [12,25,12,31], [12,31,14,31], [8,15,10,15], [8,9,8,15],
+    [8,15,8,25]
+  ],
+  "labels": [
+    {"name":"IN","at":[10,15]},
+    {"name":"INTEGRATED","at":[12,9]},
+    {"name":"DIFFERENTIATED","at":[12,25]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,15]},
+    {"label":"V integrated","kind":"v","at":[12,9]},
+    {"label":"V differentiated","kind":"v","at":[12,25]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[27,9],"text":"WHAT IT DOES: sends the same square wave into two RC networks that give opposite\\nresults. The top one turns the square wave into a gentle triangle ramp (a running total,\\ncalled an integral). The bottom one turns it into short spikes at each edge (the rate of\\nchange, called a derivative).\\n\\nHOW IT WORKS: IN is a 1 kHz square wave that is +2.5 V for 0.5 ms and -2.5 V for 0.5 ms.\\nIn the top network the output is taken across C1. R1 is large, so C1 charges slowly: its\\ntime constant R × C = 5 ms is ten times longer than a half-period. In 0.5 ms the\\ncapacitor can only move a small step toward IN, so INTEGRATED climbs while IN is high\\nand falls while IN is low: a triangle. In the bottom network the output is taken across\\nR2. C2 is small and R2 is small, so tau = 1 kΩ × 20 nF = 20 µs, much shorter than a\\nhalf-period. At an edge IN jumps by 5 V. C2's voltage cannot jump, so for an instant all\\n5 V appears across R2: a spike. C2 then charges up within about 0.1 ms, the current\\nstops, and with no current there is no voltage across R2 until the next edge.\\n\\nWATCH: INTEGRATED is a triangle only about 0.6 V tall that creeps toward the middle as\\nthe run goes on. DIFFERENTIATED shows ±5 V spikes at each edge that have gone within\\n0.06 ms.\\n\\nTRY: change C1 to 1n. Its time constant becomes 50 µs, so C1 follows IN and INTEGRATED\\nbecomes a ±2.5 V square wave again. Integration only works when tau is much longer than\\nthe signal.","explain":true},
+    {"kind":"text","at":[17,10],"text":"R1 and C1: a slow RC (tau 5\\nms, ten times a\\nhalf-period). The output\\nacross C1 can only creep up\\nand down, which makes a\\ntriangle.","explain":true},
+    {"kind":"text","at":[17,26.5],"text":"C2 and R2: a fast RC (tau 20\\nµs). The output across R2 is\\nonly large while C2 is still\\ncharging, right after an\\nedge.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "Series LC wave trap, 1 MHz notch",
+  "category": "Filters",
+  "description": "A series LC branch (L1 = 10 µH, C1 = 2.53 nF) is a short at resonance, so it drains the 1 MHz interferer to ground through R1 while 100 kHz passes. Detune the trap by editing C1.",
+  "sim": {"dt":2e-9,"speed":0.0000025,"vRange":1,"simulate":{"stop":0.00003,"maxStep":4e-9},"ac":{"source":"V1","fStart":100000,"fStop":10000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":100000}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":1,"freq":1000000}},
+    {"id":"R1","type":"res","pins":[[12,21],[16,21]],"p":{"r":1000}},
+    {"id":"L1","type":"ind","pins":[[20,19],[20,23]],"p":{"l":0.00001}},
+    {"id":"C1","type":"cap","pins":[[20,29],[20,33]],"p":{"c":2.533e-9}},
+    {"id":"RL","type":"res","pins":[[24,19],[24,23]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[20,33]]},
+    {"id":"GND3","type":"gnd","pins":[[24,23]]}
+  ],
+  "wires": [
+    [8,13,8,19], [20,23,20,29], [16,19,16,21], [16,19,20,19], [20,19,24,19], [8,9,12,9],
+    [12,9,12,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[16,21]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[16,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[29,8],"text":"WHAT IT DOES: removes one unwanted frequency, a 1 MHz\\ninterferer (V2, 1 V), and lets a 100 kHz signal (V1, 1 V)\\nthrough. V1 and V2 are in series, so IN carries both. This is\\nthe classic wave trap at the input of a radio.\\n\\nHOW IT WORKS: L1 and C1 are in series, from OUT to ground, and\\na coil and a capacitor act opposite ways: the coil's\\nresistance to AC rises with frequency (2*pi*f*L) and the\\ncapacitor's falls (1/(2*pi*f*C)). At one frequency,\\n1/(2*pi*sqrt(L*C))=1 MHz, each is 63 Ω and they cancel\\nexactly, so the pair becomes an almost perfect short to\\nground. R1 and that short form a voltage divider, so anything\\nat 1 MHz is drained to ground and almost nothing reaches OUT.\\nAt any other frequency one of the two parts dominates and the\\npair is not a short. At 100 kHz the capacitor alone is 630 Ω,\\ncomparable to R1 (1 kΩ), so the signal is only cut a little.\\nRL (100 kΩ) hardly loads it.","explain":true},
+    {"kind":"text","at":[29,21],"text":"WATCH: V out holds the 100 kHz tone at 0.53 V (-5.6 dB: the\\n630 Ω of C1 still draws some) and only 0.065 mV of the 1 MHz\\none, 84 dB down from 1 V. In the AC sweep the gain has a very\\nnarrow notch at 1.0 MHz and is only -37 dB at 900 kHz and 1.1\\nMHz.\\n\\nTRY: change C1 to 3.2 nF. The trap now resonates at 0.89 MHz,\\nnot at 1 MHz, so at 1 MHz it is no longer a short: V2 on OUT\\nrises from 0.065 mV to 13 mV (-38 dB) and the 100 kHz tone\\nfalls to 0.44 V. A trap only works at its own frequency.","explain":true},
+    {"kind":"text","at":[13.5,11],"text":"V1 is the wanted 100 kHz signal and V2\\nthe 1 MHz interferer. In series, IN\\ncarries both. R1 is the resistor the\\ntrap pulls against.","explain":true},
+    {"kind":"text","at":[10,26],"text":"L1 and C1 together are the\\ntrap. They cancel each other\\nat 1 MHz and become a short\\nto ground.","explain":true}
+  ]
+}
+`;export{e as default};

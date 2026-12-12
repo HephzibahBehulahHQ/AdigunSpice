@@ -1,0 +1,34 @@
+{
+  "bsc": 1,
+  "name": "LDO block: ripple rejection and dropout",
+  "category": "Linear regulators",
+  "description": "An AP2112-style 3.3 V LDO (V_DO 250 mV, PSRR 65 dB) is fed 4.5 V ± 1 V. While V in stays above 3.55 V the output is flat. On the dips it drops out and follows V in − 0.25 V. Raise the offset of V1 to 5 V and the dips disappear.",
+  "sim": {"dt":0.00001,"speed":0.02,"vRange":6,"simulate":{"stop":0.1,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,5],[2,9]],"p":{"amp":1,"freq":100,"offset":4.5}},
+    {"id":"CI","type":"cap","pins":[[7,5],[7,9]],"p":{"c":0.000001}},
+    {"id":"U1","type":"reg","pins":[[10,2],[18,2],[14,5]],"p":{"kind":"ldo","vset":3.3,"vdo":0.25,"iq":0.000055,"ilim":0.75,"psrr_db":65,"rout":0.05}},
+    {"id":"CO","type":"cap","pins":[[22,5],[22,9]],"p":{"c":0.000001}},
+    {"id":"RL","type":"res","pins":[[26,5],[26,9]],"p":{"r":33}},
+    {"id":"GND1","type":"gnd","pins":[[10,12]]}
+  ],
+  "wires": [
+    [2,2,2,5], [2,9,2,12], [2,2,7,2], [7,2,10,2], [7,2,7,5], [7,9,7,12],
+    [18,2,22,2], [22,2,26,2], [22,2,22,5], [22,9,22,12], [26,2,26,5], [26,9,26,12],
+    [14,5,14,12], [2,12,7,12], [7,12,10,12], [10,12,14,12], [14,12,22,12], [22,12,26,12]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[26,2]},
+    {"name":"IN","at":[2,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,2]},
+    {"label":"V out","kind":"v","at":[26,2]},
+    {"label":"I load","kind":"i","part":"RL"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-11.1],"text":"WHAT IT DOES: shows how a 3.3 V regulator hides ripple on its input, and what\nhappens when the input sags too low.\n\nHOW IT WORKS: V1 makes 4.5 V with a 1 V swing (3.5 V to 5.5 V) at 100 Hz. U1 holds\nOUT at 3.3 V by acting as a variable resistance between IN and OUT. While IN is\nabove about 3.55 V it has headroom, and its 65 dB ripple rejection turns the 2 V\npeak-to-peak swing into about 1 mV at OUT. When IN dips below 3.55 V, U1's pass\nelement is already fully on and cannot give more: OUT can only follow IN down, 0.25\nV below it, until IN rises again.\n\nWATCH: V in swings 3.5 V to 5.5 V. V out stays at 3.295 V except for short dips to\n3.243 V at the bottom of each cycle.\n\nTRY: set V1's offset to 5: IN never goes below 4 V, the dips disappear and V out\nstays at 3.295 V.","explain":true},
+    {"kind":"text","at":[8.3,6.4],"text":"V1 makes the\nswinging input.\nCI (1 µF)\ndecouples it.","explain":true},
+    {"kind":"text","at":[15,6.4],"text":"U1: 3.3 V, 250 mV\ndropout, 65 dB ripple\nrejection. RL (33 Ω)\ndraws 0.1 A.","explain":true}
+  ]
+}

@@ -1,0 +1,82 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-bit current-mode R-2R DAC with switches and a summing op-amp",
+  "category": "Discrete data converters",
+  "description": "The ladder is fed by a 3.2 V reference and its 2R legs are switched between ground and the virtual ground of an op-amp (both at 0 V), so the ladder voltages never move and no settling or glitch comes from the ladder itself. The leg currents are Vref/2R, /4R, /8R, /16R. The op-amp turns the sum into Vout = -3.2 V x code / 16: a 0.2 V step per count.",
+  "sim": {"dt":0.000005,"speed":0.0008,"vRange":5,"simulate":{"stop":0.016,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VDD5","type":"vdc","pins":[[8,27],[8,31]],"p":{"v":5}},
+    {"id":"VR","type":"vdc","pins":[[8,36],[8,40]],"p":{"v":3.2}},
+    {"id":"CNT","type":"counter4","pins":[[12,20],[18,17],[18,19],[18,21],[18,23]]},
+    {"id":"IV0","type":"gate","variant":"inv","pins":[[22,11],[28,11]]},
+    {"id":"IV1","type":"gate","variant":"inv","pins":[[22,20],[28,20]]},
+    {"id":"IV2","type":"gate","variant":"inv","pins":[[22,29],[28,29]]},
+    {"id":"IV3","type":"gate","variant":"inv","pins":[[22,38],[28,38]]},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[32,21],[32,19],[38,20]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[33,11],[37,11]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[8,40]]},
+    {"id":"GND4","type":"gnd","pins":[[32,21]]}
+  ],
+  "wires": [
+    [8,17,8,18], [9,20,9,17], [9,20,12,20], [9,17,8,17], [8,26,8,27], [8,35,8,36], [19,11,22,11],
+    [19,11,19,17], [19,17,18,17], [22,20,19,20], [19,20,19,19], [19,19,18,19], [18,21,19,21],
+    [20,21,20,29], [20,21,19,21], [20,29,22,29], [18,23,19,23], [21,38,22,38], [28,11,29,11],
+    [28,20,29,20], [28,29,29,29], [28,38,29,38], [31,19,32,19], [32,11,33,11], [32,11,32,19],
+    [38,20,39,20], [39,11,39,20], [37,11,39,11], [51,13,53,13], [51,15,53,15], [51,25,53,25],
+    [51,15,51,25], [65,13,67,13], [67,15,68,15], [67,15,65,15], [68,15,68,25], [65,25,68,25],
+    [65,17,67,17], [51,27,53,27], [51,29,53,29], [51,31,53,31], [51,33,53,33], [51,35,53,35],
+    [51,37,53,37], [65,27,67,27], [65,29,67,29], [65,31,67,31], [65,33,67,33], [65,35,67,35]
+  ],
+  "labels": [
+    {"name":"CLK","at":[8,17]},
+    {"name":"VCC","at":[8,26]},
+    {"name":"VREF","at":[8,35]},
+    {"name":"Q0","at":[19,17]},
+    {"name":"Q1","at":[19,19]},
+    {"name":"Q2","at":[19,21]},
+    {"name":"Q3","at":[19,23]},
+    {"name":"Q3","at":[21,38]},
+    {"name":"NQ0","at":[29,11]},
+    {"name":"NQ1","at":[29,20]},
+    {"name":"NQ2","at":[29,29]},
+    {"name":"NQ3","at":[29,38]},
+    {"name":"VG","at":[31,19]},
+    {"name":"VREF","at":[51,13]},
+    {"name":"L3","at":[51,15]},
+    {"name":"L2","at":[67,13]},
+    {"name":"L1","at":[67,15]},
+    {"name":"L0","at":[67,17]},
+    {"name":"VG","at":[51,27]},
+    {"name":"Q3","at":[51,29]},
+    {"name":"NQ3","at":[51,31]},
+    {"name":"L2","at":[51,33]},
+    {"name":"Q2","at":[51,35]},
+    {"name":"NQ2","at":[51,37]},
+    {"name":"Q1","at":[67,27]},
+    {"name":"NQ1","at":[67,29]},
+    {"name":"L0","at":[67,31]},
+    {"name":"Q0","at":[67,33]},
+    {"name":"NQ0","at":[67,35]},
+    {"name":"VOUT","at":[38,20]}
+  ],
+  "probes": [
+    {"label":"VOUT","kind":"v","at":[38,20]},
+    {"label":"Q3","kind":"v","at":[19,23]},
+    {"label":"Q0","kind":"v","at":[19,17]}
+  ],
+  "sheets": [
+    {"id":"S1","name":"R-2R ladder","at":[53,11],"size":[12,8],"pins":[{"name":"VREF","side":"l","offset":2},{"name":"L3","side":"l","offset":4},{"name":"L2","side":"r","offset":2},{"name":"L1","side":"r","offset":4},{"name":"L0","side":"r","offset":6}],"doc":{"bsc":1,"name":"R-2R ladder","category":"Discrete data converters","description":"The ladder is fed by a 3.2 V reference and its 2R legs are switched between ground and the virtual ground of an op-amp (both at 0 V), so the ladder voltages never move and no settling or glitch comes from the ladder itself. The leg currents are Vref/2R, /4R, /8R, /16R. The op-amp turns the sum into Vout = -3.2 V x code / 16: a 0.2 V step per count.","sim":{},"parts":[{"id":"RT","type":"res","pins":[[8,11],[12,11]],"p":{"r":0.001}},{"id":"RL3","type":"res","pins":[[8,18],[12,18]],"p":{"r":20000}},{"id":"RS3","type":"res","pins":[[18,9],[18,13]],"p":{"r":10000}},{"id":"RL2","type":"res","pins":[[16,18],[20,18]],"p":{"r":20000}},{"id":"RS2","type":"res","pins":[[26,9],[26,13]],"p":{"r":10000}},{"id":"RL1","type":"res","pins":[[24,18],[28,18]],"p":{"r":20000}},{"id":"RS1","type":"res","pins":[[34,9],[34,13]],"p":{"r":10000}},{"id":"RL0","type":"res","pins":[[32,18],[36,18]],"p":{"r":20000}},{"id":"RTM","type":"res","pins":[[38,9],[38,13]],"p":{"r":20000}},{"id":"GND1","type":"gnd","pins":[[38,13]]}],"wires":[[12,11,13,11],[12,18,13,18],[20,18,21,18],[28,18,29,18],[36,18,37,18],[32,13,34,13],[32,13,32,18],[34,13,36,13],[36,9,36,13],[36,9,38,9],[8,11,8,18],[8,9,8,11],[8,9,18,9],[16,13,18,13],[16,13,16,18],[18,13,20,13],[20,9,20,13],[20,9,26,9],[24,13,26,13],[24,13,24,18],[26,13,28,13],[28,9,28,13],[28,9,34,9]],"labels":[{"name":"VREF","at":[13,11]},{"name":"L3","at":[13,18]},{"name":"L2","at":[21,18]},{"name":"L1","at":[29,18]},{"name":"L0","at":[37,18]}],"probes":[],"ports":[{"name":"VREF","at":[13,11]},{"name":"L3","at":[13,18]},{"name":"L2","at":[21,18]},{"name":"L1","at":[29,18]},{"name":"L0","at":[37,18]}],"graphics":[{"kind":"text","at":[5,0.5],"text":"WHAT IT DOES: splits VREF into four currents, each half the one before: 160, 80, 40 and 20\\nµA.\\n\\nHOW IT WORKS: each 2R leg (RL3 to RL0, 20k) ends at a node held at 0 V, so its current is\\nthe voltage at its top divided by 20k. Looking right from any junction the rest of the\\nladder is equivalent to 20k, so the arriving current splits equally between the leg and\\nthe rest. Junction voltages therefore halve at each step (3.2, 1.6, 0.8 and 0.4 V) and so\\ndo the leg currents.\\n\\nWATCH: RL3, RL2, RL1 and RL0 carry 160, 80, 40 and 20 µA.","explain":true},{"kind":"text","at":[5,19.4],"text":"Each leg ends at L3 to L0, where the switches send\\nits current to the op-amp or to ground, both at 0 V.","explain":true},{"kind":"text","at":[27,19.4],"text":"RS3 to RS1 (10k) pass the rest on, and RTM (20k)\\nends the last section so it too looks like 20k.","explain":true}]}},
+    {"id":"S2","name":"Leg switches","at":[53,23],"size":[12,16],"pins":[{"name":"L3","side":"l","offset":2},{"name":"VG","side":"l","offset":4},{"name":"Q3","side":"l","offset":6},{"name":"NQ3","side":"l","offset":8},{"name":"L2","side":"l","offset":10},{"name":"Q2","side":"l","offset":12},{"name":"NQ2","side":"l","offset":14},{"name":"L1","side":"r","offset":2},{"name":"Q1","side":"r","offset":4},{"name":"NQ1","side":"r","offset":6},{"name":"L0","side":"r","offset":8},{"name":"Q0","side":"r","offset":10},{"name":"NQ0","side":"r","offset":12}],"doc":{"bsc":1,"name":"Leg switches","category":"Discrete data converters","description":"The ladder is fed by a 3.2 V reference and its 2R legs are switched between ground and the virtual ground of an op-amp (both at 0 V), so the ladder voltages never move and no settling or glitch comes from the ladder itself. The leg currents are Vref/2R, /4R, /8R, /16R. The op-amp turns the sum into Vout = -3.2 V x code / 16: a 0.2 V step per count.","sim":{},"parts":[{"id":"SA3","type":"vswitch","pins":[[8,11],[12,11],[9,13],[11,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SB3","type":"vswitch","pins":[[8,24],[12,24],[9,26],[11,26]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SA2","type":"vswitch","pins":[[20,11],[24,11],[21,13],[23,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SB2","type":"vswitch","pins":[[20,24],[24,24],[21,26],[23,26]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SA1","type":"vswitch","pins":[[32,11],[36,11],[33,13],[35,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SB1","type":"vswitch","pins":[[32,24],[36,24],[33,26],[35,26]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SA0","type":"vswitch","pins":[[44,11],[48,11],[45,13],[47,13]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"SB0","type":"vswitch","pins":[[44,24],[48,24],[45,26],[47,26]],"p":{"von":2.5,"voff":2,"ron":10,"roff":1000000000000}},{"id":"GND1","type":"gnd","pins":[[11,13]]},{"id":"GND2","type":"gnd","pins":[[12,24]]},{"id":"GND3","type":"gnd","pins":[[11,26]]},{"id":"GND4","type":"gnd","pins":[[23,13]]},{"id":"GND5","type":"gnd","pins":[[24,24]]},{"id":"GND6","type":"gnd","pins":[[23,26]]},{"id":"GND7","type":"gnd","pins":[[35,13]]},{"id":"GND8","type":"gnd","pins":[[36,24]]},{"id":"GND9","type":"gnd","pins":[[35,26]]},{"id":"GND10","type":"gnd","pins":[[47,13]]},{"id":"GND11","type":"gnd","pins":[[48,24]]},{"id":"GND12","type":"gnd","pins":[[47,26]]}],"wires":[[7,11,8,11],[7,24,8,24],[12,11,13,11],[24,11,25,11],[36,11,37,11],[48,11,49,11],[9,13,9,14],[9,26,9,27],[19,11,20,11],[19,24,20,24],[21,13,21,14],[21,26,21,27],[31,11,32,11],[31,24,32,24],[33,13,33,14],[33,26,33,27],[43,11,44,11],[43,24,44,24],[45,13,45,14],[45,26,45,27]],"labels":[{"name":"L3","at":[7,11]},{"name":"L3","at":[7,24]},{"name":"VG","at":[13,11]},{"name":"VG","at":[25,11]},{"name":"VG","at":[37,11]},{"name":"VG","at":[49,11]},{"name":"Q3","at":[9,14]},{"name":"NQ3","at":[9,27]},{"name":"L2","at":[19,11]},{"name":"L2","at":[19,24]},{"name":"Q2","at":[21,14]},{"name":"NQ2","at":[21,27]},{"name":"L1","at":[31,11]},{"name":"L1","at":[31,24]},{"name":"Q1","at":[33,14]},{"name":"NQ1","at":[33,27]},{"name":"L0","at":[43,11]},{"name":"L0","at":[43,24]},{"name":"Q0","at":[45,14]},{"name":"NQ0","at":[45,27]}],"probes":[],"ports":[{"name":"L3","at":[7,11]},{"name":"VG","at":[13,11]},{"name":"Q3","at":[9,14]},{"name":"NQ3","at":[9,27]},{"name":"L2","at":[19,11]},{"name":"Q2","at":[21,14]},{"name":"NQ2","at":[21,27]},{"name":"L1","at":[31,11]},{"name":"Q1","at":[33,14]},{"name":"NQ1","at":[33,27]},{"name":"L0","at":[43,11]},{"name":"Q0","at":[45,14]},{"name":"NQ0","at":[45,27]}],"graphics":[{"kind":"text","at":[6.75,1],"text":"WHAT IT DOES: lets each bit steer its ladder leg to the op-amp or to ground.\\n\\nHOW IT WORKS: for bit k, SAk connects leg Lk to VG, the op-amp's virtual ground, while Qk\\nis high. SBk connects Lk to ground while the inverted bit NQk is high. Exactly one of the\\npair is closed. VG is held at 0 V by the op-amp's feedback and ground is 0 V, so the leg\\nsees 0 V either way: the ladder current does not change when a bit flips, and there is\\nnothing to settle and no glitch from the ladder.\\n\\nWATCH: at code 0001 SA0 and SB3, SB2 and SB1 are closed. The 20 µA of leg 0 goes to VG and\\nthe other legs' currents go to ground.","explain":true},{"kind":"text","at":[6.75,16.3],"text":"Top row, SA3 to SA0: closed when the bit is 1, so the leg's current flows into the op-amp.","explain":true},{"kind":"text","at":[6.75,19.6],"text":"Bottom row, SB3 to SB0: closed when the bit is 0, so the leg's current is sent to ground\\ninstead.","explain":true}]}}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30.9,27.3],"text":"WHAT IT DOES: turns the counter's 4-bit code into a voltage,\\n0.2 V per count. The output is negative: 0 down to -3.0 V.\\n\\nHOW IT WORKS: an R-2R ladder (open its sheet) splits the 3.2\\nV reference into four currents that halve at every leg: 160,\\n80, 40 and 20 µA, one per bit. A switch pair per bit sends\\nthat leg's current either into the op-amp's virtual ground\\nVG (bit = 1) or into real ground (bit = 0). The op-amp holds\\nVG at 0 V by pushing the summed current through RF, so VOUT\\n= -RF × (sum of the leg currents) = -3.2 V x code/16. Both\\nswitch positions are at 0 V, so the ladder always sees the\\nsame voltages and nothing has to settle when a bit flips.\\nThat is the point of current-mode.\\n\\nWATCH: VOUT steps down 0.2 V every millisecond to -3.0 V at\\ncode 15, then returns to 0.\\n\\nTRY: set VR to 1.6 V. Each count now gives 0.1 V, and code\\n15 gives -1.5 V.","explain":true},
+    {"kind":"text","at":[4,10],"text":"CNT counts the 1 kHz clock\\ninto a 4-bit code Q0 (1s) to\\nQ3 (8s). The inverters make\\nNQ0 to NQ3, so every leg\\nswitch pair gets a bit and its\\nopposite.","explain":true},
+    {"kind":"text","at":[28.5,23.75],"text":"U1 keeps VG at 0 V by pushing the summed\\nleg current through RF (10 kΩ): VOUT = -RF\\n× I. 160 µA alone gives -1.6 V, the 8s\\nbit's share.","explain":true},
+    {"kind":"text","at":[40.2,10.6],"text":"The ladder sheet turns VREF into four\\ncurrents, each half the one before.","explain":true},
+    {"kind":"text","at":[38,22.25],"text":"The switch sheet sends each current to\\nVG or to ground, depending on its bit.","explain":true}
+  ]
+}
+`;export{e as default};

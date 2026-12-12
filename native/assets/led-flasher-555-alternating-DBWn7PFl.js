@@ -1,0 +1,54 @@
+var e=`{
+  "bsc": 1,
+  "name": "555 LED flasher with two alternating LEDs",
+  "category": "Hobby circuits",
+  "description": "A 555 astable oscillates at about 1.5 Hz (1.44 / ((1 kΩ + 2 × 47 kΩ) × 10 µF)). One LED sits between the output and ground and lights while the output is high, the other between the supply and the output and lights while it is low, so they blink alternately. The simplest 555 project and the standard first test of the chip.",
+  "sim": {"dt":0.0002,"speed":0.2,"vRange":9,"simulate":{"stop":2,"maxStep":0.0005}},
+  "parts": [
+    {"id":"V9","type":"vdc","pins":[[10,6],[10,10]],"p":{"v":9}},
+    {"id":"UA","type":"timer555","pins":[[29,28],[26,20],[34,22],[29,16],[31,28],[26,22],[26,24],[31,16]]},
+    {"id":"R1A","type":"res","pins":[[16,10],[16,15]],"p":{"r":1000}},
+    {"id":"R2A","type":"res","pins":[[20,18],[20,23]],"p":{"r":47000}},
+    {"id":"CA","type":"cap","pins":[[24,26],[24,30]],"p":{"c":0.00001}},
+    {"id":"CCA","type":"cap","pins":[[32,32],[32,36]],"p":{"c":1e-8}},
+    {"id":"RH","type":"res","pins":[[40,14],[44,14]],"p":{"r":470}},
+    {"id":"DH","type":"led","pins":[[44,14],[48,14]],"p":{"color":"green"}},
+    {"id":"RL","type":"res","pins":[[40,6],[44,6]],"p":{"r":470}},
+    {"id":"DL","type":"led","pins":[[44,6],[48,6]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[10,11]]},
+    {"id":"GND2","type":"gnd","pins":[[29,29]]},
+    {"id":"GND3","type":"gnd","pins":[[24,31]]},
+    {"id":"GND4","type":"gnd","pins":[[32,37]]},
+    {"id":"GND5","type":"gnd","pins":[[49,15]]}
+  ],
+  "wires": [
+    [10,10,10,11], [29,28,29,29], [24,30,24,31], [32,36,32,37], [48,14,49,14], [49,14,49,15],
+    [10,4,10,6], [29,14,29,16], [31,14,31,16], [16,8,16,10], [38,6,40,6], [31,28,31,29], [31,29,32,29],
+    [32,29,32,32], [24,24,26,24], [24,17,24,24], [20,17,24,17], [20,17,20,18], [20,16,20,17],
+    [16,16,20,16], [16,15,16,16], [39,14,40,14], [35,22,34,22], [35,22,35,14], [39,14,39,10],
+    [39,14,35,14], [49,6,49,10], [49,6,48,6], [39,10,49,10], [25,20,26,20], [25,20,25,22], [25,22,26,22],
+    [25,22,25,23], [22,23,25,23], [22,23,22,24], [22,24,22,25], [22,25,24,25], [24,25,24,26],
+    [20,24,22,24], [20,23,20,24]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,4]},
+    {"name":"VCC","at":[29,14]},
+    {"name":"VCC","at":[31,14]},
+    {"name":"VCC","at":[16,8]},
+    {"name":"VCC","at":[38,6]},
+    {"name":"OUT","at":[34,22]},
+    {"name":"ATH","at":[26,20]}
+  ],
+  "probes": [
+    {"label":"OUT","kind":"v","at":[34,22]},
+    {"label":"ATH","kind":"v","at":[26,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[37,18.5],"text":"WHAT IT DOES: flashes two LEDs, one green and one red, in turn about one and a half times\\na second. The first test of the 555 chip.\\n\\nHOW IT WORKS: the 555 keeps capacitor CA swinging between one third (3 V) and two thirds\\n(6 V) of the 9 V supply. While OUT is high, CA charges through R1A and R2A, so ATH rises.\\nAt 6 V the 555 flips OUT low and connects DIS to ground, so CA discharges through R2A. At\\n3 V it flips OUT high again. R2A is 47 times bigger than R1A, so charging and discharging\\ntake almost the same time (0.333 s each) and OUT is high half the time. DH sits between\\nOUT and ground, so it lights when OUT is high. DL sits between the supply and OUT, so\\ncurrent flows through it only when OUT is low. RH and RL limit the LED currents.\\n\\nWATCH: ATH ramps between 3.0 V and 6.0 V. OUT is high for 0.333 s and low for 0.333 s\\n(1.50 Hz) and swings from 0.2 V to 7.2 V: it cannot reach 9 V while it feeds an LED. A lit\\nLED carries 11 to 15 mA.\\n\\nTRY: change CA to 4.7u. The flash rate doubles to 3.2 Hz.","explain":true},
+    {"kind":"text","at":[6.5,22.4],"text":"R1A, R2A and CA set the flash\\nrate: CA charges through both\\nresistors and discharges through\\nR2A.","explain":true},
+    {"kind":"text","at":[37,32.8],"text":"UA flips OUT each time CA\\nreaches 3 V or 6 V.","explain":true},
+    {"kind":"text","at":[50.5,6.2],"text":"DL sits between the\\nsupply and OUT, so it\\nlights only while OUT is\\nlow. RL limits its\\ncurrent.","explain":true},
+    {"kind":"text","at":[50.5,14.4],"text":"DH sits between OUT and\\nground, so it lights\\nonly while OUT is high.\\nRH limits its current.","explain":true}
+  ]
+}
+`;export{e as default};

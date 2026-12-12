@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "Precision full-wave rectifier (absolute value)",
+  "category": "Op-amp circuits",
+  "description": "A1 is an inverting half-wave stage whose diodes keep the loop closed, A2 sums it with the input at a 2:1 ratio. The output is |Vin| for a 100 mV sine with no diode drop, impossible with plain diodes.",
+  "sim": {"dt":0.000002,"speed":0.0003333333333333333,"vRange":0.5,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,16],[8,20]],"p":{"amp":0.1,"freq":1000}},
+    {"id":"R1","type":"res","pins":[[12,18],[16,18]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,19],[20,17],[26,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"D1","type":"diode","pins":[[21,9],[25,9]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","pins":[[21,27],[25,27]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"R2","type":"res","pins":[[12,9],[16,9]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[30,9],[34,9]],"p":{"r":10000}},
+    {"id":"R4","type":"res","pins":[[30,18],[34,18]],"p":{"r":5000}},
+    {"id":"R5","type":"res","pins":[[39,9],[43,9]],"p":{"r":10000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[38,19],[38,17],[44,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[20,19]]},
+    {"id":"GND3","type":"gnd","pins":[[38,19]]}
+  ],
+  "wires": [
+    [43,9,45,9], [45,9,45,18], [44,18,45,18], [34,9,37,9], [37,9,39,9], [37,9,37,17],
+    [37,17,38,17], [37,17,37,18], [34,18,37,18], [26,18,27,18], [27,9,27,18], [25,9,27,9],
+    [27,18,27,21], [21,21,27,21], [21,21,21,27], [16,9,21,9], [21,7,21,9], [21,7,28,7],
+    [28,7,28,18], [28,18,30,18], [8,16,10,16], [10,16,12,16], [12,16,12,18], [10,6,10,16],
+    [10,6,30,6], [30,6,30,9], [16,17,16,18], [16,17,19,17], [19,17,20,17], [16,15,16,17],
+    [12,15,16,15], [12,9,12,15], [19,17,19,29], [19,29,25,29], [25,27,25,29]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,16]},
+    {"name":"X","at":[21,9]},
+    {"name":"OUT","at":[43,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,16]},
+    {"label":"V x","kind":"v","at":[21,9]},
+    {"label":"V out","kind":"v","at":[43,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[47,9],"text":"WHAT IT DOES: turns an AC signal into its absolute value: negative half-cycles\\nare flipped upward so that OUT is always positive. It works for small signals\\n(100 mV peak) where a plain diode, which needs 0.6 V to conduct, would pass\\nnothing.\\n\\nHOW IT WORKS: stage 1 (U1, D1, D2, R1, R2) is an inverting half-wave rectifier.\\nWhen IN is positive, U1's output swings negative and D1 conducts, so X follows\\n-IN (gain -1, since R2 = R1). When IN is negative, U1's output swings positive,\\nD2 keeps the loop closed and D1 is blocked, so X stays at 0 V. The diodes are\\ninside U1's loop, so U1 just moves an extra 0.5 V to overcome them. Stage 2 (U2,\\nR3, R4, R5) is a summing inverter: IN arrives with weight 1 (R3), X with weight\\n2 (R4 is half of R3), and the sum is inverted: OUT = -(IN+2X). For positive IN,\\nX = -IN, so OUT = IN. For negative IN, X = 0, so OUT = -IN. Either way OUT =\\n|IN|.\\n\\nWATCH: V in is a 100 mV peak sine. V x has only negative humps (the positive\\nhalf flipped) and is 0 otherwise. V out is a train of positive humps of 100 mV,\\ntwo per input cycle.\\n\\nTRY: set V1 amplitude to 10 mV. The humps are still clean, 10 mV peak: no diode\\ndrop to beat.","explain":true},
+    {"kind":"text","at":[8.5,22.5],"text":"U1 with D1 and D2 flips the\\npositive half-cycles: when IN is\\npositive, D1 passes U1's\\ninverted output to X. D1 and D2\\nare inside U1's loop, so U1\\nswings an extra 0.5 V to\\novercome them and X has no diode\\ndrop.","explain":true},
+    {"kind":"text","at":[28,19.5],"text":"U2 adds IN (weight 1) and X\\n(weight 2) and inverts the sum.\\nThe double weight on X turns the\\npositive half-cycles back upright\\nand the negative half-cycles into\\npositive ones, so OUT = |IN|.","explain":true}
+  ]
+}
+`;export{e as default};

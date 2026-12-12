@@ -1,0 +1,30 @@
+var e=`{
+  "bsc": 1,
+  "name": "RC high-pass, 160 Hz",
+  "category": "Filters",
+  "description": "C1 = 1 µF and R1 = 1 kΩ pass frequencies above fc ≈ 160 Hz. A 200 Hz square wave comes out as spikes that decay with τ = 1 ms: the DC level is blocked.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":5,"simulate":{"stop":0.02,"maxStep":0.000002},"ac":{"source":"V1","fStart":1,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[4,4],[4,8]],"p":{"v1":0,"v2":5,"width":0.0025,"period":0.005,"rise":0.000001,"fall":0.000001}},
+    {"id":"C1","type":"cap","pins":[[9,2],[13,2]],"p":{"c":0.000001}},
+    {"id":"R1","type":"res","pins":[[20,4],[20,8]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[12,10]]}
+  ],
+  "wires": [
+    [4,10,12,10], [12,10,20,10], [4,2,4,4], [4,8,4,10], [4,2,8,2], [8,2,9,2],
+    [13,2,14,2], [14,2,20,2], [20,2,20,4], [20,8,20,10]
+  ],
+  "labels": [
+    {"name":"IN","at":[4,2]},
+    {"name":"OUT","at":[20,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,2]},
+    {"label":"V out","kind":"v","at":[20,2]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-15.5],"text":"WHAT IT DOES: blocks the steady (DC) part of the input and passes only the changes. A 0 to\\n5 V square wave goes in. Spikes centred on 0 V come out.\\n\\nHOW IT WORKS: a capacitor cannot change its voltage instantly. When V1 jumps up by 5 V, C1\\nstill holds its old voltage, so the whole jump appears across R1 and OUT jumps by 5 V too.\\nThen the current through R1 charges C1 to the new level, so less and less is left across\\nR1: OUT decays with a time constant R1*C1=1 ms. A falling edge does the same thing\\ndownwards. If the input stays steady, C1 ends up fully charged, no current flows, and\\nnothing is left on OUT: that is how DC is blocked. For a sine the same idea reads as C1\\nbeing a large resistance at low frequency (reactance 1/(2*pi*f*C)) and a small one at high\\nfrequency, so lows drop across C1 and highs pass. The corner fc=1/(2*pi*R1*C1)=159 Hz is\\nwhere the two are equal.\\n\\nWATCH: V out jumps to about +4.6 V on each rising edge and -4.6 V on each falling edge,\\nthen decays toward 0 V. Its average is 0 V while V in averages 2.5 V. In the AC sweep the\\ngain is -3 dB at 159 Hz and -24 dB at 10 Hz.\\n\\nTRY: change C1 to 10 µF. The time constant becomes 10 ms, longer than the 2.5 ms half\\nperiod, so C1 hardly discharges between edges and OUT is nearly the square wave itself,\\nmoved down by its 2.5 V average: it steps between about +2.8 V and -2.8 V and only droops\\na little in between.","explain":true},
+    {"kind":"text","at":[22,4],"text":"R1 is where the output is\\ntaken. It sees the whole\\ninput step first, then\\nloses it as C1 charges\\nthrough it.","explain":true}
+  ]
+}
+`;export{e as default};

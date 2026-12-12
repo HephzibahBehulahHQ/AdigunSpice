@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "DC servo: an integrator removes the offset of a gain-100 amplifier",
+  "category": "Op-amp circuits",
+  "description": "A non-inverting amplifier of gain 100 amplifies a 1 mV, 1 kHz signal that sits on a 5 mV DC offset: without help the output carries 0.5 V of DC. A slow integrator (0.1 s) watches the output and feeds a correction into the input network until the DC output is zero, while the 1 kHz signal still gets its full gain. The offset disappears with a time constant of 0.1 s.",
+  "sim": {"dt":0.00001,"speed":0.06,"vRange":0.8,"simulate":{"stop":0.6,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,18],[8,22]],"p":{"amp":0.001,"freq":1000}},
+    {"id":"VO","type":"vdc","pins":[[8,9],[8,13]],"p":{"v":0.005}},
+    {"id":"RA","type":"res","pins":[[12,11],[16,11]],"p":{"r":1000}},
+    {"id":"RB","type":"res","pins":[[12,20],[16,20]],"p":{"r":100000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[20,21],[20,19],[26,20]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"RF","type":"res","pins":[[21,11],[25,11]],"p":{"r":100000}},
+    {"id":"RG","type":"res","pins":[[14,25],[14,29]],"p":{"r":1000}},
+    {"id":"RS","type":"res","pins":[[29,11],[33,11]],"p":{"r":100000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[36,21],[36,19],[42,20]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CS","type":"cap","pins":[[37,11],[41,11]],"p":{"c":0.000001,"ic":0}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[14,29]]},
+    {"id":"GND3","type":"gnd","pins":[[36,21]]}
+  ],
+  "wires": [
+    [8,13,8,18], [8,9,12,9], [12,9,12,11], [33,11,35,11], [35,11,37,11], [35,11,35,19],
+    [35,19,36,19], [26,20,27,20], [27,11,27,20], [25,11,27,11], [27,11,29,11], [16,11,16,20],
+    [16,20,16,21], [16,21,20,21], [19,19,20,19], [19,11,19,19], [19,11,21,11], [18,19,19,19],
+    [18,19,18,25], [14,25,18,25], [12,20,12,32], [12,32,43,32], [43,20,43,32], [42,20,43,20],
+    [43,11,43,20], [41,11,43,11]
+  ],
+  "labels": [
+    {"name":"OUT","at":[26,20]},
+    {"name":"SERVO","at":[12,20]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[26,20]},
+    {"label":"V servo","kind":"v","at":[12,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-3],"text":"WHAT IT DOES: lets an amplifier with a gain of 100 boost a small 1 kHz signal without\\nalso boosting a 5 mV DC offset, which would put 0.5 V of DC on the output. A slow\\nintegrator cancels that DC and leaves the signal alone.\\n\\nHOW IT WORKS: U1 with RF and RG multiplies everything at its + input by about 100: the 1\\nmV signal and the 5 mV offset from VO. U2 and CS are an integrator, a running total of\\nwhat it sees through RS. Any DC left at OUT makes SERVO ramp, and SERVO feeds back to\\nU1's + input through RB and RA in the direction that cancels the offset. The ramp stops\\nonly when OUT has no DC left, with SERVO at about -0.5 V (only 1/101 of it reaches U1).\\nThe 1 kHz signal is too fast for it (RS × CS = 0.1 s), so it passes untouched.\\n\\nWATCH: V out starts with 0.5 V of DC under a 0.1 V peak signal. The DC dies away (time\\nconstant 0.1 s) while the signal stays. V servo goes from 0 V to -0.5 V.\\n\\nTRY: change CS to 0.1 µF. The loop is ten times faster: the DC at OUT from 50 to 100 ms\\nis 0.7 mV, against 0.24 V with 1 µF.","explain":true},
+    {"kind":"text","at":[0.5,6.5],"text":"V1 is the 1 kHz signal. VO\\nstands in for the amplifier's\\nown 5 mV offset.","explain":true},
+    {"kind":"text","at":[21,12.5],"text":"RF and RG set U1's\\ngain: about 100 for\\neverything at its +\\ninput.","explain":true},
+    {"kind":"text","at":[43.5,14],"text":"U2 and CS are the servo: an\\nintegrator that keeps adding up\\nany DC found at OUT and returns\\nthe opposite through RB. RS × CS =\\n0.1 s, too slow to react to 1 kHz.","explain":true}
+  ]
+}
+`;export{e as default};

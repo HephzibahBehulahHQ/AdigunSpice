@@ -1,0 +1,68 @@
+var e=`{
+  "bsc": 1,
+  "name": "Electret microphone preamp with envelope detector",
+  "category": "Sensors",
+  "description": "An electret microphone needs a bias resistor to the supply. A coupling capacitor passes its few millivolts of 1 kHz sound to an inverting op-amp stage with gain 470 centred on 2.5 V, and a diode peak detector turns the amplified tone into a DC envelope that a comparator uses to switch the SOUND lamp when the level passes a threshold.",
+  "sim": {"dt":0.000004,"speed":0.0005,"vRange":5,"simulate":{"stop":0.005,"maxStep":0.000009999999999999999}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[10,6],[10,10]],"p":{"v":5}},
+    {"id":"VM","type":"vdc","pins":[[10,15],[10,19]],"p":{"v":2.5}},
+    {"id":"RB","type":"res","pins":[[16,10],[16,14]],"p":{"r":2200}},
+    {"id":"M1","type":"mic","variant":"electret","pins":[[21,22],[18,25]],"p":{"sens":-42,"spl":94,"tone_f":1000}},
+    {"id":"CC","type":"cap","pins":[[22,14],[28,14]],"p":{"c":0.000001}},
+    {"id":"RI","type":"res","pins":[[30,14],[36,14]],"p":{"r":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[45,17],[45,15],[51,16]]},
+    {"id":"RF","type":"res","pins":[[42,6],[56,6]],"p":{"r":470000}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[56,16],[60,16]]},
+    {"id":"CE","type":"cap","pins":[[62,16],[62,20]],"p":{"c":0.000001}},
+    {"id":"RE","type":"res","pins":[[68,16],[68,20]],"p":{"r":100000}},
+    {"id":"VT","type":"vdc","pins":[[10,24],[10,28]],"p":{"v":3.2}},
+    {"id":"U2","type":"comparator","pins":[[74,21],[74,19],[80,20],[77,18],[77,22]]},
+    {"id":"RD2","type":"res","pins":[[85,20],[88,20]],"p":{"r":1000}},
+    {"id":"D2","type":"led","pins":[[88,20],[92,20]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[10,11]]},
+    {"id":"GND2","type":"gnd","pins":[[10,20]]},
+    {"id":"GND3","type":"gnd","pins":[[18,26]]},
+    {"id":"GND4","type":"gnd","pins":[[62,21]]},
+    {"id":"GND5","type":"gnd","pins":[[68,21]]},
+    {"id":"GND6","type":"gnd","pins":[[10,29]]},
+    {"id":"GND7","type":"gnd","pins":[[78,23]]},
+    {"id":"GND8","type":"gnd","pins":[[93,21]]}
+  ],
+  "wires": [
+    [10,10,10,11], [10,19,10,20], [18,25,18,26], [62,20,62,21], [68,20,68,21], [10,28,10,29],
+    [77,22,78,22], [78,22,78,23], [92,20,93,20], [93,20,93,21], [10,4,10,6], [16,8,16,10],
+    [77,18,79,18], [28,14,30,14], [80,20,85,20], [10,14,10,15], [10,14,11,14], [11,14,11,17],
+    [11,17,45,17], [73,19,74,19], [16,14,16,15], [16,15,17,15], [17,14,17,15], [17,14,21,14],
+    [21,14,22,14], [21,14,21,15], [21,15,22,15], [22,15,22,22], [21,22,22,22], [51,16,55,16],
+    [55,16,56,16], [55,15,55,16], [55,15,57,15], [57,6,57,15], [56,6,57,6], [36,14,37,14],
+    [37,14,37,15], [37,15,41,15], [41,15,45,15], [41,6,41,15], [41,6,42,6], [60,16,61,16],
+    [61,15,61,16], [61,15,62,15], [62,15,62,16], [62,15,68,15], [68,15,68,16], [68,15,69,15],
+    [69,15,69,21], [69,21,74,21]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,4]},
+    {"name":"VCC","at":[16,8]},
+    {"name":"VCC","at":[79,18]},
+    {"name":"SOUND","at":[80,20]},
+    {"name":"THR","at":[73,19]},
+    {"name":"THR","at":[10,24]},
+    {"name":"MIC","at":[16,14]},
+    {"name":"AMP","at":[51,16]},
+    {"name":"ENV","at":[60,16]}
+  ],
+  "probes": [
+    {"label":"MIC","kind":"v","at":[16,14]},
+    {"label":"AMP","kind":"v","at":[51,16]},
+    {"label":"ENV","kind":"v","at":[60,16]},
+    {"label":"SOUND","kind":"v","at":[80,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[9.05,-9.55],"text":"WHAT IT DOES: listens for a loud sound. It amplifies a small microphone signal, measures\\nits loudness and switches the SOUND lamp on when it is louder than a set level.\\n\\nHOW IT WORKS: the electret microphone M1 needs a bias resistor RB from the supply, so its\\noutput MIC sits at 3.9 V with the sound as a 1 kHz signal of only +/-4 mV on top. CC\\npasses the signal and blocks the 3.9 V. U1 amplifies it as an inverting amplifier of gain\\nRF / RI = 470, referenced to VM (2.5 V), so AMP swings around 2.5 V, here from 0.83 V to\\n4.11 V. Next, D1, CE and RE form a peak detector. D1 only lets the positive peaks through,\\nand they charge CE to about the peak less a diode drop. RE slowly drains it. ENV is a\\nsteady voltage that follows how loud the sound is. The comparator U2 compares ENV with the\\n3.2 V of VT and, when ENV is higher, switches SOUND high and lights the lamp D2 through\\nRD2.\\n\\nWATCH: MIC is 3.9 V with 8 mV peak to peak. AMP is a 1 kHz wave from 0.83 V to 4.11 V. ENV\\nis 3.46 V, above 3.2 V, so SOUND is high at 4.97 V.\\n\\nTRY: set the microphone's spl to 74 (20 dB quieter, ten times less signal). AMP only\\nswings 2.33 V to 2.66 V, ENV falls to 2.06 V, below the threshold, and SOUND goes to 0 V.","explain":true},
+    {"kind":"text","at":[11.2,17.64],"text":"RB feeds the\\nmicrophone its\\nbias current.\\nMIC is the\\nsignal on top of\\nthat.","explain":true},
+    {"kind":"text","at":[34.03,18.66],"text":"CC blocks the DC. U1, RI and\\nRF amplify 470 times and\\ninvert, around 2.5 V.","explain":true},
+    {"kind":"text","at":[54.29,19.46],"text":"The peak detector: D1\\ncharges CE to the peaks,\\nRE slowly lets it fall, so\\nENV follows the loudness.","explain":true},
+    {"kind":"text","at":[40.61,27.46],"text":"U2 compares ENV with the\\n3.2 V of VT. Above it,\\nSOUND goes high.","explain":true}
+  ]
+}
+`;export{e as default};

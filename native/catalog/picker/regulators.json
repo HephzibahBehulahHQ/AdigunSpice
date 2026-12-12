@@ -1,0 +1,1 @@
+{"generated":"2026-11-17T03:12:38Z","about":"Switching regulators of the model library for the calculators (tools/picker/build_regulators.py). One row per catalog id. src: d = ti.com product page, h = model header or pin list, m = model, a = estimate. A figure no source holds is null.","count":0,"rows":[]}

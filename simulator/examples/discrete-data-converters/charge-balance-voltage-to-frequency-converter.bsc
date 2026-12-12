@@ -1,0 +1,70 @@
+{
+  "bsc": 1,
+  "name": "Charge-balancing voltage-to-frequency converter (integrator, comparator and one-shot)",
+  "category": "Discrete data converters",
+  "description": "The input current Vin / 100 k charges an op-amp integrator. Each time its output falls through zero a comparator fires a 74HC123 one-shot that pulls a fixed charge out of the integrator through a switch from -5 V. In balance Iin = f × Iref × tw, so the output frequency is exactly proportional to Vin: 9.5 kHz per volt with the 21 µs pulse of this one-shot (1, 2 and 3 V give 9.5, 19.0 and 28.6 kHz), a converter whose accuracy comes from the pulse width and reference alone. Counting the pulses gives an ADC.",
+  "sim": {"dt":2e-7,"speed":0.001,"vRange":6,"simulate":{"stop":0.015,"maxStep":5e-7}},
+  "parts": [
+    {"id":"VDD5","type":"vdc","pins":[[8,32],[8,36]],"p":{"v":5}},
+    {"id":"VN","type":"vdc","pins":[[12,36],[12,32]],"p":{"v":5}},
+    {"id":"VIN","type":"vpwl","pins":[[16,32],[16,36]],"p":{"points":[[0,1],[0.0049999,1],[0.005,2],[0.0099999,2],[0.01,3],[0.0149999,3]]}},
+    {"id":"R1","type":"res","pins":[[14,16],[18,16]],"p":{"r":100000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[13,25],[13,23],[19,24]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"C1","type":"cap","pins":[[14,11],[18,11]],"p":{"c":1e-9,"ic":0}},
+    {"id":"U2","type":"comparator","pins":[[23,25],[23,23],[29,24],[26,22],[26,26]],"p":{"tpd":1e-7}},
+    {"id":"U3","type":"logic","variant":"123","pins":[[33,19],[33,21],[33,23],[45,21],[45,23],[35,15],[37,15],[39,33],[33,25],[33,27],[33,29],[45,25],[45,27],[39,15],[41,15],[43,15]]},
+    {"id":"RT","type":"res","pins":[[49,9],[49,13]],"p":{"r":4400}},
+    {"id":"CT","type":"cap","pins":[[49,22],[49,26]],"p":{"c":1e-8}},
+    {"id":"S1","type":"vswitch","pins":[[53,24],[57,24],[54,26],[56,26]],"p":{"von":3.5,"voff":3,"ron":10,"roff":1000000000000}},
+    {"id":"R2","type":"res","pins":[[53,11],[57,11]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[8,36]]},
+    {"id":"GND2","type":"gnd","pins":[[12,36]]},
+    {"id":"GND3","type":"gnd","pins":[[16,36]]},
+    {"id":"GND4","type":"gnd","pins":[[13,25]]},
+    {"id":"GND5","type":"gnd","pins":[[23,25]]},
+    {"id":"GND6","type":"gnd","pins":[[26,26]]},
+    {"id":"GND7","type":"gnd","pins":[[33,19]]},
+    {"id":"GND8","type":"gnd","pins":[[39,33]]},
+    {"id":"GND9","type":"gnd","pins":[[33,27]]},
+    {"id":"GND10","type":"gnd","pins":[[33,29]]},
+    {"id":"GND11","type":"gnd","pins":[[56,26]]}
+  ],
+  "wires": [
+    [8,31,8,32], [26,21,26,22], [32,23,33,23], [32,25,33,25], [43,14,43,15], [49,8,49,9], [12,31,12,32],
+    [52,24,53,24], [29,24,30,24], [30,21,30,24], [30,21,33,21], [45,21,46,21], [46,27,45,27],
+    [46,27,54,27], [54,27,54,26], [41,13,41,15], [41,13,49,13], [49,13,49,22], [57,24,58,24],
+    [58,22,58,24], [53,22,58,22], [53,11,53,22], [16,30,16,32], [11,30,16,30], [11,16,11,30],
+    [11,16,14,16], [19,24,20,24], [20,23,20,24], [20,23,23,23], [20,11,20,23], [18,11,20,11],
+    [39,7,39,15], [39,7,59,7], [59,7,59,29], [49,29,59,29], [49,26,49,29], [18,14,18,16], [14,14,18,14],
+    [14,11,14,14], [18,16,18,18], [12,18,18,18], [12,18,12,23], [12,23,13,23], [14,6,14,11], [14,6,57,6],
+    [57,6,57,11]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,31]},
+    {"name":"VCC","at":[26,21]},
+    {"name":"VCC","at":[32,23]},
+    {"name":"VCC","at":[32,25]},
+    {"name":"VCC","at":[43,14]},
+    {"name":"VCC","at":[49,8]},
+    {"name":"VN5","at":[12,31]},
+    {"name":"VN5","at":[52,24]},
+    {"name":"TRIG","at":[30,24]},
+    {"name":"NQM","at":[46,21]},
+    {"name":"QM","at":[46,27]},
+    {"name":"VIN","at":[16,32]},
+    {"name":"OUT","at":[19,24]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[16,32]},
+    {"label":"V out","kind":"v","at":[19,24]},
+    {"label":"TRIG","kind":"v","at":[29,24]},
+    {"label":"QM","kind":"v","at":[45,27]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-3.5,3],"text":"WHAT IT DOES: turns a voltage into pulses\nwhose rate is proportional to it, 9.5 kHz\nper volt. Counting the pulses gives a\ndigital reading, so it is an ADC.\n\nHOW IT WORKS: R1 turns VIN into a current\nVIN/100k that integrator U1 (an op-amp with\nC1 in its feedback) collects as charge, so\nOUT falls 10 V per ms at 1 V in. When OUT\ndrops below 0 V, comparator U2 raises TRIG\nand one-shot U3 (makes one pulse of fixed\nlength) sends a 21 µs pulse on QM. S1 then\npulls 50 µA out through R2 from -5 V for\nthat time, 1.05 nC, which lifts OUT 0.84 V.\nCharge in equals charge out, so pulses per\nsecond = (VIN/100k)/1.05nC.\n\nWATCH: VIN steps 1, 2, 3 V every 5 ms. TRIG\npulses come at 9.5, 19.0 and 28.6 kHz.\n\nTRY: RT=8.8k makes the pulse 40 µs and the\nrate at 1 V 4.97 kHz.","explain":true},
+    {"kind":"text","at":[21,8.5],"text":"R1 turns VIN into 10\nµA per volt. C1\nstores it as charge,\nso OUT ramps down at\n10 V per ms at 1 V\nin. U1 holds its -\ninput at 0 V, so the\ncurrent is exactly\nVIN/100k.","explain":true},
+    {"kind":"text","at":[20.5,15.5],"text":"U2 asks: is OUT below 0 V? If so the\nintegrator has run out of stored charge,\nso U2 raises TRIG and starts the\none-shot U3.","explain":true},
+    {"kind":"text","at":[27.5,1.5],"text":"U3 makes one pulse of fixed length\nper TRIG: CT charges through RT\nuntil a threshold ends it, about 21\nµs. The width never varies, so every\npulse removes the same package of\ncharge.","explain":true},
+    {"kind":"text","at":[46,31],"text":"While QM is high, S1 connects -5 V\nthrough R2 to the integrator input and\npulls 50 µA out for the whole pulse\n(about 1 nC). The -5 V and R2 are the\nreference: they set the size of each\npackage.","explain":true}
+  ]
+}

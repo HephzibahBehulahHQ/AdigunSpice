@@ -1,0 +1,65 @@
+var e=`{
+  "bsc": 1,
+  "name": "ECL OR / NOR gate: emitter-coupled current switch",
+  "category": "Gate-level logic",
+  "description": "Emitter-coupled logic never saturates its transistors: a 4 mA current source is steered either into the input transistors (when A or B is above the -1.3 V reference) or into the reference transistor, and emitter followers shift the levels. Inputs swing between -1.75 V and -0.9 V. NOR is the collector of the input pair and OR the collector of the reference side, both available at once.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":-1.75,"vhi":-0.9,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[8,27],[8,31]],"p":{"vlo":-1.75,"vhi":-0.9,"freq":500}},
+    {"id":"VREF","type":"vdc","pins":[[8,36],[8,40]],"p":{"v":-1.3}},
+    {"id":"VE","type":"vdc","pins":[[8,49],[8,45]],"p":{"v":5.2}},
+    {"id":"RC1","type":"res","pins":[[14,13],[14,9]],"p":{"r":220}},
+    {"id":"RC2","type":"res","pins":[[22,13],[22,9]],"p":{"r":245}},
+    {"id":"Q1","type":"npn","pins":[[15,18],[12,20],[15,22]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"Q2","type":"npn","pins":[[15,27],[12,29],[15,31]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"Q3","type":"npn","pins":[[23,27],[20,29],[23,31]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RE","type":"res","pins":[[14,36],[14,40]],"p":{"r":779}},
+    {"id":"Q4","type":"npn","pins":[[23,18],[20,20],[23,22]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"R4","type":"res","pins":[[28,18],[28,22]],"p":{"r":510}},
+    {"id":"Q5","type":"npn","pins":[[23,36],[20,38],[23,40]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"R5","type":"res","pins":[[28,36],[28,40]],"p":{"r":510}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[8,40]]},
+    {"id":"GND4","type":"gnd","pins":[[8,49]]},
+    {"id":"GND5","type":"gnd","pins":[[14,13]]},
+    {"id":"GND6","type":"gnd","pins":[[22,13]]},
+    {"id":"GND7","type":"gnd","pins":[[23,18]]},
+    {"id":"GND8","type":"gnd","pins":[[23,36]]}
+  ],
+  "wires": [
+    [8,44,8,45], [14,40,14,41], [28,22,28,23], [28,40,28,41], [8,18,10,18], [10,18,10,20],
+    [10,20,12,20], [8,27,10,27], [10,27,10,29], [10,29,12,29], [23,22,24,22], [24,18,24,22],
+    [24,18,28,18], [23,40,24,40], [24,36,24,40], [24,36,28,36], [8,34,8,36], [8,34,16,34],
+    [16,29,16,34], [16,29,20,29], [15,22,15,24], [15,24,24,24], [24,24,24,31], [24,31,24,32],
+    [15,32,17,32], [17,32,24,32], [15,31,15,32], [23,31,24,31], [17,32,17,36], [14,36,17,36],
+    [14,9,16,9], [16,9,16,16], [16,16,16,18], [15,18,16,18], [16,18,16,20], [16,20,20,20],
+    [6,16,16,16], [6,16,6,25], [6,25,15,25], [15,25,15,27], [22,9,33,9], [33,9,33,27],
+    [23,27,25,27], [25,27,33,27], [25,27,25,33], [19,33,25,33], [19,33,19,38], [19,38,20,38]
+  ],
+  "labels": [
+    {"name":"VEE","at":[8,44]},
+    {"name":"VEE","at":[14,41]},
+    {"name":"VEE","at":[28,23]},
+    {"name":"VEE","at":[28,41]},
+    {"name":"A","at":[8,18]},
+    {"name":"B","at":[8,27]},
+    {"name":"OR","at":[23,40]},
+    {"name":"NOR","at":[23,22]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,18]},
+    {"label":"B","kind":"v","at":[8,27]},
+    {"label":"OR","kind":"v","at":[23,40]},
+    {"label":"NOR","kind":"v","at":[23,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36,32],"text":"WHAT IT DOES: one OR gate and one NOR gate on\\nthe same inputs, built in emitter-coupled\\nlogic, the fastest bipolar family. The\\ntransistors never saturate, so they switch\\nquickly. Logic 1 is about -0.9 V and logic 0\\nabout -1.75 V, with the threshold at -1.3 V.","explain":true},
+    {"kind":"text","at":[36,37.22],"text":"HOW IT WORKS: Q1, Q2 (inputs A and B) and Q3\\n(a fixed -1.3 V reference) share one emitter\\nnode and one tail resistor, RE, to the -5.2 V\\nrail, so together they always carry about 4 to\\n4.6 mA. That current has to go through exactly\\none side, and the transistor with the highest\\nbase takes it. If A is high (-0.9 V, above the\\nreference), Q1 takes the current and it drops\\nabout 1 V across RC1, so Q1's collector falls\\nto -1.02 V. Q3 is off and its collector stays\\nat 0 V. If A and B are both low (-1.75 V), Q3\\ntakes the current instead: its collector falls\\nto -1.01 V and the input side rises to 0 V.\\nThe emitter followers Q4 and Q5 copy each\\ncollector 0.7 V lower, so NOR is -1.73 V and\\nOR is -0.73 V when A or B is high, and the\\nother way round when both are low.","explain":true},
+    {"kind":"text","at":[51.17,32],"text":"WATCH: OR is -0.73 V at 0.25, 0.75 and 1.25 ms\\n(at least one input high) and -1.72 V at 1.75\\nms (both low). NOR does the opposite: -1.73 V,\\nthen -0.73 V.\\n\\nTRY: change RE to 1558 Ω to halve the tail\\ncurrent. The low level only reaches -1.23 V\\ninstead of -1.73 V, above the -1.3 V\\nthreshold, so the low is no longer a clean\\nlogic 0.","explain":true},
+    {"kind":"text","at":[36,9],"text":"Q1 and Q2 switch the tail current to\\nRC1 when A or B is high. Q3 takes it\\nto RC2 when both are low, because its\\nbase is held at the -1.3 V reference.\\nRE sets the current.","explain":true},
+    {"kind":"text","at":[36,19],"text":"Q4 and R4 (and Q5 and R5) are emitter\\nfollowers: each copies a collector\\nvoltage 0.7 V lower, so the outputs\\nsit at levels the next gate can take,\\nand the collectors are not loaded.","explain":true}
+  ]
+}
+`;export{e as default};

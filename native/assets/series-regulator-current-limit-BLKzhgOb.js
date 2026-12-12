@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "Series regulator with transistor current limit",
+  "category": "Linear regulators",
+  "description": "A zener-referenced emitter follower (6.8 V reference gives about 6.1 V at the emitter and 5.8 V out at light load, after the base-emitter drop and the drop across RS) with a 4.7 Ω sense resistor: when the load current produces 0.7 V across it (about 150 mA) Q2 steals the base drive from Q1 and holds the current. The load steps from 100 Ω to a 4 Ω overload at 10 ms: the output collapses but the current stays near 150 mA.",
+  "sim": {"dt":0.000005,"speed":0.002,"vRange":14,"simulate":{"stop":0.02,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":12}},
+    {"id":"R1","type":"res","pins":[[8,9],[8,13]],"p":{"r":1000}},
+    {"id":"Z1","type":"diode","variant":"zener","pins":[[8,33],[8,29]],"p":{"is":1e-14,"n":1.5,"rs":5,"bv":6.8,"ibv":0.005}},
+    {"id":"Q1","type":"npn","pins":[[15,19],[12,21],[15,23]],"p":{"is":6.734e-15,"bf":80,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RS","type":"res","pins":[[20,11],[24,11]],"p":{"r":4.7}},
+    {"id":"Q2","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"C1","type":"cap","pins":[[28,19],[28,23]],"p":{"c":0.00001}},
+    {"id":"RL1","type":"res","pins":[[32,19],[32,23]],"p":{"r":100}},
+    {"id":"SW","type":"vswitch","pins":[[30,11],[34,11],[31,13],[33,13]],"p":{"von":2.5,"voff":2,"ron":0.1,"roff":1000000000}},
+    {"id":"RL2","type":"res","pins":[[36,19],[36,23]],"p":{"r":4}},
+    {"id":"VP","type":"vpulse","pins":[[40,19],[40,23]],"p":{"v1":0,"v2":5,"delay":0.01,"width":0.005,"period":0.1,"rise":0.000001,"fall":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,33]]},
+    {"id":"GND3","type":"gnd","pins":[[28,23]]},
+    {"id":"GND4","type":"gnd","pins":[[32,23]]},
+    {"id":"GND5","type":"gnd","pins":[[33,13]]},
+    {"id":"GND6","type":"gnd","pins":[[36,23]]},
+    {"id":"GND7","type":"gnd","pins":[[40,23]]}
+  ],
+  "wires": [
+    [34,11,36,11], [36,11,36,19], [31,13,31,14], [28,14,31,14], [28,9,28,14], [28,9,40,9],
+    [40,9,40,19], [8,18,8,19], [8,18,10,18], [10,18,15,18], [15,18,15,19], [10,9,10,18],
+    [8,9,10,9], [15,23,16,23], [16,21,16,23], [16,21,19,21], [19,21,20,21], [19,11,19,21],
+    [19,11,20,11], [24,11,27,11], [27,11,30,11], [27,11,27,19], [27,19,28,19], [28,19,32,19],
+    [26,19,27,19], [26,19,26,23], [23,23,26,23], [6,13,8,13], [6,13,6,26], [6,26,8,26],
+    [8,26,10,26], [10,21,10,25], [10,25,10,26], [10,21,12,21], [8,26,8,29], [10,25,24,25],
+    [24,19,24,25], [23,19,24,19]
+  ],
+  "labels": [
+    {"name":"OUT","at":[24,11]},
+    {"name":"E1","at":[15,23]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[24,11]},
+    {"label":"V e1","kind":"v","at":[15,23]},
+    {"label":"I rs","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[14,26.5],"text":"WHAT IT DOES: an emitter-follower supply from 12 V to about 5.8 V that\\nprotects itself: whatever the load does, the current is held to about 150\\nmA.\\n\\nHOW IT WORKS: R1 feeds Z1 (6.8 V zener), which fixes Q1's base at about 6.8\\nV. Q1 is an emitter follower: its emitter sits a Vbe (0.77 V) lower, and the\\noutput a further 0.27 V lower because the load current crosses RS (4.7 Ω).\\nQ2's base-emitter junction is wired across RS. When the load current\\nproduces about 0.7 V across RS, Q2 conducts and pulls Q1's base down, which\\nstops Q1 supplying more: more current gives more drop across RS, so Q2 pulls\\nharder, so Q1 conducts less.\\n\\nWATCH: before 10 ms OUT is 5.78 V and I RS 58 mA. At 10 ms SW adds RL2 (4\\nΩ): OUT collapses to 0.64 V but I RS stays at 153 mA. Q1's base falls from\\n6.8 V to 2.1 V and Q2 takes 8 mA of R1's current.\\n\\nTRY: set RS to 2.2 Ω: the limit doubles to 0.32 A.","explain":true},
+    {"kind":"text","at":[11,14],"text":"Z1 (6.8 V zener) fixes\\nQ1's base. R1 (1k)\\nbiases it from 12 V.","explain":true},
+    {"kind":"text","at":[14,5.5],"text":"RS (4.7 Ω) turns the load current into a voltage.\\nQ2 watches it: at about 0.7 V (150 mA) Q2 starts\\nto conduct and steals Q1's base current.","explain":true}
+  ]
+}
+`;export{e as default};

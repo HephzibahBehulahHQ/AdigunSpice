@@ -1,0 +1,60 @@
+var e=`{
+  "bsc": 1,
+  "name": "Push-pull converter",
+  "category": "Switching converters",
+  "description": "The primary centre tap sits on 12 V. M1 and M2 alternately pull each end to ground (40 % duty each, 50 kHz here per transistor), so the core is driven in both directions. A diode bridge and LC filter rectify the secondary. Dead time between the switches avoids the saturation of the core.",
+  "sim": {"dt":5e-8,"speed":0.00006,"vRange":60,"simulate":{"stop":0.0006,"maxStep":1e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[21,14],[21,18]],"p":{"v":12}},
+    {"id":"T1","type":"xfmr_multi","variant":"ct_pri","pins":[[36,12],[36,14],[36,16],[40,12],[40,16]],"p":{"lp":0.0002,"ratio":0.75,"k":0.999}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[14,20],[11,22],[14,24]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"M2","type":"nmos","variant":"power","pins":[[32,20],[29,22],[32,24]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"VGA","type":"vpulse","pins":[[8,22],[8,26]],"p":{"v1":0,"v2":12,"delay":0,"width":0.000008000000000000001,"period":0.00002,"rise":2e-8,"fall":2e-8}},
+    {"id":"VGB","type":"vpulse","pins":[[26,22],[26,26]],"p":{"v1":0,"v2":12,"delay":0.00001,"width":0.000008000000000000001,"period":0.00002,"rise":2e-8,"fall":2e-8}},
+    {"id":"D1","type":"diode","pins":[[46,8],[46,4]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"D2","type":"diode","pins":[[54,16],[54,12]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"D3","type":"diode","pins":[[46,12],[46,8]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"D4","type":"diode","pins":[[54,20],[54,16]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"RN1","type":"res","pins":[[17,12],[17,16]],"p":{"r":33}},
+    {"id":"CN1","type":"cap","pins":[[17,16],[17,20]],"p":{"c":1e-9}},
+    {"id":"RN2","type":"res","pins":[[36,16],[36,20]],"p":{"r":33}},
+    {"id":"CN2","type":"cap","pins":[[36,20],[36,24]],"p":{"c":1e-9}},
+    {"id":"L1","type":"ind","pins":[[58,4],[62,4]],"p":{"l":0.000047,"dcr":0.02}},
+    {"id":"C1","type":"cap","pins":[[66,4],[66,8]],"p":{"c":0.000047,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[70,4],[70,8]],"p":{"r":10}},
+    {"id":"GND1","type":"gnd","pins":[[21,18]]},
+    {"id":"GND2","type":"gnd","pins":[[14,24]]},
+    {"id":"GND3","type":"gnd","pins":[[32,24]]},
+    {"id":"GND4","type":"gnd","pins":[[8,26]]},
+    {"id":"GND5","type":"gnd","pins":[[26,26]]},
+    {"id":"GND6","type":"gnd","pins":[[46,12]]},
+    {"id":"GND7","type":"gnd","pins":[[54,20]]},
+    {"id":"GND8","type":"gnd","pins":[[17,20]]},
+    {"id":"GND9","type":"gnd","pins":[[36,24]]},
+    {"id":"GND10","type":"gnd","pins":[[66,8]]},
+    {"id":"GND11","type":"gnd","pins":[[70,8]]}
+  ],
+  "wires": [
+    [36,12,17,12], [17,12,14,12], [14,12,14,20], [36,14,21,14], [36,16,32,16], [32,16,32,20],
+    [8,22,11,22], [26,22,29,22], [40,12,42,12], [42,12,42,8], [42,8,46,8], [40,16,54,16],
+    [46,4,54,4], [54,4,58,4], [54,12,54,4], [62,4,66,4], [66,4,70,4]
+  ],
+  "labels": [
+    {"name":"DRAIN_A","at":[36,12]},
+    {"name":"DRAIN_B","at":[36,16]},
+    {"name":"OUT","at":[62,4]}
+  ],
+  "probes": [
+    {"label":"V drain A","kind":"v","at":[36,12]},
+    {"label":"V drain B","kind":"v","at":[36,16]},
+    {"label":"V out","kind":"v","at":[62,4]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,34],"text":"WHAT IT DOES: a push-pull converter: turns 12 V into 13.7 V through a transformer that\\nis driven in one direction, then the other.\\n\\nHOW IT WORKS: the primary's centre tap is tied to 12 V. M1 and M2 take turns pulling one\\nend to ground, each 8 µs of every 20 µs, with 2 µs when both are off. While M1 is on, A\\nis at 0 V and 12 V is across half the primary. The other half shares the core, so end B\\nis pushed up to 24 V (2 × 12 V), and the secondary, 0.75 of the full primary, delivers\\n18 V to the bridge D1 to D4. The bridge makes 18 V pulses of one polarity, and L1 and C1\\naverage them. M2 does the same the other way round. In the gaps both drains sit at 12 V,\\nthe transformer voltage is zero, and L1's current falls through the bridge. Pulses last\\n16 µs of 20 µs: Vout = 18 V × 0.8 = 14.4 V ideal, 13.7 V measured.","explain":true},
+    {"kind":"text","at":[40,34],"text":"WATCH: V drain A and V drain B alternate between 0 V and 24\\nV and both sit at 12 V in the gaps. V out settles at 13.7 V\\nafter about 1 ms (13.4 V at the end of the default run). I\\nL1 runs from 1.06 A to 1.67 A.\\n\\nTRY: set VGA and VGB width to 5 µs (25 %). V out falls to\\n8.45 V (18 V × 10 / 20 = 9 V ideal).","explain":true},
+    {"kind":"text","at":[40,22],"text":"The centre tap sits on 12 V. M1\\nand M2 each pull one end to\\nground, so the core is driven both\\nways. RN and CN (33 Ω, 1 nF)\\nabsorb the spike when a drain is\\nreleased.","explain":true},
+    {"kind":"text","at":[2,28],"text":"VGA and VGB switch each transistor\\non for 8 µs of every 20 µs (40 %,\\n50 kHz). The 2 µs gap between them\\nstops both pulling at once.","explain":true},
+    {"kind":"text","at":[58,12],"text":"D1 to D4 form a bridge\\nrectifier. L1 and C1 smooth it\\nfor RL (10 Ω): 1.4 A.","explain":true}
+  ]
+}
+`;export{e as default};

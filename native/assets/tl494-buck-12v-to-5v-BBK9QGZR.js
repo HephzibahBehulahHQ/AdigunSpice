@@ -1,0 +1,64 @@
+var e=`{
+  "bsc": 1,
+  "name": "TL494 voltage-mode buck 12 V to 5 V",
+  "category": "Power management",
+  "description": "U1 (TL494-class voltage-mode PWM, 100 kHz) compares COMP with its 2 V sawtooth: the duty is (COMP − 0.5 V) / 2 V. S1 (the switch it drives) chops 12 V, D1 freewheels and L1/C1 average it to 5 V for the 5 Ω load. The error amplifier integrates FB − 0.8 V on CC (680 nF, a slow loop that stays below the 2.3 kHz LC resonance). The reference ramps up over 1 ms (soft start). V out reaches 5.0 V in about 6 ms without overshoot.",
+  "sim": {"dt":1e-7,"speed":0.001,"vRange":14,"simulate":{"stop":0.008,"maxStep":2e-7}},
+  "parts": [
+    {"id":"VIN","type":"vdc","pins":[[2,7],[2,11]],"p":{"v":12}},
+    {"id":"GND1","type":"gnd","pins":[[2,14]]},
+    {"id":"U1","type":"pwmctl","variant":"vmode","pins":[[9,5],[12,18],[9,7],[9,9],[15,9],[15,11],[9,11],[9,13],[9,15]],"p":{"fsw":100000,"vref":0.8}},
+    {"id":"GND2","type":"gnd","pins":[[12,19]]},
+    {"id":"GND3","type":"gnd","pins":[[16,9]]},
+    {"id":"S1","type":"vswitch","pins":[[22,4],[26,4],[23,6],[25,6]],"p":{"ron":0.05,"roff":10000000,"von":6,"voff":5}},
+    {"id":"GND4","type":"gnd","pins":[[25,7]]},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[28,10],[28,6]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"GND5","type":"gnd","pins":[[28,12]]},
+    {"id":"L1","type":"ind","pins":[[29,4],[33,4]],"p":{"l":0.000047,"dcr":0.02}},
+    {"id":"C1","type":"cap","pins":[[34,6],[34,10]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"GND6","type":"gnd","pins":[[34,12]]},
+    {"id":"RL","type":"res","pins":[[37,6],[37,10]],"p":{"r":5}},
+    {"id":"GND7","type":"gnd","pins":[[37,12]]},
+    {"id":"R1","type":"res","pins":[[40,5],[40,9]],"p":{"r":52500}},
+    {"id":"R2","type":"res","pins":[[40,11],[40,15]],"p":{"r":10000}},
+    {"id":"GND8","type":"gnd","pins":[[40,16]]},
+    {"id":"CC","type":"cap","pins":[[4,21],[4,25]],"p":{"c":6.8e-7}},
+    {"id":"GND9","type":"gnd","pins":[[4,26]]}
+  ],
+  "wires": [
+    [2,4,2,7], [2,11,2,14], [8,5,9,5], [8,7,9,7], [8,9,9,9], [8,11,9,11],
+    [8,13,9,13], [8,15,9,15], [15,9,16,9], [15,11,16,11], [12,18,12,19], [20,4,22,4],
+    [23,6,23,8], [25,6,25,7], [26,4,28,4], [28,4,28,6], [28,10,28,12], [28,4,29,4],
+    [33,4,34,4], [34,4,34,6], [34,10,34,12], [37,4,37,6], [37,10,37,12], [34,4,37,4],
+    [40,4,40,5], [40,9,40,10], [37,4,40,4], [40,10,40,11], [40,15,40,16], [40,10,41,10],
+    [4,20,4,21], [4,25,4,26], [16,11,23,11], [23,11,23,8]
+  ],
+  "labels": [
+    {"name":"VCC","at":[2,4]},
+    {"name":"VCC","at":[8,5]},
+    {"name":"FB","at":[8,7]},
+    {"name":"COMP","at":[8,9]},
+    {"name":"SS","at":[8,11]},
+    {"name":"VCC","at":[8,13]},
+    {"name":"RT","at":[8,15]},
+    {"name":"GATE","at":[16,11]},
+    {"name":"VCC","at":[20,4]},
+    {"name":"SW","at":[28,4]},
+    {"name":"VOUT","at":[34,4]},
+    {"name":"FB","at":[41,10]},
+    {"name":"COMP","at":[4,20]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[34,4]},
+    {"label":"SW","kind":"v","at":[28,4]},
+    {"label":"COMP","kind":"v","at":[4,20]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[16,16],"text":"WHAT IT DOES: steps 12 V down to a regulated 5 V for a 5 Ω load (1 A), with a PWM\\ncontroller that watches the output and adjusts how long the switch stays on.\\n\\nHOW IT WORKS: U1 makes a 100 kHz ramp from 0.5 V to 2.5 V. S1 is on while the ramp is\\nbelow COMP, so the on-time fraction is (COMP-0.5)/2: 43.5 % at COMP = 1.37 V. With S1\\non, SW is at 12 V and the current in L1 climbs. With S1 off, L1 keeps its current\\nflowing, pulls SW just below 0 V until D1 conducts, and the current falls. L1 and C1\\naverage this: 43.5 % of 12 V is 5.2 V, less losses, 5.00 V. R1 and R2 give 0.8 V at FB\\nwhen Vout = 5 V. The error amplifier compares FB with 0.8 V and charges or discharges\\nCC, which moves COMP: Vout low, COMP rises and the pulses widen. Vout high, the\\nopposite. COMP stops at the value that gives FB = 0.8 V. The reference ramps up over 1\\nms (the controller's own soft start) for a gentle start.\\n\\nWATCH: V SW is a 0 to 12 V square wave, high 43.5 % of each 10 µs. I L1 is a triangle\\nfrom 0.68 A to 1.32 A around 1 A. V out reaches 5.0 V at 5.5 ms with no overshoot and\\nthen shows 14 mV of ripple. COMP settles at 1.371 V.\\n\\nTRY: set VIN to 9 V. The loop raises COMP to 1.65 V and the duty to 57.6 %, and V out\\nstays at 5.00 V.","explain":true},
+    {"kind":"text","at":[16,30.5],"text":"U1 compares COMP with a 0.5 V\\nto 2.5 V ramp at 100 kHz. CC\\n(680 nF) makes the loop slow\\nand stable. The controller\\nsoft-starts itself in 1 ms and\\nsets its own 100 kHz clock\\n(its SS and RT pins are not\\nused).","explain":true},
+    {"kind":"text","at":[14.5,-0.5],"text":"S1 chops 12 V. L1 (47 µH) and\\nC1 (100 µF) average it. When\\nS1 opens, D1 carries the L1\\ncurrent. D = 5/12 = 42 %, plus\\nlosses = 43.5 %.","explain":true},
+    {"kind":"text","at":[19,10],"text":"R1 and R2 give FB = 0.8 V when\\nVout = 5 V. RL (5 Ω) draws 1 A.","explain":true}
+  ]
+}
+`;export{e as default};

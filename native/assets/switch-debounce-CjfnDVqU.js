@@ -1,0 +1,44 @@
+var e=`{
+  "bsc": 1,
+  "name": "Switch debouncing: RC filter + Schmitt trigger",
+  "category": "Digital and mixed",
+  "description": "V1 imitates a bouncing switch contact: it chatters between 0 and 5 V for 2 ms before it settles. R1-C1 smooth the chatter and the comparator with hysteresis (U1, thresholds about 1.7 V and 3.3 V) turns the slow edge into one clean transition.",
+  "sim": {"dt":2e-7,"speed":0.002,"vRange":5,"simulate":{"stop":0.02,"maxStep":0.000001}},
+  "parts": [
+    {"id":"V1","type":"vpwl","pins":[[4,9],[4,13]],"p":{"points":[[0,0],[0.002,0],[0.00205,5],[0.0023,0],[0.0025,5],[0.0029,0],[0.0031,5],[0.0034,0],[0.0035,5],[0.0038,1],[0.0039,5],[0.012,5],[0.01205,0],[0.0123,5],[0.0126,0],[0.0128,4],[0.0131,0],[0.0133,5],[0.0135,0],[0.02,0]]}},
+    {"id":"R1","type":"res","pins":[[7,6],[11,6]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[12,9],[12,13]],"p":{"c":1e-7}},
+    {"id":"U1","type":"comparator","pins":[[16,6],[16,8],[22,7],[19,9],[19,5]],"p":{"hyst":1.6,"tpd":0.000001}},
+    {"id":"VTH","type":"vdc","pins":[[14,10],[14,14]],"p":{"v":2.5}},
+    {"id":"GND1","type":"gnd","pins":[[19,3]]},
+    {"id":"VDD","type":"vdc","pins":[[28,10],[28,14]],"p":{"v":5}},
+    {"id":"GND2","type":"gnd","pins":[[8,16]]}
+  ],
+  "wires": [
+    [4,6,4,9], [4,13,4,16], [4,6,6,6], [6,6,7,6], [11,6,12,6], [12,6,12,9],
+    [12,13,12,16], [12,6,16,6], [14,8,16,8], [14,8,14,10], [14,14,14,16], [19,9,19,10],
+    [19,3,19,5], [22,7,25,7], [28,7,28,10], [28,14,28,16], [4,16,8,16], [8,16,12,16],
+    [12,16,14,16], [14,16,28,16]
+  ],
+  "labels": [
+    {"name":"V5","at":[19,10]},
+    {"name":"V5","at":[28,7]},
+    {"name":"CLEAN","at":[25,7]},
+    {"name":"CONTACT","at":[4,6]},
+    {"name":"RC","at":[12,6]}
+  ],
+  "probes": [
+    {"label":"Contact","kind":"v","at":[4,6]},
+    {"label":"RC","kind":"v","at":[12,6]},
+    {"label":"Clean","kind":"v","at":[25,7]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[0.6,-10.9],"text":"WHAT IT DOES: cleans up a mechanical\\nswitch. When contacts close or open\\nthey bounce: they make and break\\nmany times in a few milliseconds,\\nand a logic input would count each\\nbounce as a press. This circuit\\nturns that burst into one clean\\nedge.","explain":true},
+    {"kind":"text","at":[11.7,-10.9],"text":"HOW IT WORKS: V1 imitates the contact, chattering between 0 V and 5 V.\\nR1 and C1 form a low-pass filter (time constant 1 ms), so C1 charges and\\ndischarges slowly and the voltage at RC cannot follow the fast chatter:\\nit only rises when the contact is mostly high for a while. The\\ncomparator U1 then decides. Its threshold is VTH (2.5 V), but it has\\nhysteresis, which means it uses two thresholds: RC must climb above\\nabout 3.3 V to make CLEAN go high, and must fall below about 1.7 V to\\nmake it go low. A bounce that drags RC back a little cannot cross both,\\nso it cannot make CLEAN flicker.\\nExample: the contact closes at 2.0 ms and chatters until 3.9 ms. At 3.3\\nms RC is only 1.93 V, below 3.3 V, so CLEAN is still 0 V. After the last\\nbounce RC keeps charging and crosses 3.3 V at 4.4 ms: CLEAN rises once.\\nOpening starts at 12 ms, and RC falls below 1.7 V at 14.0 ms: CLEAN\\nfalls once.","explain":true},
+    {"kind":"text","at":[31.9,-10.9],"text":"WATCH: Contact crosses 2.5 V 16 times, but CLEAN\\nhas just two edges, up at 4.4 ms and down at\\n14.0 ms. CLEAN trails the last bounce by about\\n0.5 ms each time: that delay is the price of the\\nfiltering.\\n\\nTRY: change C1 from 100 nF to 10 nF. The filter\\nis now ten times faster (time constant 0.1 ms)\\nand RC follows the chatter, so CLEAN chatters\\ntoo: it makes 8 edges instead of 2, the first at\\n2.5 ms. With 200 nF there are still 2 edges, at\\n5.3 ms and 15.0 ms, just later.","explain":true},
+    {"kind":"text","at":[1,0],"text":"V1 imitates a bouncing\\nswitch: it chatters\\nfrom 2.0 to 3.9 ms\\n(closing) and from\\n12.0 to 13.5 ms\\n(opening).","explain":true},
+    {"kind":"text","at":[5.3,11],"text":"R1 and C1 smooth\\nthe chatter: RC\\nrises and falls\\nslowly.","explain":true},
+    {"kind":"text","at":[30.5,10],"text":"U1 switches CLEAN high only above\\n3.3 V and low only below 1.7 V\\n(hysteresis around VTH, 2.5 V), so\\none more bounce cannot flip it\\nback.","explain":true}
+  ]
+}
+`;export{e as default};

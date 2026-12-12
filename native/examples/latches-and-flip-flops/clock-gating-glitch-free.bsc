@@ -1,0 +1,56 @@
+{
+  "bsc": 1,
+  "name": "Glitch-free clock gating with a latch",
+  "category": "Latches and flip-flops",
+  "description": "Switching a clock off with a plain AND gate chops the clock into a runt pulse whenever EN changes while CLK is high (GCLK_BAD). Passing EN through a latch that is transparent only while CLK is low (GCLK_OK) keeps every gated pulse whole.",
+  "sim": {"dt":0.000001,"speed":0.0001,"vRange":5,"simulate":{"stop":0.001,"maxStep":0.000002}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[9,12],[9,16]],"p":{"vlo":0,"vhi":5,"freq":10000}},
+    {"id":"VE","type":"vsquare","pins":[[9,21],[9,25]],"p":{"vlo":0,"vhi":5,"freq":1550}},
+    {"id":"GB","type":"gate","variant":"and2","pins":[[17,13],[17,15],[23,14]]},
+    {"id":"NC","type":"gate","variant":"inv","pins":[[15,24],[21,24]]},
+    {"id":"ND","type":"gate","variant":"inv","pins":[[27,24],[33,24]]},
+    {"id":"N1","type":"gate","variant":"nand2","pins":[[39,29],[39,31],[45,30]]},
+    {"id":"N2","type":"gate","variant":"nand2","pins":[[39,35],[39,37],[45,36]]},
+    {"id":"N3","type":"gate","variant":"nand2","pins":[[51,29],[51,31],[57,30]],"p":{"tpd":8e-9}},
+    {"id":"N4","type":"gate","variant":"nand2","pins":[[51,35],[51,37],[57,36]],"p":{"tpd":1.2e-8}},
+    {"id":"GO","type":"gate","variant":"and2","pins":[[63,29],[63,31],[69,30]]},
+    {"id":"GND1","type":"gnd","pins":[[9,17]]},
+    {"id":"GND2","type":"gnd","pins":[[9,26]]}
+  ],
+  "wires": [
+    [9,16,9,17], [9,25,9,26], [23,14,25,14], [69,30,71,30], [45,30,46,30], [46,29,46,30],
+    [46,29,51,29], [45,36,46,36], [46,35,46,36], [46,35,51,35], [50,31,51,31], [50,31,50,33],
+    [50,33,58,33], [58,33,58,36], [57,36,58,36], [33,24,34,24], [34,24,34,35], [34,35,39,35],
+    [57,30,58,30], [58,30,58,31], [58,31,59,31], [59,31,63,31], [59,31,59,39], [50,39,59,39],
+    [50,37,50,39], [50,37,51,37], [21,24,22,24], [22,24,22,31], [22,31,33,31], [33,31,39,31],
+    [33,31,33,37], [33,37,39,37], [9,20,9,21], [9,20,10,20], [10,15,10,20], [10,15,17,15],
+    [10,20,10,21], [10,21,23,21], [23,21,23,22], [23,22,23,24], [23,24,27,24], [23,22,35,22],
+    [35,22,35,29], [35,29,39,29], [9,11,9,12], [9,11,10,11], [10,11,10,13], [10,13,14,13],
+    [14,13,17,13], [14,13,14,20], [14,20,14,24], [14,24,15,24], [14,20,57,20], [57,20,57,29],
+    [57,29,63,29]
+  ],
+  "labels": [
+    {"name":"GCLK_BAD","at":[25,14]},
+    {"name":"GCLK_OK","at":[71,30]},
+    {"name":"LQ","at":[57,30]},
+    {"name":"EN","at":[9,21]},
+    {"name":"CLK","at":[9,12]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[9,12]},
+    {"label":"EN","kind":"v","at":[9,21]},
+    {"label":"LQ","kind":"v","at":[57,30]},
+    {"label":"GCLK_BAD","kind":"v","at":[25,14]},
+    {"label":"GCLK_OK","kind":"v","at":[71,30]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[9,0],"text":"WHAT IT DOES: switches a clock on and off with an enable\nsignal EN, and shows why a plain AND gate does it badly.\nGCLK_BAD is CLK AND EN. GCLK_OK is CLK AND a latched copy of\nEN, and it never produces a clipped pulse.","explain":true},
+    {"kind":"text","at":[31.06,0],"text":"HOW IT WORKS: EN changes at random moments, but a clock pulse\nmust be either all there or not there at all. With the plain\nAND gate GB, if EN falls while CLK is high, the output drops\nat once and the pulse is cut short. A runt like that can\ntrigger a flip-flop falsely. The fix is to hold EN steady for\nas long as CLK is high. N1 to N4 (with the inverters NC and\nND) are a latch, a memory bit, that is open only while CLK is\nlow. When CLK is low its inverse is high, so N1 and N2 pass EN\nand its inverse into the cross-coupled pair N3 and N4, and LQ\nfollows EN. When CLK rises, N1 and N2 both output 1, which\ntells N3 and N4 to keep their value, so LQ cannot change until\nCLK falls again. GO then ANDs CLK with LQ.\nExample: EN falls at 0.3225 ms, 22 µs after CLK rose at 0.300\nms. GB drops GCLK_BAD at once, so that pulse is 22 µs wide\ninstead of 50 µs. N1 and N2 are blocked, so LQ stays 1 and\nGCLK_OK stays high until CLK falls at 0.350 ms. Only then does\nLQ follow EN down to 0, so the next pulse is skipped whole.","explain":true},
+    {"kind":"text","at":[53.12,0],"text":"WATCH: GCLK_BAD has a 22.6 µs runt at 0.30 ms and a 4.8 µs\nrunt at 0.645 ms, where EN rises 45 µs into a pulse. Every\nGCLK_OK pulse is exactly 50 µs wide: three pulses, a gap, then\nthree more starting at 0.70 ms. LQ changes only just after CLK\nfalls (0.35 ms and 0.65 ms). GCLK_OK has no first pulse\nbecause LQ starts at 0 until CLK has gone low once.\n\nTRY: set VE freq to 2.3k. GCLK_BAD now gets runts 17 µs and 15\nµs wide, while every GCLK_OK pulse is still 50 µs.","explain":true},
+    {"kind":"text","at":[9,30],"text":"VC is the clock (10 kHz). VE is the\nenable (1.55 kHz), which is not in\nstep with the clock, so it changes\nat any point in a pulse.","explain":true},
+    {"kind":"text","at":[37,13],"text":"GB is the plain AND gate: GCLK_BAD is\nhigh whenever CLK and EN are both high,\nso it follows EN even in the middle of a\npulse.","explain":true},
+    {"kind":"text","at":[27,40.5],"text":"N1 to N4, with the inverters NC and ND: a latch that follows\nEN only while CLK is low and holds it while CLK is high.","explain":true},
+    {"kind":"text","at":[62,38],"text":"GO: CLK AND LQ. LQ never\nchanges while CLK is high,\nso GO's pulses are whole.","explain":true}
+  ]
+}

@@ -1,0 +1,55 @@
+var e=`{
+  "bsc": 1,
+  "name": "Buck converter IC 12 V to 3.3 V with a load step",
+  "category": "Power management",
+  "description": "U1 (an MP1584-class buck with internal switch) regulates FB to 0.8 V, so R1/R2 set 0.8 × (1 + 31.6k/10k) = 3.33 V. D1 catches the inductor current while the switch is off. CBST powers the high-side driver. At 4 ms S1 steps the load from 0.5 A to 0.8 A: V out dips while the inductor current ramps up to the new load, and the regulator brings it back to 3.3 V within about 0.5 ms (3.09 V at the lowest, 0.1 ms after the step). The run starts from the regulated DC state, so the 1 ms soft start of U1 is not visible.",
+  "sim": {"dt":2e-8,"speed":0.001,"vRange":12,"simulate":{"stop":0.008,"maxStep":5e-8}},
+  "parts": [
+    {"id":"VIN","type":"vdc","pins":[[2,8],[2,12]],"p":{"v":12}},
+    {"id":"CIN","type":"cap","pins":[[6,8],[6,12]],"p":{"c":0.000022,"esr":0.01}},
+    {"id":"U1","type":"buckic","variant":"async","pins":[[11,9],[17,9],[14,15],[17,11],[11,11],[14,5]],"p":{"vref":0.8,"fsw":500000,"ilim":3,"ss_time":0.001,"ripple":1}},
+    {"id":"CBST","type":"cap","pins":[[15,3],[19,3]],"p":{"c":1e-7}},
+    {"id":"D1","type":"diode","variant":"schottky","pins":[[20,16],[20,12]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":60,"cj0":1.1e-10}},
+    {"id":"L1","type":"ind","pins":[[21,9],[25,9]],"p":{"l":0.00001,"dcr":0.02}},
+    {"id":"COUT","type":"cap","pins":[[26,12],[26,16]],"p":{"c":0.000047,"esr":0.005}},
+    {"id":"R1","type":"res","pins":[[29,9],[29,13]],"p":{"r":31600}},
+    {"id":"R2","type":"res","pins":[[29,14],[29,18]],"p":{"r":10000}},
+    {"id":"RL1","type":"res","pins":[[32,12],[32,16]],"p":{"r":6.6}},
+    {"id":"S1","type":"vswitch","pins":[[38,11],[38,15],[36,12],[36,14]],"p":{"von":1,"voff":0,"ron":0.01,"roff":1000000000}},
+    {"id":"RL2","type":"res","pins":[[38,16],[38,20]],"p":{"r":11}},
+    {"id":"VS1","type":"vpwl","pins":[[35,12],[35,16]],"p":{"points":[[0,0],[0.004,0],[0.004001,5],[0.008,5]]}},
+    {"id":"GND1","type":"gnd","pins":[[36,16]]},
+    {"id":"GND2","type":"gnd","pins":[[38,21]]},
+    {"id":"GND3","type":"gnd","pins":[[24,18]]}
+  ],
+  "wires": [
+    [2,2,2,8], [2,12,2,18], [2,2,6,2], [6,2,9,2], [9,2,9,9], [9,9,11,9],
+    [6,2,6,8], [6,12,6,18], [9,11,11,11], [9,9,9,11], [14,15,14,18], [14,3,14,5],
+    [14,3,15,3], [19,3,20,3], [20,3,20,9], [17,9,20,9], [20,9,20,12], [20,16,20,18],
+    [20,9,21,9], [25,9,26,9], [26,9,29,9], [29,9,32,9], [32,9,38,9], [26,9,26,12],
+    [26,16,26,18], [29,13,29,14], [17,11,18,11], [32,9,32,12], [32,16,32,18], [38,9,38,11],
+    [38,15,38,16], [38,20,38,21], [35,12,36,12], [36,14,36,16], [35,16,36,16], [2,18,6,18],
+    [6,18,14,18], [14,18,20,18], [20,18,24,18], [24,18,26,18], [26,18,29,18], [29,18,32,18]
+  ],
+  "labels": [
+    {"name":"FB","at":[29,13]},
+    {"name":"FB","at":[18,11]},
+    {"name":"SW","at":[20,9]},
+    {"name":"VOUT","at":[32,9]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[32,9]},
+    {"label":"SW","kind":"v","at":[20,9]},
+    {"label":"FB","kind":"v","at":[29,13]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-12],"text":"WHAT IT DOES: steps 12 V down to 3.3 V and holds it when the load jumps from 0.5 A to\\n0.8 A. The switch and the control loop are inside the buck IC U1.\\n\\nHOW IT WORKS: U1 connects SW to 12 V for about 30 % of every 2 µs (500 kHz) and for the\\nrest lets it fall to just below ground. While SW is at 12 V there is 8.7 V across L1, so\\nits current climbs and charges COUT. When the switch opens, L1 keeps its current flowing\\nand pulls SW below ground until D1 conducts and carries that current to the output. The\\ncurrent in L1 falls. L1 and COUT smooth the pulses into 3.33 V. R1 and R2 feed Vout/4.16\\nback to FB and U1 compares it with 0.8 V: if Vout sags U1 keeps the switch on longer, if\\nit rises, shorter. It settles where FB = 0.8 V: 0.8x(1+31.6k/10k) = 3.33 V.\\n\\nWATCH: V out is 3.33 V with 3.5 mV of ripple. I L1 is a triangle from 0.25 A to 0.76 A\\n(0.5 A average). At 4 ms V out dips to about 3.06 V, the pulses widen, I L1 averages 0.8\\nA, and V out is back at 3.33 V within 0.5 ms.\\n\\nTRY: set U1 fsw to 250 kHz. Each cycle is twice as long, so the L1 ripple doubles to\\n1.03 A and the V out ripple grows from 3.5 mV to 12 mV.","explain":true},
+    {"kind":"text","at":[2,19],"text":"U1 is the buck IC: it turns its internal switch on and\\noff, and adjusts the on-time until FB reads 0.8 V. Its\\ncurrent limit is set to 3 A, well above this circuit's\\n1.06 A peak.","explain":true},
+    {"kind":"text","at":[21,2.5],"text":"CBST (100 nF) is charged from\\nthe 12 V input while SW is\\nlow. It rides up with SW and\\ngives the high-side switch the\\ngate voltage above 12 V that\\nit needs.","explain":true},
+    {"kind":"text","at":[25.5,19],"text":"When the switch opens,\\nL1 keeps pushing its\\ncurrent and drives SW\\nbelow 0 V. D1 gives\\nthat current a path\\nfrom ground.","explain":true},
+    {"kind":"text","at":[29.5,4],"text":"R1 and R2 feed back 1/4.16\\nof Vout: FB = 0.8 V when\\nVout = 3.33 V.","explain":true},
+    {"kind":"text","at":[31,0.5],"text":"RL1 (6.6 Ω) draws 0.5 A. At\\n4 ms VS1 closes S1 and RL2\\n(11 Ω) adds 0.3 A: 0.8 A in\\ntotal.","explain":true}
+  ]
+}
+`;export{e as default};

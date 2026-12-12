@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "DPDT relay reversing a DC motor",
+  "category": "Electromechanical",
+  "description": "The two poles of K1 swap the motor leads between +12 V and ground. Every 0.4 s Q1 energises the coil and the motor runs the other way: watch the motor current jump to a large negative value (plug braking, back-EMF adds to the supply) and the speed reverse through zero. D1 clamps the coil at turn-off. RS + CS absorb the motor inductance current while the contacts travel (delete them to see a 170 V spike).",
+  "sim": {"dt":0.00002,"speed":0.1,"vRange":12,"simulate":{"stop":1.2,"maxStep":0.0001}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[2,12],[2,16]],"p":{"v":12}},
+    {"id":"K1","type":"relay","variant":"dpdt","pins":[[12,9],[12,15],[16,15],[17,9],[15,9],[20,15],[21,9],[19,9]],"p":{"vcoil":12,"rcoil":400,"ron":0.05,"t_op":0.006,"t_rel":0.004}},
+    {"id":"D1","type":"diode","variant":"signal","pins":[[9,15],[9,9]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"Q1","type":"npn","pins":[[12,17],[9,19],[12,21]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"RB","type":"res","pins":[[5,19],[9,19]],"p":{"r":2200}},
+    {"id":"VIN","type":"vpulse","pins":[[5,19],[5,23]],"p":{"v1":0,"v2":5,"delay":0.4,"rise":0.00001,"fall":0.00001,"width":0.4,"period":0.8}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[15,7]]},
+    {"id":"GND3","type":"gnd","pins":[[21,7]]},
+    {"id":"M1","type":"dcmotor","variant":"brushed","pins":[[16,19],[20,19]],"p":{"v_rated":12,"rpm_noload":6000,"i_stall":2,"i_noload":0.1,"tau_mech":0.05}},
+    {"id":"RS","type":"res","pins":[[16,22],[18,22]],"p":{"r":47}},
+    {"id":"CS","type":"cap","pins":[[18,22],[20,22]],"p":{"c":0.000001}}
+  ],
+  "wires": [
+    [2,5,2,12], [2,16,2,23], [12,7,12,9], [9,9,12,9], [9,15,12,15], [12,15,12,17],
+    [12,21,12,23], [2,23,5,23], [5,23,8,23], [8,23,12,23], [17,7,17,9], [15,7,15,9],
+    [21,7,21,9], [19,7,19,9], [16,15,16,19], [20,15,20,19], [16,19,16,22], [20,19,20,22]
+  ],
+  "labels": [
+    {"name":"V12","at":[2,5]},
+    {"name":"V12","at":[12,7]},
+    {"name":"V12","at":[17,7]},
+    {"name":"V12","at":[19,7]},
+    {"name":"MA","at":[16,19]},
+    {"name":"MB","at":[20,19]}
+  ],
+  "probes": [
+    {"label":"Motor A","kind":"v","at":[16,19]},
+    {"label":"Motor B","kind":"v","at":[20,19]},
+    {"label":"I motor","kind":"i","part":"M1"},
+    {"label":"I coil","kind":"i","part":"K1","pin":0}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30.4,4.86],"text":"WHAT IT DOES: reverses a DC motor every 0.4 s with a DPDT relay (two switches\\nmoved together by one coil), switched by a 5 V logic signal.\\n\\nHOW IT WORKS: a DC motor turns whichever way its supply polarity pushes it. K1's\\ntwo contacts connect the motor leads either MA to ground and MB to 12 V, or the\\nother way round. When VIN goes high, RB passes about 2 mA into Q1, so Q1 turns\\non and 30 mA flows through K1's coil. About 6 ms later the contacts swing over\\nand the motor's polarity flips. The motor is still spinning the old way and,\\nbecause a spinning motor acts like a generator (its back-EMF), it makes nearly\\n12 V that now adds to the supply instead of opposing it. So the current jumps to\\na large 3.8 A the other way. That brakes the motor, which then reverses and\\nspeeds up as the current falls.\\n\\nWATCH: I motor sits at 0.1 A, jumps to 3.8 A at each flip, then settles back to\\n0.1 A in the new direction about 0.3 s later. MA and MB swap between 0 V and 12\\nV. For about 4 ms while the contacts move, the motor is connected to neither\\nside.\\n\\nTRY: set RS to 1G, which removes the snubber. MA and MB then spike to about +275\\nV and -260 V at each flip.","explain":true},
+    {"kind":"text","at":[3,25.5],"text":"VIN is the logic signal. RB limits Q1's\\nbase current, and Q1 acts as the switch\\nthat lets the coil current flow.","explain":true},
+    {"kind":"text","at":[2.5,6.6],"text":"When Q1 turns off,\\nthe coil's current\\nhas to go\\nsomewhere. D1 gives\\nit a loop so the\\ncollector does not\\nspike.","explain":true},
+    {"kind":"text","at":[14.5,25.5],"text":"While the contacts travel, the\\nmotor's winding (an inductor) is\\nconnected to nothing, and its\\ncurrent would cause a huge spike.\\nRS and CS give it a place to go.","explain":true},
+    {"kind":"text","at":[23,5.5],"text":"K1 at rest connects MA\\nto ground and MB to 12\\nV. Energised, it swaps\\nthem.","explain":true}
+  ]
+}
+`;export{e as default};

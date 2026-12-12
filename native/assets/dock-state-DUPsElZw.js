@@ -1,0 +1,1 @@
+import{a as e}from"./signals.module-B_aG1ssK.js";import{k as t}from"./ui-CIrBqypM.js";var n=e(`none`);t(`dockTab`,n,e=>[`none`,`logic`,`console`,`diagnostics`,`activity`,`modules`].includes(e));export{n as t};

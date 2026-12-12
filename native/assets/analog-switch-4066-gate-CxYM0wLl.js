@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "4066 analog switch gating a signal",
+  "category": "Interface",
+  "description": "One switch of a CD4066 passes the 1 kHz sine (2.5 V ± 2 V) from Y0 to Z0 while its control C0 is high and opens while C0 is low, chopping the signal into 2.5 ms bursts at 200 Hz. In the on-state the about 100 Ω switch and the 10 kΩ load form a divider, so V out is about 1 % smaller than V in. The other three switches are off (control tied low).",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":5,"simulate":{"stop":0.012,"maxStep":0.000005}},
+  "parts": [
+    {"id":"U1","type":"amux","variant":"spst_quad","pins":[[8,9],[20,9],[10,19],[8,11],[20,11],[12,19],[8,13],[20,13],[14,19],[8,15],[20,15],[16,19],[14,5],[18,19]],"p":{"ron":100,"family":"cd4000"}},
+    {"id":"GND1","type":"gnd","pins":[[18,21]]},
+    {"id":"VIN","type":"vsin","pins":[[4,9],[4,13]],"p":{"amp":2,"freq":1000,"offset":2.5}},
+    {"id":"GND2","type":"gnd","pins":[[4,13]]},
+    {"id":"RL","type":"res","pins":[[24,10],[24,14]],"p":{"r":10000}},
+    {"id":"GND3","type":"gnd","pins":[[24,15]]},
+    {"id":"VCC","type":"vdc","pins":[[30,5],[30,9]],"p":{"v":5}},
+    {"id":"GND4","type":"gnd","pins":[[30,11]]},
+    {"id":"VG","type":"vpulse","pins":[[34,5],[34,9]],"p":{"v1":0,"v2":5,"rise":1e-7,"fall":1e-7,"width":0.0025,"period":0.005}},
+    {"id":"GND5","type":"gnd","pins":[[34,11]]}
+  ],
+  "wires": [
+    [12,19,12,21], [14,19,14,21], [16,19,16,21], [18,19,18,21], [12,21,14,21], [14,21,16,21],
+    [16,21,18,21], [10,19,10,23], [4,9,8,9], [20,9,24,9], [24,9,24,10], [24,14,24,15],
+    [30,3,30,5], [30,9,30,11], [34,3,34,5], [34,9,34,11]
+  ],
+  "labels": [
+    {"name":"V5","at":[14,5]},
+    {"name":"GATE","at":[10,23]},
+    {"name":"Y1","at":[8,11]},
+    {"name":"Y2","at":[8,13]},
+    {"name":"Y3","at":[8,15]},
+    {"name":"Z1","at":[20,11]},
+    {"name":"Z2","at":[20,13]},
+    {"name":"Z3","at":[20,15]},
+    {"name":"V5","at":[30,3]},
+    {"name":"GATE","at":[34,3]},
+    {"name":"IN","at":[4,9]},
+    {"name":"OUT","at":[24,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,9]},
+    {"label":"V out","kind":"v","at":[24,9]},
+    {"label":"Gate","kind":"v","at":[34,3]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.4,-11.04],"text":"WHAT IT DOES: opens and closes a signal path with a control voltage, like a switch with\\nno moving parts. Here a 200 Hz control chops a 1 kHz sine wave into bursts.\\n\\nHOW IT WORKS: the CD4066 holds four analog switches. Each one connects its two ends when\\nits control pin is high and disconnects them when it is low. VIN is a 1 kHz sine riding\\non 2.5 V, because the chip can only pass voltages between 0 V and its 5 V supply. VG\\nmakes GATE high for 2.5 ms and low for 2.5 ms, so the switch is closed for half of every\\n5 ms. While it is closed, the signal reaches OUT through the switch's own 100 Ω, which\\nforms a divider with the 10 kΩ load RL: 10k/(10k+100) leaves OUT 1 percent smaller than\\nIN. While it is open, RL pulls OUT to 0 V. The other three switches have their controls\\ntied to ground, so they stay open.\\n\\nWATCH: V in swings between 0.5 V and 4.5 V all the time. V out follows it during the 2.5\\nms bursts (peak 4.45 V, 1 percent lower) and sits at about 0 V in between.\\n\\nTRY: set RL to 1k. The divider becomes 1k/(1k+100), and the burst peak falls from 4.45 V\\nto 4.02 V.","explain":true},
+    {"kind":"text","at":[2,15],"text":"VIN is the\\nsignal to be\\nswitched: a 1\\nkHz sine that\\nstays between\\n0.5 V and 4.5\\nV.","explain":true},
+    {"kind":"text","at":[20.5,18],"text":"U1 holds four switches. Switch\\n0 sits between Y0 (the input)\\nand Z0 (the output) and\\nfollows C0, which is GATE. The\\nother three controls are tied\\nto ground.","explain":true},
+    {"kind":"text","at":[25,10.2],"text":"RL is the load.\\nIt pulls OUT to\\n0 V when the\\nswitch is open,\\nand it forms a\\ndivider with the\\nclosed switch's\\n100 Ω.","explain":true},
+    {"kind":"text","at":[31.5,13],"text":"VG is the control. 5 V\\ncloses the switch, 0 V\\nopens it.","explain":true}
+  ]
+}
+`;export{e as default};

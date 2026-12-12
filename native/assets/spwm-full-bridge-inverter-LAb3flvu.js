@@ -1,0 +1,63 @@
+var e=`{
+  "bsc": 1,
+  "name": "Sine-PWM full-bridge inverter with LC output filter",
+  "category": "Power and drives",
+  "description": "Two comparators compare a 1 kHz sine (and its inverse) with a 200 kHz triangle and drive two complementary P/N MOSFET legs from 12 V. The legs' averages differ by 9.6 V peak at 1 kHz. The two 100 µH inductors and the 1 µF capacitor remove the switching, leaving a sine across the 16 Ω load that swings both polarities from a single 12 V rail. The two MOSFETs of a leg share one gate, so their thresholds (6.5 V, adding up to more than the rail) leave a gap where both are off. With ordinary 3 V thresholds both conducted for about 30 ns at every edge and the supply peaked at 42 A for a 2.9 W load.",
+  "sim": {"dt":2e-8,"speed":0.0004,"vRange":14,"simulate":{"stop":0.004,"maxStep":4e-8}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[52,30],[52,34]],"p":{"v":12}},
+    {"id":"VS","type":"vsin","pins":[[6,11],[6,15]],"p":{"amp":2.4,"freq":1000,"offset":6}},
+    {"id":"VT","type":"vfunc","pins":[[0,18],[0,22]],"p":{"wave":"triangle","freq":200000,"vpp":6,"levels":"custom","offset":6}},
+    {"id":"VS2","type":"vsin","pins":[[6,33],[6,37]],"p":{"amp":2.4,"freq":1000,"offset":6,"phase":180}},
+    {"id":"UA","type":"comparator","pins":[[17,11],[17,9],[23,10],[20,8],[20,12]],"p":{"tpd":5e-8}},
+    {"id":"UB","type":"comparator","pins":[[17,33],[17,31],[23,32],[20,30],[20,34]],"p":{"tpd":5e-8}},
+    {"id":"MP1","type":"pmos","variant":"power","pins":[[29,8],[26,6],[29,4]],"p":{"vto":-6.5,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"MN1","type":"nmos","variant":"power","pins":[[29,12],[26,14],[29,16]],"p":{"vto":6.5,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"MP2","type":"pmos","variant":"power","pins":[[29,30],[26,28],[29,26]],"p":{"vto":-6.5,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"MN2","type":"nmos","variant":"power","pins":[[29,34],[26,36],[29,38]],"p":{"vto":6.5,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"L1","type":"ind","pins":[[32,10],[36,10]],"p":{"l":0.0001}},
+    {"id":"L2","type":"ind","pins":[[32,32],[36,32]],"p":{"l":0.0001}},
+    {"id":"C1","type":"cap","pins":[[40,18],[40,22]],"p":{"c":0.000001}},
+    {"id":"RL","type":"res","pins":[[44,18],[44,22]],"p":{"r":16}},
+    {"id":"GND1","type":"gnd","pins":[[52,34]]},
+    {"id":"GND2","type":"gnd","pins":[[6,15]]},
+    {"id":"GND3","type":"gnd","pins":[[0,22]]},
+    {"id":"GND4","type":"gnd","pins":[[6,37]]},
+    {"id":"GND5","type":"gnd","pins":[[20,12]]},
+    {"id":"GND6","type":"gnd","pins":[[20,34]]},
+    {"id":"GND7","type":"gnd","pins":[[29,16]]},
+    {"id":"GND8","type":"gnd","pins":[[29,38]]}
+  ],
+  "wires": [
+    [23,6,26,6], [23,14,26,14], [23,6,23,10], [23,10,23,14], [29,8,29,10], [29,10,29,12],
+    [29,10,32,10], [29,3,29,4], [20,8,20,7], [6,11,17,11], [2,9,17,9], [23,28,26,28],
+    [23,36,26,36], [23,28,23,32], [23,32,23,36], [29,30,29,32], [29,32,29,34], [29,32,32,32],
+    [29,25,29,26], [20,30,20,29], [6,33,17,33], [2,31,17,31], [2,9,2,18], [2,18,2,31],
+    [0,18,2,18], [36,10,40,10], [40,10,44,10], [40,10,40,18], [44,10,44,18], [40,22,40,32],
+    [44,22,44,32], [36,32,40,32], [40,32,44,32], [52,29,52,30]
+  ],
+  "labels": [
+    {"name":"VCC","at":[29,3]},
+    {"name":"VCC","at":[20,7]},
+    {"name":"VCC","at":[29,25]},
+    {"name":"VCC","at":[20,29]},
+    {"name":"LEG_A","at":[29,10]},
+    {"name":"LEG_B","at":[29,32]},
+    {"name":"SINE_REF","at":[6,11]},
+    {"name":"VCC","at":[52,29]}
+  ],
+  "probes": [
+    {"label":"V sine ref","kind":"v","at":[6,11]},
+    {"label":"V leg A","kind":"v","at":[29,10]},
+    {"label":"V leg B","kind":"v","at":[29,32]},
+    {"label":"V out (A-B)","kind":"vd","at":[36,10],"ref":[36,32]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[52,2],"text":"WHAT IT DOES: makes a 1 kHz sine of 9.6 V peak across a 16 Ω load from a 12 V\\nsupply, by switching MOSFETs at 200 kHz (sine PWM).\\n\\nHOW IT WORKS: VS is a 1 kHz sine and VT a 200 kHz triangle. Comparator UA\\ncompares them, so its output is a train of pulses whose width is set by where\\nthe sine is. UB does the same with VS2, the inverted sine. Each comparator\\ndrives a complementary pair of MOSFETs (a P-channel over an N-channel with\\njoined gates): the leg's output is either 12 V or 0 V. The two legs have\\nopposite duty, so the voltage between them is a PWM wave whose average is the\\nsine. L1, L2 and C1 filter out the 200 kHz and leave the 1 kHz across RL.\\n\\nWATCH: LEG A and LEG B are 0 V and 12 V pulse trains with opposite duty. V out\\n(A-B) is a clean sine of ±9.5 V (0.60 A in the 16 Ω load). I V1 peaks at 1.1 A\\nand averages 0.27 A. The MOSFET thresholds are ±6.5 V, so while a gate crosses\\nthe middle one transistor of the leg has already turned off before the other\\nturns on, and the leg never shorts the supply.\\n\\nTRY: set MP1 and MP2 vto to -3 and MN1 and MN2 vto to 3, the old values: the\\nthresholds now add up to less than the 12 V rail, both transistors of a leg\\nconduct while the gate crosses between 3 V and 9 V, and I V1 shows spikes of 42\\nA (3.7 A on average for 2.9 W in the load).","explain":true},
+    {"kind":"text","at":[2,44],"text":"VS is a 1 kHz sine (6 V ±2.4 V), VS2 its\\nopposite. VT is a 200 kHz triangle (3 V to\\n9 V).","explain":true},
+    {"kind":"text","at":[14,44],"text":"UA and UB compare the\\nsines with the triangle.\\nThe pulse width follows\\nthe sine (modulation 2.4 /\\n3 = 0.8).","explain":true},
+    {"kind":"text","at":[28,44],"text":"MP1 / MN1 are leg A and\\nMP2 / MN2 leg B,\\ncomplementary pairs on the\\n12 V rail.","explain":true},
+    {"kind":"text","at":[44,44],"text":"L1, L2 (100 µH) and C1 (1 µF)\\nfilter at about 11 kHz. Across\\nRL (16 Ω): a sine of 9.6 V\\npeak, 0.6 A.","explain":true}
+  ]
+}
+`;export{e as default};

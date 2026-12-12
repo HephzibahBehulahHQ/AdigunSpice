@@ -1,0 +1,51 @@
+var e=`{
+  "bsc": 1,
+  "name": "NTC thermistor bridge with a differential amplifier",
+  "category": "Sensors",
+  "description": "A Wheatstone bridge of three 10 kΩ resistors and a 10 kΩ NTC thermistor is balanced at 25 degrees. At 40 degrees the NTC drops to about 5.3 kΩ, the bridge unbalances and an instrumentation amplifier with gain 3 turns the difference into a single-ended output of 2.3 V. The bridge makes the output zero at the reference temperature. The amplifier is a rail-to-rail type (output within 0.05 V of the supply rails, not the 1.2 V default, which would hold the output at 1.2 V for every temperature below about 31 degrees).",
+  "sim": {"dt":0.00001,"speed":0.0002,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.000025}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[10,12],[10,16]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[16,12],[16,16]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[16,20],[16,24]],"p":{"r":10000}},
+    {"id":"R3","type":"res","pins":[[22,12],[22,16]],"p":{"r":10000}},
+    {"id":"RT","type":"ntc","pins":[[22,20],[22,24]],"p":{"r25":10000,"beta":3950,"t_amb":40}},
+    {"id":"U1","type":"inamp","variant":"fixed","pins":[[28,21],[28,23],[30,27],[34,22],[31,17],[32,27]],"p":{"gain":3,"rail":0.05}},
+    {"id":"RD1","type":"res","pins":[[39,22],[42,22]],"p":{"r":4700}},
+    {"id":"D1","type":"led","pins":[[42,22],[46,22]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[10,17]]},
+    {"id":"GND2","type":"gnd","pins":[[16,25]]},
+    {"id":"GND3","type":"gnd","pins":[[22,25]]},
+    {"id":"GND4","type":"gnd","pins":[[30,28]]},
+    {"id":"GND5","type":"gnd","pins":[[32,28]]},
+    {"id":"GND6","type":"gnd","pins":[[47,23]]}
+  ],
+  "wires": [
+    [10,16,10,17], [16,24,16,25], [22,24,22,25], [30,27,30,28], [32,27,32,28], [46,22,47,22],
+    [47,22,47,23], [10,10,10,12], [16,10,16,12], [22,10,22,12], [31,15,31,17], [34,22,39,22],
+    [22,16,22,19], [22,19,22,20], [22,19,23,19], [23,19,23,23], [23,23,28,23], [16,16,16,18],
+    [16,18,16,20], [16,18,24,18], [24,18,24,21], [24,21,28,21]
+  ],
+  "labels": [
+    {"name":"VCC","at":[10,10]},
+    {"name":"VCC","at":[16,10]},
+    {"name":"VCC","at":[22,10]},
+    {"name":"VCC","at":[31,15]},
+    {"name":"OUT","at":[34,22]},
+    {"name":"B","at":[22,16]},
+    {"name":"A","at":[16,16]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[16,16]},
+    {"label":"B","kind":"v","at":[22,16]},
+    {"label":"OUT","kind":"v","at":[34,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[9.05,-1.39],"text":"WHAT IT DOES: turns the temperature of an NTC thermistor into a voltage that is zero near\\n25 degrees and grows as it gets warmer, using a bridge to remove the constant part.\\n\\nHOW IT WORKS: an NTC (negative temperature coefficient) thermistor is a resistor whose\\nresistance falls as it warms: 10 kΩ at 25 degrees, about 5.3 kΩ at 40. The bridge is two\\nvoltage dividers. R1 and R2 are equal, so A is always 2.5 V. R3 and the NTC make B = 5 V ×\\nRNTC / (R3 + RNTC): 2.5 V at 25 degrees, and 1.72 V at 40 degrees as RNTC falls. The\\nsignal is the difference between A and B, zero when balanced, and much smaller than the\\n2.5 V each carries. The instrumentation amplifier U1 amplifies just that difference by 3.\\n\\nWATCH: A is 2.5 V and B is 1.72 V. OUT is 3 × 0.78 V = 2.34 V. OUT follows the bridge down\\nto about 0.05 V (the amplifier is rail to rail): 0.06 V at 25 degrees, 1.0 V at 31 and 2.3\\nV at 40.\\n\\nTRY: set the thermistor's t_amb to 60. B falls to 0.99 V and OUT rises to 4.53 V.","explain":true},
+    {"kind":"text","at":[12.92,26.66],"text":"R1 and R2 are equal, so A\\nstays at 2.5 V whatever\\nthe temperature. It is the\\nreference side of the\\nbridge.","explain":true},
+    {"kind":"text","at":[24,15.8],"text":"The NTC side: RT falls as\\nit warms, so B falls below\\nA.","explain":true},
+    {"kind":"text","at":[32.44,25.86],"text":"U1 amplifies the difference\\nA minus B by 3.","explain":true},
+    {"kind":"text","at":[47.7,20.7],"text":"A light load\\non OUT,\\nstanding for\\nthe measuring\\ncircuit that\\nwill read it.","explain":true}
+  ]
+}
+`;export{e as default};

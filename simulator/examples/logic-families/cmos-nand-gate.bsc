@@ -1,0 +1,50 @@
+{
+  "bsc": 1,
+  "name": "CMOS NAND gate (4 transistors)",
+  "category": "Logic families",
+  "description": "Two parallel PMOS transistors pull the output up when either input is low. Two series NMOS transistors pull it down only when both inputs are high. A and B step through all four combinations and OUT follows the NAND truth table at full rail-to-rail levels.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[16,14],[16,18]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[16,23],[16,27]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[16,32],[16,36]],"p":{"v":5}},
+    {"id":"PA","type":"pmos","pins":[[25,18],[22,16],[25,14]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"PB","type":"pmos","pins":[[37,18],[34,16],[37,14]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"NA","type":"nmos","pins":[[29,26],[26,28],[29,30]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"NB","type":"nmos","pins":[[29,34],[26,36],[29,38]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"CL","type":"cap","pins":[[43,22],[43,26]],"p":{"c":1e-11}},
+    {"id":"GND1","type":"gnd","pins":[[16,19]]},
+    {"id":"GND2","type":"gnd","pins":[[16,28]]},
+    {"id":"GND3","type":"gnd","pins":[[16,37]]},
+    {"id":"GND4","type":"gnd","pins":[[30,39]]},
+    {"id":"GND5","type":"gnd","pins":[[43,27]]}
+  ],
+  "wires": [
+    [16,18,16,19], [16,27,16,28], [16,36,16,37], [29,38,30,38], [30,38,30,39], [43,26,43,27],
+    [16,30,16,32], [25,14,27,14], [37,14,39,14], [29,30,30,30], [30,30,30,34], [29,34,30,34],
+    [16,13,16,14], [16,13,17,13], [17,13,17,16], [17,16,21,16], [21,16,22,16], [21,16,21,28],
+    [21,28,26,28], [16,22,16,23], [16,22,17,22], [17,22,17,36], [17,36,26,36], [17,21,17,22],
+    [17,21,27,21], [27,16,27,21], [27,16,34,16], [25,18,26,18], [26,18,26,19], [26,19,30,19],
+    [30,19,38,19], [38,18,38,19], [37,18,38,18], [30,19,30,26], [29,26,30,26], [38,19,43,19],
+    [43,19,43,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[16,30]},
+    {"name":"VCC","at":[27,14]},
+    {"name":"VCC","at":[39,14]},
+    {"name":"A","at":[16,14]},
+    {"name":"B","at":[16,23]},
+    {"name":"Y","at":[25,18]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[16,14]},
+    {"label":"B","kind":"v","at":[16,23]},
+    {"label":"Y","kind":"v","at":[25,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[46,11],"text":"WHAT IT DOES: a NAND gate built from four transistors. Y is low\nonly when A and B are both high.\n\nHOW IT WORKS: Y is connected either to VCC or to ground, never\nto both. PA and PB (PMOS) are in parallel between VCC and Y: a\nPMOS conducts when its input is low, so either input low joins Y\nto 5 V. NA and NB (NMOS) are in series between Y and ground: an\nNMOS conducts when its input is high, and a series path needs\nboth, so Y reaches ground only if A and B are both high. For\nevery input combination exactly one of the two networks\nconducts, so no steady current flows.\nWith A=1 and B=1, PA and PB are both off and NA and NB are both\non, so Y goes to 0 V. With A=0 and B=1, PA is on, so Y goes to 5\nV, while NA is off and breaks the path to ground. With A=1 and\nB=0, PB pulls Y up in the same way. With A=0 and B=0 both PMOS\nare on.\n\nWATCH: A is high 0 to 0.5 ms and B 0 to 1.0 ms. At 0.25 ms\n(A=B=5 V) Y is 0 V. At 0.75 ms (A=0, B=1) 5 V. At 1.25 ms (A=1,\nB=0) 5 V. At 1.75 ms (A=B=0) 5 V. The supply current is zero in\nall four. The node between NA and NB sits at 4.0 V when A=1 and\nB=0: NA can only pass up to 5 V less its 1 V threshold.","explain":true},
+    {"kind":"text","at":[46,27.74],"text":"TRY: set VA and VB vhi to 3 V, a weak logic high. With A=B=3 V,\nY only falls to 3.34 V and 20 mA flows from the supply: the PMOS\n(VCC minus 3 V is 2 V, above their 1 V threshold) stay on while\nthe NMOS are on.","explain":true},
+    {"kind":"text","at":[24,12.5],"text":"PA and PB: pull Y up when A\nor B is low.","explain":true},
+    {"kind":"text","at":[31,28.5],"text":"NA and NB: pull Y down\nonly when A and B are both\nhigh.","explain":true}
+  ]
+}

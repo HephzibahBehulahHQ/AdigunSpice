@@ -1,0 +1,12 @@
+import { spawnSync,execFileSync } from 'node:child_process';
+import { existsSync,readFileSync,writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { assembleProduct } from './assemble.mjs';
+const root=resolve(import.meta.dirname,'..');
+const commit=execFileSync('git',['rev-parse','--short=10','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const build=spawnSync('npm',['run','build:web'],{cwd:resolve(root,'simulator/ui'),stdio:'inherit'});
+if(build.status!==0)process.exit(build.status??1);
+if(!existsSync(resolve(root,'simulator/ui/src/engine/wasm/pkg/bs_wasm_bg.wasm')))throw new Error('Native WebAssembly engine missing.');
+const version={version:JSON.parse(readFileSync(resolve(root,'simulator/ui/package.json'),'utf8')).version,commit,date:new Date().toISOString(),notes:''};
+writeFileSync(resolve(root,'simulator/ui/dist-web/adigun-build.json'),JSON.stringify(version));
+assembleProduct(version);

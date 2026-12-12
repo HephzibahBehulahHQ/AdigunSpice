@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Wheatstone bridge: balanced and unbalanced",
+  "category": "Basics",
+  "description": "Two bridges on the same 5 V supply, each two dividers whose midpoints feed a detector. Left: all four resistors are 1 kΩ, so the detector reads zero. Right: R8 is 1.2 kΩ, which unbalances the bridge and puts D at 2.73 V against C at 2.5 V: the C-D probe reads -0.23 V (the output grows almost linearly for small changes, which is why strain gauges and RTDs use a bridge).",
+  "sim": {"dt":0.0001,"speed":0.001,"vRange":6,"simulate":{"stop":0.01,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[8,9],[8,13]],"p":{"r":1000}},
+    {"id":"R3","type":"res","pins":[[8,29],[8,33]],"p":{"r":1000}},
+    {"id":"R2","type":"res","pins":[[12,9],[12,13]],"p":{"r":1000}},
+    {"id":"R4","type":"res","pins":[[12,29],[12,33]],"p":{"r":1000}},
+    {"id":"R5","type":"res","pins":[[16,9],[16,13]],"p":{"r":1000}},
+    {"id":"R7","type":"res","pins":[[16,29],[16,33]],"p":{"r":1000}},
+    {"id":"R6","type":"res","pins":[[20,9],[20,13]],"p":{"r":1000}},
+    {"id":"R8","type":"res","pins":[[20,29],[20,33]],"p":{"r":1200}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,33]]},
+    {"id":"GND3","type":"gnd","pins":[[12,33]]},
+    {"id":"GND4","type":"gnd","pins":[[16,33]]},
+    {"id":"GND5","type":"gnd","pins":[[20,33]]}
+  ],
+  "wires": [
+    [6,13,8,13], [6,13,6,29], [6,29,8,29], [12,13,12,29], [16,13,16,29], [20,13,20,29],
+    [8,19,10,19], [10,9,10,19], [8,9,10,9], [10,9,12,9], [12,9,16,9], [16,9,20,9]
+  ],
+  "labels": [
+    {"name":"A","at":[8,13]},
+    {"name":"B","at":[12,13]},
+    {"name":"C","at":[16,13]},
+    {"name":"D","at":[20,13]}
+  ],
+  "probes": [
+    {"label":"V A","kind":"v","at":[8,13]},
+    {"label":"V B","kind":"v","at":[12,13]},
+    {"label":"V C","kind":"v","at":[16,13]},
+    {"label":"V D","kind":"v","at":[20,13]},
+    {"label":"V balanced (A-B)","kind":"vd","at":[8,13],"ref":[12,13]},
+    {"label":"V unbalanced (C-D)","kind":"vd","at":[16,13],"ref":[20,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[26,18],"text":"WHAT IT DOES: detects a tiny difference in resistance by comparing two voltage dividers.\\nStrain gauges and temperature sensors use a bridge because it gives an output that is\\nzero when balanced, so even a small change is easy to see and amplify.\\n\\nHOW IT WORKS: a bridge is two voltage dividers side by side across the same 5 V supply.\\nEach divider gives a voltage at its midpoint. If the two dividers are identical, the\\nmidpoints are at the same voltage and the difference between them (the detector reading)\\nis zero. In the left bridge all four resistors are 1 kΩ, so each midpoint (A and B) is\\nat 2.5 V and V balanced is 0 V. In the right bridge R8 is 1.2 kΩ instead of 1 kΩ. R8 now\\ntakes a bigger share of the 5 V, so D rises to 5 × 1.2/2.2 = 2.73 V while C stays at 2.5\\nV, and the difference C-D is -0.23 V.\\n\\nWATCH: V balanced (A-B) is 0 V. V unbalanced (C-D) is -0.23 V.\\n\\nTRY: change R8 to 1.01k, only 1 % higher. D moves to 2.512 V and C-D is -12 mV. Changing\\nR8 to 1k gives 0 V again.","explain":true},
+    {"kind":"text","at":[-8,24],"text":"Left bridge: R1/R3 and R2/R4\\nare two identical dividers, so\\nA and B are both 2.5 V and\\nnothing shows between them.","explain":true},
+    {"kind":"text","at":[26,9.5],"text":"Right bridge: R8 is 1.2 kΩ, so the\\nright-hand divider no longer matches\\nthe left-hand one. D is at 2.73 V, C\\nat 2.5 V.","explain":true}
+  ]
+}
+`;export{e as default};

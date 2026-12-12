@@ -1,0 +1,56 @@
+{
+  "bsc": 1,
+  "name": "Rail splitter: virtual ground from a single 12 V supply",
+  "category": "Op-amp circuits",
+  "description": "A divider sets half the supply (6 V) and the op-amp follower buffers it so it can both source and sink current: for 5 ms a 120 Ω load to ground draws 50 mA out of the buffer, then a 120 Ω load from the 12 V rail pushes 50 mA into it. The artificial ground stays within a few millivolts of 6 V both ways.",
+  "sim": {"dt":0.000004,"speed":0.001,"vRange":13,"simulate":{"stop":0.012,"maxStep":0.000008}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,14],[8,18]],"p":{"v":12}},
+    {"id":"R1","type":"res","pins":[[14,10],[14,14]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[14,16],[14,20]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[18,16],[18,20]],"p":{"c":0.00001}},
+    {"id":"U1","type":"opamp","variant":"5pin","pins":[[25,17],[25,15],[31,16],[28,14],[28,18]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":0.05}},
+    {"id":"SD","type":"vswitch","pins":[[38,16],[42,16],[39,18],[41,18]],"p":{"von":2.5,"voff":2.5,"ron":0.01,"roff":1000000000000}},
+    {"id":"RD","type":"res","pins":[[45,17],[45,21]],"p":{"r":120}},
+    {"id":"SU","type":"vswitch","pins":[[48,8],[44,8],[47,10],[45,10]],"p":{"von":2.5,"voff":2.5,"ron":0.01,"roff":1000000000000}},
+    {"id":"RU","type":"res","pins":[[40,8],[36,8]],"p":{"r":120}},
+    {"id":"VP1","type":"vpulse","pins":[[38,22],[38,26]],"p":{"v1":0,"v2":5,"delay":0,"width":0.005,"period":0.01,"rise":0.000001,"fall":0.000001}},
+    {"id":"VP2","type":"vpulse","pins":[[52,12],[52,16]],"p":{"v1":0,"v2":5,"delay":0.005,"width":0.005,"period":0.01,"rise":0.000001,"fall":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[8,18]]},
+    {"id":"GND2","type":"gnd","pins":[[14,20]]},
+    {"id":"GND3","type":"gnd","pins":[[18,20]]},
+    {"id":"GND4","type":"gnd","pins":[[28,18]]},
+    {"id":"GND5","type":"gnd","pins":[[41,18]]},
+    {"id":"GND6","type":"gnd","pins":[[45,21]]},
+    {"id":"GND7","type":"gnd","pins":[[45,10]]},
+    {"id":"GND8","type":"gnd","pins":[[38,26]]},
+    {"id":"GND9","type":"gnd","pins":[[52,16]]}
+  ],
+  "wires": [
+    [8,13,8,14], [14,9,14,10], [28,13,28,14], [48,8,49,8], [42,16,45,16], [45,16,45,17],
+    [40,8,44,8], [39,18,39,22], [38,22,39,22], [47,10,47,12], [47,12,52,12], [14,14,14,16],
+    [14,16,18,16], [18,16,20,16], [20,16,20,17], [20,17,25,17], [24,15,25,15], [24,12,24,15],
+    [24,12,33,12], [33,12,33,16], [31,16,33,16], [33,16,36,16], [36,16,38,16], [36,8,36,16]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,13]},
+    {"name":"VCC","at":[14,9]},
+    {"name":"VCC","at":[28,13]},
+    {"name":"VCC","at":[49,8]},
+    {"name":"OUT","at":[25,15]},
+    {"name":"PH1","at":[39,18]},
+    {"name":"MID","at":[14,14]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[25,15]},
+    {"label":"V ph1","kind":"v","at":[39,18]},
+    {"label":"V mid","kind":"v","at":[14,14]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-3.3],"text":"WHAT IT DOES: makes a \"ground\" halfway between a single 12 V supply and 0 V, a 6 V point\nthat can both supply and absorb large currents, which a plain resistor divider cannot.\n\nHOW IT WORKS: R1 and R2 are equal, so they divide the 12 V in half and MID sits at 6 V.\nBut at 10 kΩ each, a load of a few milliamps would pull MID away. U1 is a follower: its\noutput is wired to its own - input, so it keeps OUT equal to MID. If a load pulls OUT\ndown, U1 sees its - input drop below MID and pushes more current out until they match.\nIf a load pushes OUT up, U1 absorbs the excess into its 0 V supply pin. The divider only\nhas to hold U1's input, which draws nothing. For the first 5 ms SD switches RD (120 Ω)\non, so 50 mA flows out of OUT to ground and U1 supplies it. From 5 to 10 ms SU switches\nRU on instead, so 50 mA flows into OUT from the 12 V rail and U1 absorbs it.","explain":true},
+    {"kind":"text","at":[33,-3.3],"text":"WATCH: V out stays at 6.000 V in both phases while the current in U1's\noutput reverses direction. V mid, held by the divider alone, does not\nmove either.\n\nTRY: set RD to 60 Ω. The first phase now draws 100 mA, and V out is\nstill 6.000 V.","explain":true},
+    {"kind":"text","at":[17,10.2],"text":"R1 and R2 halve the 12 V\nsupply, so MID is 6 V. C1\nkeeps it steady.","explain":true},
+    {"kind":"text","at":[22,21],"text":"U1 is a follower: it copies MID to\nOUT, but with an output that can\npush current out (source) or pull it\nin (sink). That makes OUT a\nlow-impedance 6 V ground.","explain":true},
+    {"kind":"text","at":[40,25.5],"text":"SD and RD pull 50 mA out of OUT toward\nground for the first 5 ms. SU and RU\npush 50 mA into OUT from the 12 V rail\nfor the next 5 ms. Each switch is turned\non by its own pulse (VP1, VP2).","explain":true}
+  ]
+}

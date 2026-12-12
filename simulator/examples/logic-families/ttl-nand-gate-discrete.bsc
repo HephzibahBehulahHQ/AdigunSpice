@@ -1,0 +1,67 @@
+{
+  "bsc": 1,
+  "name": "TTL NAND gate (7400 style) from discrete parts",
+  "category": "Logic families",
+  "description": "Input diodes AND the inputs on the 4 k base resistor, a phase splitter Q2 drives the totem-pole output (Q3 pulls up through a diode, Q4 pulls down). With both inputs high Q2 saturates and OUT goes low. If either input is low OUT is about 3.6 V (5 V minus three junction drops). The output swing here is 0.02 V / 3.64 V with only the LED as load. A datasheet 7400 specifies 0.2 V / 3.4 V typical at its rated load. The run uses the backward-Euler (Gear) method: with the trapezoidal rule the stiff output stage rang down to -1.5 V on the edges (W_TRAP_RINGING), which a real totem pole, clamped by the saturated pull-down transistor, cannot do.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.002,"maxStep":0.00001,"method":"gear"}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[14,12],[14,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[14,21],[14,25]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[14,30],[14,34]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[30,12],[30,16]],"p":{"r":4000}},
+    {"id":"DA","type":"diode","variant":"signal","pins":[[20,20],[24,20]]},
+    {"id":"DB","type":"diode","variant":"signal","pins":[[20,26],[24,26]]},
+    {"id":"DC","type":"diode","variant":"signal","pins":[[30,16],[34,16]]},
+    {"id":"R2","type":"res","pins":[[42,12],[42,16]],"p":{"r":1600}},
+    {"id":"Q2","type":"npn","pins":[[41,22],[38,24],[41,26]]},
+    {"id":"R3","type":"res","pins":[[41,30],[41,34]],"p":{"r":1000}},
+    {"id":"R4","type":"res","pins":[[51,12],[51,18]],"p":{"r":130}},
+    {"id":"Q3","type":"npn","pins":[[51,18],[48,20],[51,22]]},
+    {"id":"DO","type":"diode","variant":"signal","pins":[[51,22],[51,26]]},
+    {"id":"Q4","type":"npn","pins":[[51,32],[48,34],[51,36]]},
+    {"id":"CL","type":"cap","pins":[[60,26],[60,30]],"p":{"c":1e-11}},
+    {"id":"RD1","type":"res","pins":[[58,14],[61,14]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[61,14],[65,14]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[14,17]]},
+    {"id":"GND2","type":"gnd","pins":[[14,26]]},
+    {"id":"GND3","type":"gnd","pins":[[14,35]]},
+    {"id":"GND4","type":"gnd","pins":[[41,35]]},
+    {"id":"GND5","type":"gnd","pins":[[51,37]]},
+    {"id":"GND6","type":"gnd","pins":[[60,31]]},
+    {"id":"GND7","type":"gnd","pins":[[66,15]]}
+  ],
+  "wires": [
+    [14,16,14,17], [14,25,14,26], [14,34,14,35], [41,34,41,35], [51,36,51,37], [60,30,60,31],
+    [65,14,66,14], [66,14,66,15], [14,28,14,30], [30,10,30,12], [42,10,42,12], [51,10,51,12],
+    [34,16,35,16], [35,16,35,24], [35,24,38,24], [14,20,14,21], [14,20,15,20], [15,20,15,21],
+    [15,21,25,21], [25,21,25,26], [24,26,25,26], [14,11,14,12], [14,11,25,11], [25,11,25,20],
+    [24,20,25,20], [42,16,42,17], [41,17,42,17], [41,17,41,20], [41,20,41,22], [41,20,48,20],
+    [41,26,41,29], [41,29,41,30], [41,29,42,29], [42,29,42,34], [42,34,48,34], [30,16,30,17],
+    [19,17,30,17], [19,17,19,20], [19,20,20,20], [19,20,19,26], [19,26,20,26], [51,26,51,27],
+    [51,27,51,32], [51,27,52,27], [52,25,52,27], [52,25,57,25], [57,25,60,25], [60,25,60,26],
+    [57,14,57,25], [57,14,58,14]
+  ],
+  "labels": [
+    {"name":"VCC","at":[14,28]},
+    {"name":"VCC","at":[30,10]},
+    {"name":"VCC","at":[42,10]},
+    {"name":"VCC","at":[51,10]},
+    {"name":"B","at":[14,21]},
+    {"name":"A","at":[14,12]},
+    {"name":"Y","at":[51,26]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[14,12]},
+    {"label":"B","kind":"v","at":[14,21]},
+    {"label":"Y","kind":"v","at":[51,26]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.4,40.1],"text":"WHAT IT DOES: a NAND gate built the\nway a 7400 chip is, from discrete\nparts. OUT is low (0.02 V) only when\nA and B are both high, and about 3.6\nV otherwise.","explain":true},
+    {"kind":"text","at":[18.1,40.1],"text":"HOW IT WORKS: R1 (4 kΩ), DA and DB form the input stage. If either input is low, its diode\nconducts and holds the node under R1 at 0.66 V, a diode drop above the low input, and DC\nkeeps that from reaching Q2's base. With both inputs high the diodes are off and R1's\ncurrent goes through DC into Q2's base (1.4 V at the base, 0.74 V at the collector). Q2 is\nthe phase splitter: it drives the two output transistors oppositely. Q3 with DO pulls OUT\nup and Q4 pulls it down (a totem pole, because only one works at a time). When Q2\nconducts, its emitter current feeds Q4's base (R3 drains any excess), so Q4 pulls OUT low,\nwhile Q2's collector, only 0.74 V, is too low to turn on Q3 and DO. When Q2 is off, its\ncollector rises to 5 V through R2, Q3 turns on and lifts OUT, and Q4 gets no current. With\nA=0 and B=1 (0.75 ms), DA takes R1's current, so Q2's base is only 0.39 V and Q2 is off.","explain":true},
+    {"kind":"text","at":[41.9,40.1],"text":"WATCH: OUT is 0.018 V at 0.25 ms (both inputs\nhigh) and 3.64 V at 0.75, 1.25 and 1.75 ms. In\nthe high state Q3's emitter is at 4.31 V and OUT\nis one diode drop (DO) lower, which is why OUT\nnever gets all the way to 5 V.\n\nTRY: set VB's vhi to 1.0 V, a weak high, with A\nhigh at 5 V (0.25 ms). OUT is 2.89 V, only half\nswitched. At 1.3 V it is 0.13 V, a full low: the\ngate treats about 1.2 V and above as high.","explain":true},
+    {"kind":"text","at":[19.5,30.2],"text":"DA and DB pull the node\ndown when an input is low.","explain":true},
+    {"kind":"text","at":[30.5,8],"text":"R1 (4 kΩ) feeds the\ninput stage: its\ncurrent goes into an\ninput diode when an\ninput is low and\ninto Q2's base when\nboth are high.","explain":true},
+    {"kind":"text","at":[43,26],"text":"Q2: the phase\nsplitter. R3 gives Q4\nits base current.","explain":true},
+    {"kind":"text","at":[53,26],"text":"Q3 with DO pulls OUT up.\nQ4 pulls it down.","explain":true}
+  ]
+}

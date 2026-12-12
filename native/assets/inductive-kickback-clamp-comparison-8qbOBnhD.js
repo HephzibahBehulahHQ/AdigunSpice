@@ -1,0 +1,59 @@
+var e=`{
+  "bsc": 1,
+  "name": "Inductive kickback: bare, diode-clamped, and zener-clamped",
+  "category": "Protection",
+  "description": "Three identical 10 mH / 20 Ω coils switched by the same pulse. With no clamp the drain spikes to kilovolts (in reality limited by transistor avalanche, off the scale here). A plain diode limits the spike to 0.7 V but slows the current decay. A diode with a 24 V Zener in series releases the coil much faster at the price of a flyback pulse of about 39 V.",
+  "sim": {"dt":0.000002,"speed":0.0004,"vRange":80,"simulate":{"stop":0.004,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,29],[8,33]],"p":{"v":12}},
+    {"id":"VG","type":"vpulse","pins":[[8,39],[8,43]],"p":{"v1":0,"v2":10,"delay":0.0005,"width":0.0015,"period":0.004,"rise":1e-7,"fall":1e-7}},
+    {"id":"LA","type":"ind","pins":[[8,9],[8,13]],"p":{"l":0.01,"dcr":20}},
+    {"id":"MA","type":"nmos","pins":[[15,29],[12,31],[15,33]],"p":{"vto":3,"kp":5,"lambda":0.01,"cgs":5e-10,"cgd":5e-11}},
+    {"id":"LB","type":"ind","pins":[[14,9],[14,13]],"p":{"l":0.01,"dcr":20}},
+    {"id":"MB","type":"nmos","pins":[[22,29],[19,31],[22,33]],"p":{"vto":3,"kp":5,"lambda":0.01,"cgs":5e-10,"cgd":5e-11}},
+    {"id":"DB","type":"diode","pins":[[21,19],[21,23]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"LC","type":"ind","pins":[[21,9],[21,13]],"p":{"l":0.01,"dcr":20}},
+    {"id":"MC","type":"nmos","pins":[[29,29],[26,31],[29,33]],"p":{"vto":3,"kp":5,"lambda":0.01,"cgs":5e-10,"cgd":5e-11}},
+    {"id":"DC","type":"diode","pins":[[28,9],[28,13]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"ZC","type":"diode","variant":"zener","pins":[[28,19],[28,23]],"p":{"is":1e-14,"n":1.5,"rs":3,"bv":24,"ibv":0.005}},
+    {"id":"GND1","type":"gnd","pins":[[8,33]]},
+    {"id":"GND2","type":"gnd","pins":[[8,43]]},
+    {"id":"GND3","type":"gnd","pins":[[15,33]]},
+    {"id":"GND4","type":"gnd","pins":[[22,33]]},
+    {"id":"GND5","type":"gnd","pins":[[29,33]]}
+  ],
+  "wires": [
+    [8,28,8,29], [8,8,8,9], [14,8,14,9], [21,23,21,24], [21,8,21,9], [28,18,28,19],
+    [26,13,28,13], [26,13,26,23], [26,23,28,23], [8,13,8,15], [8,15,15,15], [15,15,15,29],
+    [14,13,16,13], [16,13,16,19], [16,19,19,19], [19,19,21,19], [19,19,19,25], [19,25,22,25],
+    [22,25,22,29], [8,39,10,39], [10,31,10,36], [10,36,10,39], [10,31,12,31], [10,36,16,36],
+    [16,31,16,36], [16,31,19,31], [16,36,23,36], [23,31,23,36], [23,31,26,31], [21,13,23,13],
+    [23,9,23,13], [23,9,28,9], [28,9,33,9], [33,9,33,29], [29,29,33,29]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,28]},
+    {"name":"VCC","at":[8,8]},
+    {"name":"VCC","at":[14,8]},
+    {"name":"VCC","at":[21,24]},
+    {"name":"VCC","at":[21,8]},
+    {"name":"VCC","at":[28,18]},
+    {"name":"DRAIN_BARE","at":[8,13]},
+    {"name":"DRAIN_DIODE","at":[14,13]},
+    {"name":"DRAIN_ZENER","at":[21,13]},
+    {"name":"GATE","at":[8,39]}
+  ],
+  "probes": [
+    {"label":"V drain bare","kind":"v","at":[8,13]},
+    {"label":"V drain diode","kind":"v","at":[14,13]},
+    {"label":"V drain zener","kind":"v","at":[21,13]},
+    {"label":"V gate","kind":"v","at":[8,39]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[36,8],"text":"WHAT IT DOES: compares three ways of switching off a coil: no clamp, a diode, and a\\ndiode with a Zener. They show the trade between how high the voltage spike goes and how\\nfast the current dies.\\n\\nHOW IT WORKS: Each coil is 10 mH with 20 Ω of wire, driven from 12 V by a MOSFET switch:\\non from 0.5 ms to 2 ms. The current reaches 0.57 A. A coil resists any change of\\ncurrent, so when the MOSFET turns off at 2 ms the current has to go somewhere, and the\\ncoil raises the voltage at the drain until it finds a path. On the left (no clamp) the\\nonly path is the small capacitance of the circuit: the drain shoots to 8000 V, which the\\nreal MOSFET would not survive, and the energy is gone in 1.3 microseconds. In the middle\\na diode carries the current back to the supply: the drain stays 0.95 V above 12 V (12.9\\nV), but only the coil's own resistance uses the energy up, so the current takes 0.94 ms\\nto fall to 0.05 A. On the right the diode has a 24 V Zener in series, which only\\nconducts above 24 V: the drain goes to 38.7 V and the coil, with a larger voltage across\\nit, empties in 0.16 ms.\\n\\nWATCH: V drain bare: 8005 V spike. V drain diode: 12.9 V. V drain zener: 38.9 V. The\\nthree coil currents start at 0.57 A and fall below 0.05 A after 1.3 microseconds, 0.94\\nms and 0.16 ms.\\n\\nTRY: set the Zener ZC bv to 12 V. The spike falls to 26.9 V, but the current now takes\\n0.27 ms to die. At 40 V the spike is 54.9 V.","explain":true},
+    {"kind":"text","at":[8.5,16],"text":"A: no clamp. The\\ndrain spikes to 8\\nkV and dumps the\\nenergy in 1.3 µs.","explain":true},
+    {"kind":"text","at":[17,15.5],"text":"B: diode DB. Holds\\nthe drain 0.95 V\\nabove 12 V, slow\\ndecay.","explain":true},
+    {"kind":"text","at":[27.5,14],"text":"C: DC and 24 V\\nZener ZC. Spike of\\n38.7 V, fast\\ndecay.","explain":true},
+    {"kind":"text","at":[7,23.5],"text":"VG turns the MOSFETs on at\\n0.5 ms and off at 2 ms.\\nAll three coils are\\nswitched by the same\\npulse.","explain":true}
+  ]
+}
+`;export{e as default};

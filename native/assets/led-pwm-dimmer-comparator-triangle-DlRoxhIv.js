@@ -1,0 +1,55 @@
+var e=`{
+  "bsc": 1,
+  "name": "LED PWM dimmer from a comparator and a triangle wave",
+  "category": "LED drivers",
+  "description": "A comparator compares a 1 kHz triangle with a control voltage. Its output is a PWM signal whose duty cycle follows the control voltage. A MOSFET switches the LED, so brightness (the average current) is proportional to the duty cycle without the colour shift and heat of analog dimming. The control sweeps from 0.5 V to 4.5 V.",
+  "sim": {"dt":0.000002,"speed":0.002,"vRange":5,"simulate":{"stop":0.02,"maxStep":0.0000049999999999999996}},
+  "parts": [
+    {"id":"VT","type":"vfunc","pins":[[19,6],[19,10]],"p":{"wave":"triangle","freq":1000,"vpp":5,"levels":"from0"}},
+    {"id":"VC","type":"vpwl","pins":[[19,15],[19,19]],"p":{"points":[[0,0.5],[0.02,4.5]]}},
+    {"id":"VS","type":"vdc","pins":[[19,24],[19,28]],"p":{"v":5}},
+    {"id":"V12","type":"vdc","pins":[[19,33],[19,37]],"p":{"v":12}},
+    {"id":"U1","type":"comparator","pins":[[25,19],[25,17],[31,18],[28,16],[28,20]]},
+    {"id":"Q1","type":"nmos","variant":"power","pins":[[40,20],[37,22],[40,24]],"p":{"vto":2,"kp":10,"lambda":0.01}},
+    {"id":"RL","type":"res","pins":[[47,6],[47,10]],"p":{"r":120}},
+    {"id":"D1","type":"led","pins":[[47,10],[47,16]],"p":{"color":"white"}},
+    {"id":"GND1","type":"gnd","pins":[[19,11]]},
+    {"id":"GND2","type":"gnd","pins":[[19,20]]},
+    {"id":"GND3","type":"gnd","pins":[[19,29]]},
+    {"id":"GND4","type":"gnd","pins":[[19,38]]},
+    {"id":"GND5","type":"gnd","pins":[[29,21]]},
+    {"id":"GND6","type":"gnd","pins":[[40,25]]}
+  ],
+  "wires": [
+    [19,10,19,11], [19,19,19,20], [19,28,19,29], [19,37,19,38], [28,20,29,20], [29,20,29,21],
+    [40,24,40,25], [19,22,19,24], [28,16,30,16], [19,31,19,33], [47,4,47,6], [19,14,19,15],
+    [19,14,20,14], [20,14,20,19], [20,19,25,19], [31,18,32,18], [32,18,32,22], [32,22,37,22],
+    [40,19,40,20], [40,19,47,19], [47,16,47,19], [19,5,19,6], [19,5,21,5], [21,5,21,17],
+    [21,17,25,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[19,22]},
+    {"name":"VCC","at":[30,16]},
+    {"name":"V12","at":[19,31]},
+    {"name":"V12","at":[47,4]},
+    {"name":"CTRL","at":[19,15]},
+    {"name":"PWM","at":[31,18]},
+    {"name":"DRAIN","at":[40,20]},
+    {"name":"TRI","at":[19,6]}
+  ],
+  "probes": [
+    {"label":"I LED","kind":"i","part":"D1"},
+    {"label":"TRI","kind":"v","at":[19,6]},
+    {"label":"CTRL","kind":"v","at":[19,15]},
+    {"label":"PWM","kind":"v","at":[31,18]},
+    {"label":"DRAIN","kind":"v","at":[40,20]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-7.3,3.91],"text":"WHAT IT DOES: sets an LED's brightness from a control voltage by\\nswitching the LED fully on and off 1,000 times a second. The control\\nvoltage decides how long it stays on in each cycle.\\n\\nHOW IT WORKS: comparator U1 compares CTRL, the slow control voltage\\n(here a ramp from 0.5 V to 4.5 V), with TRI, a 1 kHz triangle wave\\nthat rises from 0 V to 5 V and falls back. Whenever CTRL is above TRI,\\nPWM goes high and Q1 turns on, connecting the LED and RL from 12 V to\\nground. The triangle spends the fraction CTRL / 5 V of each cycle\\nbelow CTRL, so the LED is on for exactly that fraction (the duty\\ncycle). RL sets the current while it is on, about 72 mA. Because the\\nLED is either off or at its full current, the average current and the\\nbrightness follow the control voltage in a straight line, and the LED\\ncolour does not shift the way it does when the current itself is\\nturned down.\\n\\nWATCH: PWM is a 1 kHz pulse train that gets wider as CTRL rises. I LED\\npulses are 72 mA tall. Over the first 3 ms their average is 11 mA\\n(duty about 16 %), and in the last 2 ms it is 62 mA (duty 88 %).\\n\\nTRY: change RL to 240 Ω. The pulses are 36 mA tall and the average at\\nthe end falls to 31 mA, while the duty is the same.","explain":true},
+    {"kind":"text","at":[21.35,10.58],"text":"VT is the 1 kHz triangle and\\nVC is the control: a ramp\\nstanding in for a knob or a\\nsensor reading.","explain":true},
+    {"kind":"text","at":[21.96,20.66],"text":"U1 turns the\\ncomparison into the\\nPWM signal: high while\\nCTRL is above TRI.","explain":true},
+    {"kind":"text","at":[41.4,21.06],"text":"Q1 is the switch. It either\\nconnects the LED path to\\nground or doesn't, so the\\nLED sees only full current\\nor none.","explain":true},
+    {"kind":"text","at":[38.75,9.8],"text":"RL limits the on current to\\nabout 72 mA. D1 is the LED\\nbeing dimmed.","explain":true}
+  ]
+}
+`;export{e as default};

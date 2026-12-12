@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Isolated grounds: transformer and optocoupler",
+  "category": "Interface",
+  "description": "One main ground and two isolated grounds. T1 carries 1 kHz across to the ISO1 side, where D1 and C1 make an isolated rail VISO1 of about 4 V (0.4 V of ripple) against ISO1. U1 carries a 2 kHz logic signal to the ISO2 side, whose own 5 V supply and RC give an inverted copy at OUT. Each isolated ground (the open triangle) has its name in the inspector. Symbols with the same name are one net, tied to the main ground only through its isolation barrier (1 GΩ and 10 pF). The probes read each side against its own ground.",
+  "sim": {"dt":0.000001,"speed":0.0005,"vRange":10,"simulate":{"stop":0.01,"maxStep":0.000005}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,4],[2,8]],"p":{"amp":10,"freq":1000}},
+    {"id":"T1","type":"xfmr","pins":[[6,4],[6,8],[10,4],[10,8]],"p":{"lp":0.01,"ratio":0.5,"k":0.999}},
+    {"id":"GND1","type":"gnd","pins":[[2,9]]},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[12,4],[16,4]],"p":{"is":1e-9,"n":1.8}},
+    {"id":"C1","type":"cap","pins":[[18,4],[18,8]],"p":{"c":0.00001}},
+    {"id":"RL","type":"res","pins":[[22,4],[22,8]],"p":{"r":1000}},
+    {"id":"GNDI1","type":"gnd","variant":"iso","pins":[[14,9]],"p":{"net":"ISO1"}},
+    {"id":"VP","type":"vsquare","pins":[[2,18],[2,22]],"p":{"vlo":0,"vhi":5,"freq":2000,"duty":0.5}},
+    {"id":"R1","type":"res","pins":[[6,16],[10,16]],"p":{"r":380}},
+    {"id":"U1","type":"opto","variant":"transistor","pins":[[14,16],[14,18],[20,16],[20,18]],"p":{"ctr":1}},
+    {"id":"GND2","type":"gnd","pins":[[8,23]]},
+    {"id":"V2","type":"vdc","pins":[[28,14],[28,18]],"p":{"v":5}},
+    {"id":"RC","type":"res","pins":[[24,12],[24,16]],"p":{"r":4700}},
+    {"id":"GNDI2","type":"gnd","variant":"iso","pins":[[24,19]],"p":{"net":"ISO2"}}
+  ],
+  "wires": [
+    [2,4,6,4], [2,8,6,8], [2,8,2,9], [10,4,12,4], [16,4,18,4], [18,4,22,4],
+    [10,8,14,8], [14,8,18,8], [18,8,22,8], [14,8,14,9], [2,16,2,18], [2,16,6,16],
+    [10,16,14,16], [14,18,14,22], [2,22,8,22], [8,22,14,22], [8,22,8,23], [20,16,24,16],
+    [24,12,28,12], [28,12,28,14], [20,18,24,18], [24,18,28,18], [24,18,24,19]
+  ],
+  "labels": [
+    {"name":"VISO1","at":[22,4]},
+    {"name":"OUT","at":[24,16]},
+    {"name":"DRIVE","at":[2,16]}
+  ],
+  "probes": [
+    {"label":"V secondary (ISO1)","kind":"vd","at":[10,4],"ref":[14,8]},
+    {"label":"VISO1 (ISO1)","kind":"vd","at":[22,4],"ref":[14,8]},
+    {"label":"DRIVE","kind":"v","at":[2,16]},
+    {"label":"OUT (ISO2)","kind":"vd","at":[24,16],"ref":[24,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30.4,3.86],"text":"WHAT IT DOES: shows power and a signal crossing between circuits that share no\\nground: a transformer carries the power and an optocoupler carries the logic\\nsignal.\\n\\nHOW IT WORKS: T1 passes V1's 1 kHz waveform across by magnetic coupling and its\\nratio of 0.5 halves it, so a 5 V peak appears on the ISO1 side with no wire\\nbetween them. D1 lets only the positive half-cycles through and C1 holds the\\npeaks between them, so VISO1 is a DC supply of about 4.1 V (5 V less the diode\\ndrop) for RL. For the signal, VP drives U1's LED through R1 and the light turns\\non U1's phototransistor on the ISO2 side, which pulls OUT low against the 5 V\\nand RC (4.7 kΩ). So OUT is an inverted copy of DRIVE. Each isolated ground (the\\nopen triangle) is a separate net that touches the main ground only through a 1\\nGΩ and 10 pF barrier, so each side is measured against its own ground.\\n\\nWATCH: the secondary swings between -5 V and +5 V. VISO1 sits between 3.87 V and\\n4.23 V (0.36 V of ripple). OUT swings between 0.09 V and 5 V at 2 kHz, the\\nopposite of DRIVE.\\n\\nTRY: set C1 to 100n. It can no longer hold the peaks across RL, and VISO1\\nripples between 0 V and 4.3 V.","explain":true},
+    {"kind":"text","at":[2.5,11],"text":"T1 carries power across with no wire\\nbetween its two sides. The secondary is\\non the ISO1 side.","explain":true},
+    {"kind":"text","at":[15.5,10.8],"text":"D1 and C1 turn the AC\\nsecondary into DC, and RL is\\nthe load it powers.","explain":true},
+    {"kind":"text","at":[9.5,22.5],"text":"R1 sets the LED current. U1's light\\nturns on the phototransistor on the\\nISO2 side, and RC pulls OUT up when\\nit is off.","explain":true}
+  ]
+}
+`;export{e as default};

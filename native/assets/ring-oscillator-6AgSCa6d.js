@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "Ring oscillator, three inverters",
+  "category": "Oscillators",
+  "description": "An odd number of inverters in a loop has no stable state. Each RC stage (10 kΩ, 1 nF) slows the edge so the ring runs at about 34 kHz instead of the gate-delay limit (three times 0.69 RC would give 24 kHz, but the edges never reach the rails: the nodes swing 0.9 to 4.1 V and the switching points come sooner). Watch the three phases chase each other.",
+  "sim": {"dt":1e-8,"speed":0.0001,"vRange":5,"simulate":{"stop":0.0005,"maxStep":2e-8}},
+  "parts": [
+    {"id":"N1","type":"not","pins":[[4,4],[10,4]],"p":{"vdd":5,"tpd":1e-8}},
+    {"id":"R1","type":"res","pins":[[11,4],[15,4]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[16,5],[16,9]],"p":{"c":1e-9,"ic":0}},
+    {"id":"N2","type":"not","pins":[[18,4],[24,4]],"p":{"vdd":5,"tpd":1e-8}},
+    {"id":"R2","type":"res","pins":[[25,4],[29,4]],"p":{"r":10000}},
+    {"id":"C2","type":"cap","pins":[[30,5],[30,9]],"p":{"c":1e-9,"ic":5}},
+    {"id":"N3","type":"not","pins":[[32,4],[38,4]],"p":{"vdd":5,"tpd":1e-8}},
+    {"id":"R3","type":"res","pins":[[39,4],[43,4]],"p":{"r":10000}},
+    {"id":"C3","type":"cap","pins":[[44,5],[44,9]],"p":{"c":1e-9,"ic":0}},
+    {"id":"GND1","type":"gnd","pins":[[30,10]]}
+  ],
+  "wires": [
+    [10,4,11,4], [15,4,16,4], [16,4,16,5], [16,9,16,10], [16,4,18,4], [24,4,25,4],
+    [29,4,30,4], [30,4,30,5], [30,9,30,10], [30,4,32,4], [38,4,39,4], [43,4,44,4],
+    [44,4,44,5], [44,9,44,10], [44,0,44,4], [2,0,44,0], [2,0,2,4], [2,4,4,4],
+    [16,10,30,10], [30,10,44,10]
+  ],
+  "labels": [
+    {"name":"A","at":[16,4]},
+    {"name":"B","at":[30,4]},
+    {"name":"C","at":[44,4]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[16,4]},
+    {"label":"B","kind":"v","at":[30,4]},
+    {"label":"C","kind":"v","at":[44,4]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-13.1],"text":"WHAT IT DOES: makes a square wave of about 34 kHz from three inverters in a ring, with\\nnothing to start it.\\n\\nHOW IT WORKS: an inverter turns a high input into a low output and the reverse. Three of\\nthem in a loop never settle: each output is the opposite of its input, and going round the\\nloop an odd number of times means the last output wants to be the opposite of the first\\none's input. So the voltages keep chasing each other round the ring. In a real chip each\\ninverter has a small delay and the ring would run at tens of megahertz. Here each inverter\\noutput has an RC filter (R1 and C1 and so on, 10 k and 1 nF), which slows each edge to a\\ngentle ramp, so each stage takes much longer to respond. Each stage flips when the one\\nbefore it reaches its switching point, so the signal goes round the ring at the speed of\\nthose RC ramps. The edges never reach the supply rails, they turn round at 0.95 V and 4.05\\nV.\\n\\nWATCH: A, B and C are the same 34 kHz wave, between 0.95 V and 4.05 V, staggered in time:\\neach stage inverts the one before it and follows it a little later.\\n\\nTRY: change C1, C2 and C3 to 2n. The delays double, and the frequency halves to 17 kHz.","explain":true},
+    {"kind":"text","at":[8.28,7.86],"text":"Inverter N1 and its RC\\nfilter. R1 and C1 slow\\nthe edge to a ramp.","explain":true},
+    {"kind":"text","at":[22.5,6.4],"text":"The second inverter and\\nits RC filter: it flips\\nwhen the first stage's\\nramp crosses its\\nswitching point.","explain":true},
+    {"kind":"text","at":[36.12,7.86],"text":"The third stage. Its\\noutput goes back to the\\nfirst stage's input.","explain":true}
+  ]
+}
+`;export{e as default};

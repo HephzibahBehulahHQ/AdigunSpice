@@ -1,0 +1,73 @@
+{
+  "bsc": 1,
+  "name": "Transition-mode PFC: line current follows the sine",
+  "category": "Power management",
+  "description": "An L6562-class transition-mode PFC (U1) boosts the rectified 120 V line into a 400 V bus (VO stands for the bus capacitor held by the next stage). COMP is held at 1.5 V, so every on-time lasts 5 µs. The next cycle starts when the inductor current returns to zero (RSH to E1 to ZCD on RT). The peak inductor current is then Vin(t) · ton / L, and its average, Vin(t) · ton / (2 L), follows the line voltage: a sinusoidal input current at power factor ≈ 1. The switching frequency drops near the line peak and rises near the zero crossings.",
+  "sim": {"dt":2e-7,"speed":0.001,"vRange":400,"simulate":{"stop":0.01,"maxStep":5e-7}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,7],[2,11]],"p":{"amp":170,"freq":50}},
+    {"id":"RF","type":"res","pins":[[5,16],[5,20]],"p":{"r":1000000}},
+    {"id":"GND1","type":"gnd","pins":[[5,22]]},
+    {"id":"B1","type":"bridge","pins":[[10,9],[14,9],[12,7],[12,11]]},
+    {"id":"RSH","type":"res","pins":[[12,14],[12,18]],"p":{"r":0.1}},
+    {"id":"GND2","type":"gnd","pins":[[12,19]]},
+    {"id":"E1","type":"vcvs","pins":[[20,14],[20,18],[18,15],[18,17]],"p":{"gain":10}},
+    {"id":"GND3","type":"gnd","pins":[[20,19]]},
+    {"id":"GND4","type":"gnd","pins":[[17,15]]},
+    {"id":"VCC1","type":"vdc","pins":[[26,16],[26,20]],"p":{"v":15}},
+    {"id":"GND5","type":"gnd","pins":[[26,22]]},
+    {"id":"VC","type":"vdc","pins":[[29,16],[29,20]],"p":{"v":1.5}},
+    {"id":"GND6","type":"gnd","pins":[[29,22]]},
+    {"id":"U1","type":"pwmctl","variant":"pfc_tm","pins":[[35,25],[38,38],[35,27],[35,29],[41,29],[41,31],[35,31],[35,33],[35,35]],"p":{"ton":0.00001,"ss_time":0}},
+    {"id":"GND7","type":"gnd","pins":[[38,39]]},
+    {"id":"GND8","type":"gnd","pins":[[34,27]]},
+    {"id":"GND9","type":"gnd","pins":[[42,29]]},
+    {"id":"L1","type":"ind","pins":[[45,4],[49,4]],"p":{"l":0.0005}},
+    {"id":"M1","type":"nmos","pins":[[50,8],[47,10],[50,12]],"p":{"vto":3,"kp":20}},
+    {"id":"GND11","type":"gnd","pins":[[50,13]]},
+    {"id":"D1","type":"diode","pins":[[51,4],[55,4]],"p":{"is":1e-9,"n":1.5}},
+    {"id":"VO","type":"vdc","pins":[[56,6],[56,10]],"p":{"v":400}},
+    {"id":"GND12","type":"gnd","pins":[[56,12]]}
+  ],
+  "wires": [
+    [2,4,2,7], [2,11,2,14], [5,14,5,16], [5,20,5,22], [2,14,5,14], [9,9,10,9],
+    [14,9,15,9], [12,6,12,7], [12,11,12,13], [12,13,12,14], [12,18,12,19], [20,13,20,14],
+    [20,18,20,19], [17,15,18,15], [17,17,18,17], [26,14,26,16], [26,20,26,22], [29,14,29,16],
+    [29,20,29,22], [34,25,35,25], [34,27,35,27], [34,29,35,29], [34,31,35,31], [34,33,35,33],
+    [34,35,35,35], [41,29,42,29], [41,31,42,31], [38,38,38,39], [44,4,45,4], [49,4,50,4],
+    [50,4,50,8], [46,10,47,10], [50,12,50,13], [50,4,51,4], [55,4,56,4], [56,4,56,6],
+    [56,10,56,12], [2,4,9,4], [9,4,9,9], [12,13,13,13], [13,13,13,17], [13,17,17,17]
+  ],
+  "labels": [
+    {"name":"AC","at":[2,4]},
+    {"name":"AC2","at":[2,14]},
+    {"name":"AC2","at":[15,9]},
+    {"name":"RECT","at":[12,6]},
+    {"name":"RET","at":[12,13]},
+    {"name":"ZCD","at":[20,13]},
+    {"name":"VCC","at":[26,14]},
+    {"name":"COMP","at":[29,14]},
+    {"name":"VCC","at":[34,25]},
+    {"name":"COMP","at":[34,29]},
+    {"name":"SS","at":[34,31]},
+    {"name":"VCC","at":[34,33]},
+    {"name":"ZCD","at":[34,35]},
+    {"name":"GATE","at":[42,31]},
+    {"name":"RECT","at":[44,4]},
+    {"name":"GATE","at":[46,10]},
+    {"name":"BUS","at":[56,4]}
+  ],
+  "probes": [
+    {"label":"Rectified line","kind":"v","at":[12,6]},
+    {"label":"GATE","kind":"v","at":[46,10]},
+    {"label":"ZCD","kind":"v","at":[20,13]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,26],"text":"WHAT IT DOES: lets a 120 V, 50 Hz line charge a 400 V bus while drawing a current shaped\nlike the line voltage, as a resistor would, instead of gulps at the peaks. About 80 W\ngoes through.\n\nHOW IT WORKS: B1 rectifies the line into humps of 0 to 170 V (RECT). L1, M1 and D1 are a\nboost stage. U1 turns M1 on for about 5 µs (COMP, held at 1.5 V, sets that), so the\ncurrent in L1 climbs at RECT/L1 and reaches RECT × 5 µs/500 µH: 1.85 A at the top of the\nline, much less near the zero crossings. M1 turns off and L1 pushes its current through\nD1 into the 400 V bus. The current falls. RSH turns it into a voltage, E1 amplifies it\nby 10 for U1's ZCD pin, and when it reaches zero U1 turns M1 on again: there is no\nclock. A triangle averages half its peak, so the average current per cycle is\nproportional to RECT: a sine, power factor near 1. The cycle is 8.7 µs (115 kHz) at the\nline peak and 5.3 µs (190 kHz) near the zero crossings.\n\nWATCH: I L1 is a train of triangles whose peaks trace the sine up to 1.85 A, averaging\n0.87 A at the top of the line. 80 W goes in and 80 W comes out. Smoothed over 50 µs the\ncurrent has power factor 0.999 (0.88 unsmoothed).\n\nTRY: set VC to 2 V: the peak current rises to 2.69 A and the power from 80 W to 115 W.\nAt 1 V: 1.01 A and 45 W.","explain":true},
+    {"kind":"text","at":[5.5,12],"text":"V1 is the 120 V rms,\n50 Hz line. B1\nrectifies it. RF (1\nMΩ) ties AC2 to\nground.","explain":true},
+    {"kind":"text","at":[13,21.5],"text":"RSH (0.1 Ω) turns the current of L1 into\na voltage. E1 amplifies it by 10 for the\nZCD pin. When the current is back to\nzero U1 starts the next cycle.","explain":true},
+    {"kind":"text","at":[33,18],"text":"VC holds COMP at 1.5\nV, which sets the\non-time at about 5 µs.\nVCC1 supplies U1.","explain":true},
+    {"kind":"text","at":[36,5.5],"text":"L1, M1 and D1 store energy from the line\nand pass it to the 400 V bus (VO). M1 on\ncharges L1. M1 off sends it through D1.","explain":true}
+  ]
+}

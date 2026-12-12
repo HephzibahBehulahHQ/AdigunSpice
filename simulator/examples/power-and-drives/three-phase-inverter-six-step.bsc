@@ -1,0 +1,73 @@
+{
+  "bsc": 1,
+  "name": "Three-phase inverter, six-step (180° conduction)",
+  "category": "Power and drives",
+  "description": "Three complementary P/N MOSFET legs from 24 V are driven by 50 % square waves 120° apart (1 kHz here), each switch with its own gate drive and a 10 µs dead time (one shared gate signal would turn both on for about 2 µs at every edge and draw 300 A). The star-connected R-L load sees line-to-line voltages of 24 V in the familiar six-step pattern, and the phase currents lag the voltages by the L/R time constant.",
+  "sim": {"dt":5e-7,"speed":0.0006,"vRange":28,"simulate":{"stop":0.006,"maxStep":0.000001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[4,64],[4,68]],"p":{"v":24}},
+    {"id":"VGNA","type":"vpulse","pins":[[4,20],[4,24]],"p":{"v1":0,"v2":24,"delay":0,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"VGPA","type":"vpulse","pins":[[4,12],[4,16]],"p":{"v1":24,"v2":0,"delay":0.0005,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"MPA","type":"pmos","variant":"power","pins":[[11,14],[8,12],[11,10]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"MNA","type":"nmos","variant":"power","pins":[[11,18],[8,20],[11,22]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"LA","type":"ind","pins":[[18,16],[22,16]],"p":{"l":0.002}},
+    {"id":"RA","type":"res","pins":[[26,16],[30,16]],"p":{"r":10}},
+    {"id":"VGNB","type":"vpulse","pins":[[4,38],[4,42]],"p":{"v1":0,"v2":24,"delay":0.0003333333333333333,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"VGPB","type":"vpulse","pins":[[4,30],[4,34]],"p":{"v1":24,"v2":0,"delay":0.0008333333333333333,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"MPB","type":"pmos","variant":"power","pins":[[11,32],[8,30],[11,28]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"MNB","type":"nmos","variant":"power","pins":[[11,36],[8,38],[11,40]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"LB","type":"ind","pins":[[18,34],[22,34]],"p":{"l":0.002}},
+    {"id":"RB","type":"res","pins":[[26,34],[30,34]],"p":{"r":10}},
+    {"id":"VGNC","type":"vpulse","pins":[[4,56],[4,60]],"p":{"v1":0,"v2":24,"delay":0.0006666666666666666,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"VGPC","type":"vpulse","pins":[[4,48],[4,52]],"p":{"v1":24,"v2":0,"delay":0.0011666666666666665,"width":0.00049,"period":0.001,"rise":0.000003,"fall":0.000003}},
+    {"id":"MPC","type":"pmos","variant":"power","pins":[[11,50],[8,48],[11,46]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"MNC","type":"nmos","variant":"power","pins":[[11,54],[8,56],[11,58]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"LC","type":"ind","pins":[[18,52],[22,52]],"p":{"l":0.002}},
+    {"id":"RC","type":"res","pins":[[26,52],[30,52]],"p":{"r":10}},
+    {"id":"RN","type":"res","pins":[[36,32],[36,36]],"p":{"r":1000000}},
+    {"id":"GND1","type":"gnd","pins":[[4,68]]},
+    {"id":"GND2","type":"gnd","pins":[[4,24]]},
+    {"id":"GND3","type":"gnd","pins":[[4,16]]},
+    {"id":"GND4","type":"gnd","pins":[[11,22]]},
+    {"id":"GND5","type":"gnd","pins":[[4,42]]},
+    {"id":"GND6","type":"gnd","pins":[[4,34]]},
+    {"id":"GND7","type":"gnd","pins":[[11,40]]},
+    {"id":"GND8","type":"gnd","pins":[[4,60]]},
+    {"id":"GND9","type":"gnd","pins":[[4,52]]},
+    {"id":"GND10","type":"gnd","pins":[[11,58]]},
+    {"id":"GND11","type":"gnd","pins":[[36,36]]}
+  ],
+  "wires": [
+    [11,9,11,10], [4,12,8,12], [4,20,8,20], [11,14,11,16], [11,16,11,18], [11,16,18,16],
+    [22,16,26,16], [30,16,32,16], [11,27,11,28], [4,30,8,30], [4,38,8,38], [11,32,11,34],
+    [11,34,11,36], [11,34,18,34], [22,34,26,34], [30,34,32,34], [11,45,11,46], [4,48,8,48],
+    [4,56,8,56], [11,50,11,52], [11,52,11,54], [11,52,18,52], [22,52,26,52], [30,52,32,52],
+    [32,16,32,32], [32,32,32,34], [32,34,32,52], [32,32,36,32], [4,63,4,64]
+  ],
+  "labels": [
+    {"name":"VCC","at":[11,9]},
+    {"name":"LEG_A","at":[11,16]},
+    {"name":"VCC","at":[11,27]},
+    {"name":"LEG_B","at":[11,34]},
+    {"name":"VCC","at":[11,45]},
+    {"name":"STAR","at":[30,16]},
+    {"name":"VCC","at":[4,63]}
+  ],
+  "probes": [
+    {"label":"V leg A","kind":"v","at":[11,16]},
+    {"label":"V leg B","kind":"v","at":[11,34]},
+    {"label":"V star","kind":"v","at":[30,16]},
+    {"label":"I A","kind":"i","part":"LA"},
+    {"label":"I B","kind":"i","part":"LB"},
+    {"label":"I C","kind":"i","part":"LC"},
+    {"label":"V AB","kind":"vd","at":[11,16],"ref":[11,34]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.9,0],"text":"WHAT IT DOES: drives a three-phase\nload such as a brushless motor from\n24 V DC by switching three legs\nbetween +24 V and 0 V in a rotating\npattern.","explain":true},
+    {"kind":"text","at":[13.4,0],"text":"HOW IT WORKS: each leg (A, B, C) is a P-channel MOSFET over an N-channel one, connecting\nthe leg to +24 V or to 0 V. Each leg spends 490 µs high, 10 µs off, 490 µs low, 10 µs off,\nrepeating at 1 kHz. B is shifted by a third of a cycle and C by two thirds. At any moment\ntwo legs sit at one level and the third at the other, so the star point of the three 10 Ω\n+ 2 mH windings is at 8 V or 16 V and current flows from the high legs through their\nwindings into the low one. That makes six steps per cycle, one every 167 µs. The 10 µs\ngaps keep the top and bottom of a leg from being on together.","explain":true},
+    {"kind":"text","at":[38.3,0],"text":"WATCH: V star steps between 7.8 V and 16.2 V.\nEach phase current peaks at 0.94 A, 120 degrees\napart. The supply current averages 0.53 A.\n\nTRY: widen all six gate pulses to 500 µs (no\ngap): the supply current spikes to 1465 A at the\nedges.","explain":true},
+    {"kind":"text","at":[40,12],"text":"V1 (24 V) feeds three legs, each a\nP and an N MOSFET with its own\ngate source: 1 kHz, 490 µs on, 10\nµs dead time.","explain":true},
+    {"kind":"text","at":[40,30],"text":"Legs A, B and C are\ndriven 120 degrees\n(333 µs) apart.","explain":true},
+    {"kind":"text","at":[40,46],"text":"The star load is 2 mH + 10 Ω per\nphase: currents lag by L/R = 0.2\nms. RN (1 MΩ) ties the star point\nto ground.","explain":true}
+  ]
+}

@@ -1,0 +1,69 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-to-1 multiplexer",
+  "category": "Combinational logic",
+  "description": "Two select lines S1 S0 count through 3, 2, 1, 0 (square-wave sources start high, so the code counts down) and pick one of four data inputs, here the fixed pattern D0..D3 = 1, 0, 1, 1. Four AND gates decode the selects and an OR gate merges them, so Y reads out the data word D3 D2 D1 D0 = 1, 1, 0, 1 one bit after another.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VS0","type":"vsquare","pins":[[9,10],[9,14]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VS1","type":"vsquare","pins":[[9,19],[9,23]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VS","type":"vdc","pins":[[9,28],[9,32]],"p":{"v":5}},
+    {"id":"N0","type":"gate","variant":"inv","pins":[[15,14],[21,14]]},
+    {"id":"N1","type":"gate","variant":"inv","pins":[[15,19],[21,19]]},
+    {"id":"A0","type":"gate","variant":"and3","pins":[[27,11],[27,13],[27,15],[33,13]]},
+    {"id":"A1","type":"gate","variant":"and3","pins":[[27,18],[27,20],[27,22],[33,20]]},
+    {"id":"A2","type":"gate","variant":"and3","pins":[[27,25],[27,27],[27,29],[33,27]]},
+    {"id":"A3","type":"gate","variant":"and3","pins":[[27,32],[27,34],[27,36],[33,34]]},
+    {"id":"O","type":"gate","variant":"or4","pins":[[39,19],[39,21],[39,23],[39,25],[45,22]]},
+    {"id":"RDY","type":"res","pins":[[48,22],[51,22]],"p":{"r":330}},
+    {"id":"DY","type":"led","pins":[[51,22],[55,22]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[9,15]]},
+    {"id":"GND2","type":"gnd","pins":[[9,24]]},
+    {"id":"GND3","type":"gnd","pins":[[9,33]]},
+    {"id":"GND4","type":"gnd","pins":[[26,19]]},
+    {"id":"GND5","type":"gnd","pins":[[56,23]]}
+  ],
+  "wires": [
+    [9,14,9,15], [9,23,9,24], [9,32,9,33], [26,18,27,18], [26,18,26,19], [55,22,56,22],
+    [56,22,56,23], [9,26,9,28], [25,11,27,11], [25,25,27,25], [25,32,27,32], [45,22,48,22],
+    [33,20,34,20], [34,20,34,21], [34,21,39,21], [33,27,34,27], [34,23,34,27], [34,23,39,23],
+    [33,13,34,13], [34,13,34,19], [34,19,39,19], [33,34,35,34], [35,25,35,34], [35,25,39,25],
+    [21,19,22,19], [22,19,22,20], [22,20,25,20], [25,20,27,20], [25,13,25,20], [25,13,27,13],
+    [21,14,22,14], [22,14,22,15], [22,15,24,15], [24,15,27,15], [24,15,24,29], [24,29,27,29],
+    [9,18,9,19], [9,18,10,18], [10,18,10,19], [10,19,14,19], [14,19,15,19], [14,19,14,27],
+    [14,27,23,27], [23,27,27,27], [23,27,23,34], [23,34,27,34], [9,9,9,10], [9,9,10,9],
+    [10,9,10,14], [10,14,14,14], [14,14,15,14], [14,14,14,16], [14,16,23,16], [23,16,23,22],
+    [23,22,27,22], [22,22,23,22], [22,22,22,36], [22,36,27,36]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,26]},
+    {"name":"VCC","at":[25,11]},
+    {"name":"VCC","at":[25,25]},
+    {"name":"VCC","at":[25,32]},
+    {"name":"Y","at":[45,22]},
+    {"name":"T1","at":[33,20]},
+    {"name":"T2","at":[33,27]},
+    {"name":"T0","at":[33,13]},
+    {"name":"T3","at":[33,34]},
+    {"name":"S1","at":[9,19]},
+    {"name":"S0","at":[9,10]}
+  ],
+  "probes": [
+    {"label":"S0","kind":"v","at":[9,10]},
+    {"label":"S1","kind":"v","at":[9,19]},
+    {"label":"T0","kind":"v","at":[33,13]},
+    {"label":"T1","kind":"v","at":[33,20]},
+    {"label":"T2","kind":"v","at":[33,27]},
+    {"label":"T3","kind":"v","at":[33,34]},
+    {"label":"Y","kind":"v","at":[45,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2.4,2.2],"text":"WHAT IT DOES: a 4-to-1 multiplexer\\n(mux) is a data selector: the select\\nlines S1 and S0 form a 2-bit address\\nthat picks one of four data inputs\\nand sends it to Y. Here the data\\ninputs are fixed at D0=1, D1=0,\\nD2=1, D3=1, so Y reads out that\\npattern one bit after another.","explain":true},
+    {"kind":"text","at":[12.6,2.2],"text":"HOW IT WORKS: each data bit has its own three-input AND gate (A0 to A3) that also sees the\\nselect lines, wired so all its select inputs are high only at its own address: A0 sees\\nboth inverted (open at S1S0=00), A1 opens at 01, A2 at 10, and A3 sees both directly (open\\nat 11). A gate's data input is tied to 5 V (VCC) for a 1 and to ground for a 0, and N0 and\\nN1 make the inverted selects. The four-input OR gate O combines the outputs. Only one gate\\ncan be high at a time, so Y is the selected data bit. At 11 (0.25 ms) A3 is open with its\\ndata at 5 V, so Y is 4.6 V. At 01 (1.25 ms) A1 is open but its data is ground, so Y is 0\\nV.","explain":true},
+    {"kind":"text","at":[37.4,2.2],"text":"WATCH: S0 (1 kHz) and S1 (500 Hz) go through all four codes\\nin 2 ms. Both start high, so the code runs 11, 10, 01, 00\\nand Y reads D3, D2, D1, D0 = 1, 1, 0, 1: 4.6 V, 4.6 V, 0 V,\\n4.6 V at 0.25, 0.75, 1.25 and 1.75 ms.\\n\\nTRY: set VS1's vhi to 0 V so S1 stays low. Only A0 and A1\\ncan open, so Y alternates between D1=0 and D0=1 with S0: 0 V\\nat 0.25 ms and 4.6 V at 0.75 ms.","explain":true},
+    {"kind":"text","at":[9,36],"text":"N0 and N1 invert S0 and S1, so each AND gate can\\nbe given inputs that are all high only at its own\\naddress.","explain":true},
+    {"kind":"text","at":[37,29],"text":"A0 to A3 are the four gates, one per address.\\nEach carries one data bit (T0 to T3), tied to\\nVCC for 1 or to ground for 0.","explain":true},
+    {"kind":"text","at":[41,10.5],"text":"O (OR4) merges T0..T3 into Y. DY\\nshows Y through RDY.","explain":true}
+  ]
+}
+`;export{e as default};

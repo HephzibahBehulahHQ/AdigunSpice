@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buck converter calculator: duty, L, C, ripple | Adigun Spice</title>
+<meta name="description" content="Buck and boost converter calculator: duty cycle, inductor, output capacitor with ESR, peak inductor current and the CCM boundary, from TI SLVA477 and SLVA372.">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="color-scheme" content="dark">
+
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=32149b5745" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=d07fdb53cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Adigun Spice">
+<meta property="og:title" content="Buck converter calculator: duty, L, C, ripple | Adigun Spice">
+<meta property="og:description" content="Buck and boost converter calculator: duty cycle, inductor, output capacitor with ESR, peak inductor current and the CCM boundary, from TI SLVA477 and SLVA372.">
+<meta property="og:url" content="https://bspicesim.com/calculators/buck">
+<meta property="og:image" content="https://bspicesim.com/assets/og/calculators.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Buck converter calculator: duty, L, C, ripple | Adigun Spice">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buck converter calculator: duty, L, C, ripple | Adigun Spice">
+<meta name="twitter:description" content="Buck and boost converter calculator: duty cycle, inductor, output capacitor with ESR, peak inductor current and the CCM boundary, from TI SLVA477 and SLVA372.">
+<meta name="twitter:image" content="https://bspicesim.com/assets/og/calculators.png">
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=b2033b3d5d">
+<link rel="stylesheet" href="/assets/pages.css?v=0aaca10a85">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adigun Spice","item":"https://bspicesim.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://bspicesim.com/calculators"},{"@type":"ListItem","position":3,"name":"Buck converter calculator (and boost)","item":"https://bspicesim.com/calculators/buck"}]}</script>
+<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>
+<body><div class="product-shell"><header class="foundation-header" aria-label="Company navigation"><a class="identity" href="https://hephzibahbehulah.com/"><img src="/assets/hephzibah-behulah-official.jpg" alt="Hephzibah Behulah"><span>Hephzibah<br>Behulah</span></a><nav aria-label="Brands"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker"><span aria-hidden="true">⚡</span><span class="brand-name">Elektroniker</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading"><span aria-hidden="true">📈</span><span class="brand-name">Trading</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI"><span aria-hidden="true">🤖</span><span class="brand-name">AI</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist"><span aria-hidden="true">✝️</span><span class="brand-name">Evangelist</span></a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics"><span aria-hidden="true">🏛️</span><span class="brand-name">Politics</span></a></nav><a class="product-name" href="/"><span>Adigun Spice</span><small>BY HB ELEKTRONIKER</small></a><a class="library-link" id="studio-link" href="/#studio">Open Studio →</a><a class="library-link" id="home-link" href="/" hidden>← Landing</a></header><div id="landing-content">
+<div class="notice" role="note"><div class="wrap"><span class="notice-dot" aria-hidden="true"></span><span><strong>Adigun Spice 1.1.0 is out, and the source is open.</strong> <a href="https://github.com/arwidcool/BetterSPICE" rel="noopener">Read the code on GitHub</a></span></div></div>
+
+
+
+<main id="top">
+<section class="hero pg-hero art-hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/calculators">Calculators</a> <span aria-hidden="true">/</span> Parts</p>
+    <h1 class="h1-sm">Buck converter calculator (and boost)</h1>
+    <div class="art">
+      <p>Enter the input and output voltages, the output current, the switching frequency, the inductor ripple you allow and the output ripple you want. For a buck stage the calculator gives the duty cycle, the inductance, the output capacitance with its ESR, the peak inductor current and the load current where the stage leaves continuous conduction. Switch to <b>Boost</b> for the same set of a boost stage.</p><p>The equations are those of TI application reports SLVA477 (buck power stage) and SLVA372 (boost power stage), with the diode forward voltage and the efficiency in the duty cycle. The output ripple is the capacitor term plus the ESR term, so the capacitance it asks for already allows for the ESR you entered.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <h2 class="vh">The calculator</h2>
+    <div class="calc-embed"><iframe title="Buck and boost stage calculator, Adigun Spice" src="/calc/?c=buck" loading="lazy"></iframe></div>
+    <p class="calc-embed-note">The app’s own calculator window, built from the Adigun Spice 1.1.0 source. What needs a schematic is greyed out here: placing the circuit, running it, applying values to parts and picking parts from the library. <a href="/calc/?c=buck" target="_blank" rel="noopener">Open it in its own window</a>.</p>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap">
+    <div class="art">
+      <h2>Worked example: 12 V to 5 V at 1 A, 100 kHz, 47 &micro;H</h2>
+<p>These are the values of the buck example that ships with the app. To keep the hand check short, the diode drop V<sub>D</sub> is 0 and the efficiency &eta; is 1 (ideal). The calculator has fields for both.</p>
+<ul class="fx-math"><li><b>D</b> = V<sub>out</sub> / V<sub>in</sub> = 5 / 12 = <b>0.4167</b></li><li><b>&Delta;I<sub>L</sub></b> = (V<sub>in</sub> &#8722; V<sub>out</sub>) &times; D / (f<sub>s</sub> &times; L) = 7 &times; 0.4167 / (100 kHz &times; 47 &micro;H) = 2.917 / 4.7 = <b>0.621 A</b></li><li><b>I<sub>pk</sub></b> = I<sub>out</sub> + &Delta;I<sub>L</sub> / 2 = 1 + 0.310 = <b>1.31 A</b>, and the valley is 0.69 A</li><li><b>I<sub>crit</sub></b> = &Delta;I<sub>L</sub> / 2 = 0.31 A: below this load current the converter goes discontinuous</li><li><b>C<sub>out</sub></b> for a 50 mV ripple with 30 m&#937; ESR = &Delta;I<sub>L</sub> / (8 f<sub>s</sub> (&Delta;V &#8722; ESR &times; &Delta;I<sub>L</sub>)) = 0.621 / (8 &times; 100 kHz &times; (0.050 &#8722; 0.0186)) = 0.621 / 25.1 k = <b>24.7 &micro;F</b></li></ul>
+<p>The example uses a larger 100 &micro;F capacitor. In the live view the inductor current is a triangle about 0.6 A peak to peak around 1 A, as the hand numbers say. The example runs at 43.5 % duty, not 41.7 %, because the real switch and diode lose some voltage.</p>
+      <p class="art-more"><a class="btn pri sm" href="/view/#u=examples/buck-12v-to-5v.bsc" target="_blank" rel="noopener">Open this circuit live</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec">
+  <div class="wrap art-grid">
+    <div class="art">
+      <h2>The formulas it uses</h2>
+      <p>These are the formulas the calculator shows, copied from its source code. The results in the window above come from the same code as the app.</p>
+      <h3>Buck stage</h3>
+<ul class="fx-math"><li><b>D</b> = (Vout + V<sub>D</sub>) / (η · Vin + V<sub>D</sub>)</li><li><b>ΔI<sub>L</sub></b> = ((Vin − Vout) · D) / (fs · L)</li><li><b>L</b> = (Vout · (Vin − Vout)) / (ΔI<sub>L</sub> · fs · Vin)</li><li><b>I<sub>pk</sub></b> = Iout + ΔI<sub>L</sub> / 2</li><li><b>C<sub>out</sub></b> = ΔI<sub>L</sub> / (8 · fs · (ΔV − ESR · ΔI<sub>L</sub>))</li><li><b>I<sub>crit</sub></b> = ΔI<sub>L</sub> / 2</li></ul>
+<h3>Boost stage</h3>
+<ul class="fx-math"><li><b>D</b> = (Vout + V<sub>D</sub> − η · Vin) / (Vout + V<sub>D</sub>)</li><li><b>ΔI<sub>L</sub></b> = (Vin · D) / (fs · L)</li><li><b>L</b> = (Vin · D) / (fs · ΔI<sub>L</sub>)</li><li><b>I<sub>in</sub></b> = Iout / (1 − D)</li><li><b>I<sub>pk</sub></b> = I<sub>in</sub> + ΔI<sub>L</sub> / 2</li><li><b>C<sub>out</sub></b> = (Iout · D) / (fs · (ΔV − ESR · I<sub>pk</sub>))</li><li><b>I<sub>crit</sub></b> = (1 − D) · ΔI<sub>L</sub> / 2</li></ul>
+      <p class="art-src"><b>Sources.</b> TI SLVA477 (buck power stage) and SLVA372 (boost power stage) design equations. The ripple voltage is the capacitor term plus the ESR term.</p>
+    </div>
+    <div class="art">
+      <h2>Simple and Advanced</h2>
+      <p><b>Simple</b> is the main values, one set of results and a plot. <b>Advanced</b> is the full design view: the operating range with its corners, tolerance and temperature, checks with their margin (a green tick, an amber warning or a red cross), the parts to order with the ratings they need, warnings that give the fact, the number and the fix, and plots over the whole range. A value typed in one view is the same in the other.</p>
+      <p>The Advanced view also picks the inductor and the regulator from the vendor model library: every row of the list is the whole design worked out with that part, ranked by inductor loss and saturation margin or by total loss. In the app, <b>Place with this model</b> puts the vendor part in the circuit.</p>
+      <h2>In the app it also places the circuit and checks it</h2>
+      <p>In the app, the buttons under the result act on your circuit: <b>Place and run a transient</b>. The circuit is drawn with library symbols, wires, a source and probes, placed at a free spot in the view, and the analysis that checks it runs at once. With parts selected, <b>Apply to the selected parts</b> writes the result into them, as one undo step.</p>
+      <p>The last tab of the Advanced view, <b>Verify in simulation</b>, places the calculator’s circuit and runs it, with measurements whose pass limits are the calculator’s own numbers. A row the simulator cannot check shows the reason. More in the manual: <a href="/manual/s58">Buck and boost stage</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="art-sec art-last">
+  <div class="wrap">
+    <h2>Goes with this one</h2><ul class="cx-rel"><li><a href="/calculators/led">LED resistor</a></li><li><a href="/calculators/timer555">555 timer</a></li><li><a href="/calculators/thermal">Heatsink and junction</a></li></ul>
+    <h2>All 17 calculators</h2>
+    <div class="cx-all"><div><h3>Circuit</h3><ul><li><a href="/calculators/divider">Voltage divider</a></li><li><a href="/calculators/filter">Low pass / high pass filter</a></li><li><a href="/calculators/lc">LC resonance and Q</a></li><li><a href="/calculators/reactance">Reactance</a></li><li><a href="/calculators/tau">Time constant</a></li><li><a href="/calculators/atten">Attenuator pads</a></li></ul></div><div><h3>Parts</h3><ul><li><a href="/calculators/led">LED resistor</a></li><li><a href="/calculators/opamp">Op-amp gain</a></li><li><a href="/calculators/timer555">555 timer</a></li><li><span aria-current="page">Buck and boost stage</span></li><li><a href="/calculators/crystal">Crystal load capacitors</a></li><li><a href="/calculators/thermal">Heatsink and junction</a></li></ul></div><div><h3>PCB</h3><ul><li><a href="/calculators/trace">Trace current and width</a></li><li><a href="/calculators/via">Via current and parasitics</a></li><li><a href="/calculators/impedance">Trace impedance</a></li><li><a href="/calculators/wire">Wire gauge and fusing</a></li></ul></div><div><h3>Units</h3><ul><li><a href="/calculators/db">dB and unit converter</a></li></ul></div></div>
+    <p class="art-more"><a class="btn sm" href="/calculators">All calculators in one window</a> <a class="btn sm" href="/#download">Get Adigun Spice</a></p>
+  </div>
+</section>
+</main>
+
+
+<script src="/assets/zoom.js?v=be3c61ce39"></script>
+<script src="/assets/site.js?v=5a66fc5242"></script>
+
+<script src="/assets/pages.js?v=75ca23fb2d"></script>
+
+</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section><footer class="foundation-footer"><span>© 2026 Hephzibah Behulah · HB Elektroniker · Adigun Spice · <a href="https://github.com/arwidcool/BetterSPICE">Acknowledgements</a> · <a href="/LICENSE.txt">License</a></span><details><summary>Company & contact</summary><nav aria-label="Company links"><a class="brand" href="https://hephzibahbehulah.com/products?brand=Elektroniker" aria-label="Elektroniker">⚡ Elektroniker</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Trading" aria-label="Trading">📈 Trading</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=AI" aria-label="AI">🤖 AI</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Evangelist" aria-label="Evangelist">✝️ Evangelist</a><a class="brand" href="https://hephzibahbehulah.com/products?brand=Politics" aria-label="Politics">🏛️ Politics</a><a href="https://hephzibahbehulah.com/about">About</a><a href="https://hephzibahbehulah.com/contact">Contact</a><a href="https://hephzibahbehulah.com/">Website</a><a href="https://github.com/HephzibahBehulah">GitHub</a><a href="https://www.facebook.com/Hephzibahbehulah/">Facebook</a><a href="https://x.com/HephzibaBehulah">X</a><a href="https://www.instagram.com/hephzibahbehulah/">Instagram</a><a href="https://www.tiktok.com/@hephzibahbhehulah">TikTok</a><a href="https://www.linkedin.com/in/isaacoluwoleadigun/">LinkedIn</a></nav></details></footer></div><script src="/assets/adigun-shell.js" type="module"></script></body>
+</html>

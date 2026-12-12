@@ -1,0 +1,58 @@
+var e=`{
+  "bsc": 1,
+  "name": "CMOS AND-OR-INVERT gate (AOI21), six transistors",
+  "category": "Gate-level logic",
+  "description": "One complex CMOS gate computes Y = NOT(A·B + C): the pull-down network is A in series with B, in parallel with C. The pull-up network is the dual, A in parallel with B, in series with C. It replaces three simple gates (AND, OR, NOT) with six transistors and is how standard-cell libraries build adders. A, B and C step through all eight combinations.",
+  "sim": {"dt":0.000005,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VA","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VB","type":"vsquare","pins":[[8,27],[8,31]],"p":{"vlo":0,"vhi":5,"freq":500}},
+    {"id":"VC","type":"vsquare","pins":[[8,36],[8,40]],"p":{"vlo":0,"vhi":5,"freq":250}},
+    {"id":"VDD5","type":"vdc","pins":[[8,45],[8,49]],"p":{"v":5}},
+    {"id":"PA","type":"pmos","pins":[[15,13],[12,11],[15,9]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"PB","type":"pmos","pins":[[22,13],[19,11],[22,9]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"PC","type":"pmos","pins":[[15,22],[12,20],[15,18]],"p":{"vto":-1,"kp":0.02,"lambda":0.01}},
+    {"id":"NA","type":"nmos","pins":[[15,27],[12,29],[15,31]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"NB","type":"nmos","pins":[[15,36],[12,38],[15,40]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"NC","type":"nmos","pins":[[22,36],[19,38],[22,40]],"p":{"vto":1,"kp":0.02,"lambda":0.01}},
+    {"id":"CL","type":"cap","pins":[[21,27],[21,31]],"p":{"c":1e-11}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[8,40]]},
+    {"id":"GND4","type":"gnd","pins":[[8,49]]},
+    {"id":"GND5","type":"gnd","pins":[[15,40]]},
+    {"id":"GND6","type":"gnd","pins":[[22,40]]},
+    {"id":"GND7","type":"gnd","pins":[[21,31]]}
+  ],
+  "wires": [
+    [8,44,8,45], [15,8,15,9], [22,8,22,9], [15,31,15,36], [15,13,15,14], [15,14,15,18],
+    [15,14,22,14], [22,13,22,14], [15,22,15,27], [15,27,21,27], [21,27,23,27], [23,27,23,36],
+    [22,36,23,36], [8,11,8,18], [8,11,12,11], [8,18,10,18], [10,18,10,29], [10,29,12,29],
+    [8,36,10,36], [10,36,10,43], [10,43,16,43], [16,38,16,43], [16,38,19,38], [6,36,8,36],
+    [6,25,6,36], [6,25,11,25], [11,20,11,25], [11,20,12,20], [5,27,8,27], [5,27,5,34],
+    [5,34,11,34], [11,34,11,38], [11,38,12,38], [5,7,5,27], [5,7,27,7], [27,7,27,15],
+    [18,15,27,15], [18,11,18,15], [18,11,19,11]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,44]},
+    {"name":"VCC","at":[15,8]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"A","at":[8,18]},
+    {"name":"B","at":[8,27]},
+    {"name":"C","at":[8,36]},
+    {"name":"Y","at":[15,22]}
+  ],
+  "probes": [
+    {"label":"A","kind":"v","at":[8,18]},
+    {"label":"B","kind":"v","at":[8,27]},
+    {"label":"C","kind":"v","at":[8,36]},
+    {"label":"Y","kind":"v","at":[15,22]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[28,35],"text":"WHAT IT DOES: one gate computes Y = NOT(A AND B OR\\nC). Y is low when C is 1, or when A and B are both\\n1, and high otherwise. Six transistors do the work\\nof an AND gate, an OR gate and an inverter.\\n\\nHOW IT WORKS: Y is joined to the 5 V supply\\nthrough PMOS transistors (on when their gate is 0)\\nand to ground through NMOS transistors (on when\\ntheir gate is 1). The two groups are built so that\\nexactly one of them conducts. Take A=1, B=1, C=0:\\nNA and NB are both on and carry Y to ground, while\\nPA and PB are both off, so no current can come\\nfrom the supply: Y=0. Now take A=0, B=0, C=0: NA,\\nNB and NC are all off, so Y has no path to ground,\\nwhile PA, PB and PC are all on and carry Y up to 5\\nV. Supply and ground are never joined, so a gate\\nthat has settled draws no current.","explain":true},
+    {"kind":"text","at":[44.35,35],"text":"WATCH: A flips every 0.5 ms, B every 1 ms, C every\\n2 ms. Y is 0 V in the first five steps (every step\\nwith C=1, then A=B=1 at 2.25 ms) and 5 V in the\\nlast three (2.75, 3.25 and 3.75 ms: C=0 and A or B\\nis 0).\\n\\nTRY: set VC's vhi to 0 V, so C is always 0. Y is\\nthen 0 V only while A and B are both 1 and 5 V\\notherwise: the gate has become a NAND.","explain":true},
+    {"kind":"text","at":[28,10],"text":"Pull-up: PA and PB share the supply side in parallel, and PC\\nsits below them in series. A path from 5 V to Y exists only\\nwhen C is 0 and at least one of A, B is 0.","explain":true},
+    {"kind":"text","at":[28,26],"text":"Pull-down: NA and NB are in series, so a path to ground\\nthrough them needs A=1 and B=1. NC is a second, separate path\\nthat needs only C=1. CL (10 pF) stands for whatever Y drives.\\nThe gate charges and discharges it.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,46 @@
+var e=`{
+  "bsc": 1,
+  "name": "Gain of 1000: one op-amp or two stages (gain-bandwidth)",
+  "category": "Op-amp circuits",
+  "description": "A 1 MHz gain-bandwidth op-amp has a closed-loop bandwidth of GBW / gain. One stage of gain 1000 therefore stops at 1 kHz, while two cascaded stages of gain 31.6 each reach about 20 kHz with the same total gain. Open the AC analysis and compare V one with V two.",
+  "sim": {"dt":0.000002,"speed":0.00025,"vRange":2,"simulate":{"stop":0.003,"maxStep":0.000004},"ac":{"source":"V1","fStart":10,"fStop":1000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":0.001,"freq":500}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[19,11],[19,13],[25,12]],"p":{"gain":1000000,"gbw":1000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R1","type":"res","pins":[[20,18],[24,18]],"p":{"r":999000}},
+    {"id":"R2","type":"res","pins":[[16,15],[16,19]],"p":{"r":1000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[19,28],[19,30],[25,29]],"p":{"gain":1000000,"gbw":1000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R3","type":"res","pins":[[20,35],[24,35]],"p":{"r":30600}},
+    {"id":"R4","type":"res","pins":[[16,32],[16,36]],"p":{"r":1000}},
+    {"id":"U3","type":"opamp","variant":"3pin","pins":[[37,28],[37,30],[43,29]],"p":{"gain":1000000,"gbw":1000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"R5","type":"res","pins":[[38,35],[42,35]],"p":{"r":30600}},
+    {"id":"R6","type":"res","pins":[[34,32],[34,36]],"p":{"r":1000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[16,19]]},
+    {"id":"GND3","type":"gnd","pins":[[16,36]]},
+    {"id":"GND4","type":"gnd","pins":[[34,36]]}
+  ],
+  "wires": [
+    [25,12,26,12], [26,12,26,18], [24,18,26,18], [43,29,44,29], [44,29,44,35], [42,35,44,35],
+    [16,13,19,13], [16,13,16,15], [16,15,20,15], [20,15,20,18], [16,30,19,30], [16,30,16,32],
+    [16,32,20,32], [20,32,20,35], [34,30,37,30], [34,30,34,32], [34,32,38,32], [38,32,38,35],
+    [25,29,26,29], [26,29,26,35], [24,35,26,35], [26,28,26,29], [26,28,37,28], [8,11,8,19],
+    [8,11,14,11], [14,11,19,11], [14,11,14,28], [14,28,19,28]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,19]},
+    {"name":"ONE","at":[25,12]},
+    {"name":"TWO","at":[43,29]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,19]},
+    {"label":"V one","kind":"v","at":[25,12]},
+    {"label":"V two","kind":"v","at":[43,29]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[30,9],"text":"WHAT IT DOES: shows why a gain of 1000 is better built from two op-amp stages than\\none: the same total gain, but 20 kHz of bandwidth instead of 1 kHz.\\n\\nHOW IT WORKS: an op-amp has only so much gain to spend. With feedback, the gain you\\nset times the bandwidth you get is a constant: the gain-bandwidth product, 1 MHz for\\nthese op-amps. Ask one stage for 1000 and it keeps only 1 MHz/1000 = 1 kHz of\\nbandwidth, above which its gain falls away. Two stages of 31.6 each still multiply to\\n1000, but each keeps 1 MHz/31.6 = 31.6 kHz. Two stages in a row each take a little off\\nthe top, and the pair is 3 dB down at about 20 kHz. The top amplifier (U1, R1, R2) is\\nthe single stage, gain 1+999k/1k = 1000. U2 and U3 are the two stages, each 1+30.6k/1k\\n= 31.6.\\n\\nWATCH: V in is 1 mV at 500 Hz. V one is 0.89 V (already 1 dB short of 1 V) and V two\\nis 1.0 V. In the AC analysis V one is 3 dB down at 1 kHz and V two stays flat until\\nabout 20 kHz.\\n\\nTRY: change R1 to 99k. The single stage now has a gain of 100 and keeps 10 kHz: its\\nresponse is 3 dB down at 10 kHz.","explain":true},
+    {"kind":"text","at":[27,7],"text":"One stage with all the gain:\\n1000 at 1 MHz/1000 = 1 kHz.","explain":true},
+    {"kind":"text","at":[27,24.5],"text":"Two stages, 31.6 each: each\\nkeeps 1 MHz/31.6 of bandwidth,\\nso the pair still reaches about\\n20 kHz.","explain":true}
+  ]
+}
+`;export{e as default};

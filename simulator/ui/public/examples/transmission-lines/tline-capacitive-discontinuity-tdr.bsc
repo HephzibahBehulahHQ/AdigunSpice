@@ -1,0 +1,42 @@
+{
+  "bsc": 1,
+  "name": "TDR of a capacitive discontinuity (shunt C in the line)",
+  "category": "Transmission lines",
+  "description": "A 50 Ω source launches a 2 ps-edge step onto two 3 ns lines in series with a 10 pF shunt capacitor at the junction (a via or connector pad) and a 50 Ω termination. At the source the dip appears 6 ns after the edge: the capacitance briefly looks like a short, and the dip recovers with the time constant (Z0/2)·C = 0.25 ns.",
+  "sim": {"dt":2e-11,"speed":1.6666666666666665e-9,"vRange":2.5,"simulate":{"stop":5e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":1e-10,"fall":1e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,16],[14,18],[20,16],[20,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"CD","type":"cap","pins":[[17,25],[17,29]],"p":{"c":1e-11}},
+    {"id":"T2","type":"tline","variant":"ideal","pins":[[24,16],[24,18],[30,16],[30,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"RL","type":"res","pins":[[27,25],[27,29]],"p":{"r":50}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,18]]},
+    {"id":"GND3","type":"gnd","pins":[[20,18]]},
+    {"id":"GND4","type":"gnd","pins":[[17,29]]},
+    {"id":"GND5","type":"gnd","pins":[[24,18]]},
+    {"id":"GND6","type":"gnd","pins":[[30,18]]},
+    {"id":"GND7","type":"gnd","pins":[[27,29]]}
+  ],
+  "wires": [
+    [8,15,10,15], [8,9,8,15], [12,9,14,9], [14,9,14,16], [30,16,31,16], [31,16,31,25],
+    [27,25,31,25], [20,16,21,16], [21,16,24,16], [21,16,21,25], [17,25,21,25]
+  ],
+  "labels": [
+    {"name":"NEAR_TDR","at":[12,9]},
+    {"name":"JUNCTION","at":[20,16]},
+    {"name":"FAR","at":[30,16]}
+  ],
+  "probes": [
+    {"label":"V near (TDR)","kind":"v","at":[12,9]},
+    {"label":"V junction","kind":"v","at":[20,16]},
+    {"label":"V far","kind":"v","at":[30,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,8],"text":"WHAT IT DOES: a TDR (time-domain reflectometer) test. A step is sent into a 50 Ω line\nand the voltage at the sending end (NEAR_TDR) is watched: any spot that is not 50 Ω\nsends back an echo, and how long the echo takes says how far away the spot is. Here a\n10 pF capacitor, like a via pad or a connector, sits half way along.\n\nHOW IT WORKS: V1 and RS launch a 1 V step (2 V shared 50:50). It crosses T1 in 3 ns\nand reaches CD. A capacitor cannot change its voltage at once, so at that moment CD\ntakes the step's current like a short circuit: the junction starts at 0 V and the wave\nis reflected upside down. CD then charges through the two 50 Ω lines in parallel (25\nΩ), a time constant of 25 Ω × 10 pF = 0.25 ns, so the dip heals quickly and the rest\nof the step goes on to T2, where RL absorbs it. The echo needs another 3 ns to get\nback, so NEAR_TDR dips 6 ns after the edge starts.\n\nWATCH: JUNCTION stays at 0 V until 4 ns, then recovers to 0.95 V by 4.8 ns. NEAR_TDR\nsits at 1.0 V, dips to 0.18 V at 7.1 ns and is back above 0.9 V by 7.6 ns. FAR gets\nthe 1 V step at about 7.2 ns, with a slower edge (0.55 ns from 10 % to 90 %) than the\nsource's 0.1 ns.\n\nTRY: set CD to 1 pF. The echo is much weaker: NEAR_TDR dips only to 0.75 V.","explain":true},
+    {"kind":"text","at":[0,3],"text":"V1 and RS send the test\nstep. RS equals the line's\n50 Ω, so any echo that comes\nback is absorbed here and\ndoes not bounce again.","explain":true},
+    {"kind":"text","at":[9,24],"text":"CD is the discontinuity\nunder test: extra\ncapacitance to ground, as\nfrom a via pad or connector.","explain":true},
+    {"kind":"text","at":[24,31.5],"text":"RL ends the line with 50 Ω, so\nthe far end causes no echo.","explain":true}
+  ]
+}

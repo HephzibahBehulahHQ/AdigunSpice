@@ -1,0 +1,37 @@
+{
+  "bsc": 1,
+  "name": "Sallen-Key Bessel low-pass, 1 kHz",
+  "category": "Filters",
+  "description": "A 2nd-order unity-gain Sallen-Key tuned for Bessel response (Q = 0.577, −3 dB at 1 kHz): R = 10 kΩ, Kc1 = 14.4 nF, Kc2 = 10.8 nF. It trades roll-off steepness for the flattest group delay: a square wave passes with almost no overshoot.",
+  "sim": {"dt":0.000005,"speed":0.0008333333333333334,"vRange":1,"simulate":{"stop":0.01,"maxStep":0.00001},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,13],[8,17]],"p":{"vlo":-0.5,"vhi":0.5,"freq":200}},
+    {"id":"Ka","type":"res","pins":[[12,15],[16,15]],"p":{"r":10000}},
+    {"id":"Kb","type":"res","pins":[[20,15],[24,15]],"p":{"r":10000}},
+    {"id":"Kc1","type":"cap","pins":[[20,9],[24,9]],"p":{"c":1.4428415302599116e-8}},
+    {"id":"Kc2","type":"cap","pins":[[22,21],[22,25]],"p":{"c":1.0823196120089729e-8}},
+    {"id":"UK","type":"opamp","variant":"3pin","pins":[[28,16],[28,14],[34,15]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,17]]},
+    {"id":"GND2","type":"gnd","pins":[[22,25]]}
+  ],
+  "wires": [
+    [8,13,12,13], [12,13,12,15], [16,15,20,15], [20,9,20,15], [24,15,24,16], [24,16,28,16],
+    [24,16,24,21], [22,21,24,21], [24,9,24,12], [24,12,24,14], [24,14,28,14], [24,12,35,12],
+    [35,12,35,15], [34,15,35,15]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,13]},
+    {"name":"OUT","at":[24,9]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,13]},
+    {"label":"V out","kind":"v","at":[24,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[8,-5.5],"text":"WHAT IT DOES: smooths a 200 Hz square wave (V1, 1 V from bottom to top) so its edges\nbecome gentle ramps but keep their shape: OUT climbs to the top and stops there with\nalmost no overshoot (4 mV on a 1 V step). It is a low-pass filter with its -3 dB point at\n1 kHz, tuned for clean-looking pulses rather than for the sharpest cutoff.\n\nHOW IT WORKS: UK is a follower (its output is wired to its - input, so OUT copies the +\ninput). Ka and Kb carry IN to the + input and Kc2 drains the fast part to ground. Kc1\nfeeds a copy of OUT back to the junction of Ka and Kb to lift the response just below the\ncorner. Kc1 is only 1.33 times Kc2, so the lift is small (Q=0.577, Q is the size of the\nbump at the corner, and 0.707 would be flat). Why that suits a square wave: it is a 200 Hz\nsine plus weaker sines at 600, 1000, 1400 Hz and so on, and its sharp edge exists only\nbecause they line up at one instant. A Bessel filter delays every frequency below its\ncorner by nearly the same time (about 0.2 ms here), so they still line up and the edge\ncomes out with the same shape, only later and slower. A filter with a sharper knee delays\nfrequencies near its corner by different amounts, so the edge is rebuilt wrongly and\nrings.","explain":true},
+    {"kind":"text","at":[33.620000000000005,0.5],"text":"WATCH: V out takes 0.34 ms to go from 10 % to 90 % of the step and its peak is 0.5043 V\nagainst a final 0.5 V. In the AC sweep the gain is -3 dB at 1.0 kHz, -16 dB at 3 kHz and\n-36 dB at 10 kHz.\n\nTRY: change Kc1 to 22.5 nF and Kc2 to 11.25 nF (Q=0.707, a Butterworth). The 1 kHz corner\nand the 0.34 ms rise time are unchanged, but the overshoot grows from 4 mV to 43 mV and\nthe roll-off is steeper, -19 dB at 3 kHz instead of -16 dB. Steeper cutoff and clean edges\npull in opposite directions.","explain":true},
+    {"kind":"text","at":[10,18.5],"text":"Ka and Kb carry IN toward the +\ninput. Kc2 drains the fast part\nof the signal to ground.","explain":true},
+    {"kind":"text","at":[10.5,9.5],"text":"Kc1 sends a copy of OUT back to\nthe middle of Ka and Kb. Its size\nrelative to Kc2 sets the lift at\nthe corner.","explain":true},
+    {"kind":"text","at":[28,19],"text":"UK repeats the + input at OUT\nand supplies the load's\ncurrent, so the filter parts\nare not loaded.","explain":true}
+  ]
+}

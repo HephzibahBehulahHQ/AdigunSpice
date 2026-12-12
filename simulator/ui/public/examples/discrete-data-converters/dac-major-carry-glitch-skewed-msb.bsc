@@ -1,0 +1,63 @@
+{
+  "bsc": 1,
+  "name": "DAC glitch at the major carry: a late MSB in a 4-bit R-2R DAC",
+  "category": "Discrete data converters",
+  "description": "When the code goes from 7 (0111) to 8 (1000) all four bits must change at once. If the MSB arrives 4.1 µs late (here an RC and a Schmitt buffer in its path), the DAC briefly sees 0000 and the output spikes from 2.2 V to 0 V and back before reaching 2.5 V. Current-steering and segmented DACs, and a deglitching sample-and-hold, exist to remove this glitch.",
+  "sim": {"dt":5e-7,"speed":0.0001,"vRange":5,"simulate":{"stop":0.0017,"maxStep":0.000001}},
+  "parts": [
+    {"id":"VCLK","type":"vsquare","pins":[[8,18],[8,22]],"p":{"vlo":0,"vhi":5,"freq":10000}},
+    {"id":"VDD5","type":"vdc","pins":[[8,27],[8,31]],"p":{"v":5}},
+    {"id":"CNT","type":"counter4","pins":[[12,23],[18,20],[18,22],[18,24],[18,26]]},
+    {"id":"RD","type":"res","pins":[[13,11],[17,11]],"p":{"r":10000}},
+    {"id":"CD","type":"cap","pins":[[22,18],[22,22]],"p":{"c":4.7e-10}},
+    {"id":"BD","type":"gate","variant":"buf_st","pins":[[21,11],[27,11]]},
+    {"id":"RL0","type":"res","pins":[[31,11],[35,11]],"p":{"r":20000}},
+    {"id":"RL1","type":"res","pins":[[31,23],[35,23]],"p":{"r":20000}},
+    {"id":"RS1","type":"res","pins":[[31,34],[35,34]],"p":{"r":10000}},
+    {"id":"RL2","type":"res","pins":[[39,11],[43,11]],"p":{"r":20000}},
+    {"id":"RS2","type":"res","pins":[[39,29],[43,29]],"p":{"r":10000}},
+    {"id":"RL3","type":"res","pins":[[39,23],[43,23]],"p":{"r":20000}},
+    {"id":"RS3","type":"res","pins":[[39,34],[43,34]],"p":{"r":10000}},
+    {"id":"RT","type":"res","pins":[[24,27],[24,31]],"p":{"r":20000}},
+    {"id":"U2","type":"opamp","variant":"3pin","pins":[[47,24],[47,22],[53,23]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,22]]},
+    {"id":"GND2","type":"gnd","pins":[[8,31]]},
+    {"id":"GND3","type":"gnd","pins":[[22,22]]},
+    {"id":"GND4","type":"gnd","pins":[[24,31]]}
+  ],
+  "wires": [
+    [8,17,8,18], [11,23,12,23], [11,17,11,23], [11,17,8,17], [8,26,8,27], [18,20,19,20], [30,11,31,11],
+    [18,22,19,22], [19,22,19,21], [31,23,26,23], [26,23,26,21], [19,21,26,21], [18,24,19,24],
+    [38,11,39,11], [18,26,19,26], [12,11,13,11], [46,22,47,22], [46,20,46,22], [46,20,54,20],
+    [54,20,54,23], [53,23,54,23], [17,11,20,11], [20,11,21,11], [20,11,20,18], [20,18,22,18],
+    [35,23,35,29], [35,29,39,29], [35,29,35,34], [43,23,43,24], [43,24,45,24], [45,24,47,24],
+    [45,24,45,34], [43,34,45,34], [27,11,28,11], [36,10,36,23], [36,10,28,10], [28,10,28,11],
+    [39,23,36,23], [43,11,43,14], [37,14,43,14], [37,14,37,25], [37,25,43,25], [43,25,43,29],
+    [43,29,43,31], [39,31,43,31], [39,31,39,34], [35,11,35,14], [25,14,35,14], [25,14,25,24],
+    [25,24,31,24], [31,24,31,34], [24,24,25,24], [24,24,24,27]
+  ],
+  "labels": [
+    {"name":"CLK","at":[8,17]},
+    {"name":"VCC","at":[8,26]},
+    {"name":"B0","at":[19,20]},
+    {"name":"B0","at":[30,11]},
+    {"name":"B1","at":[19,22]},
+    {"name":"B2","at":[19,24]},
+    {"name":"B2","at":[38,11]},
+    {"name":"B3","at":[19,26]},
+    {"name":"B3","at":[12,11]},
+    {"name":"VDAC","at":[47,22]},
+    {"name":"B3D","at":[27,11]}
+  ],
+  "probes": [
+    {"label":"VDAC","kind":"v","at":[47,22]},
+    {"label":"B3","kind":"v","at":[18,26]},
+    {"label":"B3D","kind":"v","at":[27,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[3,-1],"text":"WHAT IT DOES: shows a flaw of real DACs: when the code goes from 7 to 8 every bit flips at\nonce, and a late bit makes the output spike to a wrong value. The 8s bit is slowed on\npurpose.\n\nHOW IT WORKS: CNT counts 0 to 15 at 10 kHz. B0 to B2 go straight to the R-2R ladder, where\neach bit adds a share of 5 V (0.3125 V for the 1s bit, double for each next bit), so VDAC\nis a staircase. B3 detours through RD, CD and Schmitt buffer BD (snaps cleanly between 0\nand 1), arriving about 4 µs late. At 7 (0111) to 8 (1000) the ladder sees 0000 for 4 µs,\nso VDAC drops from 2.19 V to 0 V before reaching 2.5 V.\n\nWATCH: at 700 µs VDAC falls to 0 V. B3D follows 4.1 µs later and VDAC jumps to 2.5 V.\n\nTRY: set RD to 1 Ω. The delay shrinks to 17 ns and the dip to only 1.8 V.","explain":true},
+    {"kind":"text","at":[-1,11.5],"text":"B3 takes a deliberate detour. RD and CD (10\nkΩ and 470 pF) slow its edge, and the\nSchmitt buffer BD turns the slow slope into\na clean edge, B3D, about 4 µs late. This\nimitates a DAC whose bits do not switch\ntogether.","explain":true},
+    {"kind":"text","at":[11.5,29],"text":"CNT counts clock pulses and\nshows the count as four\nbits: B0 (1s) to B3 (8s).","explain":true},
+    {"kind":"text","at":[44.2,11.6],"text":"The R-2R ladder: each bit drives\na 20k leg (RL), and 10k links\n(RS) pass the result along to\nthe output. Every bit counts\nhalf as much as the next one,\nwith RT closing the end. U2\ncopies VDAC without loading the\nladder.","explain":true}
+  ]
+}

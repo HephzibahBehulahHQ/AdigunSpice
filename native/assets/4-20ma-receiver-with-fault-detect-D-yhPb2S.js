@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "4-20 mA receiver: 0 V to 5 V output and broken-loop alarm",
+  "category": "Op-amp circuits",
+  "description": "The loop current flows through a 250 Ω resistor (1 V to 5 V for 4 to 20 mA). A difference amplifier subtracts the 1 V live-zero and applies a gain of 1.25, so 0 V to 5 V corresponds to 4-20 mA. A comparator raises FAULT when the loop falls below 3.6 mA (0.9 V), which only a broken wire or dead transmitter can do. The current sweeps 0 to 22 mA. The ideal op-amp has no rail clamp, so below 4 mA the output goes negative (−1.25 V at 0 mA).",
+  "sim": {"dt":0.00001,"speed":0.002,"vRange":6,"simulate":{"stop":0.02,"maxStep":0.00002}},
+  "parts": [
+    {"id":"IL","type":"ifunc","pins":[[8,16],[8,20]],"p":{"wave":"triangle","freq":100,"ipp":0.022,"levels":"from0"}},
+    {"id":"RSN","type":"res","pins":[[13,16],[13,20]],"p":{"r":250}},
+    {"id":"VR1","type":"vdc","pins":[[18,6],[18,10]],"p":{"v":1}},
+    {"id":"R1","type":"res","pins":[[22,6],[26,6]],"p":{"r":40000}},
+    {"id":"R2","type":"res","pins":[[30,3],[34,3]],"p":{"r":50000}},
+    {"id":"R3","type":"res","pins":[[22,12],[26,12]],"p":{"r":40000}},
+    {"id":"R4","type":"res","pins":[[27,14],[27,18]],"p":{"r":50000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[29,10],[29,8],[35,9]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"VCC","type":"vdc","pins":[[30,20],[30,24]],"p":{"v":5}},
+    {"id":"VT","type":"vdc","pins":[[16,27],[16,31]],"p":{"v":0.9}},
+    {"id":"U2","type":"comparator","pins":[[21,27],[21,25],[27,26],[24,24],[24,28]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,20]]},
+    {"id":"GND2","type":"gnd","pins":[[13,20]]},
+    {"id":"GND3","type":"gnd","pins":[[18,10]]},
+    {"id":"GND4","type":"gnd","pins":[[27,18]]},
+    {"id":"GND5","type":"gnd","pins":[[30,24]]},
+    {"id":"GND6","type":"gnd","pins":[[16,31]]},
+    {"id":"GND7","type":"gnd","pins":[[24,28]]}
+  ],
+  "wires": [
+    [30,19,30,20], [24,23,24,24], [27,26,28,26], [18,6,22,6], [16,27,21,27], [34,3,36,3],
+    [36,3,36,9], [35,9,36,9], [26,12,27,12], [27,12,27,14], [27,10,27,12], [27,10,29,10],
+    [26,6,26,8], [26,8,29,8], [26,6,30,6], [30,3,30,6], [8,16,13,16], [13,16,20,16],
+    [20,16,22,16], [22,12,22,16], [20,16,20,25], [20,25,21,25]
+  ],
+  "labels": [
+    {"name":"VCC","at":[30,19]},
+    {"name":"VCC","at":[24,23]},
+    {"name":"FAULT","at":[28,26]},
+    {"name":"SENSE","at":[8,16]},
+    {"name":"OUT","at":[34,3]}
+  ],
+  "probes": [
+    {"label":"V sense","kind":"v","at":[8,16]},
+    {"label":"V out","kind":"v","at":[34,3]},
+    {"label":"V fault","kind":"v","at":[27,26]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-4.5,-0.5],"text":"WHAT IT DOES: reads a 4 to 20 mA current loop and turns it into 0 to 5 V, and\\nalso raises a FAULT flag if the loop current falls below 3.6 mA, which means a\\nbroken wire or a dead transmitter.\\n\\nHOW IT WORKS: the loop current flows through RSN (250 Ω), so by Ohm's law SENSE\\nsits at 1 V for 4 mA and 5 V for 20 mA. 1 to 5 V is not the 0 to 5 V we want, so\\nU1 and R1 to R4 form a difference amplifier. R1 and R2 subtract the 1 V that VR1\\nsupplies, and R2/R1 = 1.25 scales what is left, so OUT = 1.25 × (SENSE - 1 V): 0\\nV at 4 mA, 5 V at 20 mA. The alarm is separate. U2 compares SENSE with VT = 0.9\\nV, which is what 3.6 mA makes across RSN. While the loop is healthy, SENSE is\\nabove 0.9 V and FAULT stays low. If the wire breaks, SENSE falls toward 0 V, the\\n0.9 V wins and FAULT goes high.\\n\\nWATCH: IL sweeps 0 to 22 mA and back. V out follows 1.25 × (V sense - 1 V). V\\nfault is high at the start and falls at 0.82 ms, when the current passes 3.6 mA,\\nthen goes high again at 9.2 ms on the way down. Below 4 mA V out goes negative\\n(-1.25 V at 0 mA), which a real op-amp on a single 5 V supply could not do.\\n\\nTRY: change VT to 1.5 V. The alarm now trips below 6 mA, so FAULT stays high\\nuntil 1.37 ms instead of 0.82 ms.","explain":true},
+    {"kind":"text","at":[9,22.5],"text":"IL stands for the loop\\ncurrent. RSN turns it into\\na voltage the circuit can\\nmeasure: 250 Ω makes 1 V\\nper 4 mA.","explain":true},
+    {"kind":"text","at":[30,12],"text":"The difference amplifier removes\\nthe 1 V that the 4 mA floor leaves\\nbehind, because VR1 feeds that 1 V\\nto the other side of U1. The\\nremaining 0 to 4 V is multiplied\\nby R2/R1 = 1.25 to reach 0 to 5 V.","explain":true},
+    {"kind":"text","at":[17.5,30.5],"text":"U2 is the alarm. VT sets the\\ntrip level, 0.9 V = 3.6 mA\\nthrough RSN. FAULT goes high\\nwhen SENSE drops below it.","explain":true}
+  ]
+}
+`;export{e as default};

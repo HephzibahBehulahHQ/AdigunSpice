@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "FM de-emphasis network (75 µs time constant)",
+  "category": "Filters",
+  "description": "An RC low-pass with τ = 75 µs (75 kΩ and 1 nF) has its corner at 2.1 kHz and rolls off the pre-emphasised treble of an FM broadcast. Tones at 1 kHz, 5 kHz and 15 kHz are attenuated by about 1, 8 and 17 dB respectively.",
+  "sim": {"dt":0.000002,"speed":0.0004,"vRange":2.5,"simulate":{"stop":0.004,"maxStep":0.000004},"ac":{"source":"V1","fStart":100,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,35],[10,39]],"p":{"amp":0.5,"freq":1000}},
+    {"id":"V2","type":"vsin","pins":[[10,25],[10,29]],"p":{"amp":0.5,"freq":5000}},
+    {"id":"V3","type":"vsin","pins":[[10,9],[10,13]],"p":{"amp":0.5,"freq":15000}},
+    {"id":"R1","type":"res","pins":[[8,19],[12,19]],"p":{"r":75000}},
+    {"id":"C1","type":"cap","pins":[[14,25],[14,29]],"p":{"c":1e-9}},
+    {"id":"GND1","type":"gnd","pins":[[10,39]]},
+    {"id":"GND2","type":"gnd","pins":[[14,29]]}
+  ],
+  "wires": [
+    [10,29,10,35], [12,19,14,19], [14,19,14,25], [6,25,10,25], [6,13,6,25], [6,13,10,13],
+    [10,9,12,9], [12,9,12,15], [8,15,12,15], [8,15,8,19]
+  ],
+  "labels": [
+    {"name":"IN","at":[10,9]},
+    {"name":"OUT","at":[12,19]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,9]},
+    {"label":"V out","kind":"v","at":[12,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[17,6],"text":"WHAT IT DOES: lowers the treble of a received FM radio signal\\nby a known amount. FM hiss is worst at high pitches, so the\\nstation boosts the treble before sending it (pre-emphasis) and\\nthe receiver cuts it back by the same amount (de-emphasis),\\nwhich flattens the music and cuts the hiss with it. V1, V2 and\\nV3 (1, 5 and 15 kHz, 0.5 V each) are in series and stand for a\\nlow, a middle and a high tone.\\n\\nHOW IT WORKS: the output is taken across C1, so R1 and C1 are\\na voltage divider. C1's resistance to AC falls as the\\nfrequency rises (1/(2*pi*f*C)): 159 kΩ at 1 kHz, 32 kΩ at 5\\nkHz and 11 kΩ at 15 kHz, against R1's fixed 75 kΩ. So C1 keeps\\nmost of the 1 kHz tone and drains more and more of each higher\\ntone to ground. The corner fc=1/(2*pi*R1*C1)=2.1 kHz is where\\nC1 and R1 are equal in size and OUT drops to 70 % (-3 dB).\\nR1*C1=75 µs is the broadcast standard time constant.","explain":true},
+    {"kind":"text","at":[17,18],"text":"WATCH: OUT carries 0.45 V of the 1 kHz tone (-0.9 dB), 0.20 V\\nof the 5 kHz tone (-8.2 dB) and 0.07 V of the 15 kHz tone (-17\\ndB), all from 0.5 V on IN. Above the corner each doubling of\\nfrequency halves OUT.\\n\\nTRY: change C1 to 667 pF. The time constant is now 50 µs (the\\nEuropean standard) and the corner rises to 3.2 kHz, so less\\ntreble is cut: the tones come out at 0.48 V, 0.27 V and 0.10\\nV.","explain":true},
+    {"kind":"text","at":[17,26],"text":"R1 sets the fixed half of the divider.\\nC1 takes more of the signal the higher\\nthe tone, so the treble is cut.","explain":true}
+  ]
+}
+`;export{e as default};

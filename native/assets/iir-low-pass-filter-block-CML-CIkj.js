@@ -1,0 +1,33 @@
+var e=`{
+  "bsc": 1,
+  "name": "IIR low-pass filter block (digital first-order)",
+  "category": "Control systems",
+  "description": "The digital equivalent of an RC filter: y[n] = 0.1·x[n] + 0.9·y[n−1] at 1 kHz sampling, a time constant of about ten samples (10 ms). The 10 Hz square wave with a 200 Hz interferer comes out smoothed with an exponential response, using only one multiplication per sample.",
+  "sim": {"dt":0.00002,"speed":0.02,"vRange":5,"simulate":{"stop":0.2,"maxStep":0.00005}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,14],[8,18]],"p":{"vlo":1,"vhi":4,"freq":10}},
+    {"id":"V2","type":"vsin","pins":[[8,23],[8,27]],"p":{"amp":0.5,"freq":200,"offset":0}},
+    {"id":"RB","type":"res","pins":[[14,14],[20,14]],"p":{"r":1}},
+    {"id":"U1","type":"filter","pins":[[26,16],[34,16],[30,19]],"p":{"kind":"iir","fs":1000,"coeffs":{"b":[0.1],"a":[1,-0.9]}}},
+    {"id":"GND1","type":"gnd","pins":[[8,28]]},
+    {"id":"GND2","type":"gnd","pins":[[30,20]]}
+  ],
+  "wires": [
+    [8,27,8,28], [30,19,30,20], [34,16,36,16], [8,18,8,23], [8,13,8,14], [8,13,9,13],
+    [9,13,9,14], [9,14,14,14], [20,14,21,14], [21,14,21,16], [21,16,26,16]
+  ],
+  "labels": [
+    {"name":"OUT","at":[36,16]},
+    {"name":"IN","at":[20,14]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[20,14]},
+    {"label":"OUT","kind":"v","at":[36,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7,-2.3],"text":"WHAT IT DOES: smooths a signal the way an RC low-pass filter does, but with a calculation:\\nit turns a 10 Hz square wave with 200 Hz interference into a clean wave with exponential\\nedges.\\n\\nHOW IT WORKS: every millisecond U1 computes new output = 0.1 x new sample + 0.9 x previous\\noutput. The output therefore moves only a tenth of the way toward the input at each step,\\nlike a capacitor charging through a resistor. Because it feeds its own last output back\\nin, this is an IIR (infinite impulse response) filter, and it gets this smoothness from\\none multiplication per step. After n steps the output has covered 1-0.9^n of a jump: 63 %\\nafter about 10 steps, which is a time constant of 10 ms. The 200 Hz interference reverses\\ndirection every 2.5 steps, far too quick for the output to follow, so only about 9 % of it\\ngets through.\\n\\nWATCH: after each edge OUT is 63 % of the way to the new level 10 ms later and has settled\\nin about 50 ms. The interference is 1 V peak to peak on IN and about 0.09 V on OUT.\\n\\nTRY: change the filter's coefficients to b=0.02 and a=[1,-0.98] (a fifth of the input\\nweight and a longer memory). The time constant becomes 50 ms: after an edge OUT is only 63\\n% of the way there at 50 ms.","explain":true},
+    {"kind":"text","at":[9.5,17.6],"text":"V1 is a 10 Hz square wave, V2 is\\n200 Hz interference. IN is their\\nsum.","explain":true},
+    {"kind":"text","at":[18.5,23.2],"text":"U1 is the filter. The 0.9 in its formula\\nis its memory: the closer to 1, the\\nslower and smoother the output.","explain":true}
+  ]
+}
+`;export{e as default};

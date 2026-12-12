@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "Clamper (DC restorer) with positive bias",
+  "category": "Diode circuits",
+  "description": "C1 and D1 shift a ±3 V square wave so its negative peaks sit a diode drop below the +2 V bias: the bias source B1 sets the clamped level instead of ground. The full 6 V swing rides between about +1.5 V and +7.5 V.",
+  "sim": {"dt":0.000001,"speed":0.0003333333333333333,"vRange":9,"simulate":{"stop":0.004,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vsquare","pins":[[8,9],[8,13]],"p":{"vlo":-3,"vhi":3,"freq":1000}},
+    {"id":"C1","type":"cap","pins":[[12,11],[16,11]],"p":{"c":0.000001}},
+    {"id":"D1","type":"diode","pins":[[14,19],[14,23]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"B1","type":"vdc","pins":[[18,19],[18,23]],"p":{"v":2}},
+    {"id":"RL","type":"res","pins":[[20,9],[20,13]],"p":{"r":100000}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[18,23]]},
+    {"id":"GND3","type":"gnd","pins":[[20,13]]}
+  ],
+  "wires": [
+    [14,19,18,19], [8,9,12,9], [12,9,12,11], [16,9,16,11], [16,9,20,9], [16,11,16,13],
+    [12,13,16,13], [12,13,12,23], [12,23,14,23]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[16,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[16,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-15.26,8.91],"text":"WHAT IT DOES: lifts a square wave that swings from -3 V to\\n+3 V so that it sits between about +1.5 V and +7.5 V\\ninstead. It sets where the signal sits, not its size, and\\nthe level can be chosen with a bias battery.\\n\\nHOW IT WORKS: C1 passes the changes of the input but not its\\nDC level. When V in goes low (-3 V), the output side of C1\\nis pulled below the 2 V bias, D1 turns on and clamps OUT to\\nthe bias voltage minus about 0.5 V, and C1 charges to the\\ndifference: about 4.5 V. When V in goes high, +6 V higher,\\nC1 keeps its charge, so OUT rises by the same 6 V, and D1\\nturns off. C1 only discharges slowly through the 100 kΩ\\nload, so the level holds. The result is the same square\\nwave, with its bottom parked at the bias level, one diode\\ndrop lower.\\n\\nWATCH: V in swings between -3 V and +3 V. V out has the same\\n6 V swing, between 1.51 V and 7.56 V.\\n\\nTRY: set B1 to 0 V. The bottom of the wave now sits at\\nground, a little below it: V out runs from -0.12 V to 5.94\\nV.","explain":true},
+    {"kind":"text","at":[12.61,13.51],"text":"C1 carries the\\nswing across\\nand remembers\\nthe DC level.","explain":true},
+    {"kind":"text","at":[9.36,23.66],"text":"D1 conducts when OUT would\\ngo below the bias set by\\nB1, and holds the bottom\\nthere.","explain":true},
+    {"kind":"text","at":[23.2,10.08],"text":"RL is the\\nload. It\\ndischarges C1\\nvery slowly.","explain":true}
+  ]
+}
+`;export{e as default};

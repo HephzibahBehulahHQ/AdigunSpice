@@ -1,0 +1,39 @@
+var e=`{
+  "bsc": 1,
+  "name": "PWM DAC with RC filtering",
+  "category": "Data converters",
+  "description": "A PWM block turns a control voltage into a 20 kHz square wave whose duty cycle equals that voltage (0 to 1 V = 0 to 100 %). Two cascaded RC low-pass stages average it into a DC output of 5 V × duty. The control steps through 0.2, 0.5 and 0.8 V so OUT settles to about 1, 2.5 and 4 V. More filtering means less ripple but a slower response.",
+  "sim": {"dt":0.000004,"speed":0.004,"vRange":5,"simulate":{"stop":0.03,"maxStep":0.000008}},
+  "parts": [
+    {"id":"VC","type":"vpwl","pins":[[10,14],[10,18]],"p":{"points":[[0,0.2],[0.01,0.2],[0.010001,0.5],[0.02,0.5],[0.020001,0.8],[0.03,0.8]]}},
+    {"id":"U1","type":"pwmgen","pins":[[16,16],[24,16],[20,19]],"p":{"freq":20000,"vramp_lo":0,"vramp_hi":1,"vhi":5}},
+    {"id":"R1","type":"res","pins":[[30,16],[36,16]],"p":{"r":4700}},
+    {"id":"C1","type":"cap","pins":[[36,16],[36,20]],"p":{"c":1e-7}},
+    {"id":"R2","type":"res","pins":[[42,16],[48,16]],"p":{"r":4700}},
+    {"id":"C2","type":"cap","pins":[[48,16],[48,20]],"p":{"c":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[20,20]]},
+    {"id":"GND3","type":"gnd","pins":[[36,21]]},
+    {"id":"GND4","type":"gnd","pins":[[48,21]]}
+  ],
+  "wires": [
+    [10,18,10,19], [20,19,20,20], [36,20,36,21], [48,20,48,21], [24,16,30,16], [10,13,10,14],
+    [10,13,11,13], [11,13,11,16], [11,16,16,16], [36,16,42,16]
+  ],
+  "labels": [
+    {"name":"OUT","at":[48,16]},
+    {"name":"PWM","at":[24,16]},
+    {"name":"CTRL","at":[10,14]}
+  ],
+  "probes": [
+    {"label":"CTRL","kind":"v","at":[10,14]},
+    {"label":"PWM","kind":"v","at":[24,16]},
+    {"label":"OUT","kind":"v","at":[48,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[10,-4.8],"text":"WHAT IT DOES: makes a steady voltage from a digital pin using only a PWM (pulse-width\\nmodulation) signal and two resistor-capacitor filters. The control voltage CTRL (0 to 1 V)\\nsets how long the 5 V pulses last in each 50 µs cycle, and the filters average the pulses\\nto a DC level of 5 V x duty. Here CTRL steps 0.2, 0.5, 0.8 V.\\n\\nHOW IT WORKS: block U1 makes a 20 kHz square wave that is high for CTRL × 100 % of each\\ncycle: 10 µs, 25 µs and 40 µs for the three steps. Each RC stage (4.7k with 100 nF, corner\\nabout 340 Hz) lets the capacitor charge a little while the pulse is high and lose a little\\nwhile it is low. Since the pulse is much faster than the RC time (0.47 ms), the capacitor\\nsits near the average, 5 V x duty, and wobbles only slightly. Two stages in series smooth\\nit better than one.\\n\\nWATCH: OUT settles to 1.00 V, 2.50 V and 4.00 V with 0.003 to 0.015 V of ripple, taking\\nabout 4 ms to settle after each step.\\n\\nTRY: set C1 and C2 to 10 nF. OUT settles faster, but the ripple at 2.5 V grows from 3 mV\\nto 164 mV peak to peak: less filtering is quicker but noisier.","explain":true},
+    {"kind":"text","at":[10.5,22],"text":"VC is the control voltage,\\nstepping 0.2, 0.5 and 0.8 V.\\nU1 turns it into a 20 kHz\\npulse train, 5 V high, whose\\non-time is the same fraction\\nof the cycle: 20 %, 50 %, 80\\n%.","explain":true},
+    {"kind":"text","at":[23.5,19.25],"text":"R1 with C1 and R2 with C2 are two low-pass\\nfilters in a row. They average the pulses\\ninto OUT = 5 V x duty: about 1, 2.5 and 4 V.\\nLarger R or C means less ripple but a slower\\nresponse.","explain":true}
+  ]
+}
+`;export{e as default};

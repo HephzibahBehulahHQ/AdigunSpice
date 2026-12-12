@@ -1,0 +1,46 @@
+{
+  "bsc": 1,
+  "name": "Class C tuned RF amplifier",
+  "category": "Transistor amplifiers",
+  "description": "The base is self-biased negative by the drive, so the transistor conducts for only short pulses at the peaks of the 1 MHz drive. The LC tank (10 µH, 2.53 nF, resonant at 1 MHz) rings between the pulses and restores a clean sine of nearly 2 × VCC peak-to-peak on the collector.",
+  "sim": {"dt":4e-9,"speed":0.00001,"vRange":26,"simulate":{"stop":0.00003,"maxStep":8e-9}},
+  "parts": [
+    {"id":"VCC","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":12}},
+    {"id":"V1","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":3,"freq":1000000}},
+    {"id":"CIN","type":"cap","pins":[[12,21],[16,21]],"p":{"c":1e-9}},
+    {"id":"RB","type":"res","pins":[[14,27],[14,31]],"p":{"r":4700}},
+    {"id":"Q1","type":"npn","pins":[[23,19],[20,21],[23,23]],"p":{"is":6.734e-15,"bf":200,"br":0.7371,"vaf":74,"cje":4.5e-12,"cjc":3.6e-12}},
+    {"id":"L1","type":"ind","pins":[[22,9],[22,13]],"p":{"l":0.00001}},
+    {"id":"C1","type":"cap","pins":[[26,9],[26,13]],"p":{"c":2.53e-9}},
+    {"id":"RP","type":"res","pins":[[30,9],[30,13]],"p":{"r":20000}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,13]]},
+    {"id":"GND3","type":"gnd","pins":[[14,31]]},
+    {"id":"GND4","type":"gnd","pins":[[23,23]]}
+  ],
+  "wires": [
+    [8,18,8,19], [22,8,22,9], [26,8,26,9], [30,8,30,9], [16,21,20,21], [16,21,16,27],
+    [14,27,16,27], [23,13,23,19], [22,13,23,13], [23,13,26,13], [26,13,30,13], [8,9,13,9],
+    [13,9,13,19], [12,19,13,19], [12,19,12,21]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,18]},
+    {"name":"VCC","at":[22,8]},
+    {"name":"VCC","at":[26,8]},
+    {"name":"VCC","at":[30,8]},
+    {"name":"DRIVE","at":[8,9]},
+    {"name":"BASE","at":[16,21]},
+    {"name":"COLLECTOR","at":[23,19]}
+  ],
+  "probes": [
+    {"label":"V drive","kind":"v","at":[8,9]},
+    {"label":"V base","kind":"v","at":[16,21]},
+    {"label":"V collector","kind":"v","at":[23,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-16.48,7.91],"text":"WHAT IT DOES: amplifies a 1 MHz signal efficiently: the transistor conducts for\nonly a short part of each cycle, but the tuned circuit turns the pulses back\ninto a full sine of nearly twice the supply voltage.\n\nHOW IT WORKS: CIN couples the 1 MHz drive to Q1's base. RB lets the base charge\nup negative: each positive peak pushes current into the base, and the capacitor\ntakes a charge, so the base's DC level drifts down to about -2.3 V and the\ntransistor is off for most of the cycle. It conducts only briefly at each drive\npeak, when the base rises above 0.65 V, passing a short pulse of up to 0.3 A.\nThe collector load is a tank, L1 (10 µH) and C1 (2.53 nF), which resonates at 1\nMHz. Like a swing being pushed once per swing, each current pulse tops up the\ntank, which keeps ringing between the pulses and restores a clean sine. As the\ntank swings above and below the supply, the collector swings far past 12 V. RP\nstands for the load and losses of the tank.\n\nWATCH: V drive is a 3 V peak sine. V base swings from -5.6 V to +0.8 V: mostly\nbelow the turn-on voltage. V collector rings from -1.2 V to 25.9 V, 13.5 V peak\naround the 12 V supply, at 1 MHz.\n\nTRY: change RP to 2k. A heavier load takes more energy from the tank each cycle,\nso the swing falls: V collector ranges from -0.2 V to 24.4 V.","explain":true},
+    {"kind":"text","at":[7.02,24.95],"text":"CIN couples the drive to\nthe base. RB lets the\nbase settle negative.","explain":true},
+    {"kind":"text","at":[17.32,22.96],"text":"Q1 conducts only at\nthe drive peaks.","explain":true},
+    {"kind":"text","at":[14.81,9.98],"text":"The tank: L1 and C1\nresonate at 1 MHz and\nkeep ringing between the\npulses. RP is the load.","explain":true}
+  ]
+}

@@ -1,0 +1,29 @@
+var e=`{
+  "bsc": 1,
+  "name": "Solar cell I-V curve",
+  "category": "Sensors",
+  "description": "A single-diode solar cell model (Isc 100 mA, Voc 0.6 V) is swept from short circuit to open circuit by a voltage ramp: the current stays near 100 mA, then bends sharply down around 0.5 V (the knee) and reaches zero at Voc. The power peak (the maximum power point) sits just before the knee. MPPT converters track it.",
+  "sim": {"dt":0.00002,"speed":0.001,"vRange":5,"simulate":{"stop":0.01,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VT","type":"vpwl","pins":[[14,12],[14,16]],"p":{"points":[[0,0],[0.01,0.65]]}},
+    {"id":"SC","type":"solar","pins":[[20,12],[20,18]],"p":{"isc":0.1,"voc":0.6,"cells":1,"g":1000}},
+    {"id":"GND1","type":"gnd","pins":[[14,17]]},
+    {"id":"GND2","type":"gnd","pins":[[20,19]]}
+  ],
+  "wires": [
+    [14,16,14,17], [20,18,20,19], [14,11,14,12], [14,11,20,11], [20,11,20,12]
+  ],
+  "labels": [
+    {"name":"VT","at":[14,12]}
+  ],
+  "probes": [
+    {"label":"I source","kind":"i","part":"VT"},
+    {"label":"VT","kind":"v","at":[14,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-8.91,11.36],"text":"WHAT IT DOES: plots how much current a solar cell delivers at each output\\nvoltage, from short circuit to open circuit, to find where it delivers most\\npower.\\n\\nHOW IT WORKS: a solar cell is a current source (set by the light) with a diode\\nacross it. VT sweeps the cell's terminal voltage from 0 V up to 0.65 V. At low\\nvoltage the diode carries nothing, so all of the light current reaches the\\noutput: about 100 mA, the short-circuit current. As the voltage approaches 0.5 V\\nthe diode starts to conduct and takes more and more of the current, which makes\\nthe curve bend at the knee. At 0.6 V the diode takes it all and the output\\ncurrent is zero, the open-circuit voltage. Power is voltage x current. At low\\nvoltage it is limited by the voltage, near the knee the falling current limits\\nit, so there is a peak between, the maximum power point. MPPT converters hold\\nthe cell right there.\\n\\nWATCH: I source is 99 to 100 mA up to 0.4 V, 92 mA at 0.50 V, 53 mA at 0.57 V\\nand 0 at about 0.6 V. The power is 43 mW at 0.44 V, 46 mW at 0.51 V (90 mA) and\\n39 mW at 0.55 V, so the maximum power point is near 0.5 V.\\n\\nTRY: set SC's isc to 0.05, half the light. The current at 0.2 V falls from 100\\nmA to 50 mA.","explain":true},
+    {"kind":"text","at":[14.9,16],"text":"SC is the\\ncell: a\\ncurrent source\\nset by the\\nlight, with a\\ndiode across\\nit.","explain":true},
+    {"kind":"text","at":[20.35,11.08],"text":"VT sweeps the cell's\\nvoltage from 0 V to 0.65\\nV so the current at each\\nvoltage is plotted.","explain":true}
+  ]
+}
+`;export{e as default};

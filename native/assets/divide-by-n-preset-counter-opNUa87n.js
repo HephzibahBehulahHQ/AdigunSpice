@@ -1,0 +1,73 @@
+var e=`{
+  "bsc": 1,
+  "name": "Programmable divide-by-N counter",
+  "category": "Counters and registers",
+  "description": "The carry output RCO of a 74HC161 reloads the counter with a preset value on the next clock. Preset 6 (0110) makes it count 6 to 15, ten states, so RCO pulses once every ten clocks: the input frequency divided by 10. Change the A..D tie-offs for another ratio N = 16 - preset.",
+  "sim": {"dt":0.000005,"speed":0.003,"vRange":5,"simulate":{"stop":0.03,"maxStep":0.00001}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[3,12],[3,16]],"p":{"vlo":0,"vhi":5,"freq":1000}},
+    {"id":"VS","type":"vdc","pins":[[3,21],[3,25]],"p":{"v":5}},
+    {"id":"U1","type":"logic","variant":"161","pins":[[21,16],[21,18],[21,20],[21,22],[21,24],[21,26],[21,28],[26,36],[21,30],[21,32],[31,20],[31,22],[31,24],[31,26],[31,28],[26,12]]},
+    {"id":"N1","type":"gate","variant":"inv","pins":[[9,40],[15,40]]},
+    {"id":"RD0","type":"res","pins":[[39,28],[43,28]],"p":{"r":330}},
+    {"id":"D0","type":"led","pins":[[43,28],[47,28]],"p":{"color":"red"}},
+    {"id":"RD1","type":"res","pins":[[39,24],[43,24]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[43,24],[47,24]],"p":{"color":"yellow"}},
+    {"id":"RD2","type":"res","pins":[[39,20],[43,20]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[43,20],[47,20]],"p":{"color":"green"}},
+    {"id":"RD3","type":"res","pins":[[39,16],[43,16]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[43,16],[47,16]],"p":{"color":"blue"}},
+    {"id":"RDR","type":"res","pins":[[39,32],[43,32]],"p":{"r":330}},
+    {"id":"DR","type":"led","pins":[[43,32],[47,32]],"p":{"color":"white"}},
+    {"id":"GND1","type":"gnd","pins":[[3,17]]},
+    {"id":"GND2","type":"gnd","pins":[[3,26]]},
+    {"id":"GND3","type":"gnd","pins":[[20,21]]},
+    {"id":"GND4","type":"gnd","pins":[[20,27]]},
+    {"id":"GND5","type":"gnd","pins":[[26,37]]},
+    {"id":"GND6","type":"gnd","pins":[[47,32]]},
+    {"id":"GND7","type":"gnd","pins":[[47,32]]},
+    {"id":"GND8","type":"gnd","pins":[[47,32]]},
+    {"id":"GND9","type":"gnd","pins":[[47,32]]},
+    {"id":"GND10","type":"gnd","pins":[[47,32]]}
+  ],
+  "wires": [
+    [3,11,3,12], [3,11,4,11], [4,11,4,18], [4,18,21,18], [3,16,3,17], [3,19,3,21], [3,25,3,26],
+    [18,30,21,30], [18,30,18,40], [15,40,18,40], [19,16,21,16], [19,22,21,22], [19,24,21,24],
+    [19,28,21,28], [19,32,21,32], [20,20,21,20], [20,20,20,21], [20,26,21,26], [20,26,20,27],
+    [26,10,26,12], [26,36,26,37], [39,16,32,16], [32,20,31,20], [32,20,32,16], [33,22,31,22],
+    [33,22,33,20], [33,20,39,20], [31,24,39,24], [39,28,32,28], [31,26,32,26], [32,26,32,28],
+    [32,44,8,44], [32,44,32,32], [32,32,32,29], [32,32,39,32], [8,40,8,44], [8,40,9,40], [31,29,31,28],
+    [31,29,32,29], [47,16,47,20], [47,20,47,24], [47,24,47,28], [47,28,47,32]
+  ],
+  "labels": [
+    {"name":"VCC","at":[3,19]},
+    {"name":"VCC","at":[19,16]},
+    {"name":"VCC","at":[19,22]},
+    {"name":"VCC","at":[19,24]},
+    {"name":"VCC","at":[19,28]},
+    {"name":"VCC","at":[19,32]},
+    {"name":"VCC","at":[26,10]},
+    {"name":"Q1","at":[31,24]},
+    {"name":"Q2","at":[31,22]},
+    {"name":"Q0","at":[31,26]},
+    {"name":"Q3","at":[31,20]},
+    {"name":"CLK","at":[3,12]},
+    {"name":"RCO","at":[31,28]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[3,12]},
+    {"label":"Q0","kind":"v","at":[31,26]},
+    {"label":"Q1","kind":"v","at":[31,24]},
+    {"label":"Q2","kind":"v","at":[31,22]},
+    {"label":"Q3","kind":"v","at":[31,20]},
+    {"label":"RCO","kind":"v","at":[31,28]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[53.0,10],"text":"WHAT IT DOES: divides the 1 kHz\\nclock by 10: one RCO pulse per ten\\nclocks (100 Hz). The LEDs show the\\ncount, which runs 6, 7 ... 15 and\\nthen jumps back to 6, so it has ten\\nstates instead of sixteen.\\n\\nHOW IT WORKS: the 74HC161 counts up\\nin binary and raises RCO (ripple\\ncarry out) when it reaches 15\\n(1111). N1 inverts RCO and feeds\\nnLOAD. A low on nLOAD makes the next\\nclock edge copy inputs A to D into\\nthe counter instead of adding one. A\\nto D are tied to 0110 (6). So when\\nthe count is 15, RCO goes high, N1's\\noutput goes low, and the next clock\\nedge loads 6 rather than rolling\\nover to 0. The counter then climbs\\n6, 7 ... 15 again: 10 states. Change\\nthe tie-offs and the ratio becomes\\n16 minus the preset.","explain":true},
+    {"kind":"text","at":[53.0,26.8],"text":"WATCH: at 7.3 ms the count is 8\\n(only Q3 high) and at 11.3 ms it is\\n12. At 14.3 ms it is 15: all four Q\\noutputs are high, RCO is 4.7 V and\\nN1's output is 0 V. At 15.3 ms the\\ncount is 0110 (6) and RCO is back to\\n0 V. Only the first pass starts at 0\\nafter power-up, so the first RCO is\\nat 14.3 ms. After that it comes\\nevery 10 ms (24.3 ms).\\n\\nTRY: set VC's freq to 2000. The\\nratio is still 10, so RCO now pulses\\nevery 5 ms: 200 Hz.","explain":true},
+    {"kind":"text","at":[9,21],"text":"A and D are grounded and\\nB and C are tied to 5 V,\\nso the preset is D C B A\\n= 0110 = 6.","explain":true},
+    {"kind":"text","at":[3,34],"text":"N1 inverts RCO so that\\nthe high pulse at count\\n15 becomes a low on\\nnLOAD, which makes the\\nnext clock load the\\npreset.","explain":true},
+    {"kind":"text","at":[34,42],"text":"D0 to D3 show the count. The white LED DR shows\\nthe RCO pulse, once per ten clocks.","explain":true}
+  ]
+}
+`;export{e as default};

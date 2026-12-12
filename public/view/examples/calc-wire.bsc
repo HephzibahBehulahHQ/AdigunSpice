@@ -1,0 +1,161 @@
+{
+ "bsc": 1,
+ "name": "Wire drop, AWG 18, 5 A over 1 m (calculator example)",
+ "category": "Calculators",
+ "description": "AWG 18 copper, 1 m of one conductor, 20.95 mohm. 5 A from a 12 V supply drops 105 mV and loses 0.52 W.",
+ "sim": {
+  "dt": 1e-05,
+  "speed": 0.02,
+  "vRange": 14,
+  "simulate": {
+   "stop": 0.01,
+   "maxStep": 2e-05
+  }
+ },
+ "parts": [
+  {
+   "id": "V1",
+   "type": "vdc",
+   "pins": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     8
+    ]
+   ],
+   "p": {
+    "v": 12
+   }
+  },
+  {
+   "id": "R1",
+   "type": "res",
+   "pins": [
+    [
+     10,
+     4
+    ],
+    [
+     14,
+     4
+    ]
+   ],
+   "p": {
+    "r": 0.02095
+   }
+  },
+  {
+   "id": "I1",
+   "type": "idc",
+   "pins": [
+    [
+     20,
+     12
+    ],
+    [
+     20,
+     8
+    ]
+   ],
+   "p": {
+    "i": 5
+   }
+  },
+  {
+   "id": "GND1",
+   "type": "gnd",
+   "pins": [
+    [
+     12,
+     12
+    ]
+   ]
+  }
+ ],
+ "wires": [
+  [
+   4,
+   4,
+   10,
+   4
+  ],
+  [
+   14,
+   4,
+   20,
+   4
+  ],
+  [
+   20,
+   4,
+   20,
+   8
+  ],
+  [
+   4,
+   8,
+   4,
+   12
+  ],
+  [
+   4,
+   12,
+   12,
+   12
+  ],
+  [
+   12,
+   12,
+   20,
+   12
+  ]
+ ],
+ "labels": [
+  {
+   "name": "SUPPLY",
+   "at": [
+    4,
+    4
+   ]
+  },
+  {
+   "name": "LOAD",
+   "at": [
+    20,
+    4
+   ]
+  }
+ ],
+ "probes": [
+  {
+   "label": "V supply",
+   "kind": "v",
+   "at": [
+    4,
+    4
+   ]
+  },
+  {
+   "label": "V load",
+   "kind": "v",
+   "at": [
+    20,
+    4
+   ]
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "text",
+   "at": [
+    4,
+    -12
+   ],
+   "text": "WHAT IT DOES: one 1 m conductor of AWG 18 wire, R1 = 20.95 mohm, between a 12 V\nsupply and a 5 A load (I1). The return path is drawn as ideal.\n\nWATCH: LOAD sits 105 mV below SUPPLY, at 11.895 V. R1 loses 5 A squared times\n20.95 mohm, 0.52 W.\n\nTRY: set R1 to 53 mohm for AWG 22. The drop is 265 mV and the loss 1.32 W.",
+   "explain": true
+  }
+ ]
+}

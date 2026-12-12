@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "Low-side current sense amplifier",
+  "category": "Sensors",
+  "description": "The load current returns through the 0.1 Ω shunt RS. The non-inverting amplifier (gain 21) turns 0.1 V per amp into 2.1 V per amp. The load switches between 0.5 A and 1.5 A, so V out steps between about 1 V and 3.2 V.",
+  "sim": {"dt":0.000001,"speed":0.002,"vRange":12,"simulate":{"stop":0.02,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,8],[2,12]],"p":{"v":12}},
+    {"id":"RL1","type":"res","pins":[[8,2],[8,10]],"p":{"r":24}},
+    {"id":"RL2","type":"res","pins":[[12,2],[12,6]],"p":{"r":12}},
+    {"id":"S1","type":"vswitch","pins":[[12,6],[12,10],[10,7],[10,9]],"p":{"von":2.5,"voff":2.4,"ron":0.01}},
+    {"id":"VS","type":"vpulse","pins":[[6,11],[6,15]],"p":{"v1":0,"v2":5,"delay":0.005,"width":0.005,"period":0.01,"rise":0.000001,"fall":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[10,10]]},
+    {"id":"RS","type":"res","pins":[[12,14],[12,18]],"p":{"r":0.1}},
+    {"id":"GND2","type":"gnd","pins":[[4,18]]},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[18,12],[18,14],[24,13]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"RF","type":"res","pins":[[20,16],[24,16]],"p":{"r":20000}},
+    {"id":"RG","type":"res","pins":[[18,16],[18,20]],"p":{"r":1000}},
+    {"id":"GND3","type":"gnd","pins":[[18,20]]}
+  ],
+  "wires": [
+    [2,2,2,8], [2,12,2,18], [2,2,8,2], [8,2,12,2], [9,7,10,7], [10,9,10,10],
+    [6,15,6,18], [8,10,8,12], [8,12,12,12], [12,10,12,12], [12,12,12,14], [2,18,4,18],
+    [4,18,6,18], [6,18,12,18], [12,14,16,14], [16,12,16,14], [16,12,18,12], [18,14,18,16],
+    [18,16,20,16], [24,16,26,16], [26,13,26,16], [24,13,26,13], [26,13,28,13], [9,7,6,7],
+    [6,7,6,11]
+  ],
+  "labels": [
+    {"name":"LOADON","at":[9,7]},
+    {"name":"ISENSE","at":[12,14]},
+    {"name":"VOUT","at":[28,13]}
+  ],
+  "probes": [
+    {"label":"V shunt","kind":"v","at":[12,14]},
+    {"label":"V out","kind":"v","at":[28,13]},
+    {"label":"I load","kind":"i","part":"RS"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.41,2.36],"text":"WHAT IT DOES: measures how much current a load draws, by turning it\\ninto a voltage. The load current jumps between 0.5 A and 1.5 A, and V\\nout jumps between about 1 V and 3.1 V.\\n\\nHOW IT WORKS: all the load current returns to ground through the shunt\\nRS, a small 0.1 Ω resistor. By Ohm's law the voltage across it is 0.1\\nV for each amp, so only 50 mV at 0.5 A, too small to read directly. U1\\nis a non-inverting amplifier with RF and RG, gain 1 + 20k / 1k = 21:\\nthe op-amp changes its output until the voltage fed back from the\\ndivider RF / RG matches its + input, so OUT is 21 times the shunt\\nvoltage. It sits on the ground side, the low side, so U1 sees voltages\\nnear 0 V and needs no special input range. RL1 is always connected.\\nEvery 10 ms the switch S1, driven by VS, adds RL2 in parallel for 5\\nms, tripling the load current.\\n\\nWATCH: V shunt steps between 0.050 V and 0.148 V and V out between\\n1.05 V and 3.11 V. I load steps between 0.50 A and 1.48 A.\\n\\nTRY: change RS to 0.2 Ω. The same currents give twice the shunt\\nvoltage and V out goes 2.08 V to 6.14 V. More signal, but twice the\\nheat in the shunt.","explain":true},
+    {"kind":"text","at":[9.53,18.66],"text":"RS is the shunt. The\\nload current flowing\\nthrough it makes the\\nsmall voltage to be\\nmeasured.","explain":true},
+    {"kind":"text","at":[23.35,16.6],"text":"U1 amplifies the shunt\\nvoltage 21 times: 1 +\\nRF/RG = 1 + 20k/1k.","explain":true},
+    {"kind":"text","at":[13.3,5.58],"text":"RL1 is the load. S1 and VS\\nadd RL2 for half of every 10\\nms, so the load steps\\nbetween 0.5 A and 1.5 A.","explain":true}
+  ]
+}
+`;export{e as default};

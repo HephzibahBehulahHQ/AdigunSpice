@@ -1,0 +1,34 @@
+var e=`{
+  "bsc": 1,
+  "name": "Bipolar to unipolar level shifter for an ADC input",
+  "category": "Op-amp circuits",
+  "description": "An ADC that accepts 0 V to 5 V cannot take a ±5 V signal. Two 10 kΩ resistors average the signal with a 5 V reference to (Vin + 5 V) / 2, and a follower buffers it: the ±5 V, 100 Hz sine becomes a 0 V to 5 V sine centred on 2.5 V, with no output ever below ground.",
+  "sim": {"dt":0.00001,"speed":0.002,"vRange":6,"simulate":{"stop":0.02,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,15],[10,19]],"p":{"amp":5,"freq":100}},
+    {"id":"VR","type":"vdc","pins":[[10,30],[10,34]],"p":{"v":5}},
+    {"id":"R1","type":"res","pins":[[8,9],[12,9]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[8,25],[12,25]],"p":{"r":10000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[14,18],[14,16],[20,17]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[10,34]]}
+  ],
+  "wires": [
+    [8,30,10,30], [8,25,8,30], [13,16,14,16], [13,14,13,16], [13,14,21,14], [21,14,21,17],
+    [20,17,21,17], [8,15,10,15], [8,9,8,15], [12,9,12,18], [12,18,14,18], [12,18,12,25]
+  ],
+  "labels": [
+    {"name":"IN","at":[10,15]},
+    {"name":"OUT","at":[14,16]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[10,15]},
+    {"label":"V out","kind":"v","at":[14,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[21.5,7.5],"text":"WHAT IT DOES: moves a signal that swings both sides of 0 V\\n(here +/-5 V) into the 0 to 5 V range an ADC accepts: -5 V\\nbecomes 0 V, 0 V becomes 2.5 V and +5 V becomes 5 V.\\n\\nHOW IT WORKS: R1 and R2 are equal, so the junction between\\nthem sits exactly halfway between their two far ends: the\\ninput and a fixed 5 V from VR. When the input moves 10 V\\nfrom -5 to +5, the junction moves half of that, 5 V,\\naround a middle of 2.5 V. That is the shift and the\\nhalving in one step. Reading the junction directly would\\ndraw current through the 10 kΩ resistors and spoil it, so\\nU1 is a follower: its output is wired to its - input, so\\nit copies the junction voltage to OUT while taking almost\\nno current from the junction.\\n\\nWATCH: V in swings 10 V peak to peak, V out swings 5 V\\ncentred on 2.5 V and never goes below 0 V.\\n\\nTRY: change VR to 3.3 V. The output is now (Vin+3.3)/2,\\ncentred on 1.65 V, and its bottom falls to -0.85 V, below\\nground. The reference has to be as large as the input's\\npeak for the swing to fit.","explain":true},
+    {"kind":"text","at":[13.5,11.5],"text":"R1 and R2 take the average of\\nthe input and VR.","explain":true},
+    {"kind":"text","at":[23,24],"text":"U1 copies the junction\\nvoltage to OUT without\\nloading it, so the ADC\\ncannot disturb the\\naverage.","explain":true}
+  ]
+}
+`;export{e as default};

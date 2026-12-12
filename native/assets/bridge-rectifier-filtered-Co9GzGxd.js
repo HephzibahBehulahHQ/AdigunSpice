@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "Bridge rectifier with reservoir capacitor",
+  "category": "Diode circuits",
+  "description": "Four 1N4007 diodes turn the 17 V peak, 50 Hz source into two charging pulses per cycle. C1 = 1000 µF and a 330 Ω load: about 15 V DC with half the ripple of a half-wave circuit. The source floats. D3 and D4 tie the negative rail to ground.",
+  "sim": {"dt":0.0001,"speed":0.01,"vRange":20,"simulate":{"stop":0.12,"maxStep":0.0002}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,15],[10,19]],"p":{"amp":17,"freq":50}},
+    {"id":"D1","type":"diode","pins":[[8,9],[12,9]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D2","type":"diode","pins":[[16,9],[20,9]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D3","type":"diode","pins":[[8,25],[12,25]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"D4","type":"diode","pins":[[16,25],[20,25]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11}},
+    {"id":"C1","type":"cap","pins":[[18,15],[18,19]],"p":{"c":0.001}},
+    {"id":"RL","type":"res","pins":[[22,15],[22,19]],"p":{"r":330}},
+    {"id":"GND1","type":"gnd","pins":[[8,25]]},
+    {"id":"GND2","type":"gnd","pins":[[16,25]]},
+    {"id":"GND3","type":"gnd","pins":[[18,19]]},
+    {"id":"GND4","type":"gnd","pins":[[22,19]]}
+  ],
+  "wires": [
+    [12,9,12,11], [12,11,18,11], [18,11,20,11], [20,9,20,11], [18,11,18,15], [18,15,22,15],
+    [8,15,10,15], [8,9,8,15], [10,15,12,15], [12,15,12,25], [6,19,7,19], [7,19,10,19],
+    [6,7,6,19], [6,7,16,7], [16,7,16,9], [7,19,7,28], [7,28,20,28], [20,25,20,28]
+  ],
+  "labels": [
+    {"name":"AC1","at":[10,15]},
+    {"name":"AC2","at":[10,19]},
+    {"name":"OUT","at":[12,9]}
+  ],
+  "probes": [
+    {"label":"V ac1","kind":"v","at":[10,15]},
+    {"label":"V ac2","kind":"v","at":[10,19]},
+    {"label":"V out","kind":"v","at":[12,9]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-13.09,7.11],"text":"WHAT IT DOES: turns the 17 V peak alternating source into about 15 V\\nof steady DC to feed a load.\\n\\nHOW IT WORKS: the four diodes D1 to D4 form a bridge. When AC1 is\\npositive, current goes through D1 to the load and returns through D4\\ninto AC2. When AC2 is positive, it goes through D2 and returns through\\nD3 into AC1. Either way it passes through the load the same way: the\\nnegative half-cycles are flipped upside down. That charges the\\nreservoir capacitor C1 twice per cycle, to the peak less two diode\\ndrops (17 V - 1.5 V). Between peaks, only C1 supplies the 330 Ω load,\\nand its voltage sags a little before the next peak tops it up. A\\nbigger capacitor sags less. Since the source has no ground of its own,\\nD3 and D4 tie its negative side to ground.\\n\\nWATCH: V ac1 and V ac2 swing from -1 V to 16 V, each carrying the AC\\nwith a diode drop. V out sits at about 15 V (14.82 V to 15.21 V), with\\na sawtooth ripple of 0.4 V at 100 Hz. The diode current comes as brief\\npulses up to 0.63 A, only around each peak.\\n\\nTRY: change C1 to 220u. With less stored charge, V out sags further\\nbetween peaks: 13.7 V to 15.3 V, a ripple of 1.6 V.","explain":true},
+    {"kind":"text","at":[18.75,11.93],"text":"The bridge: D1 and D4\\ncarry current on one\\nhalf-cycle, D2 and D3\\non the other.","explain":true},
+    {"kind":"text","at":[24.9,14.5],"text":"C1 is the\\nreservoir. It\\ncarries the\\nload between\\nthe peaks.","explain":true},
+    {"kind":"text","at":[20.2,21],"text":"RL is the load. It\\ndraws current from the\\ncapacitor between the\\ndiodes' charging\\npulses, which is what\\nmakes the output sag\\ninto ripple.","explain":true}
+  ]
+}
+`;export{e as default};

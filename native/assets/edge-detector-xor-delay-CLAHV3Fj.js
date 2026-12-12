@@ -1,0 +1,52 @@
+var e=`{
+  "bsc": 1,
+  "name": "Edge detectors (rising, falling, both)",
+  "category": "PLL and clocking",
+  "description": "Comparing a signal with a slightly delayed copy of itself finds its edges: AND with the inverted delayed copy pulses on rising edges, AND of the inverted signal with the delayed copy pulses on falling edges, XOR pulses on both. The 1 µs delay sets the pulse width. A 5 kHz square wave is the input.",
+  "sim": {"dt":5e-8,"speed":0.00005,"vRange":5,"simulate":{"stop":0.0004,"maxStep":1e-7}},
+  "parts": [
+    {"id":"VI","type":"vsquare","pins":[[0,16],[0,20]],"p":{"vlo":0,"vhi":5,"freq":5000,"duty":0.4}},
+    {"id":"B1","type":"gate","variant":"buf","pins":[[8,16],[14,16]],"p":{"tpd":0.000001}},
+    {"id":"N1","type":"gate","variant":"inv","pins":[[20,11],[26,11]]},
+    {"id":"N2","type":"gate","variant":"inv","pins":[[20,21],[26,21]]},
+    {"id":"A1","type":"gate","variant":"and2","pins":[[26,9],[26,11],[32,10]]},
+    {"id":"A2","type":"gate","variant":"and2","pins":[[26,21],[26,23],[32,22]]},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[26,33],[26,35],[32,34]]},
+    {"id":"RD1","type":"res","pins":[[34,10],[38,10]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[38,10],[42,10]],"p":{"color":"green"}},
+    {"id":"RD2","type":"res","pins":[[34,22],[38,22]],"p":{"r":330}},
+    {"id":"D2","type":"led","pins":[[38,22],[42,22]],"p":{"color":"red"}},
+    {"id":"RD3","type":"res","pins":[[34,34],[38,34]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[38,34],[42,34]],"p":{"color":"yellow"}},
+    {"id":"GND1","type":"gnd","pins":[[0,20]]},
+    {"id":"GND2","type":"gnd","pins":[[42,10]]},
+    {"id":"GND3","type":"gnd","pins":[[42,22]]},
+    {"id":"GND4","type":"gnd","pins":[[42,34]]}
+  ],
+  "wires": [
+    [32,10,34,10], [32,22,34,22], [32,34,34,34], [0,16,6,16], [6,9,6,16], [6,16,6,21],
+    [6,21,6,33], [6,9,26,9], [6,16,8,16], [6,21,20,21], [6,33,26,33], [14,11,14,16],
+    [14,16,14,23], [14,23,14,35], [14,11,20,11], [14,23,26,23], [14,35,26,35]
+  ],
+  "labels": [
+    {"name":"IN","at":[0,16]},
+    {"name":"RISE","at":[32,10]},
+    {"name":"FALL","at":[32,22]},
+    {"name":"BOTH","at":[32,34]}
+  ],
+  "probes": [
+    {"label":"IN","kind":"v","at":[0,16]},
+    {"label":"RISE","kind":"v","at":[32,10]},
+    {"label":"FALL","kind":"v","at":[32,22]},
+    {"label":"BOTH","kind":"v","at":[32,34]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[46,0],"text":"WHAT IT DOES: makes a short pulse each time a\\nsignal changes. RISE pulses on rising edges,\\nFALL on falling edges and BOTH on every edge.\\n\\nHOW IT WORKS: B1 makes a copy of IN that is 1 µs\\nlate, so for 1 µs after any edge IN and the copy\\ndisagree. After a rising edge IN is high while\\nthe copy is still low: A1 (AND of IN and the\\ninverted copy from N1) is high only then. After\\na falling edge IN is low while the copy is still\\nhigh: A2 (AND of inverted IN from N2 and the\\ncopy) is high only then. XOR gate X1 is high\\nwhenever the two differ, which covers both kinds\\nof edge. The pulse width is the delay.\\n\\nWATCH: IN is a 5 kHz square wave, high for 80 µs\\nof every 200 µs. RISE pulses at 0 µs and 200 µs,\\nFALL at 80 µs and 280 µs, and BOTH at all of\\nthem. Each pulse is 1 µs wide.\\n\\nTRY: change B1's tpd to 5u. The pulses become 5\\nµs wide.","explain":true},
+    {"kind":"text","at":[46,18],"text":"VI is the 5 kHz input.\\nIts rising and falling\\nedges are what we want\\nto find.","explain":true},
+    {"kind":"text","at":[2,38],"text":"B1 delays a copy of IN by 1\\nµs. That delay sets how wide\\nthe pulses are.","explain":true},
+    {"kind":"text","at":[46,25],"text":"N1 and A1: high when IN is high but the\\ndelayed copy is still low, so just after a\\nrising edge.","explain":true},
+    {"kind":"text","at":[46,33],"text":"N2 and A2: high when IN is low but the\\ndelayed copy is still high, so just after a\\nfalling edge.","explain":true},
+    {"kind":"text","at":[2,46],"text":"X1 is high whenever IN and its\\ndelayed copy differ: just after\\nany edge.","explain":true}
+  ]
+}
+`;export{e as default};

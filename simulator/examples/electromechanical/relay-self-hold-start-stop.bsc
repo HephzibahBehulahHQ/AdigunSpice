@@ -1,0 +1,45 @@
+{
+  "bsc": 1,
+  "name": "Relay self-holding circuit (start / stop)",
+  "category": "Electromechanical",
+  "description": "The classic motor-starter circuit: a short START pulse energises the relay through a diode, its own contact then feeds the coil from the supply through the normally-closed STOP button, so it stays on after START is released. Opening STOP (the supply dips to 0 for a moment) drops it out, and it stays off until START is pressed again.",
+  "sim": {"dt":0.00002,"speed":0.01,"vRange":12,"simulate":{"stop":0.1,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VSTART","type":"vpwl","pins":[[10,12],[10,16]],"p":{"points":[[0,0],[0.005,0],[0.005001,12],[0.008,12],[0.008001,0],[0.06,0],[0.060001,12],[0.063,12],[0.063001,0],[0.1,0]]}},
+    {"id":"VSTOP","type":"vpwl","pins":[[10,21],[10,25]],"p":{"points":[[0,12],[0.04,12],[0.040001,0],[0.044,0],[0.044001,12],[0.1,12]]}},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[16,12],[22,12]]},
+    {"id":"K1","type":"relay","variant":"spst_no","pins":[[30,17],[30,23],[34,23],[34,17]],"p":{"vcoil":12,"rcoil":400,"t_op":0.003,"t_rel":0.002,"lcoil":0.02}},
+    {"id":"D2","type":"diode","variant":"rectifier","pins":[[24,30],[24,24]]},
+    {"id":"RD3","type":"res","pins":[[40,20],[43,20]],"p":{"r":470}},
+    {"id":"D3","type":"led","pins":[[43,20],[47,20]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[10,17]]},
+    {"id":"GND2","type":"gnd","pins":[[10,26]]},
+    {"id":"GND3","type":"gnd","pins":[[30,24]]},
+    {"id":"GND4","type":"gnd","pins":[[24,31]]},
+    {"id":"GND5","type":"gnd","pins":[[48,21]]}
+  ],
+  "wires": [
+    [10,16,10,17], [10,25,10,26], [30,23,30,24], [24,30,24,31], [47,20,48,20], [48,20,48,21],
+    [10,11,10,12], [10,11,11,11], [11,11,11,12], [11,12,16,12], [10,20,10,21], [10,20,25,20],
+    [25,20,25,25], [25,25,34,25], [34,23,34,25], [22,12,24,12], [24,12,30,12], [30,12,30,16],
+    [30,16,30,17], [30,16,34,16], [34,16,34,17], [34,16,36,16], [36,16,36,20], [36,20,40,20],
+    [24,12,24,24]
+  ],
+  "labels": [
+    {"name":"START","at":[10,12]},
+    {"name":"STOPV","at":[10,21]},
+    {"name":"COILP","at":[22,12]}
+  ],
+  "probes": [
+    {"label":"START","kind":"v","at":[10,12]},
+    {"label":"STOPV","kind":"v","at":[10,21]},
+    {"label":"COILP","kind":"v","at":[22,12]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[50,10],"text":"WHAT IT DOES: the classic start/stop circuit: a\nbrief press of START turns a relay on, and it\nstays on by itself until STOP is pressed. Motor\nstarters work this way.\n\nHOW IT WORKS: the START pulse passes through D1 to\nK1's coil, which pulls in about 3 ms later. K1's\nnormally open contact is wired from STOPV, the\nsupply that goes through the STOP button, to the\ntop of the coil. So once it closes, the relay\nfeeds its own coil, and START can be released.\nThat is called self-holding. STOP is a normally\nclosed button in series with that supply, so\npressing it breaks the feed: in the simulation\nSTOPV dips to 0 V at 40 ms, K1 drops out, and the\ncontact opens. When STOP is released, the coil is\nstill not fed, so the relay stays off until START\nis pressed again. D1 stops the holding supply from\nflowing back into the START source, and D2 is a\nloop for the coil's current when it is switched\noff. D3 lights while the coil is powered.","explain":true},
+    {"kind":"text","at":[50,26.3],"text":"WATCH: START pulses at 5 to 8 ms and 60 to 63 ms.\nCOILP is 12 V from the first press and stays at 12\nV after START ends, until STOPV dips at 40 to 44\nms. It then stays at 0 V after STOPV returns,\nuntil the second START at 60 ms.\n\nTRY: shorten the first START pulse so it ends at\n7.5 ms instead of 8 ms (edit VSTART's points). It\nis gone before the contact has closed (its 3 ms\noperate time), so the first press does nothing.","explain":true},
+    {"kind":"text","at":[14,14],"text":"START reaches the\ncoil through D1. D1\nblocks current the\nother way.","explain":true},
+    {"kind":"text","at":[13.5,25],"text":"STOPV is the supply through\nthe STOP button. D2 gives\nthe coil a loop at turn-off.","explain":true},
+    {"kind":"text","at":[39,24],"text":"D3 lights while the\ncoil is powered.","explain":true}
+  ]
+}

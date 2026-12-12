@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "T flip-flop with enable",
+  "category": "Latches and flip-flops",
+  "description": "An XOR gate feeds Q back to D: while T is high the flip-flop toggles on every clock edge (a divide-by-two), while T is low it holds. T is a slow square wave so you see bursts of toggling separated by held states.",
+  "sim": {"dt":0.000002,"speed":0.001,"vRange":5,"simulate":{"stop":0.008,"maxStep":0.000004}},
+  "parts": [
+    {"id":"VT","type":"vsquare","pins":[[11,11],[11,15]],"p":{"vlo":0,"vhi":5,"freq":125,"duty":0.6}},
+    {"id":"VC","type":"vsquare","pins":[[11,20],[11,24]],"p":{"vlo":0,"vhi":5,"freq":2000}},
+    {"id":"X1","type":"gate","variant":"xor2","pins":[[17,13],[17,15],[23,14]]},
+    {"id":"FF","type":"dff","pins":[[29,13],[29,15],[35,13],[35,15]]},
+    {"id":"RD1","type":"res","pins":[[38,13],[41,13]],"p":{"r":330}},
+    {"id":"D1","type":"led","pins":[[41,13],[45,13]],"p":{"color":"green"}},
+    {"id":"GND1","type":"gnd","pins":[[11,16]]},
+    {"id":"GND2","type":"gnd","pins":[[11,25]]},
+    {"id":"GND3","type":"gnd","pins":[[46,14]]}
+  ],
+  "wires": [
+    [11,15,11,16], [11,24,11,25], [45,13,46,13], [46,13,46,14], [35,15,37,15], [23,14,24,14],
+    [24,13,24,14], [24,13,29,13], [11,10,11,11], [11,10,12,10], [12,10,12,15], [12,15,17,15],
+    [11,19,11,20], [11,19,23,19], [23,15,23,19], [23,15,29,15], [16,13,17,13], [16,11,16,13],
+    [16,11,36,11], [36,11,36,13], [35,13,36,13], [36,13,38,13]
+  ],
+  "labels": [
+    {"name":"QN","at":[37,15]},
+    {"name":"T","at":[11,11]},
+    {"name":"CLK","at":[11,20]},
+    {"name":"Q","at":[17,13]}
+  ],
+  "probes": [
+    {"label":"T","kind":"v","at":[11,11]},
+    {"label":"CLK","kind":"v","at":[11,20]},
+    {"label":"Q","kind":"v","at":[17,13]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[6,-4],"text":"WHAT IT DOES: a toggle flip-flop with an enable.\\nWhile T is high, Q flips at every clock edge, so Q\\nis the clock divided by 2. While T is low, Q\\nholds.\\n\\nHOW IT WORKS: FF is a D flip-flop, which copies D\\nto Q at each rising edge of CLK. X1 is an\\nexclusive-OR gate that feeds D with T xor Q. When\\nT=0, D=Q: the flip-flop copies its own output, so\\nnothing changes. When T=1, D is the opposite of Q:\\nat every edge Q takes the opposite value and so\\nflips.\\nExample: with T=1 and Q=0, X1 gives 1, so at the\\nnext edge Q goes high. Now T=1 and Q=1 gives 0, so\\nat the edge after that Q goes low again. With T=0\\nand Q=1 it gives 1 and Q stays high.","explain":true},
+    {"kind":"text","at":[24.1,-4],"text":"WATCH: T is high for 4.8 ms (0 to 4.8 ms of its 8\\nms cycle). Q toggles on each 0.5 ms clock edge:\\nhigh 0.5 to 1.0 ms, low 1.0 to 1.5 ms, and so on,\\na 1 kHz square wave from the 2 kHz clock. At 4.5\\nms Q goes high and, since T fell at 4.8 ms, stays\\nhigh for the rest of the run.\\n\\nTRY: set VT duty to 0.3. T is high for only 2.4\\nms, so Q toggles at the edges at 0.5, 1.0, 1.5 and\\n2.0 ms and then holds at 0 V.","explain":true},
+    {"kind":"text","at":[12,16.4],"text":"X1: T xor Q. Feeds D with Q\\nwhen T=0 (hold), with not-Q\\nwhen T=1 (flip).","explain":true},
+    {"kind":"text","at":[30,20.5],"text":"FF copies D to Q at each\\nrising edge of CLK.","explain":true}
+  ]
+}
+`;export{e as default};

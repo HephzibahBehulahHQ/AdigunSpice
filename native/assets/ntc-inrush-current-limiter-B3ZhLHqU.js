@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "NTC thermistor inrush limiter",
+  "category": "Protection",
+  "description": "A 170 V DC bus is switched onto a 470 µF reservoir. Top branch: a 10 Ω NTC in series limits the peak current to about 17 A, (over the following seconds the thermistor self-heats and its resistance falls to a fraction of an ohm, which this short run does not reach). Bottom branch: only 0.1 Ω of wiring, so the peak current is 1531 A (170 V over 0.1 Ω, as simulated with the 10 µs edge of the source).",
+  "sim": {"dt":0.000002,"speed":0.003,"vRange":180,"simulate":{"stop":0.03,"maxStep":0.000004}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":170,"delay":0.001,"rise":0.00001,"fall":0.00001,"width":1,"period":2}},
+    {"id":"RT","type":"ntc","variant":"icl","pins":[[8,9],[12,9]],"p":{"r25":10,"beta":2800,"pmax":5000}},
+    {"id":"C1","type":"cap","pins":[[14,15],[14,19]],"p":{"c":0.00047}},
+    {"id":"RL1","type":"res","pins":[[18,15],[18,19]],"p":{"r":100}},
+    {"id":"RW","type":"res","pins":[[8,25],[12,25]],"p":{"r":0.1}},
+    {"id":"C2","type":"cap","pins":[[14,31],[14,35]],"p":{"c":0.00047}},
+    {"id":"RL2","type":"res","pins":[[18,31],[18,35]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,19]]},
+    {"id":"GND3","type":"gnd","pins":[[18,19]]},
+    {"id":"GND4","type":"gnd","pins":[[14,35]]},
+    {"id":"GND5","type":"gnd","pins":[[18,35]]}
+  ],
+  "wires": [
+    [12,9,14,9], [14,9,14,15], [14,15,18,15], [12,25,12,31], [12,31,14,31], [14,31,18,31],
+    [8,15,10,15], [8,9,8,15], [8,15,8,25]
+  ],
+  "labels": [
+    {"name":"BUS","at":[10,15]},
+    {"name":"WITH_NTC","at":[12,9]},
+    {"name":"WITHOUT","at":[12,25]}
+  ],
+  "probes": [
+    {"label":"V bus","kind":"v","at":[10,15]},
+    {"label":"V with NTC","kind":"v","at":[12,9]},
+    {"label":"V without","kind":"v","at":[12,25]},
+    {"label":"I ntc","kind":"i","part":"RT"},
+    {"label":"I wire","kind":"i","part":"RW"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[21,7.5],"text":"WHAT IT DOES: shows how a thermistor in series limits the current surge when a 170 V\\nsupply is connected to a big capacitor, compared with a plain wire.\\n\\nHOW IT WORKS: An empty capacitor looks like a short circuit when voltage is applied, so\\nthe only things that limit the current are the resistances in the path. The top branch\\nhas RT, a 10 Ω NTC (negative temperature coefficient) thermistor: when the 170 V bus\\nswitches on at 1 ms, the first current is 170 V/10 Ω = 17 A and C1 charges slowly, over\\nseveral milliseconds. The bottom branch has only 0.1 Ω of wire, so C2 takes 1531 A for a\\nfew microseconds and charges in 0.3 ms. The NTC is a resistor whose value falls as it\\nheats up: with 1.6 A through it, it warms, and its resistance falls from 10 Ω to 7.3 Ω\\nafter 30 ms and 4.3 Ω after 1 s, which means it wastes less power once the capacitor is\\ncharged and the surge is over.\\n\\nWATCH: I wire peaks at 1531 A and is over in 0.3 ms. I ntc peaks at 17 A and decays over\\nabout 10 ms. V with NTC settles at 158 V (the NTC drops 11.7 V at 30 ms), V without at\\n170 V.\\n\\nTRY: set RT r25 to 5 Ω. The peak current doubles to 34 A.","explain":true},
+    {"kind":"text","at":[13.5,4],"text":"RT (10 Ω NTC) limits the\\nfirst current to 17 A and\\ncools off the surge. It\\nwarms with use and its\\nresistance falls.","explain":true},
+    {"kind":"text","at":[21,21.5],"text":"C1 (470 µF) and RL1\\n(100 Ω): the load\\nbehind the NTC.","explain":true},
+    {"kind":"text","at":[6,28],"text":"RW (0.1 Ω) is only\\nwire: no limit at\\nall.","explain":true},
+    {"kind":"text","at":[21,32],"text":"C2 (470 µF) and RL2:\\nthe same load on the\\nbare branch.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,71 @@
+{
+  "bsc": 1,
+  "name": "Tracking ADC: up / down counter, R-2R DAC and comparator following a sine",
+  "category": "Discrete data converters",
+  "description": "There is no search at all: the comparator drives an up/down counter, the counter drives the R-2R DAC and the DAC output is compared with the input again, so the code always steps one count toward the input every clock (500 kHz) and the DAC voltage chases the 500 Hz, 4 V peak-to-peak sine within two least significant bits. It is fast for slowly moving signals but cannot slew faster than one LSB per clock (9.8 V/ms here).",
+  "sim": {"dt":2e-7,"speed":0.0004,"vRange":5,"simulate":{"stop":0.004,"maxStep":5e-7}},
+  "parts": [
+    {"id":"VDD5","type":"vdc","pins":[[76,27],[76,31]],"p":{"v":5}},
+    {"id":"VIN","type":"vsin","pins":[[74,39],[74,43]],"p":{"amp":2,"freq":500,"offset":2.5}},
+    {"id":"U2","type":"ctrl","pins":[[12,24],[18,17],[18,19],[18,21],[18,23],[18,25],[18,27],[18,29],[18,31],[15,35]],"p":{"inputs":1,"outputs":8,"fs":500000,"vhi":5,"vref":5,"code":"fn init(s) { s.code = 128; }\nfn step(s, t, ain) {\n  let c = ain[0] > 2.5;\n  if c { if s.code < 255 { s.code += 1; } } else { if s.code > 0 { s.code -= 1; } }\n  for i in 0..8 { dout(i, ((s.code >> i) & 1) == 1); }\n}"}},
+    {"id":"RL0","type":"res","pins":[[28,13],[28,9]],"p":{"r":200000}},
+    {"id":"RL1","type":"res","pins":[[34,13],[34,9]],"p":{"r":200000}},
+    {"id":"RS1","type":"res","pins":[[28,9],[34,9]],"p":{"r":100000}},
+    {"id":"RL2","type":"res","pins":[[40,13],[40,9]],"p":{"r":200000}},
+    {"id":"RS2","type":"res","pins":[[34,9],[40,9]],"p":{"r":100000}},
+    {"id":"RL3","type":"res","pins":[[46,13],[46,9]],"p":{"r":200000}},
+    {"id":"RS3","type":"res","pins":[[40,9],[46,9]],"p":{"r":100000}},
+    {"id":"RL4","type":"res","pins":[[52,13],[52,9]],"p":{"r":200000}},
+    {"id":"RS4","type":"res","pins":[[46,9],[52,9]],"p":{"r":100000}},
+    {"id":"RL5","type":"res","pins":[[58,13],[58,9]],"p":{"r":200000}},
+    {"id":"RS5","type":"res","pins":[[52,9],[58,9]],"p":{"r":100000}},
+    {"id":"RL6","type":"res","pins":[[64,13],[64,9]],"p":{"r":200000}},
+    {"id":"RS6","type":"res","pins":[[58,9],[64,9]],"p":{"r":100000}},
+    {"id":"RL7","type":"res","pins":[[70,13],[70,9]],"p":{"r":200000}},
+    {"id":"RS7","type":"res","pins":[[64,9],[70,9]],"p":{"r":100000}},
+    {"id":"RT","type":"res","pins":[[28,9],[22,9]],"p":{"r":200000}},
+    {"id":"U1","type":"comparator","pins":[[79,36],[79,34],[85,35],[82,33],[82,37]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[76,31]]},
+    {"id":"GND2","type":"gnd","pins":[[74,43]]},
+    {"id":"GND3","type":"gnd","pins":[[15,35]]},
+    {"id":"GND4","type":"gnd","pins":[[22,9]]},
+    {"id":"GND5","type":"gnd","pins":[[82,37]]}
+  ],
+  "wires": [
+    [11,24,12,24], [74,39,74,36], [74,36,79,36], [82,26,76,26], [82,26,82,33], [76,26,76,27],
+    [85,35,86,35], [34,19,19,19], [34,19,34,13], [18,19,19,19], [40,21,40,13], [40,21,19,21],
+    [18,21,19,21], [19,23,46,23], [19,23,18,23], [46,23,46,13], [18,25,19,25], [19,25,52,25],
+    [52,25,52,13], [18,27,19,27], [19,27,58,27], [58,27,58,13], [64,29,64,13], [64,29,19,29],
+    [19,29,18,29], [19,31,70,31], [19,31,18,31], [70,31,70,13], [71,9,70,9], [71,9,73,9], [73,34,79,34],
+    [73,34,73,9], [28,14,19,14], [28,14,28,13], [19,14,19,9], [19,14,19,17], [19,17,18,17]
+  ],
+  "labels": [
+    {"name":"VCC","at":[76,27]},
+    {"name":"CMP","at":[11,24]},
+    {"name":"CMP","at":[86,35]},
+    {"name":"B0","at":[19,17]},
+    {"name":"B0","at":[19,9]},
+    {"name":"B1","at":[19,19]},
+    {"name":"B2","at":[19,21]},
+    {"name":"B3","at":[19,23]},
+    {"name":"B4","at":[19,25]},
+    {"name":"B5","at":[19,27]},
+    {"name":"B6","at":[19,29]},
+    {"name":"B7","at":[19,31]},
+    {"name":"VIN","at":[74,39]},
+    {"name":"VDAC","at":[71,9]}
+  ],
+  "probes": [
+    {"label":"VIN","kind":"v","at":[74,39]},
+    {"label":"VDAC","kind":"v","at":[70,9]},
+    {"label":"CMP","kind":"v","at":[12,24]},
+    {"label":"B7","kind":"v","at":[18,31]},
+    {"label":"B0","kind":"v","at":[18,17]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,42.36],"text":"WHAT IT DOES: keeps the\ncode B7..B0 equal to VIN\nas it moves.\n\nHOW IT WORKS: U1 says\nwhether VIN is above\nVDAC. Every 2 µs U2 adds\n1 to the code if so,\notherwise subtracts 1.\nThe ladder turns the\ncode into VDAC, so VDAC\nchases VIN.\n\nWATCH: VDAC stays within\n32 mV of the sine.\n\nTRY: set VIN freq to 2\nkHz. VDAC lags by up to\n1.85 V.","explain":true},
+    {"kind":"text","at":[14.92,42.36],"text":"U2 is an up/down counter on a 500 kHz clock. It\ncounts up when CMP is high and down when low, one\nstep per clock. One step is one LSB, the smallest\nstep of the 8-bit code: 19.5 mV.","explain":true},
+    {"kind":"text","at":[34.09,42.36],"text":"The R-2R ladder (RL0 to RL7 200k, RS1 to RS7 100k, RT\n200k) turns the code into VDAC: each bit counts half as\nmuch as the one above.","explain":true},
+    {"kind":"text","at":[55.24000000000001,42.36],"text":"U1 compares VIN with VDAC: CMP is high when\nVIN is higher, so U2 counts up. One step per\n2 µs limits tracking to 9.8 V/ms.","explain":true}
+  ]
+}

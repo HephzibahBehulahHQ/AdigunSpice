@@ -1,0 +1,1 @@
+function e(e){let t=e?e.bypass:void 0;return t===`open`||t===`short`?t:null}var t=e=>e.type!==`gnd`,n=e=>t(e)&&e.pins.length===2;export{t as n,n as r,e as t};

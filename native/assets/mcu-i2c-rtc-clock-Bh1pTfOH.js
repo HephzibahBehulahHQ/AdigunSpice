@@ -1,0 +1,48 @@
+var e=`{
+  "bsc": 1,
+  "name": "MCU reads an I2C real-time clock",
+  "category": "Digital control",
+  "description": "U1 starts the DS1307-style RTC U2 at 12:30:00 (writing the seconds register clears its clock-halt bit), then reads the BCD time registers once a second and prints the time to the Console. SDA and SCL share the 4.7 kΩ pull-ups R1 and R2.",
+  "sim": {"dt":0.00001,"speed":0.5,"vRange":3.3,"simulate":{"stop":3.5,"maxStep":0.00002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,2],[2,6]],"p":{"v":3.3}},
+    {"id":"GND1","type":"gnd","pins":[[2,7]]},
+    {"id":"U1","type":"mcu","pins":[[16,7],[16,17],[19,11],[19,13]],"p":{"code":"# DS1307-style RTC at 0x68: registers 0, 1, 2 = seconds, minutes, hours in BCD\\nbus RTC i2c SDA SCL 100kHz\\nsend RTC 0x68 0 0x00 0x30 0x12   # pointer 0, then 00 s, 30 min, 12 h: the clock starts\\nwait 500ms                        # read between two ticks of the clock\\n\\nloop\\n  send RTC 0x68 0                 # set the register pointer to 0\\n  read RTC 0x68 3 into t          # seconds, minutes, hours\\n  s = (RTC.byte(0) >> 4) * 10 + (RTC.byte(0) & 15)\\n  m = (RTC.byte(1) >> 4) * 10 + (RTC.byte(1) & 15)\\n  h = (RTC.byte(2) >> 4) * 10 + (RTC.byte(2) & 15)\\n  print \\"time\\" h \\"h\\" m \\"min\\" s \\"s\\"\\n  wait 1s\\nend\\n"}},
+    {"id":"GND2","type":"gnd","pins":[[14,17]]},
+    {"id":"R1","type":"res","pins":[[30,4],[30,8]],"p":{"r":4700}},
+    {"id":"R2","type":"res","pins":[[34,4],[34,8]],"p":{"r":4700}},
+    {"id":"U2","type":"chip","variant":"rtc","pins":[[51,11],[47,6],[51,13],[45,10],[48,18],[49,6],[45,12],[45,14]]},
+    {"id":"GND3","type":"gnd","pins":[[48,20]]}
+  ],
+  "wires": [
+    [2,1,2,2], [2,6,2,7], [14,7,16,7], [14,17,16,17], [30,11,30,9], [30,11,19,11], [30,9,30,8],
+    [19,13,21,13], [30,3,30,4], [34,3,34,4], [34,8,34,9], [47,4,47,6], [48,18,48,20], [49,4,49,6],
+    [43,12,45,12], [43,14,45,14]
+  ],
+  "labels": [
+    {"name":"3V3","at":[2,1]},
+    {"name":"3V3","at":[14,7]},
+    {"name":"SCL","at":[21,13]},
+    {"name":"3V3","at":[30,3]},
+    {"name":"SDA","at":[30,9]},
+    {"name":"3V3","at":[34,3]},
+    {"name":"SCL","at":[34,9]},
+    {"name":"3V3","at":[47,4]},
+    {"name":"3V3","at":[49,4]},
+    {"name":"SDA","at":[43,12]},
+    {"name":"SCL","at":[43,14]}
+  ],
+  "probes": [
+    {"label":"V SDA","kind":"v","at":[30,9],"logic":true,"thr":1.65},
+    {"label":"V SCL","kind":"v","at":[34,9],"logic":true,"thr":1.65}
+  ],
+  "logic": {"decoders":[{"kind":"i2c","ch":{"scl":"V SCL","sda":"V SDA"}}]},
+  "graphics": [
+    {"kind":"text","at":[3,25],"text":"WHAT IT DOES: sets a real-time-clock chip to 12:30:00, then reads\\nthe time back once a second and prints it to the Console.\\n\\nHOW IT WORKS: U1 and the clock chip U2 share an I2C bus, two\\nwires SDA (data) and SCL (clock). Chips can only pull them low,\\nso R1 and R2 pull them up to 3.3 V when nobody does. At t=0 U1\\nsends the address 0x68, the register number 0, then three bytes\\nfor registers 0, 1 and 2: 0x00 seconds, 0x30 minutes and 0x12\\nhours. The chip keeps time in BCD (binary-coded decimal), one\\n4-bit digit for each decimal digit, so 0x30 means 30 and 0x12\\nmeans 12. Writing the seconds starts the clock. After 500 ms (so\\nreads fall between ticks) the loop begins: send the register\\nnumber 0, then read 3 bytes. The program turns each byte into a\\nnumber with (byte >> 4) × 10 + (byte & 15): 0x30 gives 3 × 10 + 0\\n= 30.","explain":true},
+    {"kind":"text","at":[26.05,25],"text":"WATCH: SDA and SCL are busy at t=0 and then briefly at 0.5, 1.5\\nand 2.5 s, high in between. The bytes read are seconds 0x00, then\\n0x01, then 0x02, minutes 0x30 and hours 0x12 every time, so the\\nConsole prints 12 h 30 min 0 s, then 1 s, then 2 s.\\n\\nTRY: change the first send to \\"send RTC 0x68 0 0x58 0x30 0x12\\".\\nThe reads return seconds 0x58, 0x59, then 0x00 with minutes 0x31:\\nthe clock rolled over to 12:31:00.","explain":true},
+    {"kind":"text","at":[4,9],"text":"U1 is the controller: it\\nwrites the start time,\\nthen reads the time once a\\nsecond.","explain":true},
+    {"kind":"text","at":[37,5],"text":"R1 and R2 pull SDA and SCL\\nup to 3.3 V.","explain":true},
+    {"kind":"text","at":[36,16],"text":"U2 is the clock chip. It\\ncounts seconds by itself\\nonce started.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "Inverting Schmitt trigger",
+  "category": "Op-amp circuits",
+  "description": "RF and R2 feed half the output back to the + input, so the switching thresholds are ±6.65 V (half of the ±13.3 V output swing). The noisy sine crosses zero many times, but the output flips only once per half-cycle: hysteresis ignores the 5 kHz noise.",
+  "sim": {"dt":0.000001,"speed":0.01,"vRange":15,"simulate":{"stop":0.05,"maxStep":0.000001}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,6],[2,10]],"p":{"amp":10,"freq":100}},
+    {"id":"V2","type":"vsin","pins":[[2,10],[2,14]],"p":{"amp":1.5,"freq":5000}},
+    {"id":"RS","type":"res","pins":[[5,6],[9,6]],"p":{"r":1000}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[14,8],[14,6],[20,7]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"RF","type":"res","pins":[[15,10],[19,10]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[14,11],[14,15]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[8,16]]}
+  ],
+  "wires": [
+    [2,14,2,16], [2,6,5,6], [9,6,12,6], [12,6,14,6], [14,8,14,10], [14,10,15,10],
+    [19,10,20,10], [20,7,20,10], [20,7,24,7], [14,10,14,11], [14,15,14,16], [2,16,8,16],
+    [8,16,14,16]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[24,7]},
+    {"name":"IN","at":[2,6]},
+    {"name":"THRESHOLD","at":[14,10]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,6]},
+    {"label":"V out","kind":"v","at":[24,7]},
+    {"label":"V threshold","kind":"v","at":[14,10]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[2,-11.5],"text":"WHAT IT DOES: turns a noisy sine wave into a clean square wave that flips only once\\nper half-cycle, ignoring the noise riding on it. The output flips when IN rises past\\n+6.6 V or falls past -6.6 V.\\n\\nHOW IT WORKS: RS feeds IN to the - input. The + input (THRESHOLD) is the middle of\\nthe divider RF and R2, which is half of OUT, so the level IN has to cross is always\\nhalf the output voltage. With OUT at +13.3 V the threshold is +6.65 V. When IN rises\\npast it, the - input is above the + input and U1 slams its output to -13.3 V. That\\nmoves the threshold to -6.65 V, so IN now has to fall below -6.65 V before OUT can\\nflip back up. The output flips only when IN has travelled the whole 13 V between the\\ntwo thresholds. The noise (V2, 1.5 V at 5 kHz) is far smaller than that gap, so once\\na flip has happened the noise cannot carry IN across the new threshold. A plain\\ncomparator at 0 V would flip several times while the noisy sine crosses zero.\\n\\nWATCH: V in is a 10 V peak, 100 Hz sine with fuzz on it. V out flips only 10 times in\\n50 ms (twice per cycle), each time V in passes V threshold, which jumps between +6.6\\nV and -6.6 V as the output flips.\\n\\nTRY: set RF to 300 kΩ. Only a small share of OUT now comes back, so the thresholds\\nshrink to ±0.43 V, smaller than the noise, and V out flips 40 times in 50 ms instead\\nof 10, chattering at every zero crossing.","explain":true},
+    {"kind":"text","at":[22,9],"text":"RF and R2 (10 kΩ each) feed\\nhalf of OUT back to the +\\ninput. This is what moves the\\nthreshold between +6.6 V and\\n-6.6 V every time the output\\nflips.","explain":true},
+    {"kind":"text","at":[2.5,18],"text":"V1 is the 100 Hz signal. V2 is in series\\nwith it and adds 5 kHz noise.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,63 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete buck regulator: P-channel switch, op-amp and comparator",
+  "category": "Discrete switching regulators",
+  "description": "A 12 V to 5 V buck whose whole control loop is discrete: an op-amp integrator compares the divided output with a soft-started 2.5 V reference, a comparator turns its output and a 100 kHz sawtooth into the gate drive of a P-channel MOSFET, and a Schottky diode and 47 µH / 100 µF filter finish the stage. The output settles at 5.0 V into 5 Ω.",
+  "sim": {"dt":2e-7,"speed":0.0005,"vRange":14,"simulate":{"stop":0.012,"maxStep":2e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,20],[8,24]],"p":{"v":12}},
+    {"id":"M1","type":"pmos","variant":"power","pins":[[16,22],[13,20],[16,18]],"p":{"vto":-3,"kp":6,"lambda":0.02,"bodyDiode":1,"cgs":1.5e-9,"cgd":2e-10}},
+    {"id":"L1","type":"ind","pins":[[19,22],[23,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","pins":[[18,28],[18,24]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[27,24],[27,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[31,24],[31,28]],"p":{"r":5}},
+    {"id":"VREF","type":"vpwl","pins":[[38,32],[38,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[35,22],[35,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[35,28],[35,32]],"p":{"r":10000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[40,29],[40,27],[46,28]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[41,23],[45,23]],"p":{"c":1.5e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[48,32],[48,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[50,29],[50,27],[56,28],[53,26],[53,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,24]]},
+    {"id":"GND2","type":"gnd","pins":[[18,28]]},
+    {"id":"GND3","type":"gnd","pins":[[27,28]]},
+    {"id":"GND4","type":"gnd","pins":[[31,28]]},
+    {"id":"GND5","type":"gnd","pins":[[38,36]]},
+    {"id":"GND6","type":"gnd","pins":[[35,32]]},
+    {"id":"GND7","type":"gnd","pins":[[48,36]]},
+    {"id":"GND8","type":"gnd","pins":[[53,30]]}
+  ],
+  "wires": [
+    [8,19,8,20], [16,17,16,18], [53,25,53,26], [12,20,13,20], [56,28,57,28], [16,22,16,23],
+    [16,23,18,23], [18,23,19,23], [19,22,19,23], [18,23,18,24], [38,29,38,32], [38,29,40,29],
+    [48,29,48,32], [48,29,50,29], [46,28,47,28], [47,27,47,28], [47,27,50,27], [47,23,47,27],
+    [45,23,47,23], [35,26,35,27], [35,27,35,28], [35,27,39,27], [39,27,40,27], [39,23,39,27],
+    [39,23,41,23], [23,22,27,22], [27,22,27,24], [27,24,31,24], [27,22,35,22]
+  ],
+  "labels": [
+    {"name":"VIN","at":[8,19]},
+    {"name":"VIN","at":[16,17]},
+    {"name":"VIN","at":[53,25]},
+    {"name":"GATE","at":[12,20]},
+    {"name":"GATE","at":[57,28]},
+    {"name":"OUT","at":[23,22]},
+    {"name":"SW","at":[16,22]},
+    {"name":"COMP","at":[46,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[23,22]},
+    {"label":"V sw","kind":"v","at":[16,22]},
+    {"label":"V comp","kind":"v","at":[46,28]},
+    {"label":"I L1","kind":"i","part":"L1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,6.2],"text":"WHAT IT DOES: steps 12 V down to a\\nsteady 5 V. The switch is either\\nfully on or fully off, so little is\\nlost as heat, and an op-amp, a\\nsawtooth and a comparator adjust how\\nlong it is on until OUT is exactly 5\\nV.","explain":true},
+    {"kind":"text","at":[18.2,6.2],"text":"HOW IT WORKS: UPWM compares COMP with a sawtooth that climbs from 0 to 5 V every 10 µs.\\nWhile the sawtooth is below COMP, UPWM's output is low, and a gate pulled below the source\\nturns the P-channel switch M1 on. When the sawtooth passes COMP the output goes high and\\nM1 turns off. So M1 is on for COMP/5 V of every period. With M1 on, SW is at 12 V, 7 V\\nsits across L1 and its current ramps up (0.68 A to 1.32 A). With M1 off, L1 cannot stop\\nits current, so it pulls SW just below ground and the current continues through D1 while\\nit ramps down. L1 with C1 smooth the square wave at SW to its average, the duty times 12\\nV. The loop finds the duty by itself: RFB1 and RFB2 halve OUT, and UEA, with the capacitor\\nCC from its output back to its input, is an integrator (its output keeps climbing for as\\nlong as its inputs differ). It compares the halved OUT with VREF = 2.5 V. If OUT is low,\\nCOMP climbs, M1 stays on longer, and OUT rises. If OUT is high COMP falls. It stops moving\\nonly when OUT is exactly 5 V, which needs a duty of 5/12 plus the small losses, 43.5 %, so\\nCOMP rests at 2.17 V.","explain":true},
+    {"kind":"text","at":[43.4,6.2],"text":"WATCH: V sw is high for 4.35 µs of\\nevery 10 µs. I L1 is a triangle from\\n0.68 A to 1.32 A around 0.98 A. V\\ncomp is flat at 2.166 V, and V out\\nis 4.999 V with 16 mV of ripple.\\n\\nTRY: set V1 to 15 V. The same 5 V\\nnow needs a shorter on-time, and the\\nloop finds it by itself: V comp\\nfalls from 2.17 V to 1.73 V, the\\nduty from 43.5 % to 35 %, and V out\\nstays at 4.999 V.","explain":true},
+    {"kind":"text","at":[9,30],"text":"M1 on: 12 V minus the 5 V out sits\\nacross L1 and it charges. M1 off: D1\\ngives L1's current a path from ground.","explain":true},
+    {"kind":"text","at":[22,30],"text":"L1 and C1 smooth the square wave\\nat SW into its average, 5 V. RL (5\\nΩ) draws 1 A.","explain":true},
+    {"kind":"text","at":[23.5,34.5],"text":"RFB1 and RFB2 halve OUT so it can be\\ncompared with the 2.5 V VREF. UEA and CC\\nintegrate the difference into COMP: it\\nrises while OUT is low. VREF ramps up\\nover 3 ms, so OUT rises smoothly at\\nstart-up.","explain":true},
+    {"kind":"text","at":[40,38],"text":"VRAMP is a 0 to 5 V, 100 kHz sawtooth. UPWM turns M1 on\\nwhile the sawtooth is below COMP, so the duty is COMP/5 V.","explain":true}
+  ]
+}
+`;export{e as default};

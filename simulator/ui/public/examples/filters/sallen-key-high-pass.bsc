@@ -1,0 +1,38 @@
+{
+  "bsc": 1,
+  "name": "Sallen-Key high-pass, 1 kHz Butterworth",
+  "category": "Filters",
+  "description": "The dual of the low-pass: C1 = C2 = 10 nF, R1 = 11.25 kΩ (feedback) and R2 = 22.5 kΩ (to ground) give Q = 0.707 at 1 kHz. A 100 Hz hum is removed, a 5 kHz tone passes unchanged.",
+  "sim": {"dt":0.000002,"speed":0.0025,"vRange":1,"simulate":{"stop":0.03,"maxStep":0.000004},"ac":{"source":"V1","fStart":10,"fStop":100000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[8,19],[8,23]],"p":{"amp":1,"freq":100}},
+    {"id":"V2","type":"vsin","pins":[[8,9],[8,13]],"p":{"amp":0.5,"freq":5000}},
+    {"id":"C1","type":"cap","pins":[[12,21],[16,21]],"p":{"c":1e-8}},
+    {"id":"C2","type":"cap","pins":[[20,21],[24,21]],"p":{"c":1e-8}},
+    {"id":"R1","type":"res","pins":[[20,11],[24,11]],"p":{"r":11250}},
+    {"id":"R2","type":"res","pins":[[22,27],[22,31]],"p":{"r":22500}},
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[28,22],[28,20],[34,21]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[22,31]]}
+  ],
+  "wires": [
+    [8,13,8,19], [24,21,24,22], [24,22,28,22], [24,22,24,27], [22,27,24,27], [16,21,20,21],
+    [20,11,20,21], [8,9,12,9], [12,9,12,21], [24,11,24,18], [24,18,24,20], [24,20,28,20],
+    [24,18,35,18], [35,18,35,21], [34,21,35,21]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"OUT","at":[24,11]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V out","kind":"v","at":[24,11]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[38,8],"text":"WHAT IT DOES: keeps a 5 kHz tone (V2, 0.5 V) and removes a 100\nHz hum (V1, 1 V) added to it, with a sharp cutoff at 1 kHz:\nbelow it the gain falls 40 dB for every tenfold drop in\nfrequency. V1 and V2 are in series, so IN carries both.\n\nHOW IT WORKS: U1 is a follower: its output is wired to its -\ninput, so OUT copies the + input exactly. C1 and C2 carry IN\nto the + input and R2 ties that input to ground. A capacitor\nresists slow signals and passes fast ones (1/(2*pi*f*C)). At\nhigh frequency C1 and C2 are nearly wires, so the + input\nequals IN and so does OUT. At low frequency they become big\nresistances, almost no signal reaches the + input, R2 holds it\nat 0 V and OUT follows it down. R1 is the sharpening part: it\nfeeds a copy of OUT back to the junction of C1 and C2. Near\nthe corner that copy lifts the junction, so the signal gets\nthrough slightly more easily and the gain reaches full size\nclose to 1 kHz instead of rising slowly. Below the corner\nthere is nothing left to lift and the gain falls twice as fast\nas a single RC. R2 being twice R1 sets how big the lift is\n(Q=0.71, the flattest case with no bump).","explain":true},
+    {"kind":"text","at":[38,23],"text":"WATCH: V out holds the 5 kHz tone at 0.4995 V peak and only 10\nmV of the 100 Hz hum, 100 times smaller than the 1 V that went\nin (-40 dB). In the AC sweep the gain is -3 dB at 1.0 kHz, -21\ndB at 300 Hz and -40 dB at 100 Hz.\n\nTRY: change R2 to 90 kΩ. The lift grows, so the gain peaks at\n+3.6 dB near 560 Hz instead of staying flat, the knee gets\nlooser, and the 100 Hz hum on OUT rises from 10 mV to 41 mV.","explain":true},
+    {"kind":"text","at":[13,23],"text":"C1 and C2 let only fast\nsignals through toward the +\ninput. R2 ties that input to\n0 V, so it sits there when\nthey let nothing through.","explain":true},
+    {"kind":"text","at":[27,11.5],"text":"R1 sends a copy of OUT back to the\nmiddle of C1 and C2. This is the\nlift that sharpens the knee.","explain":true},
+    {"kind":"text","at":[28,26.5],"text":"U1 repeats the + input at OUT and\nsupplies the load's current, so\nthe capacitors and resistors stay\nunloaded.","explain":true}
+  ]
+}

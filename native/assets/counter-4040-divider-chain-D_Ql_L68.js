@@ -1,0 +1,72 @@
+var e=`{
+  "bsc": 1,
+  "name": "12-stage ripple counter CD4040 divider chain",
+  "category": "Counters and registers",
+  "description": "The CD4040 divides its clock by 2 at Q1, by 4 at Q2, up to 4096 at Q12. A 4 kHz clock gives 2 kHz, 1 kHz, 500 Hz, 250 Hz ... on the successive outputs. The LEDs on Q3 to Q8 blink at 500 Hz down to 15.6 Hz. Reset (RST) is held low.",
+  "sim": {"dt":0.00001,"speed":0.004,"vRange":5,"simulate":{"stop":0.064,"maxStep":0.00002}},
+  "parts": [
+    {"id":"VC","type":"vsquare","pins":[[21,13],[21,17]],"p":{"vlo":0,"vhi":5,"freq":4000}},
+    {"id":"VS","type":"vdc","pins":[[21,22],[21,26]],"p":{"v":5}},
+    {"id":"U1","type":"logic","variant":"4040","pins":[[33,17],[33,19],[33,21],[33,23],[33,25],[33,27],[33,29],[30,43],[33,31],[27,27],[27,29],[33,33],[33,35],[33,37],[33,39],[30,13]]},
+    {"id":"RD3","type":"res","pins":[[41,31],[45,31]],"p":{"r":330}},
+    {"id":"D3","type":"led","pins":[[45,31],[49,31]],"p":{"color":"red"}},
+    {"id":"RD4","type":"res","pins":[[41,27],[45,27]],"p":{"r":330}},
+    {"id":"D4","type":"led","pins":[[45,27],[49,27]],"p":{"color":"yellow"}},
+    {"id":"RD5","type":"res","pins":[[41,19],[45,19]],"p":{"r":330}},
+    {"id":"D5","type":"led","pins":[[45,19],[49,19]],"p":{"color":"green"}},
+    {"id":"RD6","type":"res","pins":[[41,15],[45,15]],"p":{"r":330}},
+    {"id":"D6","type":"led","pins":[[45,15],[49,15]],"p":{"color":"blue"}},
+    {"id":"RD7","type":"res","pins":[[41,23],[45,23]],"p":{"r":330}},
+    {"id":"D7","type":"led","pins":[[45,23],[49,23]],"p":{"color":"orange"}},
+    {"id":"RD8","type":"res","pins":[[41,35],[45,35]],"p":{"r":330}},
+    {"id":"D8","type":"led","pins":[[45,35],[49,35]],"p":{"color":"white"}},
+    {"id":"GND1","type":"gnd","pins":[[21,18]]},
+    {"id":"GND2","type":"gnd","pins":[[21,27]]},
+    {"id":"GND3","type":"gnd","pins":[[30,44]]},
+    {"id":"GND4","type":"gnd","pins":[[26,30]]},
+    {"id":"GND5","type":"gnd","pins":[[49,35]]},
+    {"id":"GND6","type":"gnd","pins":[[49,35]]},
+    {"id":"GND7","type":"gnd","pins":[[49,35]]},
+    {"id":"GND8","type":"gnd","pins":[[49,35]]},
+    {"id":"GND9","type":"gnd","pins":[[49,35]]},
+    {"id":"GND10","type":"gnd","pins":[[49,35]]}
+  ],
+  "wires": [
+    [21,12,21,13], [21,12,22,12], [22,12,22,27], [22,27,27,27], [21,17,21,18], [21,20,21,22],
+    [21,26,21,27], [26,29,27,29], [26,29,26,30], [30,11,30,13], [30,43,30,44], [33,17,35,17],
+    [33,29,35,29], [33,31,35,31], [33,33,35,33], [33,37,35,37], [33,39,35,39], [36,15,41,15],
+    [36,15,36,19], [33,19,36,19], [37,19,37,21], [37,19,41,19], [33,21,37,21], [33,23,41,23],
+    [34,25,34,27], [34,25,33,25], [34,27,41,27], [36,31,41,31], [36,31,36,28], [33,27,33,28],
+    [33,28,36,28], [41,35,33,35], [49,15,49,19], [49,19,49,23], [49,23,49,27], [49,27,49,31],
+    [49,31,49,35]
+  ],
+  "labels": [
+    {"name":"VCC","at":[21,20]},
+    {"name":"VCC","at":[30,11]},
+    {"name":"Q12","at":[35,17]},
+    {"name":"Q2","at":[35,29]},
+    {"name":"Q1","at":[35,31]},
+    {"name":"Q9","at":[35,33]},
+    {"name":"Q10","at":[35,37]},
+    {"name":"Q11","at":[35,39]},
+    {"name":"Q5","at":[33,21]},
+    {"name":"Q4","at":[33,25]},
+    {"name":"Q6","at":[33,19]},
+    {"name":"Q3","at":[33,27]},
+    {"name":"CLK","at":[21,13]}
+  ],
+  "probes": [
+    {"label":"CLK","kind":"v","at":[21,13]},
+    {"label":"Q1","kind":"v","at":[35,31]},
+    {"label":"Q2","kind":"v","at":[35,29]},
+    {"label":"Q3","kind":"v","at":[33,27]},
+    {"label":"Q4","kind":"v","at":[33,25]},
+    {"label":"Q5","kind":"v","at":[33,21]},
+    {"label":"Q6","kind":"v","at":[33,19]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[55.0,11],"text":"WHAT IT DOES: divides a 4 kHz clock by 2, 4, 8 and so on up to 4096, one output\\nper division. Q1 runs at 2 kHz, Q2 at 1 kHz, Q3 at 500 Hz, down to Q8 at 15.6\\nHz. LEDs D3 to D8 sit on Q3 to Q8 so the slower ones are slow enough to follow\\nby eye.\\n\\nHOW IT WORKS: inside the CD4040 are 12 flip-flops in a chain, each one flipping\\nits output whenever its input falls from high to low. The first is driven by\\nCLK. Each later one is driven by the output of the one before. A flip-flop that\\nflips on every falling edge falls once for every two falls at its input, so\\nevery stage runs at half the speed of the stage before: 4 kHz, 2 kHz, 1 kHz, 500\\nHz. Eight clock pulses make Q3 go through one cycle. Taken together Q12 to Q1\\nspell a binary number that goes up by one for every clock pulse. RST (reset) is\\ntied low, so nothing ever clears the count.\\n\\nWATCH: in the 64 ms run Q1 rises 128 times, Q2 64, Q3 32, Q4 16, Q5 8 and Q6 4,\\neach half the one before. Q1 and Q2 swing the full 0 to 5 V. The outputs that\\ndrive an LED only reach 3.1 to 3.8 V, because a CD4000-series output is weak and\\nthe LED with its 330 Ω resistor loads it down. Q9 to Q12 are not connected and\\nmove too slowly to change in this run.\\n\\nTRY: set VC's freq to 2000. Every output halves: Q3 drops to 250 Hz and Q4 to\\n125 Hz.","explain":true},
+    {"kind":"text","at":[34,41.5],"text":"Each LED has a 330 Ω resistor to limit its current. D3\\non Q3 flickers at 500 Hz, too fast to see. D7 and D8 at\\n31 and 16 Hz are the slowest.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,43 @@
+var e=`{
+  "bsc": 1,
+  "name": "555 monostable, 110 ms pulse",
+  "category": "Oscillators",
+  "description": "A short low pulse from V2 on TRIG sets the output high and releases DIS. C1 charges through R1 until THR reaches 2/3 V_CC after t = 1.1·R1·C1 ≈ 110 ms, then the output returns low and C1 is dumped. Triggers arrive every 300 ms.",
+  "sim": {"dt":0.00001,"speed":0.2,"vRange":9,"simulate":{"stop":1,"maxStep":0.0001}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[2,9],[2,13]],"p":{"v":9}},
+    {"id":"U1","type":"timer555","pins":[[15,16],[12,8],[20,10],[15,4],[17,16],[12,10],[12,12],[17,4]]},
+    {"id":"R1","type":"res","pins":[[6,2],[6,8]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[6,8],[6,14]],"p":{"c":0.00001}},
+    {"id":"C2","type":"cap","pins":[[17,16],[17,20]],"p":{"c":1e-8}},
+    {"id":"R3","type":"res","pins":[[21,10],[25,10]],"p":{"r":470}},
+    {"id":"D1","type":"led","pins":[[26,13],[26,17]],"p":{"color":"green"}},
+    {"id":"V2","type":"vpulse","pins":[[32,12],[32,16]],"p":{"v1":9,"v2":0,"delay":0.01,"width":0.001,"period":0.3,"rise":0.00001,"fall":0.00001}},
+    {"id":"GND1","type":"gnd","pins":[[4,20]]}
+  ],
+  "wires": [
+    [2,2,2,9], [2,13,2,20], [2,2,6,2], [6,2,15,2], [15,2,17,2], [17,2,17,4],
+    [15,2,15,4], [6,14,6,20], [10,10,12,10], [10,10,10,12], [10,12,12,12], [10,8,12,8],
+    [15,16,15,20], [20,10,21,10], [25,10,26,10], [26,10,26,13], [26,17,26,20], [32,16,32,20],
+    [2,20,4,20], [4,20,6,20], [6,20,15,20], [15,20,17,20], [17,20,26,20], [26,20,32,20],
+    [6,8,7,8], [7,8,7,12], [7,12,10,12]
+  ],
+  "labels": [
+    {"name":"CT","at":[6,8]},
+    {"name":"TRIG","at":[10,8]},
+    {"name":"TRIG","at":[32,12]},
+    {"name":"OUT","at":[20,10]}
+  ],
+  "probes": [
+    {"label":"V trig","kind":"v","at":[32,12]},
+    {"label":"V C1","kind":"v","at":[6,8]},
+    {"label":"V out","kind":"v","at":[20,10]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[1.05,-9.66],"text":"WHAT IT DOES: when triggered, makes one clean pulse of fixed length, here 110 ms, whatever\\nthe length of the trigger. Used for delays and debouncing.\\n\\nHOW IT WORKS: in this mode the 555 sits waiting with OUT low and C1 held discharged. A\\nshort low pulse on TRIG, below 1/3 of the 9 V supply, sets OUT high and lets go of C1. C1\\nnow charges from the supply through R1. The 555 watches C1, and when it reaches 2/3 of the\\nsupply (6 V) it ends the pulse: OUT goes low and C1 is discharged again, ready for the\\nnext trigger. The charging time is 1.1 × R1 × C1 = 1.1 × 10k x 10u = 110 ms. It does not\\ndepend on the trigger, only on R1 and C1.\\n\\nWATCH: V trig is high at 9 V and drops to 0 V for 1 ms every 300 ms. At each trigger V out\\njumps to 7.2 V and stays there for 110 ms. V C1 ramps from 0 to 6 V in that time and then\\nfalls back to 0 V.\\n\\nTRY: change R1 to 20k. C1 takes twice as long to reach 6 V and the pulse becomes 220 ms\\nlong.","explain":true},
+    {"kind":"text","at":[8.95,3.86],"text":"R1 charges C1.\\nThe pulse\\nlasts until C1\\nreaches 6 V:\\n1.1 × R1 × C1.","explain":true},
+    {"kind":"text","at":[27.37,11.8],"text":"V2 sends the\\nshort low\\ntrigger pulse.","explain":true},
+    {"kind":"text","at":[27.4,8.82],"text":"The LED lights for the\\nlength of the pulse.","explain":true}
+  ]
+}
+`;export{e as default};

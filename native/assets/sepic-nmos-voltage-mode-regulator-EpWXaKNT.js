@@ -1,0 +1,73 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete SEPIC regulator, 9 V to 5 V",
+  "category": "Discrete switching regulators",
+  "description": "A SEPIC can step a voltage up or down without inverting it: the coupling capacitor passes energy to L2 while the switch is on and to the output through the diode while it is off, so the output holds 5 V from a 9 V supply (and would from 3 V or 15 V too). Op-amp, sawtooth and comparator close the loop. 5.0 V into 5 Ω.",
+  "sim": {"dt":4e-7,"speed":0.0005,"vRange":14,"simulate":{"stop":0.012,"maxStep":4e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,24],[8,28]],"p":{"v":9}},
+    {"id":"V5","type":"vdc","pins":[[8,34],[8,38]],"p":{"v":5}},
+    {"id":"VM","type":"vdc","pins":[[14,34],[14,38]],"p":{"v":0.3}},
+    {"id":"L1","type":"ind","pins":[[12,22],[16,22]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[20,24],[17,26],[20,28]],"p":{"vto":1.5,"kp":11.4,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"C1","type":"cap","pins":[[20,22],[24,22]],"p":{"c":0.00001,"esr":0.05}},
+    {"id":"L2","type":"ind","pins":[[26,24],[26,28]],"p":{"l":0.000047,"dcr":0.03}},
+    {"id":"D1","type":"diode","pins":[[28,22],[32,22]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C2","type":"cap","pins":[[36,24],[36,28]],"p":{"c":0.0001,"esr":0.02}},
+    {"id":"RL","type":"res","pins":[[40,24],[40,28]],"p":{"r":5}},
+    {"id":"VREF","type":"vpwl","pins":[[47,32],[47,36]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[44,22],[44,26]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[44,28],[44,32]],"p":{"r":10000}},
+    {"id":"UEA","type":"opamp","variant":"5pin","pins":[[49,29],[49,27],[55,28],[52,26],[52,30]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[50,23],[54,23]],"p":{"c":6.8e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[57,32],[57,36]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[59,29],[59,27],[65,28],[62,26],[62,30]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,28]]},
+    {"id":"GND2","type":"gnd","pins":[[8,38]]},
+    {"id":"GND3","type":"gnd","pins":[[14,38]]},
+    {"id":"GND4","type":"gnd","pins":[[20,28]]},
+    {"id":"GND5","type":"gnd","pins":[[26,28]]},
+    {"id":"GND6","type":"gnd","pins":[[36,28]]},
+    {"id":"GND7","type":"gnd","pins":[[40,28]]},
+    {"id":"GND8","type":"gnd","pins":[[47,36]]},
+    {"id":"GND9","type":"gnd","pins":[[44,32]]},
+    {"id":"GND10","type":"gnd","pins":[[57,36]]},
+    {"id":"GND11","type":"gnd","pins":[[62,30]]}
+  ],
+  "wires": [
+    [8,33,8,34], [52,25,52,26], [62,25,62,26], [14,33,14,34], [52,30,52,31], [16,26,17,26],
+    [65,28,66,28], [47,29,47,32], [47,29,49,29], [8,24,12,24], [12,22,12,24], [16,22,20,22],
+    [20,22,20,24], [24,22,26,22], [26,22,26,24], [26,22,28,22], [57,27,57,32], [57,27,59,27],
+    [44,26,44,27], [44,27,44,28], [44,27,48,27], [48,27,49,27], [48,23,48,27], [48,23,50,23],
+    [55,28,56,28], [56,28,56,29], [56,29,59,29], [56,26,56,28], [56,26,57,26], [57,23,57,26],
+    [54,23,57,23], [32,22,36,22], [36,22,36,24], [36,24,40,24], [36,22,44,22]
+  ],
+  "labels": [
+    {"name":"VCC","at":[8,33]},
+    {"name":"VCC","at":[52,25]},
+    {"name":"VCC","at":[62,25]},
+    {"name":"VMIN","at":[14,33]},
+    {"name":"VMIN","at":[52,31]},
+    {"name":"GATE","at":[16,26]},
+    {"name":"GATE","at":[66,28]},
+    {"name":"OUT","at":[32,22]},
+    {"name":"A","at":[16,22]},
+    {"name":"COMP","at":[55,28]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[32,22]},
+    {"label":"V a","kind":"v","at":[16,22]},
+    {"label":"V comp","kind":"v","at":[55,28]},
+    {"label":"I L1","kind":"i","part":"L1"},
+    {"label":"I L2","kind":"i","part":"L2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,5.6],"text":"WHAT IT DOES: makes a steady 5 V from a 9 V input, and would do the same from 4 V or 15 V:\\na SEPIC (single-ended primary-inductor converter) can step the voltage up or down without\\ninverting it. The coupling capacitor C1 carries the energy between its two inductors.\\n\\nHOW IT WORKS: when the N-channel switch M1 is on, node A is at ground. L1 now has the full\\n9 V across it and its current ramps up from 0.25 A to 0.97 A. C1 holds about 9 V (charged\\nearlier), so its right-hand side sits at -9 V and puts 9 V across L2 as well, whose\\ncurrent also ramps up (to 1.36 A), drawn from C1. D1 is reversed, so C2 alone feeds the\\nload. When M1 turns off, both inductor currents must keep flowing: L1's current pushes A\\nup, through C1 (recharging it) and on to the right-hand node, whose rise stops when D1\\nconducts at about 5.4 V. L2's current joins it, so the total of both currents (up to 2.5\\nA) flows through D1 into C2 and the load. L1 and L2 each lose current while M1 is off as\\nmuch as they gained while it was on, which makes Vout = Vin × D/(1-D), D being the\\nfraction of time M1 is on: 9 V × 0.377/0.623 = 5.4 V before losses, 5.0 V as measured. The\\nloop finds D itself. RFB1 and RFB2 halve OUT, and UEA, an integrator (an op-amp with a\\ncapacitor, CC, from its output back to its input), raises COMP while OUT is low. UPWM\\nturns M1 on while the 0 to 5 V sawtooth is below COMP, so the duty is COMP/5 V. UEA's\\nlower supply pin is held at 0.3 V by VM, so COMP can never fall below 0.3 V.","explain":true},
+    {"kind":"text","at":[31.8,5.6],"text":"WATCH: V gate is high for 3.8 µs of\\neach 10 µs and V comp rests at 1.89\\nV. V a swings between 0 V and 14.5 V\\n(9 V plus 5.4 V). I L1 ramps between\\n0.25 A and 0.97 A and I L2 between\\n-1.36 A and -0.64 A (negative\\nbecause it flows from ground, up\\nthrough L2). V out is 5.00 V with 70\\nmV of ripple.\\n\\nTRY: set V1 to 4 V, lower than the\\noutput. The loop lengthens the\\non-time: the duty rises from 37.7 %\\nto 58.4 % (V comp from 1.89 V to\\n2.92 V) and V out stays at 5.00 V.\\nSet V1 to 15 V instead and the duty\\nfalls to 26.4 %, again with 5.00 V\\nout.","explain":true},
+    {"kind":"text","at":[9.5,29.7],"text":"L1 is in series with the input. M1 on: L1 charges from 9\\nV. M1 off: its current is forced on through C1 and D1.","explain":true},
+    {"kind":"text","at":[25,30.2],"text":"C1 blocks DC and carries energy to L2:\\nit holds about 9 V. D1 passes current to\\nC2 and the load (RL, 5 Ω, 1 A) only\\nwhile M1 is off.","explain":true},
+    {"kind":"text","at":[33,34.5],"text":"RFB1 and RFB2 halve OUT. UEA and CC\\nintegrate its difference from the\\n2.5 V VREF into COMP, which rises\\nwhile OUT is low.","explain":true},
+    {"kind":"text","at":[48,38.5],"text":"UPWM turns M1 on while the 0 to 5 V sawtooth is below\\nCOMP. VM (0.3 V) sets a floor under COMP.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "Common-mode noise through a Bourns SRF4530A-220Y choke (curves read from its datasheet)",
+  "category": "Filters",
+  "description": "A 1 V common-mode noise source with 50 Ω source impedance drives two branches that share a 4.7 nF common-mode capacitor and a 25 Ω load (the two 50 Ω LISN inputs in parallel): one through L1, the other without a choke. L1 is a Bourns SRF4530A-220Y (22 µH, CANbus common-mode chip choke) characterised from the common-mode and differential-mode curves of its typical-impedance graph (datasheet, 2024 edition): 20 and 21 points, 1 MHz to 1 GHz, READ FROM THE GRAPH, so approximate (a few percent in frequency, 5 to 10 % in impedance, and the graph is itself a typical curve). The two lowest common-mode rows (10 kHz, 100 kHz) are not from the graph but the rated 22 µH (2 · 2π f · L), because the graph starts at 1 MHz. The datasheet does not say how its impedances are measured: zcm is entered as read (one winding, both driven alike) and zdm as twice the reading. The DCR 0.36 Ω is 0.6 of the rated maximum. L1 runs as a passive RLC network fitted to the tables (0.7 dB rms from the entered common-mode points), so the attenuation (AC analysis: V out filtered over V out unfiltered) follows the real curve with its resonance near 56 MHz, not an ideal inductor.",
+  "sim": {"dt":2e-9,"speed":2e-7,"vRange":2,"simulate":{"stop":0.000002,"maxStep":2e-9},"ac":{"source":"V1","fStart":10000,"fStop":1000000000,"ppd":20}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[10,21],[10,25]],"p":{"amp":1,"freq":5000000}},
+    {"id":"RN","type":"res","pins":[[8,12],[12,12]],"p":{"r":50}},
+    {"id":"L1","type":"cmc","pins":[[16,10],[20,10],[16,14],[20,14]],"p":{"dcr":0.36,"zcm":[[10000,2.7646],[100000,27.646],[1000000,148],[1470000,211],[2160000,303],[3170000,428],[4670000,620],[6860000,875],[10100000,1250],[14800000,1770],[21800000,2470],[32000000,3360],[47000000,4180],[56500000,4340],[69100000,4030],[102000000,3000],[149000000,1990],[219000000,1250],[323000000,840],[474000000,627],[697000000,402],[1020000000,254]],"zdm":[[1000000,0.79],[1470000,1.11],[2160000,1.554],[3170000,2.2],[4670000,3.2],[6860000,4.66],[10100000,6.68],[14800000,9.48],[21800000,13.66],[32000000,19.8],[47000000,28],[69100000,40.2],[102000000,59.6],[149000000,133],[219000000,286],[283000000,468],[323000000,142],[415000000,22.2],[474000000,45.4],[697000000,153.2],[1020000000,322]]}},
+    {"id":"CA","type":"cap","pins":[[18,21],[18,25]],"p":{"c":4.7e-9}},
+    {"id":"RA","type":"res","pins":[[22,21],[22,25]],"p":{"r":25}},
+    {"id":"RW","type":"res","pins":[[16,31],[20,31]],"p":{"r":0.001}},
+    {"id":"CB","type":"cap","pins":[[18,37],[18,41]],"p":{"c":4.7e-9}},
+    {"id":"RB","type":"res","pins":[[22,37],[22,41]],"p":{"r":25}},
+    {"id":"GND1","type":"gnd","pins":[[10,25]]},
+    {"id":"GND2","type":"gnd","pins":[[18,25]]},
+    {"id":"GND3","type":"gnd","pins":[[22,25]]},
+    {"id":"GND4","type":"gnd","pins":[[18,41]]},
+    {"id":"GND5","type":"gnd","pins":[[22,41]]}
+  ],
+  "wires": [
+    [20,31,20,37], [18,37,20,37], [20,37,22,37], [8,21,10,21], [8,12,8,21], [20,10,21,10],
+    [21,10,21,14], [20,14,21,14], [21,14,22,14], [22,14,22,21], [18,21,22,21], [12,10,12,12],
+    [12,10,15,10], [15,10,16,10], [15,10,15,14], [15,14,16,14], [16,14,16,31]
+  ],
+  "labels": [
+    {"name":"IN","at":[12,12]},
+    {"name":"OUT_CHOKE","at":[20,10]},
+    {"name":"OUT_NO_CHOKE","at":[20,31]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[12,12]},
+    {"label":"V out (choke)","kind":"v","at":[20,10]},
+    {"label":"V out (no choke)","kind":"v","at":[20,31]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[35,8],"text":"WHAT IT DOES: shows how much a common-mode choke lowers high-frequency noise, by comparing\\ntwo identical circuits side by side, one with the choke (L1, a Bourns SRF4530A-220Y\\nmodelled from its datasheet curves) and one with a plain wire. Common-mode noise is the\\nsame unwanted voltage on both wires of a cable, and a choke is a coil made to block it. V1\\n(1 V, 5 MHz, with the 50 Ω source resistance RN) is the noise. Each branch ends in 4.7 nF\\nof cable capacitance and 25 Ω, the two 50 Ω inputs of a standard noise-measuring network\\nin parallel.\\n\\nHOW IT WORKS: noise on both wires has the same direction, so both windings of L1 carry it\\nthe same way and their magnetic fields add, which makes L1 look like a large coil in the\\npath. A coil's resistance to AC rises with frequency (2*pi*f*L), so it holds back fast\\nnoise and lets slow signals through. The capacitor and the load then drain whatever got\\nthrough. In the plain-wire branch only RN against the capacitor holds the noise back, 50 Ω\\nagainst 6.8 Ω at 5 MHz. The choke adds its own impedance in series: 148 Ω at 1 MHz, about\\n650 Ω at 5 MHz and 4.3 kΩ at 56 MHz. It stops rising there because the capacitance between\\nthe turns starts to carry the current (the winding resonates with itself), and it falls\\nagain above 56 MHz. The model follows that curve, which is why the plateau is not the\\nstraight line an ideal coil would give.","explain":true},
+    {"kind":"text","at":[35,21.5],"text":"WATCH: with V1 at 5 MHz V out (no choke) is a 127 mV sine and V out (choke) only 2.6 mV,\\n34 dB lower. In the AC sweep the filtering (choke over no choke) is -1.5 dB at 100 kHz,\\n-11 dB at 1 MHz, -34 dB at 5 MHz, -45 dB at 10 MHz and about -71 dB from 56 MHz up.\\n\\nTRY: change V1's frequency to 1 MHz. The choke is only 148 Ω there, so V out (choke) is 82\\nmV against 284 mV without a choke, just 11 dB less. A choke does most of its work at the\\nhigher frequencies.","explain":true},
+    {"kind":"text","at":[-2,16],"text":"RN is the 50 Ω resistance of\\nthe noise source V1. The noise\\nis the same on both windings\\nof L1, so they add and L1 acts\\nas a large coil.","explain":true},
+    {"kind":"text","at":[23.5,11.5],"text":"L1 holds back fast noise. The\\nbranch below has L1 replaced by\\nRW, a plain wire, for comparison.","explain":true},
+    {"kind":"text","at":[23.5,26.5],"text":"CA and RA are the load in the\\nchoke branch. CA drains fast noise\\nthat gets past L1. RA is the\\nmeasuring network.","explain":true},
+    {"kind":"text","at":[23.5,33],"text":"Reference branch: RW, a plain\\nwire, in place of L1, with the\\nsame CB and RB. Compare the two\\noutputs.","explain":true},
+    {"kind":"text","at":[-2,27],"text":"The choke's curves were read from the Bourns datasheet\\ngraph, so they are approximate (a few percent in frequency,\\n5 to 10 % in impedance). The AC sweep compares V out (choke)\\nwith V out (no choke). The live run uses a 5 MHz sine.","explain":true}
+  ]
+}
+`;export{e as default};

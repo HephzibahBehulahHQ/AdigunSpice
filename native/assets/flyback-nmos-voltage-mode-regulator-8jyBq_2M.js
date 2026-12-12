@@ -1,0 +1,73 @@
+var e=`{
+  "bsc": 1,
+  "name": "Discrete flyback regulator with RCD clamp, 24 V to 5 V",
+  "category": "Discrete switching regulators",
+  "description": "The transformer stores energy while the N-channel switch is on and delivers it to the secondary through D1 when it turns off. The leakage spike is caught by the RCD clamp, and a discrete op-amp / sawtooth / comparator loop (feedback taken straight from the output, a real isolated flyback adds a TL431 and an optocoupler here) holds 5.0 V into 10 Ω.",
+  "sim": {"dt":2e-7,"speed":0.0005,"vRange":60,"simulate":{"stop":0.012,"maxStep":2e-7}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,23],[8,27]],"p":{"v":24}},
+    {"id":"VD","type":"vdc","pins":[[8,34],[8,38]],"p":{"v":10}},
+    {"id":"T1","type":"xfmr","pins":[[18,22],[18,26],[22,22],[22,26]],"p":{"lp":0.00005,"ratio":0.5,"k":0.99}},
+    {"id":"M1","type":"nmos","variant":"power","pins":[[18,28],[15,30],[18,32]],"p":{"vto":3,"kp":8,"lambda":0.01,"bodyDiode":1,"cgs":1.5e-9,"cgd":1.5e-10}},
+    {"id":"D2","type":"diode","pins":[[15,28],[11,28]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C2","type":"cap","pins":[[11,25],[11,21]],"p":{"c":1e-8}},
+    {"id":"R2","type":"res","pins":[[14,25],[14,21]],"p":{"r":1500}},
+    {"id":"D1","type":"diode","pins":[[25,26],[29,26]],"p":{"is":0.00003,"n":1.1,"rs":0.03,"bv":100,"cj0":1e-10}},
+    {"id":"C1","type":"cap","pins":[[33,28],[33,32]],"p":{"c":0.0001,"esr":0.03}},
+    {"id":"RL","type":"res","pins":[[37,28],[37,32]],"p":{"r":10}},
+    {"id":"VREF","type":"vpwl","pins":[[44,36],[44,40]],"p":{"points":[[0,0],[0.003,2.5],[1,2.5]]}},
+    {"id":"RFB1","type":"res","pins":[[41,26],[41,30]],"p":{"r":10000}},
+    {"id":"RFB2","type":"res","pins":[[41,32],[41,36]],"p":{"r":10000}},
+    {"id":"UEA","type":"opamp","variant":"3pin","pins":[[46,33],[46,31],[52,32]],"p":{"gain":1000000,"gbw":10000000,"slew":10000000,"rail":0,"rout":10}},
+    {"id":"CC","type":"cap","pins":[[47,27],[51,27]],"p":{"c":6.8e-7,"ic":0}},
+    {"id":"VRAMP","type":"vfunc","pins":[[54,36],[54,40]],"p":{"wave":"sawtooth","freq":100000,"vpp":5,"levels":"custom","offset":2.5,"phase":0}},
+    {"id":"UPWM","type":"comparator","pins":[[56,33],[56,31],[62,32],[59,30],[59,34]],"p":{"tpd":1e-7}},
+    {"id":"GND1","type":"gnd","pins":[[8,27]]},
+    {"id":"GND2","type":"gnd","pins":[[8,38]]},
+    {"id":"GND3","type":"gnd","pins":[[22,22]]},
+    {"id":"GND4","type":"gnd","pins":[[18,32]]},
+    {"id":"GND5","type":"gnd","pins":[[33,32]]},
+    {"id":"GND6","type":"gnd","pins":[[37,32]]},
+    {"id":"GND7","type":"gnd","pins":[[44,40]]},
+    {"id":"GND8","type":"gnd","pins":[[41,36]]},
+    {"id":"GND9","type":"gnd","pins":[[54,40]]},
+    {"id":"GND10","type":"gnd","pins":[[59,34]]}
+  ],
+  "wires": [
+    [8,33,8,34], [59,29,59,30], [14,30,15,30], [62,32,63,32], [22,26,25,26], [18,26,18,27],
+    [18,27,18,28], [15,27,18,27], [15,27,15,28], [44,33,44,36], [44,33,46,33], [11,25,11,28],
+    [11,25,14,25], [54,31,54,36], [54,31,56,31], [41,30,41,31], [41,31,41,32], [41,31,45,31],
+    [45,31,46,31], [45,27,45,31], [45,27,47,27], [52,32,53,32], [53,32,53,33], [53,33,56,33],
+    [53,27,53,32], [51,27,53,27], [8,21,8,23], [8,21,11,21], [11,21,14,21], [14,21,18,21],
+    [18,21,18,22], [29,26,33,26], [33,26,33,28], [33,28,37,28], [33,26,41,26]
+  ],
+  "labels": [
+    {"name":"VDR","at":[8,33]},
+    {"name":"VDR","at":[59,29]},
+    {"name":"GATE","at":[14,30]},
+    {"name":"GATE","at":[63,32]},
+    {"name":"OUT","at":[29,26]},
+    {"name":"DRAIN","at":[18,26]},
+    {"name":"CLAMP","at":[11,28]},
+    {"name":"COMP","at":[52,32]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[29,26]},
+    {"label":"V drain","kind":"v","at":[18,26]},
+    {"label":"V clamp","kind":"v","at":[11,28]},
+    {"label":"V comp","kind":"v","at":[52,32]},
+    {"label":"I M1","kind":"i","part":"M1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[7.1,5.6],"text":"WHAT IT DOES: turns 24 V into 5 V\\nthrough a transformer, storing\\nenergy in it in one half of each\\ncycle and releasing it into the\\noutput in the other. In a real\\ndesign the transformer would also\\nisolate the output from the input.\\nHere the feedback is taken straight\\nfrom the output.","explain":true},
+    {"kind":"text","at":[17.1,5.6],"text":"HOW IT WORKS: M1 on: the 24 V supply sits across the primary winding, so its current\\nclimbs about 0.48 A per microsecond (24 V/50 µH) to a peak of 1.09 A, storing 30 µJ in the\\ntransformer's magnetic field. The secondary winding is wired so that its voltage reverses\\nand D1 blocks, so C1 alone feeds the load. M1 off: the primary current cannot stop, so the\\nfield flips the polarity of every winding, DRAIN rises, the secondary voltage swings\\npositive and D1 conducts. The stored energy now flows out through D1 as a current of up to\\n2.3 A (twice the primary current, because the secondary has half the turns) into C1 and\\nthe load, falling to zero after about 4.5 µs. DRAIN sits at 34.5 V during that time: 24 V\\nplus the 5.4 V across the secondary (output plus diode drop) doubled by the 2:1 turns\\nratio. When the secondary is empty, DRAIN rings around 24 V until the next pulse. Each\\npulse delivers a fixed amount of energy for its length, so the load sets how long M1 must\\nstay on. The loop: RFB1 and RFB2 halve OUT, UEA, an integrator (an op-amp with a capacitor\\nCC from its output back to its input), compares the result with VREF and raises COMP while\\nOUT is low, and UPWM turns M1 on while the 0 to 5 V sawtooth is below COMP. A little\\nenergy is left in the leakage inductance, the part of the primary that is not linked to\\nthe secondary, and has nowhere to go when M1 opens: it would spike DRAIN, so D2 sends it\\ninto C2, and R2 bleeds C2 back toward the supply (the RCD clamp).","explain":true},
+    {"kind":"text","at":[41.9,5.6],"text":"WATCH: V gate is high for 2.3 µs of\\neach 10 µs (V comp 1.11 V of 5 V). I\\nM1 ramps up to 1.09 A. V drain steps\\nup to 34.5 V and peaks at 44.7 V on\\nthe leakage spike, which V clamp (34\\nV to 44.5 V) catches. V out is 5.0 V\\nwith about 0.1 V of ripple.\\n\\nTRY: set R2 to 10k. The clamp now\\nbleeds away less, so it sits higher\\n(49 V to 52.5 V) and the drain spike\\nreaches 52.7 V instead of 44.7 V. V\\nout is unchanged. Set V1 to 30 V\\ninstead: the duty falls from 22.8 %\\nto 18 %, the peak current stays at\\n1.09 A, and V out holds 5.00 V.","explain":true},
+    {"kind":"text","at":[24.5,21],"text":"T1 is two windings on one core. The\\nprimary (50 µH) takes 24 V while M1 is\\non and stores energy. The secondary has\\nhalf the turns and passes it on through\\nD1 only while M1 is off.","explain":true},
+    {"kind":"text","at":[9,19.2],"text":"D2, C2 and R2 catch the spike of leakage energy when M1 opens,\\nand R2 bleeds it back to the supply.","explain":true},
+    {"kind":"text","at":[20,29.7],"text":"M1 pulls DRAIN to ground, which puts\\nthe 24 V across the primary. When it\\nopens, the primary current has no\\npath and the transformer dumps its\\nenergy into the secondary.","explain":true},
+    {"kind":"text","at":[29,34.5],"text":"D1 lets energy out only in the off half.\\nC1 supplies the load while M1 is on.","explain":true},
+    {"kind":"text","at":[43,22],"text":"RFB1 and RFB2 halve OUT. UEA and CC\\nintegrate its difference from the 2.5 V\\nVREF into COMP, which rises while OUT is\\nlow.","explain":true},
+    {"kind":"text","at":[55.5,22.5],"text":"UPWM turns M1 on while the 0 to 5 V\\nsawtooth is below COMP: duty =\\nCOMP/5 V.","explain":true}
+  ]
+}
+`;export{e as default};

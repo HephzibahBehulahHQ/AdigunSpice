@@ -1,0 +1,47 @@
+var e=`{
+  "bsc": 1,
+  "name": "I2C master writing a byte (bit-banged)",
+  "category": "Interface",
+  "description": "A controller bit-bangs an I2C write: START (SDA falls while SCL is high), the address byte 0x90 (device 0x48, write), the data byte 0x5A, and STOP, each byte followed by a ninth clock in which the slave pulls SDA low to acknowledge. Both lines go through open-drain drivers with 4.7 kΩ pull-ups. The logic analyzer shows the framing.",
+  "sim": {"dt":1e-7,"speed":0.00002,"vRange":5,"simulate":{"stop":0.00026,"maxStep":2.5e-7}},
+  "parts": [
+    {"id":"VS","type":"vdc","pins":[[9,10],[9,14]],"p":{"v":5}},
+    {"id":"U1","type":"ctrl","pins":[[15,20],[21,18],[21,20],[21,22],[18,26]],"p":{"inputs":1,"outputs":3,"fs":400000,"vhi":5,"vref":5,"code":"fn init(s) {\\n  s.n = 0; s.seq = [];\\n  for i in 0..4 { s.seq.push([1, 1, 0]); }\\n  s.seq.push([1, 0, 0]); s.seq.push([1, 0, 0]); s.seq.push([0, 0, 0]); s.seq.push([0, 0, 0]);\\n  for byte in [0x90, 0x5A] {\\n    for i in 0..8 {\\n      let b = (byte >> (7 - i)) & 1;\\n      s.seq.push([0, b, 0]); s.seq.push([1, b, 0]); s.seq.push([1, b, 0]); s.seq.push([0, b, 0]);\\n    }\\n    s.seq.push([0, 1, 1]); s.seq.push([1, 1, 1]); s.seq.push([1, 1, 1]); s.seq.push([0, 1, 1]);\\n  }\\n  s.seq.push([0, 0, 0]); s.seq.push([1, 0, 0]); s.seq.push([1, 0, 0]); s.seq.push([1, 1, 0]); s.seq.push([1, 1, 0]);\\n  for i in 0..8 { s.seq.push([1, 1, 0]); }\\n}\\nfn step(s, t, ain) {\\n  let k = if s.n < s.seq.len() { s.n } else { s.seq.len() - 1 };\\n  let x = s.seq[k];\\n  dout(0, x[0] == 1); dout(1, x[1] == 1); dout(2, x[2] == 1);\\n  s.n += 1;\\n}"}},
+    {"id":"GC","type":"gate","variant":"buf","pins":[[27,16],[33,16]],"p":{"od":1}},
+    {"id":"GM","type":"gate","variant":"buf","pins":[[27,24],[33,24]],"p":{"od":1}},
+    {"id":"GS","type":"gate","variant":"inv","pins":[[27,32],[33,32]],"p":{"od":1}},
+    {"id":"R1","type":"res","pins":[[39,10],[39,14]],"p":{"r":4700}},
+    {"id":"R2","type":"res","pins":[[45,10],[45,14]],"p":{"r":4700}},
+    {"id":"GND1","type":"gnd","pins":[[9,15]]},
+    {"id":"GND2","type":"gnd","pins":[[14,21]]},
+    {"id":"GND3","type":"gnd","pins":[[18,27]]}
+  ],
+  "wires": [
+    [9,14,9,15], [14,20,15,20], [14,20,14,21], [18,26,18,27], [9,8,9,10], [39,8,39,10],
+    [45,8,45,10], [21,18,22,18], [22,16,22,18], [22,16,27,16], [33,16,39,16], [39,14,39,16],
+    [21,20,23,20], [23,20,23,24], [23,24,27,24], [21,22,22,22], [22,22,22,32], [22,32,27,32],
+    [33,24,34,24], [34,24,34,32], [33,32,34,32], [34,24,45,24], [45,14,45,24]
+  ],
+  "labels": [
+    {"name":"VCC","at":[9,8]},
+    {"name":"VCC","at":[39,8]},
+    {"name":"VCC","at":[45,8]},
+    {"name":"SCL","at":[33,16]},
+    {"name":"ACKD","at":[21,22]},
+    {"name":"SDA","at":[33,24]}
+  ],
+  "probes": [
+    {"label":"SCL","kind":"v","at":[33,16],"logic":true,"thr":2.5},
+    {"label":"SDA","kind":"v","at":[33,24],"logic":true,"thr":2.5},
+    {"label":"ACKD","kind":"v","at":[21,22]}
+  ],
+  "logic": {"decoders":[{"kind":"i2c","ch":{"scl":"SCL","sda":"SDA"}}]},
+  "graphics": [
+    {"kind":"text","at":[54.6,7],"text":"WHAT IT DOES: shows what an I2C write looks\\nlike on the wires: a START, an address byte, a\\ndata byte and a STOP, each byte followed by an\\nacknowledge.\\n\\nHOW IT WORKS: U1 is a small program that\\nstands in for a microcontroller: every 2.5 µs\\nit sets what SCL, SDA and the acknowledge\\nwindow do. The open-drain drivers GC and GM\\ncan only pull a line low, and R1 and R2 pull\\nit back up, so a 1 just means let go. START is\\nSDA falling while SCL is high, at 10 µs, the\\nonly time SDA may change with SCL high. After\\nthat every bit is put on SDA while SCL is low\\nand read by the slave while SCL is high. The\\nfirst byte, 0x90, is the 7 bit address 0x48\\nfollowed by a 0 bit that means write. The\\nsecond is the data 0x5A. After eight bits the\\nmaster lets go of SDA and the slave pulls it\\nlow during the ninth clock: acknowledge. STOP\\nis SDA rising while SCL is high, at 207.5 µs.","explain":true},
+    {"kind":"text","at":[54.6,23.3],"text":"WATCH: SCL runs at 100 kHz. SDA falls at 10 µs\\nwhile SCL is still high (START). ACKD is high\\nfrom 100 to 110 µs and from 190 to 200 µs, and\\nSDA is low in those windows even though the\\nmaster has let go. SDA rises with SCL high at\\n207.5 µs (STOP).\\n\\nTRY: in U1's code, change 0x5A to 0xFF. The\\nsecond byte is now all ones, so SDA stays high\\nfrom 110 µs to 190 µs, and the next low is the\\nacknowledge at 190 µs.","explain":true},
+    {"kind":"text","at":[8.5,29.5],"text":"U1 runs the bit sequence. Its three\\noutputs drive SCL, SDA and the ACKD\\nwindow, one step every 2.5 µs.","explain":true},
+    {"kind":"text","at":[27,35.2],"text":"GC and GM are open-drain drivers for SCL\\nand SDA. GS is the slave's driver, which\\npulls SDA low to acknowledge.","explain":true},
+    {"kind":"text","at":[46.8,8],"text":"R1 and R2 pull the\\nlines up to 5 V when\\nno driver pulls low.","explain":true}
+  ]
+}
+`;export{e as default};

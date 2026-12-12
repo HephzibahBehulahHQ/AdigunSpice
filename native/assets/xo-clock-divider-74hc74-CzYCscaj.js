@@ -1,0 +1,49 @@
+var e=`{
+  "bsc": 1,
+  "name": "Oscillator module divided by a 74HC74",
+  "category": "Timing",
+  "description": "X1, an 8 MHz oscillator module, starts 10 µs after power-up (its start-up time) and outputs a square wave. Both flip-flops of the 74HC74 are wired as toggles (D = /Q): the first divides the clock by 2 (4 MHz on Q1), the second by 4 (2 MHz on Q2). Each output changes on the rising edge of the one before, a few ns later.",
+  "sim": {"dt":1e-9,"speed":0.000002,"vRange":5,"simulate":{"stop":0.000014,"maxStep":2e-9}},
+  "parts": [
+    {"id":"X1","type":"xo","variant":"xo","pins":[[4,8],[8,12],[12,8],[8,4]],"p":{"freq":8000000,"startup":0.00001,"tr":2e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,12]]},
+    {"id":"U1","type":"logic","variant":"74","pins":[[19,5],[19,7],[19,9],[19,11],[25,9],[25,11],[22,23],[25,13],[25,15],[19,13],[19,15],[19,17],[19,19],[22,1]],"p":{"family":"hc"}},
+    {"id":"GND2","type":"gnd","pins":[[22,23]]},
+    {"id":"VCC","type":"vdc","pins":[[34,6],[34,10]],"p":{"v":5}},
+    {"id":"GND3","type":"gnd","pins":[[34,12]]}
+  ],
+  "wires": [
+    [3,8,4,8], [12,8,14,8], [14,8,16,8], [16,8,16,9], [16,9,19,9], [17,5,19,5],
+    [17,11,19,11], [17,13,19,13], [17,19,19,19], [18,7,19,7], [18,15,19,15], [18,17,19,17],
+    [25,9,28,9], [25,11,27,11], [25,13,27,13], [25,15,28,15], [34,4,34,6], [34,10,34,12]
+  ],
+  "labels": [
+    {"name":"V5","at":[8,4]},
+    {"name":"V5","at":[3,8]},
+    {"name":"V5","at":[22,1]},
+    {"name":"V5","at":[17,5]},
+    {"name":"V5","at":[17,11]},
+    {"name":"V5","at":[17,13]},
+    {"name":"V5","at":[17,19]},
+    {"name":"NQ1","at":[18,7]},
+    {"name":"Q1","at":[18,15]},
+    {"name":"NQ2","at":[18,17]},
+    {"name":"Q1","at":[28,9]},
+    {"name":"NQ1","at":[27,11]},
+    {"name":"NQ2","at":[27,13]},
+    {"name":"Q2","at":[28,15]},
+    {"name":"V5","at":[34,4]},
+    {"name":"CLK8M","at":[14,8]}
+  ],
+  "probes": [
+    {"label":"8 MHz","kind":"v","at":[14,8]},
+    {"label":"Q1 (4 MHz)","kind":"v","at":[28,9]},
+    {"label":"Q2 (2 MHz)","kind":"v","at":[28,15]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-15.74,0.91],"text":"WHAT IT DOES: turns an 8 MHz clock from an oscillator module\\ninto two slower clocks, 4 MHz and 2 MHz.\\n\\nHOW IT WORKS: X1 is a ready-made oscillator: with power on\\nits EN pin it puts an 8 MHz square wave on OUT, starting 10\\nµs after power-up. U1 holds two flip-flops. A flip-flop\\ncopies its D input to its Q output at each rising edge of\\nits clock input and holds it between edges. D is wired to\\nthe flip-flop's own inverted output nQ, so each rising edge\\nmakes Q flip to the opposite of what it was. A signal that\\nflips on every rising edge needs two clock cycles to repeat,\\nso it runs at half the frequency. The first flip-flop is\\nclocked by X1 and makes Q1 at 4 MHz. Q1 clocks the second\\nflip-flop, which halves it again to Q2 at 2 MHz.\\n\\nWATCH: nothing happens until 10 µs. Then the 8 MHz probe\\nshows a square wave, Q1 is 4 MHz and Q2 is 2 MHz. Each\\noutput changes only on a rising edge of the one before it.\\n\\nTRY: set X1's frequency to 4 MHz. Q1 becomes 2 MHz and Q2 1\\nMHz.","explain":true},
+    {"kind":"text","at":[3.8,13.66],"text":"X1 is an oscillator module. It\\nstarts 10 µs after power-up and\\ndrives the clock of the first\\nflip-flop.","explain":true},
+    {"kind":"text","at":[24.53,16.26],"text":"Both flip-flops have D tied to their\\nown nQ, so each one toggles on every\\nrising edge of its clock. The second\\nis clocked by Q1, not by X1, which\\nis what makes the divide-by-4.","explain":true}
+  ]
+}
+`;export{e as default};

@@ -1,0 +1,31 @@
+{
+  "bsc": 1,
+  "name": "RC charge and discharge",
+  "category": "Basics",
+  "description": "A 0/5 V square wave charges C1 through R1 (τ = R·C = 1 ms). Watch V C1 reach 63 % after one τ and the current spike at every edge.",
+  "sim": {"dt":0.000001,"speed":0.005,"vRange":5,"simulate":{"stop":0.02,"maxStep":0.00001}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[4,4],[4,8]],"p":{"v1":0,"v2":5,"width":0.005,"period":0.01,"rise":0.000001,"fall":0.000001}},
+    {"id":"R1","type":"res","pins":[[8,2],[12,2]],"p":{"r":1000}},
+    {"id":"C1","type":"cap","pins":[[16,4],[16,8]],"p":{"c":0.000001}},
+    {"id":"GND1","type":"gnd","pins":[[10,10]]}
+  ],
+  "wires": [
+    [4,10,10,10], [10,10,16,10], [4,2,4,4], [4,8,4,10], [4,2,6,2], [6,2,8,2],
+    [12,2,14,2], [14,2,16,2], [16,2,16,4], [16,8,16,10]
+  ],
+  "labels": [
+    {"name":"IN","at":[4,2]},
+    {"name":"C1","at":[16,2]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[4,2]},
+    {"label":"V C1","kind":"v","at":[16,2]},
+    {"label":"I C1","kind":"i","part":"C1"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,-12.1],"text":"WHAT IT DOES: shows a capacitor charging up and emptying through a resistor, which is\nwhat sets the timing in countless circuits: delays, filters, switch debouncing.\n\nHOW IT WORKS: V1 switches between 0 V and 5 V every 5 ms. When it jumps to 5 V, C1 is\nempty, so the whole 5 V is across R1 and a current of 5 V / 1 kΩ = 5 mA flows into C1.\nAs C1 collects charge its voltage rises, so there is less voltage left across R1, so the\ncurrent falls, so C1 fills more slowly. The curve climbs fast at first, then flattens as\nit nears 5 V. The time constant, tau = R × C = 1 kΩ × 1 µF = 1 ms, is how long it takes\nto cover 63 % of the remaining gap. After 5 tau the gap is almost gone. When V1 drops\nback to 0 V the same thing happens in reverse: C1 drains through R1.\n\nWATCH: V C1 reaches 3.15 V one millisecond after the edge and 4.97 V at the end of the 5\nms. The current jumps to 5 mA at each edge and fades to nearly zero.\n\nTRY: change R1 to 4.7k. Now tau is 4.7 ms. In the 5 ms before the edge C1 only reaches\n3.2 V, and when V1 falls it only drains down to 1.15 V.","explain":true},
+    {"kind":"text","at":[19,4],"text":"R1 limits the current into C1. The\nbigger R1 is, the slower C1 fills.","explain":true},
+    {"kind":"text","at":[19,7.5],"text":"C1 stores the charge. Its voltage\ncannot jump, it can only follow the\ncurrent: that is what makes the\ncurve.","explain":true}
+  ]
+}

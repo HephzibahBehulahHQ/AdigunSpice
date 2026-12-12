@@ -1,0 +1,37 @@
+var e=`{
+  "bsc": 1,
+  "name": "Op-amp relaxation oscillator (square and triangle)",
+  "category": "Oscillators",
+  "description": "A Schmitt trigger (R1, R2 set thresholds at ±half the output) charges C1 through R back and forth between the thresholds: f = 1/(2·R·C1·ln 3) ≈ 455 Hz. The capacitor voltage is an exponential triangle, the output a square wave.",
+  "sim": {"dt":5e-7,"speed":0.002,"vRange":15,"simulate":{"stop":0.02,"maxStep":0.000001}},
+  "parts": [
+    {"id":"U1","type":"opamp","variant":"3pin","pins":[[14,7],[14,5],[20,6]],"p":{"gain":200000,"gbw":3000000,"slew":13000000,"rail":1.5,"rout":50}},
+    {"id":"R","type":"res","pins":[[14,2],[18,2]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[10,9],[10,13]],"p":{"c":1e-7}},
+    {"id":"R1","type":"res","pins":[[15,10],[19,10]],"p":{"r":10000}},
+    {"id":"R2","type":"res","pins":[[14,11],[14,15]],"p":{"r":10000}},
+    {"id":"GND1","type":"gnd","pins":[[12,16]]}
+  ],
+  "wires": [
+    [12,5,14,5], [12,2,12,5], [12,2,14,2], [18,2,20,2], [20,2,20,6], [20,6,24,6],
+    [10,5,12,5], [10,5,10,9], [10,13,10,16], [14,7,14,10], [14,10,15,10], [19,10,20,10],
+    [20,6,20,10], [14,10,14,11], [14,15,14,16], [10,16,12,16], [12,16,14,16]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[24,6]},
+    {"name":"C1","at":[10,5]},
+    {"name":"THRESHOLD","at":[14,10]}
+  ],
+  "probes": [
+    {"label":"V out","kind":"v","at":[24,6]},
+    {"label":"V C1","kind":"v","at":[10,5]},
+    {"label":"V threshold","kind":"v","at":[14,10]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-11.85,0.06],"text":"WHAT IT DOES: makes a square wave and a triangle-like wave at about\\n450 Hz from one op-amp, a capacitor and a few resistors.\\n\\nHOW IT WORKS: the op-amp compares its two inputs and swings its output\\nto either supply (here about +/-13 V). R1 and R2 are equal and feed\\nback a share of the output to the + input, so THRESHOLD is half of the\\noutput voltage: +6.6 V when the output is high and -6.6 V when it is\\nlow. The output charges C1 through R (10 k) toward itself. When the\\noutput is high, V C1 rises toward 13 V. As soon as it passes the\\nthreshold, +6.6 V, the op-amp's inputs cross over and the output flips\\nto -13 V. The threshold jumps to -6.6 V, and C1 now discharges and\\ncharges the other way until it passes -6.6 V, and the output flips\\nback. The capacitor goes back and forth between the two thresholds, so\\neach half cycle lasts R × C1 x ln 3 = 1.1 ms.\\n\\nWATCH: V out is a square wave of +/-13.2 V at 451 Hz. V C1 is an\\nexponential triangle between -6.7 V and +6.7 V. V threshold is the\\nsquare wave halved.\\n\\nTRY: change C1 to 220n. The capacitor takes 2.2 times as long to\\ncross, so the frequency falls from 451 Hz to 206 Hz.","explain":true},
+    {"kind":"text","at":[14.56,14.66],"text":"R charges and\\ndischarges C1. R ×\\nC1 sets the speed.","explain":true},
+    {"kind":"text","at":[18.9,10.66],"text":"R1 and R2 feed back half\\nof the output, so the\\nswitching threshold is\\nplus or minus half of\\nthe output.","explain":true},
+    {"kind":"text","at":[20.15,7.1],"text":"U1 flips its output\\nwhenever C1 crosses\\nthe threshold.","explain":true}
+  ]
+}
+`;export{e as default};

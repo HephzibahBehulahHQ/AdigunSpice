@@ -1,0 +1,42 @@
+var e=`{
+  "bsc": 1,
+  "name": "Cockcroft-Walton multiplier, ×4",
+  "category": "Diode circuits",
+  "description": "Four diode-capacitor stages pump a 10 V peak, 10 kHz sine up to about 4 × 10 V minus the diode drops (37.6 V measured). Each stage adds 2 × V peak. Watch the stage voltages ramp up one after another.",
+  "sim": {"dt":2e-7,"speed":0.002,"vRange":40,"simulate":{"stop":0.02,"maxStep":5e-7}},
+  "parts": [
+    {"id":"V1","type":"vsin","pins":[[2,2],[2,6]],"p":{"amp":10,"freq":10000}},
+    {"id":"GND1","type":"gnd","pins":[[4,10]]},
+    {"id":"C1","type":"cap","pins":[[2,2],[6,2]],"p":{"c":0.000001}},
+    {"id":"C3","type":"cap","pins":[[10,2],[14,2]],"p":{"c":0.000001}},
+    {"id":"C2","type":"cap","pins":[[6,10],[10,10]],"p":{"c":0.000001}},
+    {"id":"C4","type":"cap","pins":[[14,10],[18,10]],"p":{"c":0.000001}},
+    {"id":"D1","type":"diode","variant":"signal","pins":[[6,10],[6,2]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D2","type":"diode","variant":"signal","pins":[[10,2],[10,10]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D3","type":"diode","variant":"signal","pins":[[14,10],[14,2]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"D4","type":"diode","variant":"signal","pins":[[18,2],[18,10]],"p":{"is":2.52e-9,"n":1.752,"rs":0.568,"bv":100,"cj0":4e-12}},
+    {"id":"RL","type":"res","pins":[[22,12],[22,16]],"p":{"r":1000000}},
+    {"id":"GND2","type":"gnd","pins":[[26,18]]}
+  ],
+  "wires": [
+    [2,6,2,10], [2,10,4,10], [4,10,6,10], [6,2,10,2], [14,2,18,2], [10,10,14,10],
+    [18,10,22,10], [22,10,22,12], [22,16,22,18], [22,18,26,18]
+  ],
+  "labels": [
+    {"name":"VOUT","at":[22,10]},
+    {"name":"IN","at":[2,2]},
+    {"name":"STAGE_2","at":[14,10]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[2,2]},
+    {"label":"V stage 2","kind":"v","at":[14,10]},
+    {"label":"V out","kind":"v","at":[22,10]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-21.55,-0.09],"text":"WHAT IT DOES: turns a 10 V peak, 10 kHz sine into about 37.6 V of DC,\\nalmost 4 times as much, using only diodes and capacitors. No\\ntransformer.\\n\\nHOW IT WORKS: each stage is a diode-capacitor pump. On the negative\\nswing of the input, D1 charges C1 to about 10 V, minus a diode drop.\\nOn the positive swing, the input adds to C1's voltage, so the node\\nabove C1 reaches about 20 V and D2 passes charge to C2. After a few\\ncycles C2 holds about 19 V. The next stages do the same to C2's\\nvoltage: C3 is charged from C2 while the input is low, and its top is\\nlifted by the input and passes charge on to C4. Each stage adds about\\ntwice the peak input voltage to the total, minus its diode drops. The\\ncharge is delivered only a little at a time on every cycle, so the\\nvoltage climbs over several cycles until the diodes stop conducting.\\n\\nWATCH: V in is a 10 V peak sine. V stage 2 settles at about 18.8 V,\\nand V out rises over the first few ms to 37.6 V, a total of 3.8 times\\nthe peak input: each stage adds 2 × 10 V less two diode drops.\\n\\nTRY: change RL to 100k, a much heavier load than the 1 meg. V out\\nfalls to 37.1 V, because each pulse has to deliver more charge to the\\nload.","explain":true},
+    {"kind":"text","at":[4.77,11.51],"text":"The first stage: D1\\ncharges C1 on the negative\\nswing, and D2 passes the\\nlifted voltage on to C2.","explain":true},
+    {"kind":"text","at":[14.69,11.31],"text":"The second stage does\\nthe same again on top\\nof the first.","explain":true},
+    {"kind":"text","at":[15.5,14],"text":"RL (1 meg) is the\\nload. It takes very\\nlittle current, so the\\noutput stays close to\\nfour times the peak. A\\nheavier load would\\npull it down.","explain":true}
+  ]
+}
+`;export{e as default};

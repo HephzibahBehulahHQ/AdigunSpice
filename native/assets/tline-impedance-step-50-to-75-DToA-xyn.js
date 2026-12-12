@@ -1,0 +1,40 @@
+var e=`{
+  "bsc": 1,
+  "name": "Impedance step between two lines (50 Ω to 75 Ω)",
+  "category": "Transmission lines",
+  "description": "A 50 Ω line (3 ns) feeds a 75 Ω line (3 ns) terminated in 75 Ω. At the junction Γ = (75 − 50)/(75 + 50) = +0.2, so the TDR at the source shows a 0.2 V step on the 1 V incident wave 6 ns after the edge, and the load receives 1 + Γ... the transmitted wave T = 1.2 times the incident.",
+  "sim": {"dt":2e-11,"speed":1.6666666666666665e-9,"vRange":2.5,"simulate":{"stop":5e-8,"maxStep":2e-11}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[10,15],[10,19]],"p":{"v1":0,"v2":2,"delay":1e-9,"rise":1e-10,"fall":1e-10,"width":3e-8,"period":6e-8}},
+    {"id":"RS","type":"res","pins":[[8,9],[12,9]],"p":{"r":50}},
+    {"id":"T1","type":"tline","variant":"ideal","pins":[[14,16],[14,18],[20,16],[20,18]],"p":{"len":0.594,"z0":50,"td":3e-9}},
+    {"id":"T2","type":"tline","variant":"ideal","pins":[[24,16],[24,18],[30,16],[30,18]],"p":{"len":0.594,"z0":75,"td":3e-9}},
+    {"id":"RL","type":"res","pins":[[27,25],[27,29]],"p":{"r":75}},
+    {"id":"GND1","type":"gnd","pins":[[10,19]]},
+    {"id":"GND2","type":"gnd","pins":[[14,18]]},
+    {"id":"GND3","type":"gnd","pins":[[20,18]]},
+    {"id":"GND4","type":"gnd","pins":[[24,18]]},
+    {"id":"GND5","type":"gnd","pins":[[30,18]]},
+    {"id":"GND6","type":"gnd","pins":[[27,29]]}
+  ],
+  "wires": [
+    [20,16,24,16], [8,15,10,15], [8,9,8,15], [12,9,14,9], [14,9,14,16], [30,16,31,16],
+    [31,16,31,25], [27,25,31,25]
+  ],
+  "labels": [
+    {"name":"NEAR_TDR","at":[12,9]},
+    {"name":"JUNCTION","at":[20,16]},
+    {"name":"FAR","at":[30,16]}
+  ],
+  "probes": [
+    {"label":"V near (TDR)","kind":"v","at":[12,9]},
+    {"label":"V junction","kind":"v","at":[20,16]},
+    {"label":"V far","kind":"v","at":[30,16]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[34,8],"text":"WHAT IT DOES: joins a 50 Ω line to a 75 Ω line to show that a change of impedance\\nsends part of a wave back. How much goes back is (Z2-Z1)/(Z2+Z1) = (75-50)/(75+50) =\\n0.2 of the incoming wave. A TDR view at the sending end (NEAR_TDR) shows the echo.\\n\\nHOW IT WORKS: V1 and RS launch a 1 V step, which carries 20 mA (1 V/50 Ω) along T1. In\\nany travelling wave voltage = impedance x current, and the joint can have only one\\nvoltage and one current. The 75 Ω line asks for more volts per amp than the 50 Ω line\\ngives, so the joint voltage rises to 1.2 V and the current falls to 1.2 V/75 Ω = 16\\nmA. Both are possible only if a 0.2 V echo travels back toward the source: its current\\n(4 mA, flowing backward) takes the incoming 20 mA down to the 16 mA the 75 Ω line\\ntakes. The echo needs 6 ns for the round trip and adds to the 1 V at the source. RL\\n(75 Ω) equals T2, so nothing more is reflected.\\n\\nWATCH: NEAR_TDR is 1.0 V and steps to 1.2 V at 7 ns, then stays. JUNCTION is 1.2 V\\nfrom 4 ns, and FAR is 1.2 V from 7 ns.\\n\\nTRY: set T2 z0 and RL both to 33 Ω. The echo is negative, NEAR_TDR steps down to 0.795\\nV instead of up to 1.2 V, and FAR also gets only 0.795 V.","explain":true},
+    {"kind":"text","at":[0,3],"text":"V1 and RS send the test\\nstep. RS equals T1's 50 Ω,\\nso the echo is absorbed here\\ninstead of bouncing.","explain":true},
+    {"kind":"text","at":[24,31.5],"text":"RL equals T2's 75 Ω, so the\\nfar end reflects nothing.","explain":true}
+  ]
+}
+`;export{e as default};

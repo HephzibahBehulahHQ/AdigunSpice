@@ -1,0 +1,45 @@
+var e=`{
+  "bsc": 1,
+  "name": "PID temperature controller with a thermal model",
+  "category": "Control systems",
+  "description": "A PID block holds a heated body at the setpoint. The plant is an electrical model of a heater and a thermal mass: heater drive through 1 kΩ into a 10 µF heat capacity that leaks to ambient through 1 kΩ, time constant 5 ms (the time scale is compressed). The setpoint steps from 1 V to 2 V. The integral term removes the error left by the proportional part.",
+  "sim": {"dt":0.00002,"speed":0.01,"vRange":5,"simulate":{"stop":0.1,"maxStep":0.00005}},
+  "parts": [
+    {"id":"VS","type":"vpwl","pins":[[13,12],[13,16]],"p":{"points":[[0,1],[0.04,1],[0.040001,2],[0.1,2]]}},
+    {"id":"U1","type":"pid","pins":[[19,17],[19,19],[25,18],[22,23]],"p":{"kd":0,"fs":2000,"out_min":0,"out_max":5,"kp":4,"ki":400}},
+    {"id":"RUP","type":"res","pins":[[31,18],[37,18]],"p":{"r":1000}},
+    {"id":"CP","type":"cap","pins":[[39,18],[39,22]],"p":{"c":0.00001}},
+    {"id":"RLP","type":"res","pins":[[45,18],[45,22]],"p":{"r":1000}},
+    {"id":"RD1","type":"res","pins":[[51,12],[54,12]],"p":{"r":1000}},
+    {"id":"D1","type":"led","pins":[[54,12],[58,12]],"p":{"color":"red"}},
+    {"id":"GND1","type":"gnd","pins":[[13,17]]},
+    {"id":"GND2","type":"gnd","pins":[[22,24]]},
+    {"id":"GND3","type":"gnd","pins":[[39,23]]},
+    {"id":"GND4","type":"gnd","pins":[[45,23]]},
+    {"id":"GND5","type":"gnd","pins":[[59,13]]}
+  ],
+  "wires": [
+    [13,16,13,17], [22,23,22,24], [39,22,39,23], [45,22,45,23], [58,12,59,12], [59,12,59,13],
+    [13,11,13,12], [13,11,14,11], [14,11,14,19], [14,19,19,19], [25,18,30,18], [30,18,31,18],
+    [30,12,30,18], [30,12,51,12], [18,17,19,17], [18,14,18,17], [18,14,38,14], [38,14,38,17],
+    [38,17,38,18], [37,18,38,18], [38,17,39,17], [39,17,39,18], [39,17,45,17], [45,17,45,18]
+  ],
+  "labels": [
+    {"name":"SP","at":[13,12]},
+    {"name":"U","at":[25,18]},
+    {"name":"T","at":[19,17]}
+  ],
+  "probes": [
+    {"label":"SP","kind":"v","at":[13,12]},
+    {"label":"T","kind":"v","at":[19,17]},
+    {"label":"U","kind":"v","at":[25,18]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[12,-3.5],"text":"WHAT IT DOES: holds a heated body at the setpoint SP. The setpoint steps from 1 V to 2 V\\nat 40 ms, so the controller has to heat the body up quickly and then hold it there.\\n\\nHOW IT WORKS: T is the voltage on CP, the heat stored in the body. The heater drive U\\npushes heat in through RUP and RLP leaks it away (5 ms time constant), so half of U is\\nlost: holding T at 2 V needs U = 4 V. PID block U1 works out U 2000 times a second from\\nthe error, setpoint minus T. The proportional part gives 4 times the error, an immediate\\npush in proportion to how far off T is. The integral part adds up the error over time (400\\nper second), removing the small error the proportional part leaves behind. The derivative\\npart (kd = 0) is switched off. When the setpoint steps, the error jumps to 1 V, so U\\nsaturates at its 5 V limit and T climbs fast. As T nears 2 V the error shrinks and the\\nintegral, which kept building, settles U at the 4 V that holds T there.\\n\\nWATCH: T starts at 0.67 V, the balance of the proportional part alone, and the integral\\nlifts it to 0.98 V with U at 1.98 V by 40 ms. At 40 ms U jumps to its 5 V limit, T crosses\\n1.9 V at 59 ms and reaches 1.995 V by 100 ms while U settles to 4.0 V.\\n\\nTRY: set ki to 0. T settles at only 0.67 V for the 1 V setpoint and 1.33 V for the 2 V\\none. The integral term is what closes the last gap.","explain":true},
+    {"kind":"text","at":[4.8,13.2],"text":"VS is the setpoint,\\nstepping from 1 V to 2 V\\nat 40 ms.","explain":true},
+    {"kind":"text","at":[14,24.3],"text":"U1 is the PID controller. Its\\noutput U is the heater drive,\\nlimited to 0 to 5 V.","explain":true},
+    {"kind":"text","at":[26,22.1],"text":"The body: RUP feeds heat in, CP stores it\\nand RLP lets it leak out to the\\nsurroundings. T is the voltage on CP.","explain":true},
+    {"kind":"text","at":[52.5,7.3],"text":"D1 lights brighter as\\nthe heater drive U\\nrises, so you can see\\nhow hard the controller\\nis heating.","explain":true}
+  ]
+}
+`;export{e as default};

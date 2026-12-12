@@ -1,0 +1,35 @@
+var e=`{
+  "bsc": 1,
+  "name": "XOR edge detector (frequency doubler)",
+  "category": "Digital and mixed",
+  "description": "R1-C1 delay a copy of the 1 kHz square wave by about 0.7·R·C ≈ 7 µs. The XOR outputs high only while the original and the delayed copy differ, i.e. for a short pulse after every rising and falling edge: twice the input frequency.",
+  "sim": {"dt":1e-7,"speed":0.0005,"vRange":5,"simulate":{"stop":0.004,"maxStep":2e-7}},
+  "parts": [
+    {"id":"U1","type":"xor","pins":[[15,7],[15,9],[21,8]],"p":{"vdd":5,"tpd":1e-8}},
+    {"id":"V1","type":"vpulse","pins":[[4,10],[4,14]],"p":{"v1":0,"v2":5,"width":0.0005,"period":0.001,"rise":1e-7,"fall":1e-7}},
+    {"id":"R1","type":"res","pins":[[7,11],[11,11]],"p":{"r":10000}},
+    {"id":"C1","type":"cap","pins":[[12,12],[12,15]],"p":{"c":1e-9}},
+    {"id":"GND1","type":"gnd","pins":[[8,16]]}
+  ],
+  "wires": [
+    [4,7,4,10], [4,14,4,16], [4,7,6,7], [6,7,15,7], [6,7,6,11], [6,11,7,11],
+    [11,11,12,11], [12,11,12,12], [12,15,12,16], [12,11,13,11], [13,9,13,11], [13,9,15,9],
+    [21,8,24,8], [4,16,8,16], [8,16,12,16]
+  ],
+  "labels": [
+    {"name":"IN","at":[4,7]},
+    {"name":"DELAYED","at":[12,11]},
+    {"name":"EDGES","at":[24,8]}
+  ],
+  "probes": [
+    {"label":"In","kind":"v","at":[4,7]},
+    {"label":"Delayed","kind":"v","at":[12,11]},
+    {"label":"Edges","kind":"v","at":[24,8]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[4,19],"text":"WHAT IT DOES: makes a short pulse at every edge, rising and falling, of a square\\nwave. Since there are two edges per cycle, EDGES pulses at twice the input frequency\\n(2 kHz for a 1 kHz input): a frequency doubler. V1 supplies the 1 kHz square wave.\\n\\nHOW IT WORKS: an XOR (exclusive-OR) gate outputs high only when its two inputs are\\ndifferent. Its inputs are IN and DELAYED, which is IN after passing through R1 and\\nC1. C1 must charge through R1 (10 kΩ, 1 nF, time constant 10 µs), so DELAYED follows\\nIN with a lag: it needs about 0.69 × 10 µs = 7 µs to cross the gate's 2.5 V\\nthreshold. For almost the whole cycle IN and DELAYED agree and EDGES is low. Just\\nafter IN changes, IN has already switched but DELAYED has not, so for those 7 µs they\\ndiffer and EDGES is high.\\nExample: at t=0 IN rises to 5 V while DELAYED is still near 0 V, so EDGES goes to 5 V\\n(at 3 µs DELAYED is 1.3 V, still low). At 7 µs DELAYED crosses 2.5 V, the inputs now\\nagree and EDGES falls. At 0.5 ms IN falls, DELAYED is still at 4.9 V, so EDGES goes\\nhigh again until DELAYED has fallen to 2.5 V, at 0.507 ms.\\n\\nWATCH: EDGES is a 7 µs pulse at 0, 0.5, 1.0, 1.5 ms and so on: two per 1 ms input\\ncycle, 2 kHz. DELAYED is a rounded copy of IN.\\n\\nTRY: change C1 from 1 nF to 4.7 nF. The delay becomes 0.69 × 47 µs = 33 µs, and the\\npulses widen to 33 µs: they start at 0 and 0.5 ms and end at 0.033 and 0.533 ms.","explain":true},
+    {"kind":"text","at":[4.9,12.5],"text":"R1 and C1 delay a\\ncopy of IN by about\\n7 µs.","explain":true},
+    {"kind":"text","at":[17,3],"text":"U1 (XOR) is high only\\nwhile IN and DELAYED\\ndiffer, which is just\\nafter an edge.","explain":true}
+  ]
+}
+`;export{e as default};

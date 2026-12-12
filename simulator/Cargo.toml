@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = ["crates/bs-cols", "crates/bs-doc", "crates/pxfm-fma", "crates/bs-live", "crates/bs-engine", "crates/bs-parts", "crates/bs-ngspice", "crates/bs-wasm", "crates/bs-cli", "crates/bs-verify", "crates/bs-import", "crates/bs-models", "crates/bs-unzip", "crates/bs-update", "crates/workspace-hack", "src-tauri"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+license-file = "LICENSE"
+
+# Report-only lints (3.5): everything is warn, nothing denies. Each member crate opts in with [lints] workspace = true.
+# The clippy ones show only under `cargo clippy`; tools/lints/ratchet.py keeps the unwrap, let _ = and Result<_, String> counts from growing.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+undocumented_unsafe_blocks = "warn"
+let_underscore_must_use = "warn"
+result_large_err = "warn"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tempfile = "3"
+
+# panic stays unwind: the ngspice FFI and the servers rely on catch_unwind
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# `scripts/build-latest.bat --quick`: the same optimisation level without thin LTO and with 16 codegen units. Measured on this
+# repo: rebuilding the app after a change in src-tauri takes 56 s instead of 190 s, a cold build 6 min instead of 11.
+[profile.quick]
+inherits = "release"
+lto = false
+codegen-units = 16
+# incremental: an edit in bs-engine rebuilds the app in about 25 s instead of 100 s (3.2). Same results bit for bit; release and the
+# installer builds keep their own profile and are not incremental.
+incremental = true
+
+# D7 (3.4): the maths crates the engine leans on stay at opt-level 2 in the dev profile, every other dependency drops to 0.
+# pxfm is the correctly rounded exp/ln/pow/sin family (no linear algebra or FFT crates are in the lock file); the workspace crates run at 0.
+[profile.dev.package.pxfm]
+opt-level = 2

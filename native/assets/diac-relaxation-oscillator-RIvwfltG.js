@@ -1,0 +1,36 @@
+var e=`{
+  "bsc": 1,
+  "name": "Diac relaxation oscillator",
+  "category": "Oscillators",
+  "description": "C1 charges through R1 (470 kΩ) from 50 V until it reaches the diac breakover voltage (32 V). The diac then conducts, dumps the charge into the 100 Ω load as a sharp pulse, and turns off again when C1 is down to about 26 V. This is the trigger circuit of a lamp dimmer.",
+  "sim": {"dt":0.000001,"speed":0.006,"vRange":60,"simulate":{"stop":0.06,"maxStep":0.000002}},
+  "parts": [
+    {"id":"V1","type":"vdc","pins":[[8,19],[8,23]],"p":{"v":50}},
+    {"id":"R1","type":"res","pins":[[8,9],[8,13]],"p":{"r":470000}},
+    {"id":"C1","type":"cap","pins":[[8,29],[8,33]],"p":{"c":2.2e-8}},
+    {"id":"D1","type":"diac","pins":[[12,21],[16,21]]},
+    {"id":"RL","type":"res","pins":[[14,27],[14,31]],"p":{"r":100}},
+    {"id":"GND1","type":"gnd","pins":[[8,23]]},
+    {"id":"GND2","type":"gnd","pins":[[8,33]]},
+    {"id":"GND3","type":"gnd","pins":[[14,31]]}
+  ],
+  "wires": [
+    [16,21,16,27], [14,27,16,27], [8,19,10,19], [10,9,10,19], [8,9,10,9], [6,13,8,13],
+    [6,13,6,26], [6,26,8,26], [8,26,12,26], [12,21,12,26], [8,26,8,29]
+  ],
+  "labels": [
+    {"name":"CAP","at":[8,13]},
+    {"name":"LOAD","at":[16,21]}
+  ],
+  "probes": [
+    {"label":"V cap","kind":"v","at":[8,13]},
+    {"label":"V load","kind":"v","at":[16,21]}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-18.89,9.36],"text":"WHAT IT DOES: makes a sharp pulse of current about 330 times a second from a slowly\\ncharging capacitor. This is the trigger circuit in a light dimmer.\\n\\nHOW IT WORKS: C1 charges slowly from the 50 V supply through R1 (470 k), and V cap rises\\nalong a curve. A diac is a two-terminal switch that does not conduct until the voltage\\nacross it reaches its breakover voltage, 32 V here. When V cap reaches 32 V, the diac\\nsuddenly turns on and C1 dumps its charge through it into the 100 Ω load RL as a voltage\\npulse across RL. The capacitor falls to about 26 V, the current drops below what keeps the\\ndiac on, and the diac switches off again. Then C1 recharges and the cycle repeats. The\\ntime between pulses is how long C1 takes to climb from 26 V to 32 V: 3 ms.\\n\\nWATCH: V cap is a sawtooth between 25.9 V and 32.0 V. V load is a spike of 5.2 V once per\\ncycle and about 0 V otherwise. The spikes are 3.0 ms apart, 330 Hz.\\n\\nTRY: set R1 to 940k. The capacitor charges half as fast, so the pulses come half as often:\\n166 Hz.","explain":true},
+    {"kind":"text","at":[10.15,16.08],"text":"R1 charges C1 slowly.\\nThe time to climb from\\n26 V to 32 V sets the\\nrate.","explain":true},
+    {"kind":"text","at":[19.6,19.34],"text":"The diac is the\\nswitch: it\\nconducts above\\n32 V and stops\\nbelow about 26\\nV.","explain":true},
+    {"kind":"text","at":[9.2,33],"text":"RL receives the pulse\\nwhen the diac fires:\\nC1 dumps its charge\\ninto this 100 Ω load,\\nand the voltage across\\nit is the output\\npulse.","explain":true}
+  ]
+}
+`;export{e as default};

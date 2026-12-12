@@ -1,0 +1,19 @@
+{
+ "generated": "2026-11-07T06:09:50Z",
+ "total": 3094,
+ "kinds": {
+  "comparator": 37,
+  "diode": 23,
+  "jfet": 11,
+  "logic": 151,
+  "nmos": 142,
+  "npn": 13,
+  "opamp": 79,
+  "other": 2075,
+  "pmos": 64,
+  "pnp": 13,
+  "reference": 12,
+  "regulator": 399,
+  "zener": 75
+ }
+}

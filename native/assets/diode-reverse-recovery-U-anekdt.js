@@ -1,0 +1,39 @@
+var e=`{
+  "bsc": 1,
+  "name": "Diode reverse recovery",
+  "category": "Diode circuits",
+  "description": "A ±5 V square wave switches a rectifier diode with transit time tt = 200 ns from forward conduction to reverse bias. The stored charge keeps the reverse current flowing at about 11 mA (limited by the 500 Ω) for roughly 130 ns, of the order of tt, before the diode turns off. The Schottky has no stored charge, so its reverse current, also about 10 mA at first because the 500 Ω sets it, is only the junction capacitance discharging and is gone in about 75 ns.",
+  "sim": {"dt":2e-9,"speed":0.000001,"vRange":12,"simulate":{"stop":0.000004,"maxStep":4e-9}},
+  "parts": [
+    {"id":"V1","type":"vpulse","pins":[[8,9],[8,13]],"p":{"v1":-5,"v2":5,"width":0.000001,"period":0.000002,"rise":1e-9,"fall":1e-9}},
+    {"id":"R1","type":"res","pins":[[12,11],[16,11]],"p":{"r":500}},
+    {"id":"D1","type":"diode","variant":"rectifier","pins":[[14,17],[14,21]],"p":{"is":7e-9,"n":1.98,"rs":0.042,"bv":1000,"cj0":2.6e-11,"tt":2e-7}},
+    {"id":"R2","type":"res","pins":[[12,27],[16,27]],"p":{"r":500}},
+    {"id":"D2","type":"diode","variant":"schottky","pins":[[14,33],[14,37]],"p":{"is":2e-7,"n":1.05,"rs":0.03,"bv":40,"cj0":1e-10,"tt":0}},
+    {"id":"GND1","type":"gnd","pins":[[8,13]]},
+    {"id":"GND2","type":"gnd","pins":[[14,21]]},
+    {"id":"GND3","type":"gnd","pins":[[14,37]]}
+  ],
+  "wires": [
+    [16,11,16,17], [14,17,16,17], [16,27,16,33], [14,33,16,33], [8,9,12,9], [12,9,12,11],
+    [12,11,12,27]
+  ],
+  "labels": [
+    {"name":"IN","at":[8,9]},
+    {"name":"RECTIFIER","at":[16,11]},
+    {"name":"SCHOTTKY","at":[16,27]}
+  ],
+  "probes": [
+    {"label":"V in","kind":"v","at":[8,9]},
+    {"label":"V rectifier","kind":"v","at":[16,11]},
+    {"label":"V schottky","kind":"v","at":[16,27]},
+    {"label":"I rect","kind":"i","part":"D1"},
+    {"label":"I schottky","kind":"i","part":"D2"}
+  ],
+  "graphics": [
+    {"kind":"text","at":[-21.82,8.91],"text":"WHAT IT DOES: shows what happens in the instant a diode is switched from conducting to\\nblocking, and why a Schottky diode is better in fast circuits.\\n\\nHOW IT WORKS: V1 swings between +5 V and -5 V. While it is at +5 V, current flows through\\neach diode, about 8.6 mA through the rectifier D1 and 9.4 mA through the Schottky D2,\\nlimited by the 500 Ω resistors. In a normal silicon diode that conducts, a cloud of charge\\nis stored in the junction. When V1 suddenly goes to -5 V, that charge cannot vanish at\\nonce. For a short time the diode keeps conducting, but now in the reverse direction, until\\nthe charge has been swept out. Its transit time tt is 200 ns, so it takes about that long.\\nA Schottky diode has no such stored charge (it is a metal-to-silicon junction), so it\\nstops almost at once.\\n\\nWATCH: at 1 µs V1 falls. I rect goes from +8.6 mA to -11.4 mA and stays at about -11 mA\\nuntil about 0.15 µs after the edge, then drops to nothing. I schottky shows only a brief\\nspike, of about 10 mA, which is below 0.2 mA 0.1 µs later.\\n\\nTRY: set D1's tt to 2e-8, ten times smaller. The reverse current is already gone 0.1 µs\\nafter the edge, instead of lasting to about 0.2 µs.","explain":true},
+    {"kind":"text","at":[16.3,12.72],"text":"The ordinary\\nrectifier D1 stores\\ncharge while it\\nconducts, so it\\nconducts in reverse\\nfor about 0.2 µs\\nafter the switch.","explain":true},
+    {"kind":"text","at":[10.67,38.71],"text":"The Schottky diode D2\\nstores almost no charge,\\nso it stops right away.","explain":true}
+  ]
+}
+`;export{e as default};
