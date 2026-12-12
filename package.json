@@ -18,7 +18,8 @@
     "check:product-links": "node scripts/audit-product-links.mjs",
     "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs",
     "test:studio-loading": "node scripts/studio-loading-browser-check.mjs",
-    "test:header-controls": "node scripts/header-controls-browser-check.mjs"
+    "test:header-controls": "node scripts/header-controls-browser-check.mjs",
+    "test:dropdowns": "node scripts/dropdown-browser-check.mjs"
   },
   "engines": {
     "node": ">=22"
