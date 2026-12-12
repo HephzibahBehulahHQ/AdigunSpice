@@ -47,6 +47,8 @@ export function adaptPage(source,pathname,inventory,chrome=corporateChrome()) {
   // Legal wording remains an acknowledgement of the source license, not a fictional relicense.
   if(pathname!=='/license') {
     const keep=[];
+    // Product text changes must not rename relative resource filenames (for example the captured PDF).
+    html=html.replace(/(\b(?:href|src|srcset|poster|data-src|data-poster)=)(["'])(.*?)\2/g,(_match,attribute,quote,value)=>{keep.push(value);return `${attribute}${quote}__KEEP_URL_${keep.length-1}__${quote}`;});
     html=html.replace(/https?:\/\/[^\s"'<>`]+/g,url=>{keep.push(url);return `__KEEP_URL_${keep.length-1}__`;});
     html=html.replace(/BetterSPICE/g,'Adigun Spice');
     keep.forEach((url,i)=>{html=html.replace(`__KEEP_URL_${i}__`,url)});
