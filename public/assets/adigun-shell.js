@@ -1,3 +1,4 @@
+import './hb-controls.js';
 const pageTitle = document.title;
 const studio = document.querySelector('#studio-content');
 const landing = document.querySelector('#landing-content');

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 // Command registry: one source for menus, toolbar, palette and global hotkeys.
 // The editor (AG4) registers its own commands here via `register`.
 import { signal, effect } from '@preact/signals';
@@ -134,7 +135,7 @@ export function allCommands(): Command[] { return [...registry.values()]; }
 export function runCommand(id: string): boolean {
   const c = registry.get(id);
   if (!c) return false;
-  if (c.enabled && !c.enabled()) { if (c.disabledHint) showToast(c.disabledHint, 3500); return false; }
+  if (c.enabled && !c.enabled()) { if (c.disabledHint) showToast(t(c.disabledHint), 3500); return false; }
   c.run();
   return true;
 }
@@ -243,7 +244,7 @@ export function installHotkeys(isBlocked: () => boolean, isSuspended: () => bool
     } else {
       if (fieldEsc ? e.defaultPrevented : prio || blocked || e.defaultPrevented) return;
     }
-    if (c.enabled && !c.enabled()) { if (c.disabledHint) { e.preventDefault(); showToast(c.disabledHint, 3500); } return; }
+    if (c.enabled && !c.enabled()) { if (c.disabledHint) { e.preventDefault(); showToast(t(c.disabledHint), 3500); } return; }
     e.preventDefault();
     if (fromField && !c.keepFocus) (e.target as HTMLElement).blur();
     c.run();
