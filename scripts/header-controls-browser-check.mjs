@@ -79,9 +79,23 @@ try {
   assert.ok(await frame.$$eval('.mbtn',nodes=>nodes.every(node=>{const r=node.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth;})),'Localized native menus fit at 1280px');
   mkdirSync('.work',{recursive:true});await frame.evaluate(()=>document.fonts.ready);await page.screenshot({path:`.work/native-menu-${language}.png`});
   await frame.evaluate(()=>window.__bs.run('escape'));
+  await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('.pal input');
+  await frame.type('.pal input',save.normalize('NFD').replace(/\p{M}/gu,''));
+  await frame.waitForFunction(value=>[...document.querySelectorAll('.pal .lab')].some(node=>node.textContent===value),{},save);
+  await frame.$eval('.pal input',node=>{node.value='';node.dispatchEvent(new Event('input',{bubbles:true}));});
+  await frame.type('.pal input','Save');
+  await frame.waitForFunction(value=>[...document.querySelectorAll('.pal .lab')].some(node=>node.textContent===value),{},save);
+  if(language==='yo'){
+   await frame.$eval('.pal input',node=>{node.value='<img src=x>';node.dispatchEvent(new Event('input',{bubbles:true}));});
+   await frame.waitForSelector('.pal .none');
+   assert.match(await frame.$eval('.pal .none',node=>node.textContent),/Kò sí èsì/);
+   assert.match(await frame.$eval('.pal .none',node=>node.textContent),/<img src=x>/);
+   assert.equal(await frame.$('.pal .none img'),null);
+  }
+  await frame.evaluate(()=>window.__bs.run('escape'));
   assert.equal(await frame.evaluate(()=>JSON.stringify(window.__bsState.C.doc.value)),original);
  }
- report.checks.push({nativeMenusFourLanguages:true,canonicalCommandsAndEditedDraftRetained:true});
+ report.checks.push({nativeMenusFourLanguages:true,canonicalCommandsAndEditedDraftRetained:true,localizedAndCanonicalSearch:true});
  await page.click(control('search'));await page.click('.hb-panel-body button');await frame.waitForSelector('[role="dialog"]');
  await frame.evaluate(()=>window.__bs.run('escape'));report.checks.push({fiveNativeThemes:true,draftUnchanged:true,rejectedForeignOrigin:true,nativeThemeSync:true,realStudioSearch:true});
  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:2048,height:1000}]){

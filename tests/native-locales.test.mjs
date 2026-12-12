@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {locale,locales,setLocale,t} from '../simulator/ui/src/i18n/index.ts';
+import {locale,locales,setLocale,t,foldSearch} from '../simulator/ui/src/i18n/index.ts';
 test('native locale selection accepts only the four approved identifiers and translates displayed commands',()=>{
  assert.deepEqual(locales,['en','de','yo','pcm']);
  for(const [language,label] of [['en','File'],['de','Datei'],['yo','Fáìlì'],['pcm','File']]){assert.equal(setLocale(language),true);assert.equal(t('File'),label);}
@@ -15,5 +15,10 @@ test('translation leaves engineering data and unknown text literal, including ma
 });
 test('every added native vocabulary row contains all four nonempty string values',()=>{
  const rows=JSON.parse(readFileSync(new URL('../simulator/ui/src/i18n/native-messages.json',import.meta.url)));
- for(const [source,row] of Object.entries(rows)){assert.equal(row.en,source);assert.deepEqual(Object.keys(row),locales);for(const language of locales)assert.ok(typeof row[language]==='string'&&row[language].trim());}
+ for(const [source,row] of Object.entries(rows)){assert.equal(row.en,source);assert.deepEqual(Object.keys(row),locales);for(const language of locales){assert.ok(typeof row[language]==='string'&&row[language].trim());assert.deepEqual(row[language].match(/\{[a-zA-Z]+\}/g)??[],source.match(/\{[a-zA-Z]+\}/g)??[],'Translated messages retain their required placeholders');}}
+});
+
+test('native search compares unaccented German/Yoruba input without changing displayed source strings',()=>{
+ for(const [input,expected] of [['Fi pamọ́','fi pamo'],['Öffnen…','offnen…'],['Schließen','schliessen'],['Fáìlì','faili']])assert.equal(foldSearch(input),expected);
+ setLocale('yo');assert.equal(t('Save'),'Fi pamọ́');setLocale('en');
 });

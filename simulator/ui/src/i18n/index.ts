@@ -18,5 +18,7 @@ export function setLocale(value: unknown): boolean {
 }
 const messages: Record<string, Record<Locale,string>> = {...common,...native};
 export function t(source: string): string {return messages[source]?.[locale.value] ?? source;}
+// Comparison only: retain accents and spelling in the displayed/stored text.
+export function foldSearch(source: string): string {return source.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ß/g, 'ss');}
 // DOM state only; no subscription to or mutation of the native project model.
 effect(()=>{const selected=locale.value;if(typeof document!=='undefined')document.documentElement.lang=selected;});

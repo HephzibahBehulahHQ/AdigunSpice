@@ -418,5 +418,59 @@
     "de": "Schließen",
     "yo": "Pa dé",
     "pcm": "Close"
+  },
+  "Recent": {
+    "en": "Recent",
+    "de": "Zuletzt verwendet",
+    "yo": "Àìpẹ́",
+    "pcm": "Recent"
+  },
+  "Search commands, parts, models": {
+    "en": "Search commands, parts, models",
+    "de": "Befehle, Bauteile und Modelle suchen",
+    "yo": "Wá àwọn àṣẹ, èròjà àti àwòṣe",
+    "pcm": "Search commands, parts and models"
+  },
+  "Search commands": {
+    "en": "Search commands",
+    "de": "Befehle suchen",
+    "yo": "Wá àwọn àṣẹ",
+    "pcm": "Search commands"
+  },
+  "Nothing matches “{query}”.": {
+    "en": "Nothing matches “{query}”.",
+    "de": "Keine Treffer für „{query}“.",
+    "yo": "Kò sí èsì fún “{query}”.",
+    "pcm": "Nothing match “{query}”."
+  },
+  "Nothing to undo.": {
+    "en": "Nothing to undo.",
+    "de": "Nichts rückgängig zu machen.",
+    "yo": "Kò sí ohun láti dá padà.",
+    "pcm": "Nothing dey to undo."
+  },
+  "Nothing to redo.": {
+    "en": "Nothing to redo.",
+    "de": "Nichts zu wiederholen.",
+    "yo": "Kò sí ohun láti tún ṣe.",
+    "pcm": "Nothing dey to redo."
+  },
+  "Nothing to paste: copy or cut parts first.": {
+    "en": "Nothing to paste: copy or cut parts first.",
+    "de": "Nichts einzufügen: zuerst Bauteile kopieren oder ausschneiden.",
+    "yo": "Kò sí ẹ̀dà láti lẹ̀: ṣe ẹ̀dà tàbí gé àwọn èròjà kọ́kọ́.",
+    "pcm": "Nothing dey to paste: copy or cut parts first."
+  },
+  "Select a part first.": {
+    "en": "Select a part first.",
+    "de": "Zuerst ein Bauteil auswählen.",
+    "yo": "Yan èròjà kan kọ́kọ́.",
+    "pcm": "Select one part first."
+  },
+  "Not available now.": {
+    "en": "Not available now.",
+    "de": "Derzeit nicht verfügbar.",
+    "yo": "Kò sí lárọ̀ọ́wọ́tó báyìí.",
+    "pcm": "E no dey available now."
   }
 }
