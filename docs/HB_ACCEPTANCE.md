@@ -6,6 +6,8 @@ Owner instruction, 12 December 2026: reproduce the complete BetterSPICE website 
 
 The owner-approved name is AdigunSpice, under HB Elektroniker. The current foundations root/global contracts take precedence over preserved historical prompts. Original prompts for other products (for example AdigunEplanAI startup sections) do not replace this product's approved native document model. Preserve existing native geometry and verified device definitions. Adopt standards locally without remote imports or build prerequisites. The current implementation/evidence is recorded only in PROJECT_STATUS.md.
 
+Owner update, 12 December 2026: remove the landing-page author biography, FAQ (including its structured data), Multisim closing strip and the two top notice/announcement banners. Preserve required source attribution in licenses and the native About dialog. These owner-requested landing-page omissions supersede the original public-page parity requirement.
+
 ## Required acceptance
 
 | ID | Requirement | Evidence required |
