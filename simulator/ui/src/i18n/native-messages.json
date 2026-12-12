@@ -1864,5 +1864,251 @@
     "de": "Differenzielles Paar: Ideales Paar",
     "yo": "Àwọn okun differential méjì: Okun méjì pípé",
     "pcm": "Differential pair: Ideal pair"
+  },
+  "My parts": {
+    "en": "My parts",
+    "de": "Meine Bauteile",
+    "yo": "Àwọn ẹ̀yà mi",
+    "pcm": "My parts"
+  },
+  "Part library": {
+    "en": "Part library",
+    "de": "Bauteilbibliothek",
+    "yo": "Àkójọpọ̀ ẹ̀yà",
+    "pcm": "Part library"
+  },
+  "Symbol": {
+    "en": "Symbol",
+    "de": "Symbol",
+    "yo": "Àmì",
+    "pcm": "Symbol"
+  },
+  "Edit part": {
+    "en": "Edit part",
+    "de": "Bauteil bearbeiten",
+    "yo": "Ṣàtúnṣe ẹ̀yà",
+    "pcm": "Edit part"
+  },
+  "Edit symbol": {
+    "en": "Edit symbol",
+    "de": "Symbol bearbeiten",
+    "yo": "Ṣàtúnṣe àmì",
+    "pcm": "Edit symbol"
+  },
+  "Confirm": {
+    "en": "Confirm",
+    "de": "Bestätigen",
+    "yo": "Jẹ́rìí sí i",
+    "pcm": "Confirm"
+  },
+  "Remove": {
+    "en": "Remove",
+    "de": "Entfernen",
+    "yo": "Yọ kúrò",
+    "pcm": "Remove"
+  },
+  "New symbol…": {
+    "en": "New symbol…",
+    "de": "Neues Symbol…",
+    "yo": "Àmì tuntun…",
+    "pcm": "New symbol…"
+  },
+  "New part…": {
+    "en": "New part…",
+    "de": "Neues Bauteil…",
+    "yo": "Ẹ̀yà tuntun…",
+    "pcm": "New part…"
+  },
+  "Reading the parts folder…": {
+    "en": "Reading the parts folder…",
+    "de": "Bauteilordner wird gelesen…",
+    "yo": "Ń ka fódà àwọn ẹ̀yà…",
+    "pcm": "Dey read the parts folder…"
+  },
+  "Nothing saved yet. Parts from the Part Wizard (Save to My parts), the Symbol editor and AI agents appear here.": {
+    "en": "Nothing saved yet. Parts from the Part Wizard (Save to My parts), the Symbol editor and AI agents appear here.",
+    "de": "Noch nichts gespeichert. Bauteile aus dem Bauteilassistenten (In Meine Bauteile speichern), dem Symboleditor und von KI-Agenten erscheinen hier.",
+    "yo": "Kò sí ohun tí a ti fipamọ́. Àwọn ẹ̀yà láti inú Olùrànlọ́wọ́ ẹ̀yà (Fi pamọ́ sí Àwọn ẹ̀yà mi), olùṣàtúnṣe àmì àti àwọn aṣojú AI yóò hàn níbí.",
+    "pcm": "Nothing save yet. Parts from the Part Wizard (Save to My parts), Symbol editor and AI agents go show here."
+  },
+  "Part Wizard: a new part (an unfinished new-part draft opens where you left it)": {
+    "en": "Part Wizard: a new part (an unfinished new-part draft opens where you left it)",
+    "de": "Bauteilassistent: neues Bauteil (ein unfertiger Entwurf wird an der letzten Stelle geöffnet)",
+    "yo": "Olùrànlọ́wọ́ ẹ̀yà: ẹ̀yà tuntun (àkọ́pamọ́ ẹ̀yà tí kò tíì parí yóò ṣí níbi tí o dúró sí)",
+    "pcm": "Part Wizard: new part (draft wey never finish go open where you stop)"
+  },
+  "Stored in {path}": {
+    "en": "Stored in {path}",
+    "de": "Gespeichert in {path}",
+    "yo": "A fi pamọ́ sínú {path}",
+    "pcm": "E save for {path}"
+  },
+  "{name} cannot be placed. See Diagnostics": {
+    "en": "{name} cannot be placed. See Diagnostics",
+    "de": "{name} kann nicht platziert werden. Siehe Diagnose",
+    "yo": "A kò lè gbé {name} sí ibi iṣẹ́. Wo Àyẹ̀wò ìṣòro",
+    "pcm": "We no fit place {name}. Check Diagnostics"
+  },
+  "Place {name} ({file})": {
+    "en": "Place {name} ({file})",
+    "de": "{name} platzieren ({file})",
+    "yo": "Gbé {name} sí ibi iṣẹ́ ({file})",
+    "pcm": "Place {name} ({file})"
+  },
+  "Edit {name} in the Part Wizard (Save replaces {file})": {
+    "en": "Edit {name} in the Part Wizard (Save replaces {file})",
+    "de": "{name} im Bauteilassistenten bearbeiten (Speichern ersetzt {file})",
+    "yo": "Ṣàtúnṣe {name} nínú Olùrànlọ́wọ́ ẹ̀yà (Fipamọ́ yóò rọ́pò {file})",
+    "pcm": "Edit {name} for Part Wizard (Save go replace {file})"
+  },
+  "Open a copy of {name} in the Part Wizard (saves to My parts)": {
+    "en": "Open a copy of {name} in the Part Wizard (saves to My parts)",
+    "de": "Kopie von {name} im Bauteilassistenten öffnen (wird in Meine Bauteile gespeichert)",
+    "yo": "Ṣí ẹ̀dà {name} nínú Olùrànlọ́wọ́ ẹ̀yà (yóò fipamọ́ sí Àwọn ẹ̀yà mi)",
+    "pcm": "Open copy of {name} for Part Wizard (e go save to My parts)"
+  },
+  "Edit the symbol of {name}": {
+    "en": "Edit the symbol of {name}",
+    "de": "Symbol von {name} bearbeiten",
+    "yo": "Ṣàtúnṣe àmì {name}",
+    "pcm": "Edit the symbol of {name}"
+  },
+  "Press again to remove {file}": {
+    "en": "Press again to remove {file}",
+    "de": "Erneut drücken, um {file} zu entfernen",
+    "yo": "Tẹ̀ ẹ́ lẹ́ẹ̀kan sí i láti yọ {file} kúrò",
+    "pcm": "Press again to remove {file}"
+  },
+  "Remove {file} from My parts": {
+    "en": "Remove {file} from My parts",
+    "de": "{file} aus Meine Bauteile entfernen",
+    "yo": "Yọ {file} kúrò nínú Àwọn ẹ̀yà mi",
+    "pcm": "Remove {file} from My parts"
+  },
+  "Removed {name}": {
+    "en": "Removed {name}",
+    "de": "{name} entfernt",
+    "yo": "A ti yọ {name} kúrò",
+    "pcm": "Don remove {name}"
+  },
+  "Could not remove {file}: {error}": {
+    "en": "Could not remove {file}: {error}",
+    "de": "{file} konnte nicht entfernt werden: {error}",
+    "yo": "A kò lè yọ {file} kúrò: {error}",
+    "pcm": "We no fit remove {file}: {error}"
+  },
+  "empty": {
+    "en": "empty",
+    "de": "leer",
+    "yo": "òfo",
+    "pcm": "empty"
+  },
+  "{count} in the part library": {
+    "en": "{count} in the part library",
+    "de": "{count} in der Bauteilbibliothek",
+    "yo": "{count} nínú àkójọpọ̀ ẹ̀yà",
+    "pcm": "{count} for part library"
+  },
+  "Parts and symbols you or an AI saved, and the shared part library": {
+    "en": "Parts and symbols you or an AI saved, and the shared part library",
+    "de": "Von dir oder einer KI gespeicherte Bauteile und Symbole sowie die gemeinsame Bauteilbibliothek",
+    "yo": "Àwọn ẹ̀yà àti àmì tí ìwọ tàbí AI fipamọ́, àti àkójọpọ̀ ẹ̀yà tí a pín",
+    "pcm": "Parts and symbols wey you or AI save, plus the shared part library"
+  },
+  "≠ datasheet": {
+    "en": "≠ datasheet",
+    "de": "≠ Datenblatt",
+    "yo": "≠ bébà àlàyé",
+    "pcm": "≠ datasheet"
+  },
+  "Differs from the {vendor} datasheet": {
+    "en": "Differs from the {vendor} datasheet",
+    "de": "Weicht vom Datenblatt von {vendor} ab",
+    "yo": "Ó yàtọ̀ sí bébà àlàyé {vendor}",
+    "pcm": "E different from {vendor} datasheet"
+  },
+  "The model is {vendor}'s and the sheet is {document}, {revision}. Sheets of other makers for the same part can differ, so this is a note, not a fault. It does not change a run.": {
+    "en": "The model is {vendor}'s and the sheet is {document}, {revision}. Sheets of other makers for the same part can differ, so this is a note, not a fault. It does not change a run.",
+    "de": "Das Modell stammt von {vendor}, das Datenblatt ist {document}, {revision}. Datenblätter anderer Hersteller für dasselbe Bauteil können abweichen. Dies ist daher ein Hinweis, kein Fehler. Der Simulationslauf bleibt unverändert.",
+    "yo": "Àwòṣe náà jẹ́ ti {vendor}, bébà àlàyé náà sì ni {document}, {revision}. Bébà àwọn olùpèsè míì fún ẹ̀yà kan náà lè yàtọ̀; èyí jẹ́ àkíyèsí, kì í ṣe àṣìṣe. Kò yí ìṣiṣẹ́ ìṣirò padà.",
+    "pcm": "The model na {vendor} own and the sheet na {document}, {revision}. Other makers fit get different sheets for the same part, so na note, no be fault. E no change any run."
+  },
+  "To change it: in Assign model, open Model text and choose Edit a copy of this model (the copy is kept in your circuit, Simulate runs it, and the vendor file is untouched). Or pick another model, build one from datasheet values (Quick model, where the part offers it), or remove the vendor model.": {
+    "en": "To change it: in Assign model, open Model text and choose Edit a copy of this model (the copy is kept in your circuit, Simulate runs it, and the vendor file is untouched). Or pick another model, build one from datasheet values (Quick model, where the part offers it), or remove the vendor model.",
+    "de": "Zum Ändern: Unter Modell zuweisen den Modelltext öffnen und Kopie dieses Modells bearbeiten wählen (die Kopie bleibt in deiner Schaltung und wird simuliert; die Herstellerdatei bleibt unverändert). Oder ein anderes Modell wählen, eines aus Datenblattwerten erstellen (Schnellmodell, soweit für das Bauteil verfügbar) oder das Herstellermodell entfernen.",
+    "yo": "Láti yí i padà: nínú Yan àwòṣe, ṣí Ọ̀rọ̀ àwòṣe, kí o yan Ṣàtúnṣe ẹ̀dà àwòṣe yìí (ẹ̀dà náà wà nínú iyíká rẹ, ìṣirò sì ń lo ó; fáìlì olùpèsè kò yí padà). Tàbí yan àwòṣe mìíràn, kọ́ ọ̀kan láti inú iye bébà àlàyé (Àwòṣe kíákíá, bí ẹ̀yà náà bá ní i), tàbí yọ àwòṣe olùpèsè kúrò.",
+    "pcm": "To change am: for Assign model, open Model text and choose Edit a copy of this model (the copy go stay inside your circuit, Simulate go use am, and vendor file no go change). Or pick another model, build one from datasheet values (Quick model, if the part get am), or remove the vendor model."
+  },
+  "max {value} {unit}": {
+    "en": "max {value} {unit}",
+    "de": "max. {value} {unit}",
+    "yo": "tó pọ̀ jù {value} {unit}",
+    "pcm": "max {value} {unit}"
+  },
+  "typical {value} {unit}": {
+    "en": "typical {value} {unit}",
+    "de": "typisch {value} {unit}",
+    "yo": "iye àṣà {value} {unit}",
+    "pcm": "typical {value} {unit}"
+  },
+  "{name} {value} {unit} at {condition}, sheet {limit}": {
+    "en": "{name} {value} {unit} at {condition}, sheet {limit}",
+    "de": "{name} {value} {unit} bei {condition}, Datenblatt {limit}",
+    "yo": "{name} {value} {unit} ní {condition}, bébà àlàyé {limit}",
+    "pcm": "{name} {value} {unit} for {condition}, sheet {limit}"
+  },
+  " (and {count} more point)": {
+    "en": " (and {count} more point)",
+    "de": " (und {count} weiterer Messpunkt)",
+    "yo": " (àti iye ìwọ̀n {count} míì)",
+    "pcm": " (and {count} more point)"
+  },
+  " (and {count} more points)": {
+    "en": " (and {count} more points)",
+    "de": " (und {count} weitere Messpunkte)",
+    "yo": " (àti àwọn iye ìwọ̀n {count} míì)",
+    "pcm": " (and {count} more points)"
+  },
+  "Differs from the {vendor} datasheet: {figure}{more}. The model is the vendor's. The sheet is {document}, {revision}.": {
+    "en": "Differs from the {vendor} datasheet: {figure}{more}. The model is the vendor's. The sheet is {document}, {revision}.",
+    "de": "Weicht vom Datenblatt von {vendor} ab: {figure}{more}. Das Modell stammt vom Hersteller. Datenblatt: {document}, {revision}.",
+    "yo": "Ó yàtọ̀ sí bébà àlàyé {vendor}: {figure}{more}. Àwòṣe náà jẹ́ ti olùpèsè. Bébà àlàyé náà ni {document}, {revision}.",
+    "pcm": "E different from {vendor} datasheet: {figure}{more}. The model na vendor own. The sheet na {document}, {revision}."
+  },
+  "Drain-source on resistance RDS(on)": {
+    "en": "Drain-source on resistance RDS(on)",
+    "de": "Drain-Source-Einschaltwiderstand RDS(on)",
+    "yo": "Ìdènà drain-source nígbà títan RDS(on)",
+    "pcm": "Drain-source on resistance RDS(on)"
+  },
+  "Static drain-source on-resistance RDS(on)": {
+    "en": "Static drain-source on-resistance RDS(on)",
+    "de": "Statischer Drain-Source-Einschaltwiderstand RDS(on)",
+    "yo": "Ìdènà drain-source àìyípadà nígbà títan RDS(on)",
+    "pcm": "Static drain-source on-resistance RDS(on)"
+  },
+  "Forward voltage VF": {
+    "en": "Forward voltage VF",
+    "de": "Durchlassspannung VF",
+    "yo": "Fọ́ltéèjì ìdarí síwájú VF",
+    "pcm": "Forward voltage VF"
+  },
+  "Input capacitance Ciss": {
+    "en": "Input capacitance Ciss",
+    "de": "Eingangskapazität Ciss",
+    "yo": "Agbára ìpamọ́ ẹrù iná ìwọlé Ciss",
+    "pcm": "Input capacitance Ciss"
+  },
+  "Load regulation": {
+    "en": "Load regulation",
+    "de": "Lastregelung",
+    "yo": "Ìṣàkóso ẹrù",
+    "pcm": "Load regulation"
+  },
+  "Quiescent current IQ": {
+    "en": "Quiescent current IQ",
+    "de": "Ruhestrom IQ",
+    "yo": "Ìṣàn iná ní ìsinmi IQ",
+    "pcm": "Quiescent current IQ"
   }
 }

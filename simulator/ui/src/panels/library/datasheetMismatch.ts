@@ -2,6 +2,7 @@
 // datasheet-mismatch.json here by tools/model-index/datasheet_mismatch.py). Shown as a calm marker in the library and the
 // inspector; informational only: nothing here is read by a run, a diagnostic or the status bar.
 // Lookup is O(1): two maps built once from the (few) records, so 170,000 catalog rows cost nothing extra.
+import { t, message } from '@/i18n';
 import data from './datasheet-mismatch.json' with { type: 'json' };
 import { resolveModelIdNow } from './aliases';
 
@@ -43,12 +44,17 @@ export function mismatchOfPart(p: { p?: Record<string, unknown> }): Mismatch | u
 const num = (v: number) => (Math.abs(v) >= 100 ? String(Math.round(v)) : String(+v.toPrecision(3)));
 /** "0.552 V at IF = 1 mA, Tj = 25 C, sheet max 0.32 V" */
 export function figureText(f: Figure): string {
-  const lim = f.basis === 'max' ? `max ${num(f.sheetMax!)} ${f.unit}` : `typical ${num(f.sheetTyp!)} ${f.unit}`;
-  return `${f.name} ${num(f.model)} ${f.unit} at ${f.condition}, sheet ${lim}`;
+  const lim = message(f.basis === 'max' ? 'max {value} {unit}' : 'typical {value} {unit}',
+    {value: num(f.basis === 'max' ? f.sheetMax! : f.sheetTyp!), unit: f.unit});
+  return message('{name} {value} {unit} at {condition}, sheet {limit}',
+    {name: t(f.name), value: num(f.model), unit: f.unit, condition: f.condition, limit: lim});
 }
 /** Short sentence for a tooltip: the first figure, and how many more. */
 export function mismatchSentence(r: Mismatch): string {
   const more = r.figures.length - 1;
-  return `Differs from the ${r.datasheet.vendor} datasheet: ${figureText(r.figures[0])}${more > 0 ? ` (and ${more} more point${more > 1 ? 's' : ''})` : ''}. The model is the vendor's. The sheet is ${r.datasheet.document}, ${r.datasheet.rev}.`;
+  return message("Differs from the {vendor} datasheet: {figure}{more}. The model is the vendor's. The sheet is {document}, {revision}.",
+    {vendor: r.datasheet.vendor, figure: figureText(r.figures[0]),
+      more: more > 0 ? message(more === 1 ? ' (and {count} more point)' : ' (and {count} more points)', {count: String(more)}) : '',
+      document: r.datasheet.document, revision: r.datasheet.rev});
 }
 export const MARK_TEXT = '≠ datasheet';

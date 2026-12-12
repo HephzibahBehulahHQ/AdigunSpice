@@ -19,7 +19,9 @@
     "test:menu-navigation": "node scripts/menu-navigation-browser-check.mjs",
     "test:studio-loading": "node scripts/studio-loading-browser-check.mjs",
     "test:header-controls": "node scripts/header-controls-browser-check.mjs",
-    "test:dropdowns": "node scripts/dropdown-browser-check.mjs"
+    "test:dropdowns": "node scripts/dropdown-browser-check.mjs",
+    "test:my-parts-locales": "node scripts/my-parts-locale-browser-check.mjs",
+    "test:datasheet-locales": "node scripts/datasheet-locale-browser-check.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 // Inspector: selected part header, live V / I / P, parameters with units and sliders, model picker, AI badge.
 import { useEffect, useState } from 'preact/hooks';
 import { signal } from '@preact/signals';
@@ -277,7 +278,7 @@ export function Inspector() {
           <div class="insp-type">{part.type === 'gnd' ? (gndDomain(part.p) ? `Isolated ground · ${gndDomain(part.p)}` : 'Main ground') : <>{typeName}{part.variant && part.type !== 'xfmr_wdg' ? ` · ${part.variant}` : ''}</>}</div>
           {!group && model && <div class="insp-mtag" title={`Model: ${model}`}>{model}</div>}
           {!group && edited && <span class="dsm edited" data-edited-mark title="This part runs an edited copy of the vendor model, kept in the circuit. Simulate uses the copy. The vendor file is untouched.">edited copy</span>}
-          {!group && dsm && <span class="dsm" data-ds-mark title={mismatchSentence(dsm)}>{MARK_TEXT}</span>}
+          {!group && dsm && <span class="dsm" data-ds-mark title={mismatchSentence(dsm)}>{t(MARK_TEXT)}</span>}
           {!group && (dsc ? <CheckMark c={dsc} /> : model && isUnverifiedPart(part) && <UnverifiedMark />)}
         </div>
       </div>
