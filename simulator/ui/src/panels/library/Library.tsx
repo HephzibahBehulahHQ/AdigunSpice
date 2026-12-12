@@ -1,3 +1,4 @@
+import { t, message } from '@/i18n';
 // Left library: search, vendor / dialect chips, taxonomy tree (families -> sub-groups, each an outlined block with its
 // symbol tiles and the vendor models of that group), flat virtualized results for search, and "Show all": one group's
 // models with a search of their own, maker pills and verified models first.
@@ -183,7 +184,7 @@ function ModelRow({ m, hl, more }: { m: Model; hl?: boolean; more?: number }) {
   const busy = pickPending.value === pickKey(m);
   return (
     <button class={'mrow' + (m.issue ? ' issue' : '') + (hl ? ' hl' : '') + (busy ? ' busy' : '')} aria-busy={busy || undefined} title={`Place ${rep ? m.replacedBy!.mpn : m.mpn}${bad ? `. ${st}` : ''}${ds ? `. ${mismatchSentence(ds)}` : ''}`} onClick={() => { hoverOff(); placeModelRow(m); }} onMouseEnter={e => hoverOn(m, e.currentTarget as HTMLElement)} onMouseLeave={hoverOff} {...dragFrom(modelItem(m))}>
-      <b>{m.mpn}{ds && <span class="dsm" data-ds-mark>{MARK_TEXT}</span>}{dsc ? <CheckMark c={dsc} /> : <UnverifiedFor m={m} />}<CorrectedMark m={m} /></b><span class="d">{busy ? <span class="mrow-busy" role="status">Reading the model…</span> : rep ? <>{m.origin ? m.origin + ' · ' : ''}{rep}</> : m.issue ? m.issue : <>{m.desc}{m.mfr ? ' · ' + m.mfr : ''}{m.origin ? ' · ' + m.origin : ''}</>}</span>
+      <b>{m.mpn}{ds && <span class="dsm" data-ds-mark>{t(MARK_TEXT)}</span>}{dsc ? <CheckMark c={dsc} /> : <UnverifiedFor m={m} />}<CorrectedMark m={m} /></b><span class="d">{busy ? <span class="mrow-busy" role="status">Reading the model…</span> : rep ? <>{m.origin ? m.origin + ' · ' : ''}{rep}</> : m.issue ? m.issue : <>{m.desc}{m.mfr ? ' · ' + m.mfr : ''}{m.origin ? ' · ' + m.origin : ''}</>}</span>
       {m.pspice && !m.issue ? <em class={'tag psp' + (pspiceAvailable() === true ? '' : ' off')} title={st}>{pspiceBadge()}</em> : <em class="tag">{m.dialect}</em>}<i class={'st ' + (m.issue ? 'bad' : m.status)} title={st} aria-label={st} />
       {more ? <span class="more mrow-more" role="button" tabIndex={0} title={`Show the other ${more} model${more > 1 ? 's' : ''} named ${m.mpn}`}
         onClick={e => { e.stopPropagation(); toggleMore(m.mpn); }} onKeyDown={e => { if (e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); toggleMore(m.mpn); } }}>{expanded.value.has(m.mpn.toLowerCase()) ? '− fewer' : `+${more} other model${more > 1 ? 's' : ''}`}</span> : null}
@@ -291,10 +292,10 @@ function Tree() {
     <div class="tree" ref={ref} onScroll={saveScroll}>
       <RecentFamily />
       <div class={'fam' + (mineOpen ? ' open' : '')}>
-        <button class={'cat' + (mineOpen ? ' open' : '')} aria-expanded={mineOpen} title="Parts and symbols you or an AI saved, and the shared part library" onClick={() => {
+        <button class={'cat' + (mineOpen ? ' open' : '')} aria-expanded={mineOpen} title={t('Parts and symbols you or an AI saved, and the shared part library')} onClick={() => {
           const s = new Set(openCats.value); mineOpen ? s.delete('myparts') : s.add('myparts'); openCats.value = s;
         }}>
-          <span class="car">{mineOpen ? '▾' : '▸'}</span><PartSym type="subckt" fallback="ic" w={22} h={16} /><span class="cl">My parts</span><em>{nMine ? fmtCount(nMine) : nLib ? `${fmtCount(nLib)} in the part library` : 'empty'}</em>
+          <span class="car">{mineOpen ? '▾' : '▸'}</span><PartSym type="subckt" fallback="ic" w={22} h={16} /><span class="cl">{t('My parts')}</span><em>{nMine ? fmtCount(nMine) : nLib ? message('{count} in the part library', {count: fmtCount(nLib)}) : t('empty')}</em>
         </button>
         {mineOpen && <MyPartsBody />}
       </div>
@@ -306,7 +307,7 @@ function Tree() {
             <button class={'cat' + (open ? ' open' : '')} aria-expanded={open} title="SPICE model files you brought. They stay in this browser." onClick={() => {
               const s = new Set(openCats.value); open ? s.delete('mymodels') : s.add('mymodels'); openCats.value = s;
             }}>
-              <span class="car">{open ? '▾' : '▸'}</span><PartSym type="subckt" fallback="ic" w={22} h={16} /><span class="cl">My models</span><em>{n ? fmtCount(n) : userFiles.value.length ? '0 listed' : 'empty'}</em>
+              <span class="car">{open ? '▾' : '▸'}</span><PartSym type="subckt" fallback="ic" w={22} h={16} /><span class="cl">My models</span><em>{n ? fmtCount(n) : userFiles.value.length ? '0 listed' : t('empty')}</em>
             </button>
             {open && <MyModelsBody />}
           </div>
@@ -427,7 +428,7 @@ const results = computed<Row[]>(() => {
     // the same names as the My parts family: the user's own parts, then the shared part library
     for (const [src, title] of [['user', 'My parts'], ['library', 'Part library']] as const) {
       const g = us.filter(u => u.source === src);
-      if (g.length) rows.push({ k: 'h', text: `${title} · ${g.length}` }, ...g.slice(0, 12).map(u => ({ k: 'u' as const, u })));
+      if (g.length) rows.push({ k: 'h', text: `${t(title)} · ${g.length}` }, ...g.slice(0, 12).map(u => ({ k: 'u' as const, u })));
     }
     // web app: the user's own model files (web/userModels.ts)
     const um = IS_WEB_APP ? searchEntries(q, userEntries.value) : [];
@@ -593,7 +594,7 @@ function Results() {
         if (r.k === 'z') return <EmptyModels r={r} />;
         if (r.k === 'q') return <button class={'mrow vres' + on} title={`Place ${itemLabel(r.it)}`} onClick={() => activate(r)} {...dragFrom(r.it)}>{r.it.k === 'part' && <PartSym type={r.it.type} fallback="res" w={40} h={28} />}<b>{itemLabel(r.it)}</b><span class="d">Enter or click to place</span></button>;
         if (r.k === 'um') return <UserModelRow e={r.e} hl={!!on} />;
-        if (r.k === 'u') return <button class={'mrow vres' + on} title={r.u.error ?? `Place ${r.u.name}`} onClick={() => placeLibraryItem(r.u)}><span class="usym" aria-hidden="true" dangerouslySetInnerHTML={{ __html: userPartSvg(r.u.id, { width: 40, height: 28 }) }} /><b>{r.u.name}</b><span class="d">{r.u.source === 'user' ? 'My parts' : 'Part library'}{r.u.description ? ' · ' + r.u.description : ''}</span></button>;
+        if (r.k === 'u') return <button class={'mrow vres' + on} title={r.u.error ?? `Place ${r.u.name}`} onClick={() => placeLibraryItem(r.u)}><span class="usym" aria-hidden="true" dangerouslySetInnerHTML={{ __html: userPartSvg(r.u.id, { width: 40, height: 28 }) }} /><b>{r.u.name}</b><span class="d">{t(r.u.source === 'user' ? 'My parts' : 'Part library')}{r.u.description ? ' · ' + r.u.description : ''}</span></button>;
         if (r.k === 'v') return <button class={'mrow vres' + on} onClick={() => placePart(r.p)} {...(TOOL_ITEMS[r.p.type] ? {} : dragFrom(partItem(r.p)))}><PartSym type={r.p.type} variant={r.p.variant} fallback={r.sym} w={40} h={28} /><b>{r.label}</b><span class="d">{r.cat}</span></button>;
         return <button class={'mrow vres' + on} onClick={() => openExample(r.e, false)}><span class="exi">EX</span><b>{r.e.name}</b><span class="d">{r.e.category}</span></button>;
       }} />
