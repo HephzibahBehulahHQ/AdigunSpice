@@ -407,7 +407,7 @@ export function registerCoreCommands() {
     { id: 'help.logFolder', label: 'Open log folder', menuPath: 'Help/Open log folder', group: 2, enabled: inWindow, disabledHint: 'The log belongs to the Adigun Spice window. In a browser tab the errors are in the browser console (F12).', run: () => { void import('./appExit').then(m => m.openLogFolder()); } },
     { id: 'help.about', label: 'About Adigun Spice', hotkey: 'Ctrl+Alt+H', menuPath: 'Help/About', group: 2, run: () => openDialog('about') },
   ];
-  registerAll(cmds);
+  registerAll(IS_WEB_APP ? cmds.filter(c => !['file.restoreSession', 'file.recoverKept', 'file.closeWithoutAsking'].includes(c.id)) : cmds);
   registerCalcCommands();
 }
 
