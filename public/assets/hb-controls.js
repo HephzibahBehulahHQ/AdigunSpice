@@ -1,3 +1,5 @@
+import {mountSpiceAccess} from './spice-account.mjs?v=27006230f4724ace';
+let openAccount, stopAccountPanel;
 // Product-local controls adapted from HB navigation and PowerLab's translated command/help patterns.
 // No cross-product runtime, account endpoint, or third-party icon dependency.
 const LANGUAGES={en:'English',de:'Deutsch',yo:'Yorùbá',pcm:'Nigerian Pidgin'};
@@ -57,7 +59,7 @@ let active=null,opener=null,searchRevision=0,requestedTheme=null,leaveTimer;
 function cancelLeave(){clearTimeout(leaveTimer);leaveTimer=undefined;}
 const triggers=new Map();
 function persist(key,value){try{localStorage.setItem('adigunspice.'+key,value);}catch{}}
-function hide(restore=false){cancelLeave();searchRevision++;panel.hidden=true;header.classList.remove('hb-dropdown-open');active=null;for(const button of triggers.values())button.setAttribute('aria-expanded','false');if(restore)opener?.focus();}
+function hide(restore=false){stopAccountPanel?.();stopAccountPanel=undefined;cancelLeave();searchRevision++;panel.hidden=true;header.classList.remove('hb-dropdown-open');active=null;for(const button of triggers.values())button.setAttribute('aria-expanded','false');if(restore)opener?.focus();}
 function position(){
  if(panel.hidden||!opener)return;
  const trigger=opener.getBoundingClientRect(),shell=opener.parentElement.getBoundingClientRect();
@@ -108,6 +110,7 @@ function render(kind){
   const selected=studio?(preferredTheme??'dark'):(['light','gray'].includes(preferredTheme)?'light':'dark');
   for(const id of offered){const b=el('button',id[0].toUpperCase()+id.slice(1),choices);b.type='button';b.dataset.themeChoice=id;b.setAttribute('aria-pressed',String(selected===id));b.addEventListener('click',()=>{applyTheme(id);for(const node of choices.children)node.setAttribute('aria-pressed',String(node===b));hide(true);});}
  }else if(kind==='account'){
+  if(openAccount){stopAccountPanel?.();stopAccountPanel=openAccount(body);position();return;}
   el('h3','Not signed in');el('p','Sign-in is currently unavailable. Your open project stays in Studio. Use File > Save to keep a copy.').setAttribute('role','status');
  }else if(kind==='help'){
   for(const [label,url] of openLinks)link(label,url);
@@ -162,3 +165,4 @@ window.addEventListener('message',event=>{
  }
 });
 visibility();translatedShell();if(preferredTheme)applyTheme(preferredTheme,false);
+openAccount=mountSpiceAccess({profile:triggers.get('account'),studio:document.querySelector('#studio-content'),locale:()=>locale,closeMenu:()=>hide(),reposition:position});

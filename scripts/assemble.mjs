@@ -18,6 +18,8 @@ fingerprintShellAssets(resolve(root,'dist'));
 cpSync(resolve(root, 'simulator/ui/dist-web'), resolve(root, 'dist/native'), { recursive: true });
 mkdirSync(resolve(root, 'dist/calc'), {recursive:true});
 writeFileSync(resolve(root,'dist/calc/index.html'),readFileSync(resolve(root,'dist/native/index.html'),'utf8').replace('<title>Adigun Spice</title>','<title>Adigun Spice calculators</title>'));
+const studioIndex=resolve(root,'dist/native/index.html');
+writeFileSync(studioIndex,readFileSync(studioIndex,'utf8').replace('</head>',"<script src=\"/assets/spice-studio-entry.js?v=63f2d37d73c4fc02\"></script>"+'\n</head>'));
 mkdirSync(resolve(root, 'dist/view'), {recursive:true});
 cpSync(resolve(root, 'simulator/ui/dist-web/viewer/single.html'),resolve(root,'dist/view/index.html'));
 writeFileSync(resolve(root, 'dist/version.json'), JSON.stringify(version));

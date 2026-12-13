@@ -1,4 +1,4 @@
-import './hb-controls.dd157a351cbf.js';
+import './hb-controls.dd157a351cbf.js?v=3d31a5d810349223';
 const pageTitle = document.title;
 const studio = document.querySelector('#studio-content');
 const landing = document.querySelector('#landing-content');

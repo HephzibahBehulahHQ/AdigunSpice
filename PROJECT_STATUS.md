@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. This is the sole current status. `HANDOFF.md` is the resume entrypoint and `docs/HB_ACCEPTANCE.md` is the acceptance contract.
 
+## Account rollout candidate
+
+The sole GitHub Actions publisher is configured, and the published site was checked for real 404 responses on private source URLs. This candidate implements verified accounts and a server-issued, immutable four-minute guest Studio lease. Product session tickets are revocable. The native engine remains the existing published build. The account pattern was adapted locally from the owner’s DrawSheet commit 9fd6a9e52b122278c68dd613065519c3d14b4fbc. The product owns its own Supabase namespace, secrets and function.
+
 ## Verified native release and current publication-boundary checkpoint
 
 The owner resumed Spice within the21-product scope. Native PR13 merged at62028d18a018176a0cb66ddb5b5e9cbe2bd7f48c. Its verified prepared artifact is2a05a44bd37a833efbcf191f926b2c215a0fabfd, built from1f2be5f1e8470e353b1ff1f21ededae9a78ca420. All exact PR source/security checks, sole Pages publisher49061225842 and post-merge CodeQL49061225906 passed.

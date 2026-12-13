@@ -1,0 +1,5 @@
+project_id = "adigunspice"
+
+[functions.adigunspice-accounts]
+verify_jwt = false
+entrypoint = "./functions/adigunspice-accounts/index.ts"

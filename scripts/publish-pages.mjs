@@ -31,6 +31,6 @@ const entries=paths.map(path=>{
 for(const path of paths){mkdirSync(dirname(resolve(root,path)),{recursive:true});copyFileSync(resolve(dist,path),resolve(root,path));}
 writeFileSync(resolve(root,'.nojekyll'),'');
 writeFileSync(resolve(root,'CNAME'),'adigunspice.hephzibahbehulah.com\n');
-writeFileSync(resolve(root,'release.json'),JSON.stringify({product:'Adigun Spice',sourceCommit:head,version:version.version,builtAt:version.date,stage:'partial implementation',unconfigured:['accounts','server trial','BOT','share','MCP','report']},null,2)+'\n');
+writeFileSync(resolve(root,'release.json'),JSON.stringify({product:'Adigun Spice',sourceCommit:head,version:version.version,builtAt:version.date,stage:'partial implementation',unconfigured:['BOT','share','MCP','report']},null,2)+'\n');
 writeFileSync(manifestPath,JSON.stringify({sourceCommit:head,files:entries},null,2)+'\n');
 console.log(`Prepared ${entries.length} files for the existing GitHub Pages main/root site. No remote action performed.`);
