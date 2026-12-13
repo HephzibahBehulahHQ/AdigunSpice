@@ -23,8 +23,8 @@
     },
     {
       "path": "assets/adigun-shell.4e6d9f1fd255.js",
-      "bytes": 7097,
-      "sha256": "4e6d9f1fd25596e13918a692caeaf3d14bc74d8d0670816b484ab24875b554fd"
+      "bytes": 7116,
+      "sha256": "c757f8b138365c7533a4239be2a139de9cddde5f2ca3f5ae6854183442257419"
     },
     {
       "path": "assets/adigun-shell.c2c6a05853d9.css",
@@ -138,13 +138,13 @@
     },
     {
       "path": "assets/hb-controls.dd157a351cbf.js",
-      "bytes": 17985,
-      "sha256": "dd157a351cbfd39ce93d5e7e9acf9970e7955521d7907e697a396ea346681245"
+      "bytes": 18408,
+      "sha256": "3d31a5d810349223ec3df66dcb32f45131581ddc86a17de4155b2b39a4e1c753"
     },
     {
       "path": "assets/hb-controls.js",
-      "bytes": 17985,
-      "sha256": "dd157a351cbfd39ce93d5e7e9acf9970e7955521d7907e697a396ea346681245"
+      "bytes": 18408,
+      "sha256": "3d31a5d810349223ec3df66dcb32f45131581ddc86a17de4155b2b39a4e1c753"
     },
     {
       "path": "assets/hephzibah-behulah-official.409c401be518.jpg",
@@ -2657,6 +2657,31 @@
       "sha256": "a6b0fe4e92ae569edeb289ec8dd79f8758240f2190fd1941c4c22840c2cb072f"
     },
     {
+      "path": "assets/spice-account-client.mjs",
+      "bytes": 4132,
+      "sha256": "9c18b3f401b0eae167dbee639863351c33f326b2245aa30226f1665b0a0a35cb"
+    },
+    {
+      "path": "assets/spice-account-panel.mjs",
+      "bytes": 8558,
+      "sha256": "7e54b67cc423dfee852516cfa9f3724183abf935cdeb8be05a65ce0dc0390ad7"
+    },
+    {
+      "path": "assets/spice-account.css",
+      "bytes": 1008,
+      "sha256": "8cb676059825e4bd714a539dcb7f9073756d19cf0737563666438bd2ce03be52"
+    },
+    {
+      "path": "assets/spice-account.mjs",
+      "bytes": 5790,
+      "sha256": "27006230f4724ace846570830644a07814a1782e9004493249f23449e31eafe8"
+    },
+    {
+      "path": "assets/spice-studio-entry.js",
+      "bytes": 348,
+      "sha256": "63f2d37d73c4fc022844aab8613d70dc04a7a2450c8325de051182f31852f6a7"
+    },
+    {
       "path": "assets/track.js",
       "bytes": 6389,
       "sha256": "1fd6afab32e825e79170a9bdc9e90c31778281f0dcdb01c85a9ed98424c29b01"
@@ -2878,8 +2903,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 150830,
-      "sha256": "a63cc450a41e252a2bc44a25c5b87a13ab96a243bcca2a216df145918458fd87"
+      "bytes": 150890,
+      "sha256": "e563b927388c12dc96d0119fa8f06807e4f1d414cd415403d811a2e7d45e3f78"
     },
     {
       "path": "kicad-simulation/index.html",
@@ -17998,8 +18023,8 @@
     },
     {
       "path": "native/index.html",
-      "bytes": 9629,
-      "sha256": "544616f7952ca65fbd7ed3e9620510f425f77febd94663832baee482e4c07b6d"
+      "bytes": 9702,
+      "sha256": "00d0afd176dce6f9eeab4e9a7f044c6594f42862ab50f768d9b42693d37fc599"
     },
     {
       "path": "native/notices.html",

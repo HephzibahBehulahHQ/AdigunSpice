@@ -1,0 +1,10 @@
+[data-hb-control="account"]{position:relative}
+.account-status-dot{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;background:#8993a2;pointer-events:none}
+.account-status-dot.signed-in{background:#16c660}
+#studio-account-access{width:min(360px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:20px;overflow:auto;border:1px solid #42657f;border-radius:12px;background:#102234;color:#f2f7fb}
+#studio-account-access::backdrop{background:#07101bd9;backdrop-filter:blur(4px)}
+#studio-account-access h2{margin:0 0 12px;font-size:1.15rem}
+#studio-account-access label,[data-hb-shell="account"] .hb-panel-body label{display:grid;gap:4px;margin-bottom:8px}
+#studio-account-access input,[data-hb-shell="account"] .hb-panel-body input{width:100%;min-width:0}
+#studio-account-access button{margin:0 4px 4px 0;padding:7px 10px;border:1px solid #527695;border-radius:6px;color:inherit;background:#183145}
+#studio-account-access a{display:inline-block;margin-left:8px;color:inherit}

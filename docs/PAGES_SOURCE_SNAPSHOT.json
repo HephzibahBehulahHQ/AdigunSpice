@@ -2,12 +2,12 @@
   "repository": "HephzibahBehulahHQ/AdigunSpice",
   "snapshotMain": "62028d18a018176a0cb66ddb5b5e9cbe2bd7f48c",
   "nativeSourceCommit": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
-  "publicManifestSHA256": "38273672ab1a321cc6f05a5fedba15ca1f57c22c95db569b810c7fb2960f5d3f",
-  "publicFiles": 15651,
+  "publicManifestSHA256": "348e0c81b3da294c29eddceb2a2e06958f21fa107fc4a3819b9e1780c495ca75",
+  "publicFiles": 15656,
   "publicHTML": 12153,
-  "publicBytes": 248242920,
+  "publicBytes": 248263754,
   "extraSHA256": {
-    "release.json": "91985e2a8ce777b6dc82d70e4cc5cc870c9e4d6f57624054724f06b51de4577a",
+    "release.json": "4064122ee4b78b23e305d3a94d30161d2e681c6d1c1a81d42dcb6dd892d2614e",
     "CNAME": "4b2443430e129f5d530fc06ab0f67a06789576dc771d9cb38c93f73a58835ff5",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
@@ -49,5 +49,43 @@
     },
     "rollbackSnapshot": "docs/PAGES_SOURCE_SNAPSHOT_BEFORE_METADATA.json",
     "scope": "Only the public capability description and its hash/length entry change. Native source/artifacts, CNAME/release/nojekyll and configuration snapshot are unchanged."
+  },
+  "approvedAccountActivation": {
+    "beforeManifestSHA256": "38273672ab1a321cc6f05a5fedba15ca1f57c22c95db569b810c7fb2960f5d3f",
+    "beforeReleaseSHA256": "91985e2a8ce777b6dc82d70e4cc5cc870c9e4d6f57624054724f06b51de4577a",
+    "beforeEntries": [
+      {
+        "path": "assets/hb-controls.js",
+        "bytes": 17985,
+        "sha256": "dd157a351cbfd39ce93d5e7e9acf9970e7955521d7907e697a396ea346681245"
+      },
+      {
+        "path": "assets/hb-controls.dd157a351cbf.js",
+        "bytes": 17985,
+        "sha256": "dd157a351cbfd39ce93d5e7e9acf9970e7955521d7907e697a396ea346681245"
+      },
+      {
+        "path": "assets/adigun-shell.4e6d9f1fd255.js",
+        "bytes": 7097,
+        "sha256": "4e6d9f1fd25596e13918a692caeaf3d14bc74d8d0670816b484ab24875b554fd"
+      },
+      {
+        "path": "index.html",
+        "bytes": 150830,
+        "sha256": "a63cc450a41e252a2bc44a25c5b87a13ab96a243bcca2a216df145918458fd87"
+      },
+      {
+        "path": "native/index.html",
+        "bytes": 9629,
+        "sha256": "544616f7952ca65fbd7ed3e9620510f425f77febd94663832baee482e4c07b6d"
+      }
+    ],
+    "addedPaths": [
+      "assets/spice-account.mjs",
+      "assets/spice-account-client.mjs",
+      "assets/spice-account-panel.mjs",
+      "assets/spice-account.css",
+      "assets/spice-studio-entry.js"
+    ]
   }
 }
