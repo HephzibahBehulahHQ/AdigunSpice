@@ -9,7 +9,10 @@
   },
   "features": {
     "languages": [
-      "en"
+      "en",
+      "de",
+      "yo",
+      "pcm"
     ],
     "defaultLanguage": "en",
     "themeSwitcher": true,
@@ -67,18 +70,18 @@
   },
   "publicShowcase": {
     "schemaVersion": 1,
-    "status": "unpublished",
-    "landingUrl": null,
-    "workspaceUrl": null,
-    "content": null,
+    "status": "published",
+    "landingUrl": "https://adigunspice.hephzibahbehulah.com/",
+    "workspaceUrl": "https://adigunspice.hephzibahbehulah.com/#studio",
+    "content": "Native schematic editor and ideal-device SPICE workflow; accounts/server trial/BOT/cloud/hosted services remain unconfigured.",
     "media": {
-      "poster": null,
-      "posterAlt": null,
-      "snapshotVideo": null,
+      "poster": "/assets/demo/adigunspice-native-workflow-e042c2142122.jpg",
+      "posterAlt": "Actual native SPICE operating-point result: 5 V divider with R1 1 kohm and R2 2 kohm gives 3.333 V.",
+      "snapshotVideo": "/assets/demo/adigunspice-native-workflow-97a277a847c7.mp4",
       "comingSoonAdVideo": null,
       "fallbackVideo": null,
-      "videoCaption": null,
-      "pointerVisible": false
+      "videoCaption": "/assets/demo/adigunspice-native-workflow-11949c674c86.en.vtt",
+      "pointerVisible": true
     }
   },
   "requirements": {

@@ -6,7 +6,7 @@ export function adaptScrollScript(source) {
   let s=source.replace(/(?<![\w.])scrollY\b/g,'pageY()').replace(/(?<![\w.])scrollTo\(/g,'pageScrollTo(').replace(/(?<![\w.])innerHeight\b/g,'pageHeight()').replace(/doc\.documentElement\.scrollHeight/g,'pageScrollHeight()');
   s=s.replace(/(?<![\w.])addEventListener\('scroll',/g,"scrollHost.addEventListener('scroll',");
   s=s.replace(/querySelector\('header\.top'\)/g,"querySelector('.foundation-header')").replace(/\$\('header\.top'\)/g,"$('.foundation-header')");
-  const helpers=`\n  var scrollHost = document.getElementById('landing-content') || window;
+  const helpers=`\n  var scrollHost = document.getElementById('spice-reference') || document.getElementById('landing-content') || window;
   function pageY(){return scrollHost===window?window.scrollY:scrollHost.scrollTop;}
   function pageHeight(){return scrollHost===window?window.innerHeight:scrollHost.clientHeight;}
   function pageScrollHeight(){return scrollHost===window?document.documentElement.scrollHeight:scrollHost.scrollHeight;}

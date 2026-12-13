@@ -2,6 +2,16 @@
 
 Updated 13 December 2026. This is the sole current status. `HANDOFF.md` is the resume entrypoint and `docs/HB_ACCEPTANCE.md` is the acceptance contract.
 
+## Current scoped fixed-viewport/native-media increment — preparation only
+
+The owner explicitly resumed Spice within the21-product scope on13December2026. Fresh reviewed main is57c78363ef640da0592c73f5720960b79ef7af5f; its actual published source remains ef908d3f8231efefde24d1a03e4ca754469c7f37 until this increment passes and is merged. Existing service work in draftPR3 remains unmounted and is not merged by this increment.
+
+Independent actual Chrome/WebKit baseline checks confirmed native Rust/WASM divider2.5V and3.3333333333333335V after changing the real resistor, common4-language menus, real manual search and mounted landing/Studio return. Native phone/short layouts were clipped by the original desktop grid; the default reference panel also scrolled14187px at1440x900. Candidate presentation retains native engines/models/formats but bounds the workspace and opens its original Library/Inspector on focus using translated native controls. Corporate header/footer rows and footer brand/License access remain owned and reachable.
+
+The free default lesson uses an actual complete1280x720 native cursor workflow recording, real2.5/3.333V operating points and actualSPICE export. Two real native files are opened; no Inspector edit, physical hardware, account or hosted-service claim is made. Source hashes/provenance are in docs/MEDIA_PROVENANCE.md. The entire original public site remains under the explicit Explore view and its original owned navigation/routes; no captured resource or device definition is removed. New lesson/common interface supports en/de/yo/pcm; full specialist/public/manual/media language coverage below remains OPEN.
+
+Source/type/full native build/tests/browser and Pages-artifact preparation run in a scoped workflow adapted from the previously authorised native preparation path. It prepares only the reviewed branch. The existing main/root GitHub Pages publisher remains the sole production path; no alternate deploy, route, domain, visibility, account/provider write or paid/AI service is added. Final exact candidate and live receipts are pending; do not claim this source checkpoint is deployed.
+
 ## Ownership and pause
 
 The owner paused this agent's Spice development to start **AdigunPanel Master in its separate repository**. This handoff is authorized for merge/publication. Spice is not complete. A receiving agent can resume the outstanding work here; do not connect either product to the other's runtime, users, providers, secrets, database, builds or deployment.

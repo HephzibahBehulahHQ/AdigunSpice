@@ -70,7 +70,7 @@ function el(tag,text,parent=body){const node=document.createElement(tag);if(text
 function native(action,value){if(!frame?.contentWindow||!frame.getAttribute('src'))return;if(action==='theme')requestedTheme=value;frame.contentWindow.postMessage({type:'adigunspice:host-control',action,value},location.origin);}
 function applyTheme(id,send=true){if(!themeNames.includes(id))return;preferredTheme=id;persist('theme',id);document.documentElement.dataset.theme=['light','gray'].includes(id)?'light':'dark';document.documentElement.dataset.hbTheme=id;if(send)native('theme',id);}
 function translatedShell(){
- document.documentElement.lang=locale;
+ document.documentElement.lang=locale;window.dispatchEvent(new CustomEvent('adigunspice:locale',{detail:locale}));
  for(const root of document.querySelectorAll('.foundation-header,.foundation-footer,.product-nav')){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){

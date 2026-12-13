@@ -1,0 +1,69 @@
+name: Verify fixed native Spice and prepare reviewed Pages files
+on:
+  push:
+    branches: [work/spice-fixed-native-layout]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm --prefix simulator/ui ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Exercise the exact prepared PR publication without rebuilding or deploying it
+        if: github.event_name == 'pull_request'
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          node scripts/serve-reviewed-publication.mjs > /tmp/adigunspice-reviewed.log 2>&1 &
+          ADIGUN_TEST_URL=http://127.0.0.1:3001 node scripts/fixed-native-browser-check.mjs
+  prepare:
+    if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm --prefix simulator/ui ci
+      - name: Install the existing pinned native build prerequisites
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+          curl --fail --location --retry 2 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz -o /tmp/adigun-wasm-bindgen.tar.gz
+          tar -xzf /tmp/adigun-wasm-bindgen.tar.gz -C /tmp
+          echo /tmp/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl >> "$GITHUB_PATH"
+      - run: npm run build
+      - run: npm test
+      - run: npm run check:site
+      - name: Verify the actual rebuilt native browser at phone and laptop sizes
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          node scripts/serve.mjs > /tmp/adigunspice-server.log 2>&1 &
+          ADIGUN_TEST_URL=http://127.0.0.1:3000 node scripts/fixed-native-browser-check.mjs
+      - name: Prepare files for the unchanged sole main-root Pages publisher
+        run: npm run release:pages
+      - name: Append the verified artifact only to its unchanged reviewed branch
+        run: |
+          test "$(git ls-remote origin refs/heads/work/spice-fixed-native-layout | cut -f1)" = "$GITHUB_SHA"
+          git add -u
+          git add assets native/assets .well-known
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Prepare tested fixed-native Spice Pages artifact'
+          git push origin HEAD:work/spice-fixed-native-layout

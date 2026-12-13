@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "name": "Adigun Spice",
+  "description": "Native SPICE schematic editor, Rust/WebAssembly simulation and local netlist export. Hosted account and cloud services are not configured.",
+  "division": "Elektroniker",
+  "status": "published",
+  "url": "https://adigunspice.hephzibahbehulah.com/"
+}

@@ -383,3 +383,21 @@ body.popout-body { margin: 0; height: 100vh; overflow: hidden; background: var(-
 .uisize-end { color: var(--muted); font-size: 12px; white-space: nowrap; }
 .uisize-val { min-width: 58px; text-align: right; font-size: 16px; font-variant-numeric: tabular-nums; }
 .uisize-warn { margin: 12px 0 0; color: var(--warn); }
+
+/* Compact native workbench: preserve the real panels, shown on focus without shrinking the circuit. */
+.compact-pane-controls{display:none}
+@media(max-width:720px),(max-height:420px){
+ html,body,#app{height:100%;min-height:0;overflow:hidden}
+ .app{height:100%;width:100%;min-width:0;min-height:0;position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 42px minmax(0,1fr) min(25vh,120px) 22px;grid-template-areas:'menu' 'tool' 'canvas' 'scope' 'status'}
+ .app.m-analysis,.app.hide-dock:not(.m-split),.app.dock-out{grid-template-rows:auto 42px minmax(0,1fr) 0 22px}
+ .app.m-split{grid-template-rows:auto 42px minmax(0,1fr) min(32vh,140px) 22px}
+ .app .menu{flex-wrap:wrap;align-content:center;gap:0;padding:2px 4px;min-height:34px}
+ .app .menu .right{display:none}.app .mbtn{min-height:30px;height:30px;padding:0 5px;font-size:11px}
+ .app>.lib,.app>.side{position:absolute;top:calc(var(--compact-menu-height, 34px) + 42px);bottom:22px;width:min(300px,calc(100% - 16px));max-width:calc(100% - 16px);z-index:26;background:var(--ground);border:1px solid var(--rule);overflow:auto}
+ .app>.lib{left:8px}.app>.side{right:8px}
+ .app>.lib:not(:focus-within),.app>.side:not(:focus-within){width:0;max-width:0;overflow:hidden;border:0;padding:0;pointer-events:none}
+ .app>.lib:focus-within,.app>.side:focus-within{pointer-events:auto}
+ .app>.lib .rsz,.app>.side .rsz{display:none}
+ .app>.scope,.app>.split-an{overflow:hidden}.app .status{gap:6px;padding:0 6px}
+ .compact-pane-controls{display:flex;gap:4px;margin-left:auto}.compact-pane-controls button{font:inherit;font-size:10px;padding:2px 6px;min-height:28px;border:1px solid var(--rule);background:var(--surface)}
+}
