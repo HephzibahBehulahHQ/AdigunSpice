@@ -1,25 +1,39 @@
 name: Notify company homepage
 on:
-  # Branch-based Pages builds emit this event; there is no checked-in deployment workflow.
+  # Legacy builds notify only in legacy mode; owned workflow runs need a successful deploy job.
   page_build:
+  workflow_run:
+    workflows: [Verified AdigunSpice Pages publication]
+    types: [completed]
+    branches: [main]
   release:
     types: [published]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  pages: read
 concurrency:
   group: notify-company-homepage
   cancel-in-progress: false
 jobs:
   notify:
-    if: >-
-      github.event_name != 'page_build' ||
-      (github.event.build.status == 'built' &&
-       github.event.repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: /scripts/public-notification-event.mjs
+          sparse-checkout-cone-mode: false
+      - name: Require an actual publication in the current Pages mode
+        id: publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/public-notification-event.mjs
       - name: Request public product refresh
+        if: steps.publication.outputs.send == 'true'
         env:
           # A GitHub App installation token or fine-grained PAT with Contents:write
           # on ONLY the corporate website repo. A product GITHUB_TOKEN cannot dispatch across repos.

@@ -1,5 +1,5 @@
-# DORMANT REVIEW PROPOSAL: this file is OUTSIDE .github/workflows and is not installed.
-# Eventual replacement of the managed legacy publisher; never activate a second publisher.
+# Guarded owned publisher: upload/deploy remain disabled while Pages Source is legacy.
+# Root coordinates the exclusive Source transition; never run a second publisher.
 name: Verified AdigunSpice Pages publication
 on:
   pull_request:
@@ -19,21 +19,22 @@ concurrency:
 jobs:
   stage:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: read
     outputs:
       publish: ${{ steps.owner.outputs.publish }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
       - name: Verify publication boundaries with isolated fixtures
-        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs
+        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs scripts/pages-publication-guard.test.mjs scripts/public-notification-event.test.mjs scripts/public-metadata-refinement.test.mjs
       - name: Stage only the reviewed hash-verified public manifest
         env:
           EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
@@ -58,16 +59,17 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = 'HephzibahBehulahHQ/AdigunSpice'
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_HEAD"
+          PUBLICATION_CURRENT_MAIN=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
           gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/adigunspice-pages.json"
-          node --input-type=module -e 'import fs from "node:fs";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/adigunspice-pages.json"));if(p.cname!=="adigunspice.hephzibahbehulah.com")throw Error("Canonical Pages domain differs");if(p.build_type!=="legacy"&&p.build_type!=="workflow")throw Error("Unknown publisher ownership");fs.appendFileSync(process.env.GITHUB_OUTPUT,"publish="+String(p.build_type==="workflow")+"\n");'
+          node scripts/pages-publication-guard.mjs "$RUNNER_TEMP/adigunspice-pages.json" "$GITHUB_REPOSITORY" "$EXPECTED_HEAD" "$PUBLICATION_CURRENT_MAIN" >> "$GITHUB_OUTPUT"
       - name: Upload only the staged public directory
         if: steps.owner.outputs.publish == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           name: github-pages-${{ github.run_id }}
           path: ${{ runner.temp }}/adigunspice-public
   deploy:
+    timeout-minutes: 10
     if: needs.stage.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: stage
     runs-on: ubuntu-24.04
@@ -89,10 +91,10 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_HEAD"
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
           test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .cname)" = adigunspice.hephzibahbehulah.com
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
         with:
           enablement: false
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
         id: deploy
         with:
           artifact_name: github-pages-${{ github.run_id }}

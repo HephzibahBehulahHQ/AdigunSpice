@@ -3,8 +3,8 @@
   "files": [
     {
       "path": ".well-known/hb-product.json",
-      "bytes": 313,
-      "sha256": "2a6693adee9a83761d81d29f4c58b61d3c962bc7b72c3c5af191131aaaf5db9d"
+      "bytes": 278,
+      "sha256": "254943c9e038285276fdd3b0afa4bf3eb2e4803649e6f9076c82038d4565f0ab"
     },
     {
       "path": "LICENSE.txt",
