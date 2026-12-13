@@ -4,7 +4,7 @@
  * linear fades, nothing scales, nothing loops. */
 (function () {
   'use strict';
-  var scrollHost = document.getElementById('landing-content') || window;
+  var scrollHost = document.getElementById('spice-reference') || document.getElementById('landing-content') || window;
   function pageY(){return scrollHost===window?window.scrollY:scrollHost.scrollTop;}
   function pageHeight(){return scrollHost===window?window.innerHeight:scrollHost.clientHeight;}
   function pageScrollHeight(){return scrollHost===window?document.documentElement.scrollHeight:scrollHost.scrollHeight;}
