@@ -35,9 +35,9 @@ before(()=>{
 });
 after(()=>fs.rmSync(directory,{recursive:true,force:true}));
 
-test('full real reviewed inventory preserves all15651 resources/12153HTML including manual/PDF/native source examples',()=>{
+test('full real reviewed inventory preserves the frozen public resources plus the account modules',()=>{
  const current=new URL('../pages-manifest.json',import.meta.url);const m=JSON.parse(fs.readFileSync(fs.existsSync(current)?current:new URL('./reviewed-pages-manifest.json',import.meta.url)));
- assert.equal(validateManifest(m),m);assert.equal(m.files.length,15651);assert.equal(m.files.filter(e=>e.path.endsWith('.html')).length,12153);
+ assert.equal(validateManifest(m),m);assert.equal(m.files.length,15651+5);for(const path of ['spice-account.mjs','spice-account-panel.mjs','spice-account-client.mjs','spice-account.css','spice-studio-entry.js'])assert.ok(m.files.some(entry=>entry.path==='assets/'+path),path);assert.equal(m.files.filter(e=>e.path.endsWith('.html')).length,12153);
  assert.ok(m.files.some(e=>e.path==='docs/BetterSPICE-User-Manual.pdf'&&e.bytes===22271509));assert.ok(m.files.some(e=>e.path==='native/README.md'));assert.ok(m.files.some(e=>e.path.endsWith('.bsc')));assert.ok(m.files.some(e=>e.path.endsWith('.wasm')));
 });
 
