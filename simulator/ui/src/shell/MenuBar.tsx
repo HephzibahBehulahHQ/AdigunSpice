@@ -108,9 +108,18 @@ export function MenuBar() {
   useLayoutEffect(() => {
     const menu = ref.current, app = menu?.closest<HTMLElement>('.app');
     if (!menu || !app) return;
-    const update = () => app.style.setProperty('--compact-menu-height', `${toCss(menu.getBoundingClientRect().height)}px`);
-    const observer = new ResizeObserver(update); observer.observe(menu); update();
-    return () => { observer.disconnect(); app.style.removeProperty('--compact-menu-height'); };
+    let pending = 0;
+    const update = () => {
+      const height = `${toCss(menu.getBoundingClientRect().height)}px`;
+      if (app.style.getPropertyValue('--compact-menu-height') !== height) app.style.setProperty('--compact-menu-height', height);
+    };
+    // Defer geometry writes beyond ResizeObserver delivery; wrapped menus must not trigger its loop guard.
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(update);
+    });
+    observer.observe(menu); update();
+    return () => { observer.disconnect(); cancelAnimationFrame(pending); app.style.removeProperty('--compact-menu-height'); };
   }, []);
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
