@@ -1,0 +1,31 @@
+name: Reviewed manual Spice Pages Source operation
+on:
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact independently reviewed current main SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pages: write
+concurrency:
+  group: adigunspice-pages-source-operator
+  cancel-in-progress: false
+jobs:
+  source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: /scripts/pages-source-operator.mjs
+          sparse-checkout-cone-mode: false
+      - name: Perform only the reviewed exclusive Pages Source operation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ inputs.expected_head }}
+        run: node scripts/pages-source-operator.mjs
