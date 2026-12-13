@@ -1,0 +1,98 @@
+# DORMANT REVIEW PROPOSAL: this file is OUTSIDE .github/workflows and is not installed.
+# Eventual replacement of the managed legacy publisher; never activate a second publisher.
+name: Verified AdigunSpice Pages publication
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      expected_head:
+        description: Exact reviewed current main SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: adigunspice-pages-publication
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.owner.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify publication boundaries with isolated fixtures
+        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs
+      - name: Stage only the reviewed hash-verified public manifest
+        env:
+          EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
+        run: node scripts/stage-public-site.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/adigunspice-public" "$EXPECTED_HEAD" > "$RUNNER_TEMP/adigunspice-stage-receipt.json"
+      - name: Serve the stage without manifest or private-path filtering
+        run: node scripts/generic-staged-server.mjs "$RUNNER_TEMP/adigunspice-public" 3001 > "$RUNNER_TEMP/adigunspice-staged-server.log" 2>&1 &
+      - name: Independently verify every staged path/hash and actual private404 responses
+        run: node scripts/verify-staged-site.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/adigunspice-public" "$GITHUB_SHA" http://127.0.0.1:3001/ > "$RUNNER_TEMP/adigunspice-boundary-receipt.json"
+      - name: Install existing native browser-test dependencies in the runner
+        run: npm --prefix simulator/ui ci
+      - name: Verify the unchanged real native engine and four-language layouts
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          ADIGUN_TEST_URL: http://127.0.0.1:3001
+        run: node scripts/fixed-native-browser-check.mjs
+      - name: Verify that this is the sole configured publisher before upload
+        id: owner
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'HephzibahBehulahHQ/AdigunSpice'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_HEAD"
+          gh api "repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/adigunspice-pages.json"
+          node --input-type=module -e 'import fs from "node:fs";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/adigunspice-pages.json"));if(p.cname!=="adigunspice.hephzibahbehulah.com")throw Error("Canonical Pages domain differs");if(p.build_type!=="legacy"&&p.build_type!=="workflow")throw Error("Unknown publisher ownership");fs.appendFileSync(process.env.GITHUB_OUTPUT,"publish="+String(p.build_type==="workflow")+"\n");'
+      - name: Upload only the staged public directory
+        if: steps.owner.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_id }}
+          path: ${{ runner.temp }}/adigunspice-public
+  deploy:
+    if: needs.stage.outputs.publish == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: stage
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Recheck source and exclusive workflow publisher ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = 'HephzibahBehulahHQ/AdigunSpice'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_HEAD"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = workflow
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .cname)" = adigunspice.hephzibahbehulah.com
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - uses: actions/deploy-pages@v4
+        id: deploy
+        with:
+          artifact_name: github-pages-${{ github.run_id }}
