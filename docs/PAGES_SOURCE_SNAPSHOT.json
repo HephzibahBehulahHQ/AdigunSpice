@@ -2,10 +2,10 @@
   "repository": "HephzibahBehulahHQ/AdigunSpice",
   "snapshotMain": "62028d18a018176a0cb66ddb5b5e9cbe2bd7f48c",
   "nativeSourceCommit": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
-  "publicManifestSHA256": "13bc1bcf97466371b1aac58240562f01e05bf270ee7ea9bfd4b2e0538d0b5030",
+  "publicManifestSHA256": "38273672ab1a321cc6f05a5fedba15ca1f57c22c95db569b810c7fb2960f5d3f",
   "publicFiles": 15651,
   "publicHTML": 12153,
-  "publicBytes": 248242955,
+  "publicBytes": 248242920,
   "extraSHA256": {
     "release.json": "91985e2a8ce777b6dc82d70e4cc5cc870c9e4d6f57624054724f06b51de4577a",
     "CNAME": "4b2443430e129f5d530fc06ab0f67a06789576dc771d9cb38c93f73a58835ff5",
@@ -23,5 +23,31 @@
   },
   "lastVerifiedPublisher": 49061225842,
   "settingsChangedByThisPR": false,
-  "RESTWriteCapability": "Not tested or denied by this PR; root owns capability inspection and exclusive publisher transition."
+  "RESTWriteCapability": "Not tested or denied by this PR; root owns capability inspection and exclusive publisher transition.",
+  "approvedMetadataRefinement": {
+    "baseMain": "9901d1ea32c73cd9677717263c9a4644dd6e6746",
+    "beforeEntry": {
+      "path": ".well-known/hb-product.json",
+      "bytes": 313,
+      "sha256": "2a6693adee9a83761d81d29f4c58b61d3c962bc7b72c3c5af191131aaaf5db9d"
+    },
+    "beforeDocument": {
+      "version": 1,
+      "name": "Adigun Spice",
+      "description": "Native SPICE schematic editor, Rust/WebAssembly simulation and local netlist export. Hosted account and cloud services are not configured.",
+      "division": "Elektroniker",
+      "status": "published",
+      "url": "https://adigunspice.hephzibahbehulah.com/"
+    },
+    "afterDocument": {
+      "version": 1,
+      "name": "Adigun Spice",
+      "description": "Build circuit schematics, simulate with SPICE, inspect waveforms, and save or export your work locally.",
+      "division": "Elektroniker",
+      "status": "published",
+      "url": "https://adigunspice.hephzibahbehulah.com/"
+    },
+    "rollbackSnapshot": "docs/PAGES_SOURCE_SNAPSHOT_BEFORE_METADATA.json",
+    "scope": "Only the public capability description and its hash/length entry change. Native source/artifacts, CNAME/release/nojekyll and configuration snapshot are unchanged."
+  }
 }
