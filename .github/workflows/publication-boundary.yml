@@ -1,0 +1,44 @@
+name: Validate Spice public artifact boundary
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: spice-public-boundary-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test staging, independent inventory and unfiltered static serving
+        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs
+      - name: Add local private canaries to the runner checkout
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";import path from "node:path";for(const p of ["server/ci-private-canary.txt","supabase/ci-private-canary.sql","docs/account-operator-canary.md",".github/ci-private-canary.yml","accountdraft/canary.txt","scripts/ci-private-canary.mjs"]){if(fs.existsSync(p))throw Error("Canary path already exists");fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,"LOCAL PRIVATE STAGING CANARY — NEVER PUBLISH\n");}'
+      - name: Stage the complete real public manifest without rebuilding native assets
+        run: node scripts/stage-public-site.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/spice-public" "$GITHUB_SHA" > "$RUNNER_TEMP/spice-stage-receipt.json"
+      - name: Serve every staged file through a generic loopback server
+        run: node scripts/generic-staged-server.mjs "$RUNNER_TEMP/spice-public" 3001 > "$RUNNER_TEMP/spice-staged-server.log" 2>&1 &
+      - name: Independently verify every staged hash and actual private404/public200 responses
+        run: node scripts/verify-staged-site.mjs "$GITHUB_WORKSPACE" "$RUNNER_TEMP/spice-public" "$GITHUB_SHA" http://127.0.0.1:3001/ > "$RUNNER_TEMP/spice-boundary-receipt.json"
+      - name: Install existing native browser-test dependencies only in the runner
+        run: npm --prefix simulator/ui ci
+      - name: Verify the real compiled native engine and four-language layouts from the staged site
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          ADIGUN_TEST_URL: http://127.0.0.1:3001
+        run: node scripts/fixed-native-browser-check.mjs
+      - name: Record the bounded staging evidence
+        run: |
+          cat "$RUNNER_TEMP/spice-stage-receipt.json"
+          cat "$RUNNER_TEMP/spice-boundary-receipt.json"
+# This workflow deliberately has no Pages permissions, upload or deployment steps.
+# The existing managed legacy publisher remains the only publisher.

@@ -2,23 +2,23 @@
 
 Updated 13 December 2026. This is the sole current status. `HANDOFF.md` is the resume entrypoint and `docs/HB_ACCEPTANCE.md` is the acceptance contract.
 
-## Current scoped fixed-viewport/native-media increment — preparation only
+## Verified native release and current publication-boundary checkpoint
 
-The owner explicitly resumed Spice within the21-product scope on13December2026. Fresh reviewed main is57c78363ef640da0592c73f5720960b79ef7af5f; its actual published source remains ef908d3f8231efefde24d1a03e4ca754469c7f37 until this increment passes and is merged. Existing service work in draftPR3 remains unmounted and is not merged by this increment.
+The owner resumed Spice within the21-product scope. Native PR13 merged at62028d18a018176a0cb66ddb5b5e9cbe2bd7f48c. Its verified prepared artifact is2a05a44bd37a833efbcf191f926b2c215a0fabfd, built from1f2be5f1e8470e353b1ff1f21ededae9a78ca420. All exact PR source/security checks, sole Pages publisher49061225842 and post-merge CodeQL49061225906 passed.
 
-Independent actual Chrome/WebKit baseline checks confirmed native Rust/WASM divider2.5V and3.3333333333333335V after changing the real resistor, common4-language menus, real manual search and mounted landing/Studio return. Native phone/short layouts were clipped by the original desktop grid; the default reference panel also scrolled14187px at1440x900. Candidate presentation retains native engines/models/formats but bounds the workspace and opens its original Library/Inspector on focus using translated native controls. Corporate header/footer rows and footer brand/License access remain owned and reachable.
+Actual production Chromium and WebKit each passed20native four-language/viewport combinations and20free-lesson layouts, real Rust/WASM2.5→3.333V calculations, original Library/Inspector access, mounted document return, real SPICE export, full16.5s native film/6English cues/seek/download,44px Studio utilities,15footer targets and language/theme reload persistence, with no page errors. Strict-TLS comparison matched108actual production files/12,455,154bytes to the prepared publication, including logo, native JS/CSS/WASM and media. The original full native recording and its hashes/provenance are in docs/MEDIA_PROVENANCE.md. The complete original reference site remains under Explore with translated availability context. Full specialist/public/manual/media four-language coverage and the final service/platform/licence contract remain OPEN.
 
-The free default lesson uses an actual complete1280x720 native cursor workflow recording, real2.5/3.333V operating points and actualSPICE export. Two real native files are opened; no Inspector edit, physical hardware, account or hosted-service claim is made. Source hashes/provenance are in docs/MEDIA_PROVENANCE.md. The entire original public site remains under the explicit Explore view and its original owned navigation/routes; no captured resource or device definition is removed. New lesson/common interface supports en/de/yo/pcm; full specialist/public/manual/media language coverage below remains OPEN.
+The next authorized increment is CI-only website publication-boundary validation. Current Pages ownership is legacy/main/root and its managed uploader archives repository pathdot; known backend/operator source URLs currently return exact-source200. The active validation workflow has only contents:read, no Pages upload/deploy or settings mutation. It stages the complete real15,651-file manifest only on the runner, independently checks every staged path/hash, probes genuine private404 through an unfiltered generic loopback server, and runs the unchanged compiled native browser check. Its dormant deployment proposal remains outside.github/workflows. No native/public assets, CNAME, Pages Source, DNS, provider or account service are changed by this checkpoint. See docs/WEBSITE_PUBLICATION_BOUNDARY.md and the frozen source/configuration snapshot; actual website exclusion is NOT yet established.
 
-Source/type/full native build/tests/browser and Pages-artifact preparation run in a scoped workflow adapted from the previously authorised native preparation path. It prepares only the reviewed branch. The existing main/root GitHub Pages publisher remains the sole production path; no alternate deploy, route, domain, visibility, account/provider write or paid/AI service is added. Initial02c999 source/type and all31tests passed; full Rust/WASM build, all31built tests and399663local-link checks passed. The rebuilt browser correctly blocked preparation on a3px lesson overflow at568×320. The follow-up reduces vertical lesson padding by4px and preserves the strict no-scroll assertion. It also adds a persistent four-language upstream-reference/unavailable-services notice to Explore and captured page families. Final exact candidate and live receipts remain pending; do not claim this source checkpoint is deployed.
+Accounts/server trial/cloud/BOT and hosted services stay unconfigured. The owner selected existing fqcb infrastructure with a separately owned Spice namespace; this is not an instruction to inherit another product's runtime, credentials or account schema. Fresh Spice-only presence/history/source/install review and an exclusive reviewed publisher transition are required before any backend/source-account PR or activation. No new paid project or AI service is assumed.
 
-## Ownership and pause
+## Earlier pause and current owner scope
 
-The owner paused this agent's Spice development to start **AdigunPanel Master in its separate repository**. This handoff is authorized for merge/publication. Spice is not complete. A receiving agent can resume the outstanding work here; do not connect either product to the other's runtime, users, providers, secrets, database, builds or deployment.
+An earlier owner pause moved work to AdigunPanel Master in its separate repository. The later explicit owner resumption now authorizes the scoped Spice work above. Full Spice acceptance remains incomplete; neither product may connect to the other's runtime, users, credentials, database, builds or deployment.
 
 The owner's latest Spice priority is **complete language coverage**, ahead of account integration. A dropdown or a translated menu alone does not establish four complete languages. Preserve all owner corrections below.
 
-## Verified published baseline
+## Historical published baseline before PR13
 
 - Site: https://adigunspice.hephzibahbehulah.com/ ; Studio: /#studio.
 - Language-only PR #11: https://github.com/HephzibahBehulahHQ/AdigunSpice/pull/11 . Merge: `c8e6a3c64d84fd3faacc47bf08b34f847f5c07c9`.
@@ -45,7 +45,7 @@ The owner's latest Spice priority is **complete language coverage**, ahead of ac
 
 ## Unfinished independent services — keep disabled
 
-Draft PR #3 remains open: https://github.com/HephzibahBehulahHQ/AdigunSpice/pull/3 . Work branch: `feat/adigunspice-foundation`; remote checkpoint before handoff: `fc030e21ef5cfc7a67b6e1059c9f08880f21b03e`.
+Draft PR #3 remains open: https://github.com/HephzibahBehulahHQ/AdigunSpice/pull/3 . Work branch: `feat/adigunspice-foundation`; fresh read-only draft checkpoint: `edbff43735a2d877cfb2e74ad4c2649866bc03c1` (historical handoff was fc030e21ef5cfc7a67b6e1059c9f08880f21b03e).
 
 - Account modules are unmounted. Local lifecycle validates replies, starts a guest request only at Studio entry, charges latency, prevents lease extension and fences stale responses/completions. IndexedDB installation identity passed eight-tab/reload/failure tests.
 - Backend draft migrations 001–003 implement product membership, guest leases, UI-session lookup/revocation and challenge cancellation/completion under one row lock. Account mutation and session issuance are atomic; cancellation revokes credentials from delayed HTTP replies. Local cryptographic/provider fixtures and PostgreSQL WASM/pgcrypto role/expiry/replay/cancellation/rollback checks passed. Latest combined product suite: 49 passing tests at the datasheet checkpoint.
