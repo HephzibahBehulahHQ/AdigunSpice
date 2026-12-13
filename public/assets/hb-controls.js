@@ -32,6 +32,7 @@ const words={
  'Company & contact':['Unternehmen & Kontakt','Ilé-iṣẹ́ àti ìbánisọ̀rọ̀','Company & contact'],
  'Source':['Quellcode','Kóòdù orísun','Source'], 'License':['Lizenz','Ìwé àṣẹ','License'],
 };
+Object.assign(words,{"Reference pages also describe upstream features. Here you can edit, simulate and export local circuits. Account/server trial, BOT, cloud, hosted share/MCP/report and desktop packages are not configured.": ["Referenzseiten beschreiben auch Funktionen des Originals. Hier kannst du lokale Schaltungen bearbeiten, simulieren und exportieren. Konto/Server-Testzugang, BOT, Cloud, gehostete Freigabe/MCP/Berichte und Desktop-Pakete sind nicht eingerichtet.", "Àwọn ojú ewé ìtọ́kasí tún ṣàpèjúwe àwọn iṣẹ́ orísun. Níhìn-ín o lè ṣàtúnṣe, ṣàdánwò àti gbé ìyíká abẹ́lé jáde. Àkọọ́lẹ̀/ìgbà àlejò olupin, BOT, cloud, share/MCP/report àti desktop package kò tíì ṣètò.", "Reference pages still describe upstream features. Here you fit edit, simulate and export local circuits. Account/server trial, BOT, cloud, hosted share/MCP/report and desktop packages never dey configured."]});
 let locale='en',preferredTheme=null;
 try {const saved=localStorage.getItem('adigunspice.locale');if(Object.hasOwn(LANGUAGES,saved))locale=saved;preferredTheme=localStorage.getItem('adigunspice.theme');} catch {}
 const themeNames=['dark','graphite','slate','gray','light'];
@@ -71,7 +72,7 @@ function native(action,value){if(!frame?.contentWindow||!frame.getAttribute('src
 function applyTheme(id,send=true){if(!themeNames.includes(id))return;preferredTheme=id;persist('theme',id);document.documentElement.dataset.theme=['light','gray'].includes(id)?'light':'dark';document.documentElement.dataset.hbTheme=id;if(send)native('theme',id);}
 function translatedShell(){
  document.documentElement.lang=locale;window.dispatchEvent(new CustomEvent('adigunspice:locale',{detail:locale}));
- for(const root of document.querySelectorAll('.foundation-header,.foundation-footer,.product-nav')){
+ for(const root of document.querySelectorAll('.foundation-header,.foundation-footer,.product-nav,.spice-reference-note')){
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
    const node=walker.currentNode;if(node.parentElement.closest('.hb-utilities'))continue;

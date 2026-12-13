@@ -3,6 +3,9 @@ on:
   push:
     branches: [work/spice-fixed-native-layout]
   pull_request:
+concurrency:
+  group: spice-native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
