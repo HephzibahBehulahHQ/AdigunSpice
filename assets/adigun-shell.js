@@ -3,7 +3,7 @@ const pageTitle = document.title;
 const studio = document.querySelector('#studio-content');
 const landing = document.querySelector('#landing-content');
 const frame = document.querySelector('#native-studio');
-const nativeBuild = '43a497ce37';
+const nativeBuild = '1f2be5f1e8';
 function route() {
   closeProductNavigation();
   const active = location.hash === '#studio';

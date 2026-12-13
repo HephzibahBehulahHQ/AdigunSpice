@@ -1,0 +1,1 @@
+import{S as e,_ as t,l as n}from"./commands-C6NxaMcz.js";import{i as r}from"./ModelDialog-D6hxsqAI.js";export{n as getCommand,r as openModelDialog,t as register,e as runCommand};
