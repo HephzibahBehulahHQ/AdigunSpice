@@ -1,6 +1,6 @@
 import { t, commandLabel } from '@/i18n';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { openMenu, viewMode, docTitle, docSaved, followAI, agentSeen, type ViewMode } from '@/state/ui';
+import { openMenu, viewMode, docTitle, docSaved, followAI, agentSeen, showPane, type ViewMode } from '@/state/ui';
 import { commandsVersion, menuCommands, type Command } from './commands';
 import { Wordmark } from './icons';
 import { UpdatePill } from './Updates';
@@ -105,6 +105,22 @@ const MODES: [ViewMode, string][] = [['schematic', 'Schematic'], ['analysis', 'A
 
 export function MenuBar() {
   const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const menu = ref.current, app = menu?.closest<HTMLElement>('.app');
+    if (!menu || !app) return;
+    let pending = 0;
+    const update = () => {
+      const height = `${toCss(menu.getBoundingClientRect().height)}px`;
+      if (app.style.getPropertyValue('--compact-menu-height') !== height) app.style.setProperty('--compact-menu-height', height);
+    };
+    // Defer geometry writes beyond ResizeObserver delivery; wrapped menus must not trigger its loop guard.
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(update);
+    });
+    observer.observe(menu); update();
+    return () => { observer.disconnect(); cancelAnimationFrame(pending); app.style.removeProperty('--compact-menu-height'); };
+  }, []);
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
       if (!openMenu.value) return;
@@ -113,6 +129,9 @@ export function MenuBar() {
     };
     // keyboard: ↑ ↓ move between entries, ← → switch menus, Enter runs (native button click)
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && window.matchMedia('(max-width:720px), (max-height:420px)').matches && document.activeElement?.closest('.app > .lib, .app > .side')) {
+        document.querySelector<HTMLButtonElement>('.compact-pane-controls button:last-child')?.focus();
+      }
       const m = openMenu.value;
       if (!m || !MENUS.includes(m as typeof MENUS[number])) return;
       // fly-outs: → or Enter on a "▸" row opens it and moves in, ← goes back to its row; ↑ ↓ stay inside the open one
@@ -153,6 +172,15 @@ export function MenuBar() {
     <nav class="menu" ref={ref} aria-label={t("Main menu")}>
       <div class="mark"><Wordmark height={20} /></div>
       {MENUS.map(m => <Menu key={m} name={m} />)}
+      <div class="compact-pane-controls" role="group" aria-label={t("View")}>
+        <button type="button" aria-label={t("Library")} title={t("Library")} onClick={() => {
+          showPane('lib'); requestAnimationFrame(() => { const pane = document.querySelector<HTMLElement>('.app > .lib'); if (pane) { pane.tabIndex = -1; pane.focus(); } });
+        }}>▦</button>
+        <button type="button" aria-label={t("Inspector")} title={t("Inspector")} onClick={() => {
+          showPane('side'); requestAnimationFrame(() => { const pane = document.querySelector<HTMLElement>('.app > .side'); if (pane) { pane.tabIndex = -1; pane.focus(); } });
+        }}>ⓘ</button>
+        <button type="button" aria-label={t("Close")} title={t("Close")} onClick={event => event.currentTarget.focus()}>×</button>
+      </div>
       <div class="right">
         <UpdatePill />
         {agentSeen.value && <button class={'follow-ai' + (followAI.value ? ' on' : '')} aria-pressed={followAI.value} title="Follow AI: your view follows an AI agent while it works (Ctrl+Shift+F)"

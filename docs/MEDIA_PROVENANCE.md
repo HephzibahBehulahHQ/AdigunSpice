@@ -1,0 +1,11 @@
+# Genuine Adigun Spice native workflow
+
+Source capture: actual https://adigunspice.hephzibahbehulah.com/#studio, published Rust/WASM source ef908d3f8231efefde24d1a03e4ca754469c7f37 (repository main57c78363ef640da0592c73f5720960b79ef7af5f). Native engine and ideal-device definitions are retained in the responsive increment.
+
+The16.5-second1280x720 recording uses the complete browser viewport, including corporate header/five brands, native controls/canvas/results and footer. WebKit screenshots were streamed directly to installed ffmpeg/H264 at10fps; no cropped or reconstructed UI frames. A yellow pointer follows actual browser mouse events. Subtitle times use encoded frame counts, not fabricated narration or playback timing claims.
+
+Actual native File/Open chooser imports a prepared5V native circuit with two1kohm resistors. Actual Analysis/Operating point returns2.5V. A second real circuit file with R2=2kohm is opened; native analysis returns3.3333333333333335V. File/Export SPICE netlist downloads the actual114-byte output, SHA256434bf836e79d3cbf5b834fd6a26468b8926f7b2982ebffdb5f9d46de860362d3. It contains V1 DC5, R1 1e3 and R2 2e3. The film does not claim that the second resistor was edited through Inspector; two native files are opened.
+
+MP4 public/assets/demo/adigunspice-native-workflow-97a277a847c7.mp4 SHA25697a277a847c7fc7bbbb1b168a926e0345a42a0b84d974fff618b75427477bb47,577485bytes. Poster adigunspice-native-workflow-e042c2142122.jpg SHA256e042c214212242d940e2bdee01f5353717ef5cbc0453d6eb2b95cb510bd251b6,78852bytes. Six aligned English cues adigunspice-native-workflow-11949c674c86.en.vtt SHA25611949c674c8691d04d32b0e58f03c7861025477973ca277819307f6b5d1b1674,585bytes. Source capture/control/decoded-frame/export receipts are in the isolated product handoff.
+
+This ideal passive-device example demonstrates native numerical comparison and a useful local export. No physical hardware, account, server trial, cloud, BOT, share/MCP/report service or paid licence is implied. Existing cropped upstream hero clips remain source reference material inside the complete Explore view; they are not this new full-viewport product recording. Original attribution, AGPLv3/Commons Clause and vendor-model notices remain unchanged; no paid replica is licensed by this recording.

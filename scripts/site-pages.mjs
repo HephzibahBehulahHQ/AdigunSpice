@@ -57,7 +57,7 @@ export function adaptPage(source,pathname,inventory,chrome=corporateChrome()) {
   html=html.replace('</head>','<link rel="stylesheet" href="/assets/company-chrome.css"><link rel="stylesheet" href="/assets/adigun-shell.css"></head>');
   const match=html.match(/<body([^>]*)>([\s\S]*)<\/body>/i);
   if(!match)throw new Error('No body at '+pathname);
-  const page=`<body${match[1]}><div class="product-shell">${chrome.header}<div id="landing-content">${match[2]}</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section>${chrome.footer}</div><script src="/assets/adigun-shell.js" type="module"></script></body>`;
+  const page=`<body${match[1]}><div class="product-shell">${chrome.header}<div id="landing-content"><aside class="spice-reference-note">Reference pages also describe upstream features. Here you can edit, simulate and export local circuits. Account/server trial, BOT, cloud, hosted share/MCP/report and desktop packages are not configured.</aside>${match[2]}</div><section id="studio-content" aria-label="Native circuit Studio" hidden><iframe id="native-studio" title="Adigun Spice native circuit Studio" allow="clipboard-read; clipboard-write; fullscreen"></iframe></section>${chrome.footer}</div><script src="/assets/adigun-shell.js" type="module"></script></body>`;
   return html.replace(match[0],page);
 }
 export function assembleSite(outDir) {

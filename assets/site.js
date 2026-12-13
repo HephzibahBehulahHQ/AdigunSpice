@@ -2,7 +2,7 @@
  * Motion follows ConBat MOTION.md: 150 / 300 / 500 / 1200 ms, ease-move for moves, linear fades, nothing scales. */
 (function () {
   'use strict';
-  var scrollHost = document.getElementById('landing-content') || window;
+  var scrollHost = document.getElementById('spice-reference') || document.getElementById('landing-content') || window;
   function pageY(){return scrollHost===window?window.scrollY:scrollHost.scrollTop;}
   function pageHeight(){return scrollHost===window?window.innerHeight:scrollHost.clientHeight;}
   function pageScrollHeight(){return scrollHost===window?document.documentElement.scrollHeight:scrollHost.scrollHeight;}

@@ -2,6 +2,16 @@
 
 Updated 13 December 2026. This is the sole current status. `HANDOFF.md` is the resume entrypoint and `docs/HB_ACCEPTANCE.md` is the acceptance contract.
 
+## Current scoped fixed-viewport/native-media increment — preparation only
+
+The owner explicitly resumed Spice within the21-product scope on13December2026. Fresh reviewed main is57c78363ef640da0592c73f5720960b79ef7af5f; its actual published source remains ef908d3f8231efefde24d1a03e4ca754469c7f37 until this increment passes and is merged. Existing service work in draftPR3 remains unmounted and is not merged by this increment.
+
+Independent actual Chrome/WebKit baseline checks confirmed native Rust/WASM divider2.5V and3.3333333333333335V after changing the real resistor, common4-language menus, real manual search and mounted landing/Studio return. Native phone/short layouts were clipped by the original desktop grid; the default reference panel also scrolled14187px at1440x900. Candidate presentation retains native engines/models/formats but bounds the workspace and opens its original Library/Inspector on focus using translated native controls. Corporate header/footer rows and footer brand/License access remain owned and reachable.
+
+The free default lesson uses an actual complete1280x720 native cursor workflow recording, real2.5/3.333V operating points and actualSPICE export. Two real native files are opened; no Inspector edit, physical hardware, account or hosted-service claim is made. Source hashes/provenance are in docs/MEDIA_PROVENANCE.md. The entire original public site remains under the explicit Explore view and its original owned navigation/routes; no captured resource or device definition is removed. New lesson/common interface supports en/de/yo/pcm; full specialist/public/manual/media language coverage below remains OPEN.
+
+Source/type/full native build/tests/browser and Pages-artifact preparation run in a scoped workflow adapted from the previously authorised native preparation path. It prepares only the reviewed branch. The existing main/root GitHub Pages publisher remains the sole production path; no alternate deploy, route, domain, visibility, account/provider write or paid/AI service is added. Initial02c999 source/type and all31tests passed; full Rust/WASM build, all31built tests and399663local-link checks passed. The rebuilt browser correctly blocked preparation on a3px lesson overflow at568×320. The follow-up reduces vertical lesson padding by4px and preserves the strict no-scroll assertion. It also adds a persistent four-language upstream-reference/unavailable-services notice to Explore and captured page families. Final exact candidate and live receipts remain pending; do not claim this source checkpoint is deployed.
+
 ## Ownership and pause
 
 The owner paused this agent's Spice development to start **AdigunPanel Master in its separate repository**. This handoff is authorized for merge/publication. Spice is not complete. A receiving agent can resume the outstanding work here; do not connect either product to the other's runtime, users, providers, secrets, database, builds or deployment.
@@ -52,3 +62,5 @@ Use a new scoped branch/PR for further work. Read AGENTS.md and the acceptance c
 Local ports/profiles/toolchains and expired CLI credentials from an earlier executor are not project dependencies. On this executor, 3002/3003 have served separate release/feature artifacts; never infer a running server contains the latest source. Browser HTTPS tests used only a temporary process-scoped pin for the environment proxy CA, not persistent trust changes. Use a fresh trusted setup on another executor.
 
 The existing main/root Pages publishing path and CNAME must be preserved. Temporary artifact-preparation workflows were removed after use. Validate the final candidate and actual live URL for each authorized release. Full acceptance remains open.
+
+The broader actual WebKit four-language20-native-viewport preview found a ResizeObserver delivery warning. The product-owned menu height observer now schedules geometry writes outside observer delivery and skips unchanged values; all original engine/model sources remain untouched. The rebuilt CI gate now checks all4languages×5native viewports. This follow-up requires a fresh exact prepared artifact/PR/security/browser/live verification; earlier responsive evidence does not close this warning gate.
