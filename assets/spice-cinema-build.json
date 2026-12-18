@@ -1,0 +1,8 @@
+{
+  "product": "AdigunSpice",
+  "frontendSource": "0805c2898363729ac981133ad07582cfe6d0dfc8",
+  "nativeSource": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
+  "nativeEngine": "native/assets/bs_wasm_bg-D05R1D5Z.wasm",
+  "nativeSHA256": "a47dd59e31aa1a2c543914dab2163d091e323aeef70b4382e09c09befb96ac9a",
+  "scope": "Cinematic frontend/media only; original native engine, Studio/account entry guards and all existing public resources retained"
+}
