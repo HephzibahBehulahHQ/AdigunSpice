@@ -1,0 +1,82 @@
+{
+  "title": "A Electrician is Working while Checking in Magnifying Glass",
+  "creator": "kaboompics",
+  "creatorPage": "https://www.pexels.com/@karola-g/",
+  "sourcePage": "https://www.pexels.com/video/a-electrician-is-working-while-checking-in-magnifying-glass-7314028/",
+  "license": "Pexels License (free stock; not Creative Commons)",
+  "licenseURL": "https://www.pexels.com/license/",
+  "sourceURL": "https://videos.pexels.com/video-files/7314028/7314028-hd_2048_1080_25fps.mp4",
+  "sourceSHA256": "c28b452f3cbae503c3c56ca65ef75936ad9d7d2f64b670527dd50aefb49d5aaf",
+  "adaptation": {
+    "startSeconds": 1,
+    "durationSeconds": 8,
+    "operations": "Silent full-source-frame2048x1080 H264/VP9 excerpt, no padding/crop/interpolation/generated content or soundtrack.",
+    "audio": "Removed; no soundtrack rights assumed."
+  },
+  "purpose": "Real component/circuit assembly and physical board traces for atmosphere; not a claim of manufacturing, hardware control, physical measurement or simulation model coverage.",
+  "review": "Source footage and derivatives reviewed by ROOT; AdigunSpice composed entrance pending actual desktop/phone review.",
+  "files": [
+    {
+      "path": "components-7314028.mp4",
+      "bytes": 1299230,
+      "sha256": "cf5f0a4121678ab2a0ecf08da355c425e85fea35869a526778de0a7a614f91b3",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 2048,
+            "height": 1080,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    {
+      "path": "components-7314028.webm",
+      "bytes": 674857,
+      "sha256": "06d96f0d768fb770d6397b2fc200028f06cf49c4b9ff148230fdddd8a602e28d",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 2048,
+            "height": 1080,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "8.000000"
+        }
+      }
+    },
+    {
+      "path": "components-7314028.jpg",
+      "bytes": 78035,
+      "sha256": "70bb35299772c2131cbaf5d6d8138e0f280169f4c748ae2d83081b9f242d265f",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mjpeg",
+            "width": 2048,
+            "height": 1080,
+            "avg_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "0.040000"
+        }
+      }
+    }
+  ],
+  "product": "AdigunSpice",
+  "independence": "These bytes are independently bundled in this repository; no external product runtime or build dependency."
+}
