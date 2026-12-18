@@ -2724,27 +2724,27 @@
     {
       "path": "assets/spice-cinema-build.json",
       "bytes": 443,
-      "sha256": "13b3b87f0b6b5d9c4cbe86fd46a30072c248c267ae8fe5ebd2911197fd161375"
+      "sha256": "9019ec94523ff9bd54967a90df951ce0befa7be61d529ca83e426f6303e160e0"
     },
     {
-      "path": "assets/spice-cinema.0bb10bd98765.js",
-      "bytes": 17579,
-      "sha256": "0bb10bd987659b9ded8c5347c632caf674d1d6dd9eb8a1d312f09ca096c8324b"
+      "path": "assets/spice-cinema.30807dbc72de.css",
+      "bytes": 6290,
+      "sha256": "30807dbc72de4051f2c8cb74952f0aa9eb07be3959329a0341eca476f3e20f6a"
     },
     {
-      "path": "assets/spice-cinema.71dcac6b0cf1.css",
-      "bytes": 6158,
-      "sha256": "71dcac6b0cf11fc3ca9aa89d1603eae8a28ba57db1f42ba29526916328427c85"
+      "path": "assets/spice-cinema.6041377d2395.js",
+      "bytes": 18184,
+      "sha256": "6041377d2395a0d48c722066c05a949c9f80f50bfa7972c9203b30433aff456e"
     },
     {
       "path": "assets/spice-cinema.css",
-      "bytes": 6158,
-      "sha256": "71dcac6b0cf11fc3ca9aa89d1603eae8a28ba57db1f42ba29526916328427c85"
+      "bytes": 6290,
+      "sha256": "30807dbc72de4051f2c8cb74952f0aa9eb07be3959329a0341eca476f3e20f6a"
     },
     {
       "path": "assets/spice-cinema.js",
-      "bytes": 17579,
-      "sha256": "0bb10bd987659b9ded8c5347c632caf674d1d6dd9eb8a1d312f09ca096c8324b"
+      "bytes": 18184,
+      "sha256": "6041377d2395a0d48c722066c05a949c9f80f50bfa7972c9203b30433aff456e"
     },
     {
       "path": "assets/spice-studio-entry.js",
@@ -2974,7 +2974,7 @@
     {
       "path": "index.html",
       "bytes": 151032,
-      "sha256": "74d0a2d82f87b0996f099ab6998bb7ad900ba4220c4d35200bfd4581534a86ae"
+      "sha256": "4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab"
     },
     {
       "path": "kicad-simulation/index.html",
