@@ -1,3 +1,4 @@
+import {restoreReviewedCinema,manifestDigest} from './cinematic-review-inventory.mjs';
 // Independent inventory/hash and actual generic-loopback privacy checks; never a publisher.
 import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -9,10 +10,17 @@ export function verifyEntries(stage,entries){
  let bytes=0;for(const e of entries){const got=fileHash(path.join(stage,e.path));if(got.bytes!==e.bytes||got.sha256!==e.sha256)throw Error('Staged hash mismatch: '+e.path);bytes+=got.bytes;}
  return{files:actual.length,bytes};
 }
+export function verifyReviewedManifest(manifestBytes,snapshot,review){
+ const manifest=JSON.parse(manifestBytes);if(manifest.sourceCommit!==snapshot.nativeSourceCommit)throw Error('Approved native/public manifest changed');
+ if(digest(manifestBytes)===snapshot.publicManifestSHA256)return manifest;
+ if(!review||digest(manifestBytes)!==review.afterManifestSHA256)throw Error('Approved native/public manifest changed');
+ const historical=restoreReviewedCinema(manifest,review);if(manifestDigest(historical)!==snapshot.publicManifestSHA256)throw Error('Historical approved manifest changed');
+ return manifest; // Actual CURRENT entries still drive every staged hash, inventory and private404 check.
+}
 export async function verifyStagedSite(root,stage,head,base){
  if(execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim()!==head)throw Error('Stale checkout');
  const manifestBytes=fs.readFileSync(path.join(root,'pages-manifest.json')),m=JSON.parse(manifestBytes),snapshot=JSON.parse(fs.readFileSync(path.join(root,'docs/PAGES_SOURCE_SNAPSHOT.json')));
- if(digest(manifestBytes)!==snapshot.publicManifestSHA256||m.sourceCommit!==snapshot.nativeSourceCommit)throw Error('Approved native/public manifest changed');
+ const reviewPath=path.join(root,'docs/CINEMATIC_PUBLIC_REVIEW.json');verifyReviewedManifest(manifestBytes,snapshot,fs.existsSync(reviewPath)?JSON.parse(fs.readFileSync(reviewPath)):undefined);
  for(const name of ['release.json','CNAME','.nojekyll'])if(digest(fs.readFileSync(path.join(root,name)))!==snapshot.extraSHA256[name])throw Error('Approved publication metadata changed');
  const entries=[...m.files,...['release.json','CNAME','.nojekyll'].map(name=>{const b=fs.readFileSync(path.join(root,name));return{path:name,bytes:b.length,sha256:digest(b)};})];
  const checked=verifyEntries(stage,entries);const bytes=checked.bytes;

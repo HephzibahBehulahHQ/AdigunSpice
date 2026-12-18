@@ -1,0 +1,100 @@
+{
+  "bsc": 1,
+  "name": "AdigunSpice native divider lesson",
+  "sim": {
+    "dt": 1e-06,
+    "speed": 0.001,
+    "vRange": 10,
+    "start": "rest"
+  },
+  "parts": [
+    {
+      "id": "V1",
+      "type": "vdc",
+      "pins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "p": {
+        "v": 5
+      }
+    },
+    {
+      "id": "R1",
+      "type": "res",
+      "pins": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "p": {
+        "r": 1000
+      }
+    },
+    {
+      "id": "R2",
+      "type": "res",
+      "pins": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "p": {
+        "r": 2000
+      }
+    },
+    {
+      "id": "GND1",
+      "type": "gnd",
+      "pins": [
+        [
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "wires": [
+    [
+      0,
+      4,
+      8,
+      4
+    ]
+  ],
+  "labels": [
+    {
+      "name": "OUT",
+      "at": [
+        8,
+        0
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "label": "V OUT",
+      "kind": "v",
+      "at": [
+        8,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "product": "AdigunSpice",
+  "kind": "Silent VP9 compatibility derivative of existing native product recording",
+  "source": "../demo/adigunspice-native-workflow-97a277a847c7.mp4",
+  "sourceSHA256": "97a277a847c7fc7bbbb1b168a926e0345a42a0b84d974fff618b75427477bb47",
+  "nativeSource": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
+  "originalRecordingProvenance": "docs/MEDIA_PROVENANCE.md",
+  "file": "spice-native-workflow.webm",
+  "sha256": "efa34f7fac49dae39a2b3631e7edebed0dd0f9abafbf5a934ea8537c2d68e810",
+  "bytes": 601064,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1280,
+        "height": 720,
+        "avg_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "16.500000"
+    }
+  },
+  "modifications": "VP9 transcode only; original16.5-second,1280x720,10fps timing retained; no frame interpolation, new recording, soundtrack or smooth-cinema claim. OriginalMP4/poster/captions remain unchanged."
+}

@@ -1,5 +1,10 @@
 # Adigun Spice current status
 
+## 18 December2026 — cinematic frontend candidate (not published)
+
+The owner-approved clean SPs-style entrance is being implemented independently here, with a licensed real electronics-bench film and the original native movie/reference site retained. Native Rust/WASM stays pinned to published build1f2be5f1e8; no native engine, origin/account gate, product endpoint or publisher setting is changed. Canonical served auth modules match current main; private-preview native checks do not certify production accounts. ROOT confirmed Pages workflow mode. The approved Vite/ws dev-security patch clears critical/high npm audit findings; six moderate dev findings and wider acceptance remain open. See docs/CINEMATIC_FRONTEND.md for exact provenance and pending review. No cinematic candidate has been merged/deployed.
+
+
 Updated 13 December 2026. This is the sole current status. `HANDOFF.md` is the resume entrypoint and `docs/HB_ACCEPTANCE.md` is the acceptance contract.
 
 ## Account rollout candidate

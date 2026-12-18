@@ -1,0 +1,98 @@
+{
+  "product": "AdigunSpice",
+  "approvedRuntimeSource": "37f3dfb1d740d2af8b35e10676bf5ab73b253d74",
+  "approval": "ROOT reviewed actual SVG desktop/phone frames and passing private grouped/native proof; source-specific frontend approval conditional on requiredCI/public verification. No service/account certification.",
+  "privateSource": "b042f4d2cd380da76a3d1a126a7071ba0214f154",
+  "privateDeployment": "appgdep_6b249f0e68008191a73dbf7affbe9d08",
+  "beforeManifestSHA256": "348e0c81b3da294c29eddceb2a2e06958f21fa107fc4a3819b9e1780c495ca75",
+  "afterManifestSHA256": "13980d6a2a8545ad3d6c9c9a46c5cf6a07a3848d7b51f3c3287b0cf32900ee76",
+  "originalResources": 15656,
+  "reviewedResources": 15670,
+  "beforeEntries": [
+    {
+      "path": "index.html",
+      "bytes": 150890,
+      "sha256": "e563b927388c12dc96d0119fa8f06807e4f1d414cd415403d811a2e7d45e3f78"
+    }
+  ],
+  "afterEntries": [
+    {
+      "path": "index.html",
+      "bytes": 151032,
+      "sha256": "4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab"
+    }
+  ],
+  "addedEntries": [
+    {
+      "path": "assets/cinema/Pexels-license.txt",
+      "bytes": 717,
+      "sha256": "44269cfab4fd1e05a579c8468c26eff024b6f313a39ac1bcc91a845aa9d39a58"
+    },
+    {
+      "path": "assets/cinema/components-7314028-provenance.json",
+      "bytes": 2778,
+      "sha256": "e6c4288456a65cb11d4403ef44d2a73f3776ece18db9c8197800504fa8c0349e"
+    },
+    {
+      "path": "assets/cinema/components-7314028.jpg",
+      "bytes": 78035,
+      "sha256": "70bb35299772c2131cbaf5d6d8138e0f280169f4c748ae2d83081b9f242d265f"
+    },
+    {
+      "path": "assets/cinema/components-7314028.mp4",
+      "bytes": 1299230,
+      "sha256": "cf5f0a4121678ab2a0ecf08da355c425e85fea35869a526778de0a7a614f91b3"
+    },
+    {
+      "path": "assets/cinema/components-7314028.webm",
+      "bytes": 674857,
+      "sha256": "06d96f0d768fb770d6397b2fc200028f06cf49c4b9ff148230fdddd8a602e28d"
+    },
+    {
+      "path": "assets/cinema/spice-native-workflow-provenance.json",
+      "bytes": 981,
+      "sha256": "230e1a7ae49d49da5e7bcc3feac9e028eca571f4477ebf743bcc5d3547d9ed0b"
+    },
+    {
+      "path": "assets/cinema/spice-native-workflow.webm",
+      "bytes": 601064,
+      "sha256": "efa34f7fac49dae39a2b3631e7edebed0dd0f9abafbf5a934ea8537c2d68e810"
+    },
+    {
+      "path": "assets/lessons/divider-1k.bsc",
+      "bytes": 1188,
+      "sha256": "bebfb48f35bb519aa1b68c589cf42c31e1e5ff0465e56ad936e4a4b3a41198aa"
+    },
+    {
+      "path": "assets/lessons/divider-2k.bsc",
+      "bytes": 1188,
+      "sha256": "60f3f146fb5c7a9b28083b2c6ab7837bdef53beeca3e4ca9d132b8a8e771bbe8"
+    },
+    {
+      "path": "assets/spice-cinema-build.json",
+      "bytes": 443,
+      "sha256": "9019ec94523ff9bd54967a90df951ce0befa7be61d529ca83e426f6303e160e0"
+    },
+    {
+      "path": "assets/spice-cinema.30807dbc72de.css",
+      "bytes": 6290,
+      "sha256": "30807dbc72de4051f2c8cb74952f0aa9eb07be3959329a0341eca476f3e20f6a"
+    },
+    {
+      "path": "assets/spice-cinema.6041377d2395.js",
+      "bytes": 18184,
+      "sha256": "6041377d2395a0d48c722066c05a949c9f80f50bfa7972c9203b30433aff456e"
+    },
+    {
+      "path": "assets/spice-cinema.css",
+      "bytes": 6290,
+      "sha256": "30807dbc72de4051f2c8cb74952f0aa9eb07be3959329a0341eca476f3e20f6a"
+    },
+    {
+      "path": "assets/spice-cinema.js",
+      "bytes": 18184,
+      "sha256": "6041377d2395a0d48c722066c05a949c9f80f50bfa7972c9203b30433aff456e"
+    }
+  ],
+  "nativeSourceUnchanged": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420"
+}
