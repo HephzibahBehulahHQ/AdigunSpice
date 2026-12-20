@@ -1,5 +1,5 @@
-import {createSpiceAccount} from './spice-account-client.mjs?v=9c18b3f401b0eae1';
-import {createSpiceAccountPanel} from './spice-account-panel.mjs?v=7e54b67cc423dfee';
+import {createSpiceAccount} from './spice-account-client.mjs?v=9f586a3baf25a400';
+import {createSpiceAccountPanel} from './spice-account-panel.mjs?v=e231d04e38786242';
 
 export function mountSpiceAccess({profile, studio, locale, closeMenu, reposition}) {
 if (location.origin !== 'https://adigunspice.hephzibahbehulah.com') return undefined;

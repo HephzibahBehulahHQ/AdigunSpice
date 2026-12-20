@@ -1,6 +1,7 @@
 const endpoint = 'https://fqcbfnktdvqojyezxeis.supabase.co/functions/v1/adigunspice-accounts';
 const sessionKey = 'adigunspice.account.session.v1';
 const sealed = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/;
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const modes = new Set(['sign-in', 'register', 'reset-password']);
 
 export function createSpiceAccount({fetcher = fetch, storage} = {}) {
@@ -56,16 +57,17 @@ export function createSpiceAccount({fetcher = fetch, storage} = {}) {
           (body.step === 'verify' && updates.challenge !== null) ||
           (body.step === 'verify' && result.step === 'signed-in' && !updates.session) ||
           (result.step === 'signed-out' && updates.session !== null) ||
-          (result.step === 'signed-in' && !Number.isFinite(result.expiresAt))) {
+          (result.step === 'signed-in' && (!Number.isFinite(result.expiresAt) || result.privateIdentityReady !== true || typeof result.userId !== 'string' || !uuid.test(result.userId)))) {
         throw new Error('account-unavailable');
       }
       if (Object.hasOwn(updates, 'challenge')) challenge = updates.challenge;
       if (Object.hasOwn(updates, 'session')) rememberSession(updates.session);
       if (body.step === 'guest' && result.step === 'guest' && session) rememberSession(null);
-      if (body.step === 'guest' && body.allowStart === true) return {step: result.step, remainingMs: result.remainingMs};
-      return result.step === 'signed-in'
-        ? {step: result.step, expiresAt: result.expiresAt}
+      const safe = result.step === 'signed-in'
+        ? {step: result.step, expiresAt: result.expiresAt, privateIdentityReady:true,userId:result.userId.toLowerCase()}
         : {step: result.step};
+      if (body.step === 'guest' && body.allowStart === true) safe.remainingMs=result.remainingMs;
+      return safe;
     } finally {
       pending = false;
     }
