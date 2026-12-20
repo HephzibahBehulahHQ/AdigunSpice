@@ -1,4 +1,4 @@
-import {createSpiceAccount} from './spice-account-client.mjs?v=9f586a3baf25a400';
+import {createSpiceAccount} from './spice-account-client.mjs?v=48024b1588d8849b';
 
 const translations = {
   en: {

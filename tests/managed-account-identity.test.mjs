@@ -46,7 +46,7 @@ test('missing owner service fails unavailable and mismatched or revoked owner ne
 test('browser client refuses identity-less or malformed member responses before saving a new ticket',async()=>{
  const ticket='a'.repeat(24)+'.'+'b'.repeat(64),saved=new Map([['adigunspice.account.session.v1',ticket]]);
  for(const body of [{privateIdentityReady:false,userId:a},{privateIdentityReady:true,userId:'typed-name'}]){
-  let requests=0;const client=createSpiceAccount({storage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)},fetcher:async(_url,init)=>{requests++;const sent=JSON.parse(init.body);assert.equal(sent.step,'guest');assert.equal(sent.allowStart,false);assert.equal(sent.email,undefined);return Response.json({step:'signed-in',expiresAt:Date.now()+60000,ticketUpdates:{session:ticket},...body})}});
+  let requests=0;const client=createSpiceAccount({storage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)},fetcher:async(_url,init)=>{requests++;const sent=JSON.parse(init.body);assert.equal(sent.step,'guest');assert.equal(sent.allowStart,false);assert.equal(sent.email,undefined);return Response.json({step:'signed-in',expiresAt:Date.now()+60000,serverNow:Date.now(),remainingMs:59000,ticketUpdates:{session:ticket},...body})}});
   await assert.rejects(client.status(),/account-unavailable/);assert.equal(saved.get('adigunspice.account.session.v1'),ticket);assert.equal(requests,1);
  }
 });
@@ -54,4 +54,20 @@ test('browser client refuses identity-less or malformed member responses before 
 test('owner lookup uses only the fixed Spice RPC and server proof without a provider bearer header',async()=>{
  const calls=[],proof='f'.repeat(72);const env=productServerEnvironment({providerURL:'https://fqcbfnktdvqojyezxeis.supabase.co',publicKey:'fixture-public',accountSecret:'e'.repeat(72),workerProof:proof,fetcher:async(url,init)=>{calls.push({url,init});return Response.json(a)}});
  assert.equal(await env.PRODUCT_SESSIONS.owner('cccccccc-cccc-4ccc-8ccc-cccccccccccc'),a);assert.equal(calls.length,1);assert.equal(calls[0].url,'https://fqcbfnktdvqojyezxeis.supabase.co/rest/v1/rpc/adigunspice_account_ticket_owner');assert.equal(calls[0].init.headers.Authorization,undefined);assert.equal(JSON.parse(calls[0].init.body).worker_proof,proof);assert.equal(calls[0].init.redirect,'error');
+});
+
+
+test('client refuses expired, inconsistent or extended member deadlines despite a valid owner UUID',async()=>{
+ const ticket='a'.repeat(24)+'.'+'b'.repeat(64),now=Date.now();
+ for(const deadlines of [{expiresAt:now,serverNow:now,remainingMs:0},{expiresAt:now+60000,serverNow:now,remainingMs:60001},{expiresAt:now+30000000,serverNow:now,remainingMs:30000000}]){
+  const client=createSpiceAccount({storage:{getItem:()=>ticket,setItem:()=>assert.fail('invalid member must not be stored'),removeItem:()=>{}},fetcher:async()=>Response.json({step:'signed-in',userId:a,privateIdentityReady:true,ticketUpdates:{session:ticket},...deadlines})});
+  await assert.rejects(client.status(),/account-unavailable/);
+ }
+});
+
+
+test('a member deadline that expires during the request is not adopted',async()=>{
+ const ticket='a'.repeat(24)+'.'+'b'.repeat(64),now=Date.now();
+ const client=createSpiceAccount({storage:{getItem:()=>ticket,setItem:()=>assert.fail('expired session must not be stored'),removeItem:()=>{}},fetcher:async()=>{await new Promise(resolve=>setTimeout(resolve,20));return Response.json({step:'signed-in',userId:a,privateIdentityReady:true,serverNow:now,expiresAt:now+1,remainingMs:1,ticketUpdates:{session:ticket}})}});
+ await assert.rejects(client.status(),/account-unavailable/);
 });

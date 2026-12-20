@@ -29,6 +29,7 @@ export function createSpiceAccount({fetcher = fetch, storage} = {}) {
   async function request(body, tickets, expected) {
     if (pending) throw new Error('account-busy');
     pending = true;
+    const started=performance.now();
     try {
       const response = await fetcher(endpoint, {
         method: 'POST',
@@ -57,7 +58,7 @@ export function createSpiceAccount({fetcher = fetch, storage} = {}) {
           (body.step === 'verify' && updates.challenge !== null) ||
           (body.step === 'verify' && result.step === 'signed-in' && !updates.session) ||
           (result.step === 'signed-out' && updates.session !== null) ||
-          (result.step === 'signed-in' && (!Number.isFinite(result.expiresAt) || result.privateIdentityReady !== true || typeof result.userId !== 'string' || !uuid.test(result.userId)))) {
+          (result.step === 'signed-in' && (!Number.isSafeInteger(result.expiresAt) || !Number.isSafeInteger(result.serverNow) || !Number.isSafeInteger(result.remainingMs) || result.remainingMs - Math.max(0,performance.now()-started) <= 0 || result.remainingMs > 28800000 || result.expiresAt - result.serverNow < result.remainingMs || result.privateIdentityReady !== true || typeof result.userId !== 'string' || !uuid.test(result.userId)))) {
         throw new Error('account-unavailable');
       }
       if (Object.hasOwn(updates, 'challenge')) challenge = updates.challenge;
