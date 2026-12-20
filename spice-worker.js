@@ -8,7 +8,8 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin || url.pathname !== '/' || url.search) return;
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      // A fresh HTTP cache entry can otherwise mask a failed offline launch.
+      const response = await fetch(request, {cache: "no-store"});
       if (response.status < 500) return response;
     } catch { /* Network unavailable. Show a fresh retry page. */ }
     const language = self.navigator.language.split('-')[0];

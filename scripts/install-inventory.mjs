@@ -2,7 +2,7 @@
 // account, cinematic and native approvals. Staging still checks every new byte.
 import assert from 'node:assert/strict';
 import {manifestDigest} from './cinematic-review-inventory.mjs';
-export const installedDigest = '5ba809117aa3ef3d860142dcd306da7cbf2ee17d9d405655e01b939552e47d62';
+export const installedDigest = '95c8332474efa4c10451cc1c82e487beef345a4e9f3621941d7247b471dfa356';
 const prior = '4bdec7ec8f531a13a06ab75f5f18a427fa03d88464bf871d2e45e56633901407';
 const priorIndex = {"path": "index.html", "bytes": 151032, "sha256": "4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab"};
 const additions = ["assets/icons/spice-192.png", "assets/icons/spice-512.png", "assets/spice.webmanifest", "spice-worker.js"];
