@@ -7,6 +7,13 @@
 <meta name="description" content="Native schematic editor and Rust/WebAssembly SPICE simulator. Compare circuit voltages, inspect a real calculation and export local netlists.">
 <meta name="theme-color" content="#0D0D0D">
 <meta name="color-scheme" content="dark">
+<link rel="manifest" href="/assets/spice.webmanifest">
+<script>
+  if (matchMedia('(display-mode: standalone)').matches && !location.hash && !location.search)
+    history.replaceState(null, '', '/#studio');
+  if ('serviceWorker' in navigator && window.isSecureContext)
+    navigator.serviceWorker.register('/spice-worker.js').catch(() => console.warn('Installed launch recovery unavailable.'));
+</script>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Adigun Spice">

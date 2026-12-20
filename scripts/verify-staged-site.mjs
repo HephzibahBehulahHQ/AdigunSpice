@@ -1,3 +1,4 @@
+import {restorePreinstall,installedDigest} from './install-inventory.mjs';
 import {restoreReviewedAccountAssets} from './account-review-inventory.mjs';
 import {restoreReviewedCinema,manifestDigest} from './cinematic-review-inventory.mjs';
 // Independent inventory/hash and actual generic-loopback privacy checks; never a publisher.
@@ -14,6 +15,11 @@ export function verifyEntries(stage,entries){
 export function verifyReviewedManifest(manifestBytes,snapshot,review,accountReview){
  const manifest=JSON.parse(manifestBytes);if(manifest.sourceCommit!==snapshot.nativeSourceCommit)throw Error('Approved native/public manifest changed');
  if(digest(manifestBytes)===snapshot.publicManifestSHA256)return manifest;
+ if(digest(manifestBytes)===installedDigest){
+  const prior=restorePreinstall(manifest);
+  verifyReviewedManifest(Buffer.from(JSON.stringify(prior,null,2)+'\n'),snapshot,review,accountReview);
+  return manifest;
+ }
  let cinematic=manifest;
  if(review&&digest(manifestBytes)!==review.afterManifestSHA256){
   if(!accountReview||digest(manifestBytes)!==accountReview.afterManifestSHA256)throw Error('Approved native/public manifest changed');

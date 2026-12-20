@@ -38,7 +38,7 @@ jobs:
           # A GitHub App installation token or fine-grained PAT with Contents:write
           # on ONLY the corporate website repo. A product GITHUB_TOKEN cannot dispatch across repos.
           GH_TOKEN: ${{ secrets.HB_PUBLIC_CATALOG_TOKEN }}
-          CATALOG_REPOSITORY: ${{ vars.HB_PUBLIC_CATALOG_REPOSITORY || 'HephzibahBehulah/Hephzibahbehulah.github.io' }}
+          CATALOG_REPOSITORY: ${{ vars.HB_PUBLIC_CATALOG_REPOSITORY || 'HephzibahBehulahHQ/Hephzibah-Behulah-Global' }}
           PRODUCT_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -48,7 +48,10 @@ jobs:
             exit 0
           fi
           case "$CATALOG_REPOSITORY" in
-            HephzibahBehulah/Hephzibahbehulah.github.io|HephzibahBehulahHQ/HephzibahBehulahWebsite) ;;
+            # The original Pages repository was transferred and renamed.
+            # Dispatch directly to that same repository, never follow an HTTP redirect.
+            HephzibahBehulah/Hephzibahbehulah.github.io|HephzibahBehulahHQ/HephzibahBehulahWebsite|HephzibahBehulahHQ/Hephzibah-Behulah-Global)
+              CATALOG_REPOSITORY='HephzibahBehulahHQ/Hephzibah-Behulah-Global' ;;
             *) echo 'Unsupported public catalogue repository.' >&2; exit 1 ;;
           esac
           jq -n --arg repository "$PRODUCT_REPOSITORY" \

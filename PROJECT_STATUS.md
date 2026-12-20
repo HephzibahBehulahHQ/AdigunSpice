@@ -14,7 +14,17 @@ The remaining document preserves historical acceptance and evidence. Statements 
 
 # Adigun Spice current status
 
-## 18 December2026 — cinematic frontend candidate (not published)
+## 20 December 2026 — installed Studio and owner handoff
+
+The cinematic entrance is now published. This release adds Chrome installation at `/#studio` and an offline reconnect screen. Studio access still requires the live product service. The worker stores no response or project data. The local Chromium installation test opened the native menu in a standalone window, closed it, then recovered through Retry from an offline launch. All 38 publication tests passed locally. These checks do not certify customer accounts, cross-account isolation, paid licensing or full acceptance. The separate native account integration in PR #21 is outside this release.
+
+Local browser checks measured 3.33333 V after editing R2 to 2 kΩ. The AC divider returned 4 V and approximately 1.02 V peak-to-peak over 201 samples. A fresh browser context started empty and opened the downloaded .bsc with the edited resistance. The cleanup removes four unlisted older cinematic artifacts plus 632 unlisted, hash-matched generated JS, CSS and WASM files from historical manifests. The current native source and runtime remain unchanged.
+
+PR #22 deployed the reviewed application. A subsequent public check found that an offline launch could load the old page from Chrome’s HTTP cache. The launch worker now requests the root document with no-store. Reopening offline against a production-style 600-second HTTP cache showed the reconnect screen without mounting the editor. Retry after reconnecting opened the native Studio. Reproduce the local check with `SPICE_TEST_WARM_CACHE=1 node scripts/serve-reviewed-publication.mjs` and `node scripts/installed-studio.cjs`. The optional catalogue notification now targets the canonical name of the same transferred repository because the former name returned HTTP 307.
+
+The current workflow is the verified Pages artifact publisher. The sections below describe prior milestones and their limitations.
+
+## 18 December 2026 — cinematic frontend candidate at the time of review
 
 The owner-approved clean SPs-style entrance is being implemented independently here, with a licensed real electronics-bench film and the original native movie/reference site retained. Native Rust/WASM stays pinned to published build1f2be5f1e8; no native engine, origin/account gate, product endpoint or publisher setting is changed. Canonical served auth modules match current main; private-preview native checks do not certify production accounts. ROOT confirmed Pages workflow mode. The approved Vite/ws dev-security patch clears critical/high npm audit findings; six moderate dev findings and wider acceptance remain open. See docs/CINEMATIC_FRONTEND.md for exact provenance and pending review. No cinematic candidate has been merged/deployed.
 
