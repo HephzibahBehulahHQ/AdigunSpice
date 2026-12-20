@@ -19,6 +19,12 @@ test('additive PostgreSQL hardening preserves legacy UUID tickets and enforces l
  await query('insert into adigunspice_private.account_worker_key(proof_hash) values(sha256(convert_to($1,\'UTF8\')))',[proof]);
  await claims(a,'a@example.invalid',sidA);assert.equal(await rpc('activate_product_account'),true);assert.equal(await rpc('verify_product_session'),true);assert.equal(await issue(legacy),true);
  await db.exec('reset role');const before=await query('select * from adigunspice_private.account_tickets where id=$1',[legacy]);
+ const stageOne=readFileSync(new URL('../../../supabase/migrations/DRAFT_spice_ticket_authority_additive.sql',import.meta.url),'utf8');
+ const retained=(await query("select prosrc from pg_proc where oid='adigunspice_private.account_ticket(text,text,uuid,bigint)'::regprocedure"))[0].prosrc;await db.exec(stageOne);
+ await claims(a,'a@example.invalid',sidA,{exp:Math.floor(Date.now()/1000)+60});assert.equal((await query("select public.adigunspice_account_ticket($1,'issue',$2,$3) as ok",[proof,'10000000-0000-4000-8000-000000000099',Date.now()+8*3600000]))[0].ok,true,'additive stage preserves deployed old Edge eight-hour issue contract');
+ const stagedLease=(await query('select public.adigunspice_account_session_authority($1) as lease',[proof]))[0].lease;assert.ok(stagedLease.expiresAt-stagedLease.serverNow<=60000,'new Edge authority already caps shorter JWT before replacement');
+ await claims(a,'a@example.invalid',sidA,{exp:String(Math.floor(Date.now()/1000)+60)});assert.equal((await query('select public.adigunspice_account_session_authority($1) as lease',[proof]))[0].lease,null,'additive authority independently rejects malformed numeric string');
+ await db.exec('reset role');assert.equal((await query("select prosrc from pg_proc where oid='adigunspice_private.account_ticket(text,text,uuid,bigint)'::regprocedure"))[0].prosrc,retained,'stage one never replaces old issue source');
  const additive=readFileSync(new URL('../../../supabase/migrations/DRAFT_spice_ticket_identity_hardening.sql',import.meta.url),'utf8');await db.exec(additive);
  assert.deepEqual(await query('select * from adigunspice_private.account_tickets where id=$1',[legacy]),before,'existing ticket UUID/session/deadline unchanged');
  assert.equal(await owner(legacy),a);assert.equal(await owner(legacy,'x'.repeat(72)),null,'wrong worker proof denied');
@@ -36,6 +42,6 @@ test('additive PostgreSQL hardening preserves legacy UUID tickets and enforces l
  await claims(b,'b@example.invalid',sidB);assert.equal(await rpc('activate_product_account','b@example.invalid'),true);assert.equal(await rpc('verify_product_session','b@example.invalid'),true);assert.equal(await issue(other),true);assert.equal(await owner(other),b);
  await claims(a,'a@example.invalid',sidA);assert.equal(await rpc('reset_product_password','a@example.invalid','c'.repeat(64)),true);assert.equal(await owner(legacy),null,'A reset revokes its legacy ticket');assert.equal(await owner(other),b,'A reset does not revoke B');
  for(const role of ['anon','authenticated']){await db.exec('reset role;set role '+role);for(const table of ['product_accounts','verified_sessions','account_worker_key','guest_trials','account_rate_buckets','account_tickets']){try{await query('select * from adigunspice_private.'+table);assert.fail('private table read must be denied')}catch(error){assert.equal(error.code,'42501')}}}
- await db.exec('reset role');await assert.rejects(db.exec(additive),/already present/);await db.exec('rollback');
+ await db.exec('reset role');await assert.rejects(db.exec(stageOne),/already present/);await db.exec('rollback');
  }finally{await db.close()}
 });

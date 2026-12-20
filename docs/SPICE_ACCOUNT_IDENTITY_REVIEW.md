@@ -29,3 +29,13 @@ JWT `exp` must be a JSON number containing integral seconds; numeric strings, bo
 Legacy tickets did not store their original provider JWT expiry. Their original encrypted/DB expiry and current provider-session hard expiry remain authoritative; the migration cannot reconstruct historical JWT claims and does not invent or silently renew them. New tickets are strictly JWT bounded. Isolated SQL tests cover confirmed anonymous rejection, malformed expiry types, provider/JWT deadline overrun and shortened legacy lease with unchanged row bytes.
 
 Root reviewed only three public JS bytes at source234eaef and approved updating their exact public manifest hashes. Native sourceCommit, other15,667 inventory entries, native binaries and all historical release gates remain unchanged. This source review does not certify UI activation or provider deployment.
+
+## Required staged provider operation (pending central review)
+
+Root independently confirmed the actual deployed Edge v1 four source files match origin/main. That old service requests an eight-hour UUID-ticket deadline even when its JWT expires sooner. Therefore **do not apply stage2 before compatible Edge deployment**.
+
+1. Review/apply `DRAFT_spice_ticket_authority_additive.sql` first. It only creates three proof-gated RPCs; it never replaces the existing verified-session or issue/check/revoke routines. Isolated PostgreSQL proves unchanged old issue source and successful old eight-hour request with a shorter JWT, while the new authority RPC already returns a JWT-bounded lease.
+2. Deploy the reviewed matching Edge which uses authoritative shorter deadlines. Verify registration and fresh sign-in/status/logout behaviour centrally without activating unmounted public UI or certifying native owner isolation.
+3. Only then review/apply `DRAFT_spice_ticket_identity_hardening.sql` to enforce stricter issue bounds for all callers. No historical baseline replay.
+
+The separate account asset receipt is pending source review. It restores exactly three entries and their full manifest digest before invoking the unchanged historical cinematic/native checks. Unknown or altered entries, native source, receipt authority, raw manifest formatting or historical hashes fail. Required publication tests still reject the unapproved real receipt; synthetic reviewed fixtures test the mechanism without self-approving it.

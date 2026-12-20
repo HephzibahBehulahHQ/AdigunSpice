@@ -9,8 +9,8 @@ test('independent whole-directory inventory catches an unlisted private canary a
 });
 
 test('current cinematic manifest requires exact raw reviewed bytes and ledger while native snapshot remains frozen',()=>{
- const read=n=>fs.readFileSync(new URL('../'+n,import.meta.url)),bytes=read('pages-manifest.json'),snapshot=JSON.parse(read('docs/PAGES_SOURCE_SNAPSHOT.json')),review=JSON.parse(read('docs/CINEMATIC_PUBLIC_REVIEW.json'));
- const current=verifyReviewedManifest(bytes,snapshot,review);assert.equal(current.files.length,15670);assert.equal(current.files.find(e=>e.path==='index.html').sha256,review.afterEntries[0].sha256);
+ const read=n=>fs.readFileSync(new URL('../'+n,import.meta.url)),bytes=read('pages-manifest.json'),snapshot=JSON.parse(read('docs/PAGES_SOURCE_SNAPSHOT.json')),review=JSON.parse(read('docs/CINEMATIC_PUBLIC_REVIEW.json')),accountReview=JSON.parse(read('docs/ACCOUNT_ASSET_SOURCE_REVIEW.json'));
+ const current=verifyReviewedManifest(bytes,snapshot,review,accountReview);assert.equal(current.files.length,15670);assert.equal(current.files.find(e=>e.path==='index.html').sha256,review.afterEntries[0].sha256);
  assert.throws(()=>verifyReviewedManifest(bytes,snapshot),/manifest changed/);assert.throws(()=>verifyReviewedManifest(Buffer.concat([bytes,Buffer.from('\n')]),snapshot,review),/manifest changed/);
  const native=JSON.parse(bytes);native.sourceCommit='0'.repeat(40);assert.throws(()=>verifyReviewedManifest(Buffer.from(JSON.stringify(native,null,2)+'\n'),snapshot,review),/manifest changed/);
  assert.throws(()=>verifyReviewedManifest(bytes,{...snapshot,nativeSourceCommit:'0'.repeat(40)},review),/manifest changed/);
