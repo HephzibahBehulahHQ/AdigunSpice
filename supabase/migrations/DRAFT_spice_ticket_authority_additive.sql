@@ -42,6 +42,7 @@ begin
  into lease from adigunspice_private.verified_sessions verified
  join auth.sessions provider on provider.id=verified.session_id and provider.user_id=verified.user_id
  join auth.users account_user on account_user.id=verified.user_id
+ join adigunspice_private.product_accounts account on account.user_id=verified.user_id
  where verified.user_id=auth.uid() and verified.session_id::text=auth.jwt()->>'session_id'
  and verified.expires_at>statement_timestamp() and (provider.not_after is null or provider.not_after>statement_timestamp())
  and account_user.email_confirmed_at is not null and account_user.is_anonymous is not true;
@@ -64,6 +65,7 @@ begin
  join adigunspice_private.verified_sessions verified on verified.session_id=ticket.verified_session_id
  join auth.sessions provider on provider.id=verified.session_id and provider.user_id=verified.user_id
  join auth.users account_user on account_user.id=verified.user_id
+ join adigunspice_private.product_accounts account on account.user_id=verified.user_id
  where ticket.id=ticket_id and verified.expires_at>statement_timestamp() and (provider.not_after is null or provider.not_after>statement_timestamp()) and account_user.email_confirmed_at is not null and account_user.is_anonymous is not true;
  return lease;
 end; $$;
