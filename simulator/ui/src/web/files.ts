@@ -96,7 +96,7 @@ export async function saveWeb(text: string, tab: number, suggested: string, save
       }
     } else showToast(`Saving to ${b.name} was not allowed. Choose where to save it.`, 6000, { kind: 'warn' });
   }
-  let h: any;
+  let h: any;assertOwner();
   try { h = await win().showSaveFilePicker({ suggestedName: suggested, types: TYPES, id: 'bsc-circuits' }); }
   catch (e) { if (aborted(e)) return null; throw e; }
   await writeText(h, text, assertOwner);
