@@ -2703,13 +2703,13 @@
     },
     {
       "path": "assets/spice-account-client.mjs",
-      "bytes": 4132,
-      "sha256": "9c18b3f401b0eae167dbee639863351c33f326b2245aa30226f1665b0a0a35cb"
+      "bytes": 4682,
+      "sha256": "48024b1588d8849b50c9d100923bb28ab381875bfa047edffde4f297a5e43830"
     },
     {
       "path": "assets/spice-account-panel.mjs",
       "bytes": 8558,
-      "sha256": "7e54b67cc423dfee852516cfa9f3724183abf935cdeb8be05a65ce0dc0390ad7"
+      "sha256": "8d979040e5dc5dcf1f5b704caa7ee4e337d1d2893ffa5cd421ede0ec7314e3f3"
     },
     {
       "path": "assets/spice-account.css",
@@ -2719,7 +2719,7 @@
     {
       "path": "assets/spice-account.mjs",
       "bytes": 5790,
-      "sha256": "27006230f4724ace846570830644a07814a1782e9004493249f23449e31eafe8"
+      "sha256": "2ba6ffa31c59b3a5977aa388c3776eeb32f65af6141cb3a89a540561201159cd"
     },
     {
       "path": "assets/spice-cinema-build.json",

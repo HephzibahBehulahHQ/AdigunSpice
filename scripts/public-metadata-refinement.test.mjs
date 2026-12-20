@@ -1,3 +1,4 @@
+import {restoreReviewedAccountAssets} from './account-review-inventory.mjs';
 import {restoreReviewedCinema} from './cinematic-review-inventory.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
 test('approved benefit-only metadata copies match and every other original public/native manifest entry remains identical',()=>{
@@ -6,7 +7,7 @@ test('approved benefit-only metadata copies match and every other original publi
  const bytes=read('.well-known/hb-product.json');assert.ok(bytes.equals(read('public/.well-known/hb-product.json')));const metadata=JSON.parse(bytes);
  assert.deepEqual({...metadata,description:update.beforeDocument.description},update.beforeDocument);assert.deepEqual(metadata,update.afterDocument);
  const entry=m.files.find(e=>e.path==='.well-known/hb-product.json');assert.equal(entry.bytes,bytes.length);assert.equal(entry.sha256,digest(bytes));
- const review=JSON.parse(read('docs/CINEMATIC_PUBLIC_REVIEW.json'));const restored=restoreReviewedCinema(m,review);assert.equal(digest(Buffer.from(JSON.stringify(restored,null,2)+'\n')),current.publicManifestSHA256);
+ const review=JSON.parse(read('docs/CINEMATIC_PUBLIC_REVIEW.json'));const accountReview=JSON.parse(read('docs/ACCOUNT_ASSET_SOURCE_REVIEW.json'));const restored=restoreReviewedCinema(restoreReviewedAccountAssets(m,accountReview),review);assert.equal(digest(Buffer.from(JSON.stringify(restored,null,2)+'\n')),current.publicManifestSHA256);
  const account=current.approvedAccountActivation;
  if(account){
   restored.files=restored.files.filter(e=>!account.addedPaths.includes(e.path)).map(e=>account.beforeEntries.find(prior=>prior.path===e.path)??e);

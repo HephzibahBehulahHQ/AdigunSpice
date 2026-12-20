@@ -9,6 +9,28 @@ const guestCookieAge = 365 * 24 * 60 * 60;
 const challengeTime = 10 * 60_000;
 const textEncoder = new TextEncoder();
 
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+async function ticketOwner(session,env){
+  if(typeof env.PRODUCT_SESSIONS?.owner!=='function')throw Error('Product identity service required');
+  const id=await env.PRODUCT_SESSIONS.owner(session.id);
+  return typeof id==='string'&&uuid.test(id)&&(!session.userId||session.userId.toLowerCase()===id.toLowerCase())?id.toLowerCase():null;
+}
+
+function leaseFacts(value,started){
+ if(!value||![value.expiresAt,value.serverNow].every(Number.isSafeInteger)||value.serverNow<=0||value.expiresAt<=value.serverNow||value.expiresAt-value.serverNow>sessionAge*1000)return null;
+ const serverNow=value.serverNow+Math.ceil(performance.now()-started);
+ return serverNow<value.expiresAt?{expiresAt:value.expiresAt,serverNow,remainingMs:value.expiresAt-serverNow}:null;
+}
+async function ticketLease(session,env){
+ const started=performance.now();
+ if(typeof env.PRODUCT_SESSIONS.authority!=='function')throw Error('Product lease service required');
+ const value=await env.PRODUCT_SESSIONS.authority(session.id);
+ const userId=await ticketOwner(session,env),lease=leaseFacts(value,started);
+ if(!lease||!userId||value.userId!==userId)return null;
+ const expiresAt=Math.min(session.expiresAt,lease.expiresAt);
+ return expiresAt>lease.serverNow?{...lease,expiresAt,remainingMs:expiresAt-lease.serverNow,userId}:null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -84,8 +106,10 @@ async function guestTrial(body, request, env) {
     const active = await env.PRODUCT_SESSIONS.active(session.id);
     if (typeof active !== "boolean") return reply(503, { error: "account-unavailable" });
     const serverNow = Date.now();
-    if (active && session.expiresAt > serverNow)
-      return reply(200, { step: "signed-in", expiresAt: session.expiresAt, serverNow, remainingMs: session.expiresAt - serverNow });
+    if (active && session.expiresAt > serverNow) {
+      const lease=await ticketLease(session,env);
+      if(lease)return reply(200,{step:"signed-in",...lease,privateIdentityReady:true});
+    }
   }
   const saved = readCookie(request, guestCookieName);
   const trial = saved ? await open(env, saved) : null;
@@ -208,6 +232,7 @@ async function verify(body, request, env, origin) {
     !session?.access_token ||
     !session.refresh_token ||
     !session.user?.email_confirmed_at ||
+    typeof session.user.id!=="string"||!uuid.test(session.user.id)||
     session.user.is_anonymous ||
     session.user.email?.toLowerCase() !== challenge.email
   ) {
@@ -238,21 +263,22 @@ async function verify(body, request, env, origin) {
       cleared,
     );
   if (recovery) return reply(200, { step: "password-reset" }, cleared);
-  if (registration && !(await rpc(env, "adigunspice_verify_product_session", {
-    email_address: challenge.email,
-    password_proof: challenge.passwordProof,
-  }, session.access_token))) {
-    return reply(200, { step: "registered" }, cleared);
-  }
-  const serverNow = Date.now();
-  const expiresAt = serverNow + sessionAge * 1000;
+  if (registration) return reply(200,{step:"registered"},cleared);
+  const started=performance.now();
+  if(typeof env.PRODUCT_SESSIONS.sessionAuthority!=='function')return reply(503,{error:"account-unavailable"});
+  const authority=leaseFacts(await env.PRODUCT_SESSIONS.sessionAuthority(session.access_token),started);
+  if(!authority)return reply(503,{error:"account-unavailable"});
+  const expiresAt=authority.expiresAt;
   const id = crypto.randomUUID();
   if (await env.PRODUCT_SESSIONS.issue(id, expiresAt, session.access_token) !== true)
     return reply(503, { error: "account-unavailable" });
-  const sessionValue = await seal(env, {kind: "session", id, expiresAt});
-  return reply(200, {step: "signed-in", expiresAt, serverNow, remainingMs: sessionAge * 1000}, [
+  const lease=await ticketLease({id,expiresAt,userId:session.user.id},env);
+  if(!lease){await env.PRODUCT_SESSIONS.revoke(id);return reply(503,{error:"account-unavailable"});}
+  const {userId,serverNow,remainingMs}=lease;
+  const sessionValue = await seal(env, {kind: "session", id, expiresAt:lease.expiresAt,userId});
+  return reply(200, {step: "signed-in", ...lease,privateIdentityReady:true}, [
     cleared,
-    cookie(sessionValue, sessionAge, sessionCookieName),
+    cookie(sessionValue, Math.floor(remainingMs/1000), sessionCookieName),
   ]);
 }
 

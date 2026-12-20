@@ -4,6 +4,7 @@ import core from '../supabase/functions/adigunspice-accounts/account-core.mjs';
 import {createEdgeAccountHandler, PRODUCT_ORIGIN} from '../supabase/functions/adigunspice-accounts/edge-transport.mjs';
 import {createSpiceAccount} from '../assets/spice-account-client.mjs';
 const endpoint='https://fqcbfnktdvqojyezxeis.supabase.co/functions/v1/adigunspice-accounts';
+const ownerId='ccfb3da3-c917-44ed-b284-e7882f7b0b9a';
 const installationId='ffb7a09c-afbe-4c09-9bad-40dc2159e8ee';
 function fixture() {
   const leases=new Map(),sessions=new Map();let now=Date.now(),claims=0,reads=0;
@@ -11,6 +12,9 @@ function fixture() {
     async claim(key){claims++;if(!leases.has(key))leases.set(key,{startedAt:now,expiresAt:now+240000});return {...leases.get(key),serverNow:now};},
     async read(key){reads++;return leases.has(key)?{...leases.get(key),serverNow:now}:null;}},
     PRODUCT_SESSIONS:{
+      async sessionAuthority(){return {serverNow:Date.now(),expiresAt:Date.now()+3600000};},
+      async authority(id){return sessions.has(id)?{userId:ownerId,expiresAt:sessions.get(id),serverNow:Date.now()}:null;},
+      async owner(id){return (sessions.get(id)??0)>Date.now()?ownerId:null;},
       async issue(id,expiresAt){if(sessions.has(id))return false;sessions.set(id,expiresAt);return true;},
       async active(id){return (sessions.get(id)??0)>Date.now();},
       async revoke(id){sessions.delete(id);return true;}
@@ -61,7 +65,7 @@ test('sign-out revokes the verified product session, rejects replay and preserve
   const stub=mock.method(globalThis,'fetch',async(url,init)=>{
     const payload=JSON.parse(init.body);
     if(url.pathname==='/auth/v1/otp'){sends++;return Response.json({});}
-    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:'synthetic-user',email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
+    if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic-provider-access',refresh_token:'synthetic-refresh',user:{id:ownerId,email:'synthetic@example.test',email_confirmed_at:'2026-01-01'}});
     assert.equal(url.hostname,'fqcbfnktdvqojyezxeis.supabase.co');assert.ok(url.pathname.startsWith('/rest/v1/rpc/adigunspice_'));assert.equal(payload.worker_proof,'test-only-proof');checks++;return Response.json(true);
   });
   try{

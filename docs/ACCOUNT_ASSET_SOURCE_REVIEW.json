@@ -1,0 +1,45 @@
+{
+  "product": "AdigunSpice",
+  "nativeSourceUnchanged": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
+  "resourceCount": 15670,
+  "beforeManifestSHA256": "13980d6a2a8545ad3d6c9c9a46c5cf6a07a3848d7b51f3c3287b0cf32900ee76",
+  "afterManifestSHA256": "4bdec7ec8f531a13a06ab75f5f18a427fa03d88464bf871d2e45e56633901407",
+  "beforeEntries": [
+    {
+      "path": "assets/spice-account-client.mjs",
+      "bytes": 4132,
+      "sha256": "9c18b3f401b0eae167dbee639863351c33f326b2245aa30226f1665b0a0a35cb"
+    },
+    {
+      "path": "assets/spice-account-panel.mjs",
+      "bytes": 8558,
+      "sha256": "7e54b67cc423dfee852516cfa9f3724183abf935cdeb8be05a65ce0dc0390ad7"
+    },
+    {
+      "path": "assets/spice-account.mjs",
+      "bytes": 5790,
+      "sha256": "27006230f4724ace846570830644a07814a1782e9004493249f23449e31eafe8"
+    }
+  ],
+  "afterEntries": [
+    {
+      "path": "assets/spice-account-client.mjs",
+      "bytes": 4682,
+      "sha256": "48024b1588d8849b50c9d100923bb28ab381875bfa047edffde4f297a5e43830"
+    },
+    {
+      "path": "assets/spice-account-panel.mjs",
+      "bytes": 8558,
+      "sha256": "8d979040e5dc5dcf1f5b704caa7ee4e337d1d2893ffa5cd421ede0ec7314e3f3"
+    },
+    {
+      "path": "assets/spice-account.mjs",
+      "bytes": 5790,
+      "sha256": "2ba6ffa31c59b3a5977aa388c3776eeb32f65af6141cb3a89a540561201159cd"
+    }
+  ],
+  "sourceReviewedAtCommit": "234eaef0b9f40866eea2610a05e6d8c535115535",
+  "status": "root-source-reviewed",
+  "reviewedBy": "/root",
+  "scope": "Only three existing unmounted account asset bytes; no account UI activation, provider deployment or native-source approval. Historical receipts remain unchanged."
+}
