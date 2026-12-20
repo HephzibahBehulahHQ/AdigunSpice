@@ -54,6 +54,7 @@ jobs:
         run: |
           node scripts/serve.mjs > /tmp/spice-account-native.log 2>&1 &
           ADIGUN_TEST_URL=http://127.0.0.1:3000 node scripts/fixed-native-browser-check.mjs
+          ADIGUN_TEST_URL=http://127.0.0.1:3000 node scripts/native-account-workspace-browser-check.mjs
       - name: Preserve candidate for source and UI review, never publish
         if: always()
         uses: actions/upload-artifact@v4
