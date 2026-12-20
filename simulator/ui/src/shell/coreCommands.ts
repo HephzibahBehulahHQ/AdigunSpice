@@ -5,6 +5,7 @@ import { isDesktop } from '@/agent/desktop';
 import { isBrowserMode } from '@/shell/browserMode';
 import { IS_WEB_APP } from '@/web/mode';
 import { lastSave } from '@/web/support';
+import { message } from '@/i18n';
 /** The desktop window itself (not the app in a browser tab, which reaches the same app through browser.rs). */
 const inWindow = () => isDesktop() && !isBrowserMode();
 const UPDATE_HINT = 'Updates install from the Adigun Spice window (in a browser tab the app keeps running underneath).';
@@ -170,8 +171,8 @@ export function registerCoreCommands() {
     // File
     { id: 'file.new', label: 'New circuit', hotkey: 'Ctrl+N', menuPath: 'File/New', group: 0, run: newDoc },
     { id: 'file.open', label: 'Open…', hotkey: 'Ctrl+O', scope: 'editor', menuPath: 'File/Open', group: 0, run: () => { FILE.openFile(); } },
-    { id: 'file.save', label: 'Save', hotkey: 'Ctrl+S', scope: 'editor', menuPath: 'File/Save', group: 1, run: () => { FILE.saveFile().then(p => { if (p && IS_WEB_APP && lastSave() === 'download') showToast(`Downloaded a copy of ${p}. This browser cannot save in place.`, 4000, { kind: 'info' }); else if (p) showToast(`Saved ${p.split(/[\\/]/).pop()}`); }); } },
-    { id: 'file.saveAs', label: 'Save as…', hotkey: 'Ctrl+Shift+S', scope: 'editor', menuPath: 'File/Save as', group: 1, run: () => { FILE.saveFileAs().then(p => { if (p && IS_WEB_APP && lastSave() === 'download') showToast(`Downloaded a copy of ${p}. This browser cannot save in place.`, 4000, { kind: 'info' }); else if (p) showToast(`Saved ${p.split(/[\\/]/).pop()}`); }); } },
+    { id: 'file.save', label: 'Save', hotkey: 'Ctrl+S', scope: 'editor', menuPath: 'File/Save', group: 1, run: () => { FILE.saveFile().then(p => { if (p && IS_WEB_APP && lastSave() === 'download') showToast(message('Download requested for {name}. Your browser chooses the location. Unsaved changes remain protected.',{name:p}), 6000, { kind: 'info' }); else if (p) showToast(`Saved ${p.split(/[\\/]/).pop()}`); }); } },
+    { id: 'file.saveAs', label: 'Save as…', hotkey: 'Ctrl+Shift+S', scope: 'editor', menuPath: 'File/Save as', group: 1, run: () => { FILE.saveFileAs().then(p => { if (p && IS_WEB_APP && lastSave() === 'download') showToast(message('Download requested for {name}. Your browser chooses the location. Unsaved changes remain protected.',{name:p}), 6000, { kind: 'info' }); else if (p) showToast(`Saved ${p.split(/[\\/]/).pop()}`); }); } },
     { id: 'file.restoreSession', label: 'Reopen the last session on start', menuPath: 'File/Reopen last session on start', group: 7, run: () => { restoreOnStart.value = !restoreOnStart.peek(); showToast(restoreOnStart.peek() ? 'The next start reopens the tabs you have open now.' : 'The next start opens a blank sheet.'); }, checked: () => restoreOnStart.value },
     { id: 'file.closeWithoutAsking', label: 'Close tabs without asking to save', menuPath: 'File/Close tabs without asking to save', group: 7, run: () => { closeWithoutAsking.value = !closeWithoutAsking.peek(); showToast(closeWithoutAsking.peek() ? 'Close other tabs, Close tabs to the right and Close all tabs now drop unsaved changes without asking.' : 'Closing several tabs asks once about unsaved changes.'); }, checked: () => closeWithoutAsking.value },
     { id: 'file.recoverKept', label: 'Recover unsaved circuits', menuPath: 'File/Recover unsaved circuits', group: 7, run: () => { void import('@/state/autosave').then(m => m.recoverKept()); } },

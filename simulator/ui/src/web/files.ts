@@ -5,6 +5,8 @@
 // APIs: there everything stays a download, and the Save command says so.
 import { effect, signal } from '@preact/signals';
 import * as C from '../state/circuit';
+import { privateScope } from '../accounts/runtime';
+import { t } from '../i18n';
 import { showToast } from '../state/ui';
 import { HandleStore, idbKV, shouldPoll, fileMoved, staleError, type Rec } from './handleStore';
 import { bindTab, unbindTab, handleOfTab, boundTabs, type TabHandle } from './tabHandles';
@@ -70,10 +72,9 @@ export async function openPicked(load: (text: string, name: string) => boolean |
 
 /* ------------------------------------------------------------ save */
 
-async function writeText(h: any, text: string): Promise<void> {
-  const w = await h.createWritable();
-  try { await w.write(text); } catch (e) { try { await w.abort(); } catch { /* already closed */ } throw e; }
-  await w.close();
+async function writeText(h: any, text: string, assertOwner:()=>void): Promise<void> {
+  assertOwner();const w = await h.createWritable();
+  try { assertOwner();await w.write(text);assertOwner();await w.close();assertOwner(); } catch (e) { try { await w.abort(); } catch { /* already closed */ } throw e; }
 }
 
 async function settle(b: TabHandle) {
@@ -84,10 +85,11 @@ async function settle(b: TabHandle) {
 /** Save the tab's circuit text: back to its file, or (Save As, a new circuit, a file that is gone or not allowed any more)
  *  to a file the user picks. Resolves the file name, null when the picker is cancelled. */
 export async function saveWeb(text: string, tab: number, suggested: string, saveAs: boolean): Promise<string | null> {
+  const owner=privateScope();const assertOwner=()=>{if(owner&&!owner.active)throw Error(t('The account workspace changed before saving'));};assertOwner();
   const b = handleOfTab(tab);
   if (b && !saveAs) {
     if (await ensurePermission(b.handle, 'readwrite', true)) {
-      try { await writeText(b.handle, text); await settle(b); setLastSave('place'); return b.name; }
+      try { await writeText(b.handle, text, assertOwner); await settle(b); assertOwner();setLastSave('place'); return b.name; }
       catch (e) {
         if (!staleError(e)) throw e;
         showToast(`${b.name} can no longer be written (it was moved or deleted). Choose where to save it.`, 6000, { kind: 'warn' });
@@ -97,9 +99,10 @@ export async function saveWeb(text: string, tab: number, suggested: string, save
   let h: any;
   try { h = await win().showSaveFilePicker({ suggestedName: suggested, types: TYPES, id: 'bsc-circuits' }); }
   catch (e) { if (aborted(e)) return null; throw e; }
-  await writeText(h, text);
-  const f: File = await h.getFile();
-  attach(tab, (await rememberSafe(h)).id, h, f);
+  await writeText(h, text, assertOwner);
+  const f: File = await h.getFile();assertOwner();
+  const remembered=await rememberSafe(h);assertOwner();
+  attach(tab, remembered.id, h, f);
   setLastSave('place');
   return String(h.name);
 }
