@@ -1,47 +1,13 @@
-// Adigun Spice UI entry. The shell (ui/src/shell) owns layout; the editor (ui/src/editor) owns the canvas.
-// first: in browser mode the page reaches the app through the local server (before any module asks isDesktop())
-import './shell/browserMode';
-import { render } from 'preact';
-import { IS_STANDALONE_CALC } from './calc/surface';
-import './styles/tokens.css';
-import { App } from './shell/App';
-import { PanelBoundary } from './shell/ErrorBoundary';
-import './agent/bridge'; // AI control API bridge (AG2): lets agents drive this UI
-import { startInterfaceSize } from './shell/interfaceSize';
-import { startOverstress } from './state/overstress'; // standing overstress warnings from the live readings
-import { IS_WEB_APP } from './web/mode';
-import { installTutorial } from './tutorial'; // Help > Quick intro / Full tour and the first-open welcome
-import './tutorial/tutorial.css';
-
-// No browser / WebView2 context menu (the white "Back, Reload, Inspect" popup): the app has its own menus. On Windows
-// contextmenu fires after mouseup, by which time our menu may already be under the cursor, so this must be global.
-// Text fields keep the native menu for cut / copy / paste.
-document.addEventListener('contextmenu', e => {
-  const t = e.target as HTMLElement | null;
-  if (t && (t.closest('input, textarea, [contenteditable="true"]') && !(t as HTMLInputElement).type?.match(/^(range|checkbox|radio|button)$/))) return;
-  e.preventDefault();
-}, true);
-
-if (!IS_STANDALONE_CALC) startOverstress();
-if (!IS_STANDALONE_CALC) startInterfaceSize(); // View > Interface size: apply the saved size before the first frame
-// the whole window in an error boundary too (shell/ErrorBoundary.tsx): a throw outside every panel's own boundary
-if (IS_STANDALONE_CALC) { void import('./calc/standalone').then(m=>m.mountCalculator()); }
-else render(<PanelBoundary name="window" label="The window" class="panel-error-window"><App /></PanelBoundary>, document.getElementById('app')!);
-// Keep the original brief handoff: remove the wordmark after the first real UI frame, with no added delay.
-requestAnimationFrame(() => requestAnimationFrame(() => {
-  const sp = document.getElementById('splash');
-  if (!sp) return;
-  sp.style.opacity = '0';
-  setTimeout(() => sp.remove(), 320);
-}));
-if (!IS_STANDALONE_CALC) installTutorial();
-// the hosted web app only (npm run build:web): opens share links, tells an open tab about a new build. Never imported elsewhere.
-if (IS_WEB_APP && !IS_STANDALONE_CALC) {
-  void import('./web/updateNotice').then(m => m.startUpdateWatch());
-  void import('./web/openLink').then(m => m.startOpenLinks());
-  void import('./web/files').then(m => m.startWebFiles());
-  void import('./web/userModelsStart').then(m => m.startUserModels());
+// Resolve the real provider owner and isolate every native private store before loading the App.
+import {IS_WEB_APP} from './web/mode';
+import {initializeNativePrivacy,showNativePrivacyFailure} from './accounts/runtime';
+async function start(){
+ try{
+  if(IS_WEB_APP)await initializeNativePrivacy();
+  await import('./start');
+ }catch(error){
+  console.error('Adigun Spice private workspace could not start',error instanceof Error?error.name:'Unavailable');
+  showNativePrivacyFailure();
+ }
 }
-
-// Corporate identity adapts presentation only; native device and signal semantics are preserved.
-import './styles/adigun-brand.css';
+void start();

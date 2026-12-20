@@ -1,0 +1,60 @@
+name: Validate native Spice account privacy
+on:
+  pull_request:
+    paths:
+      - 'simulator/ui/src/**'
+      - 'services/native-account-tests/**'
+      - '.github/workflows/native-account-privacy.yml'
+permissions:
+  contents: read
+concurrency:
+  group: spice-native-privacy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix services/native-account-tests --ignore-scripts --no-audit --no-fund
+      - run: npm test --prefix services/native-account-tests
+      - run: npm ci --prefix simulator/ui
+      - run: npm run typecheck
+      - run: npm test
+  native-build:
+    needs: privacy
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix simulator/ui
+      - name: Install existing native build prerequisites
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+          curl --fail --location --retry 2 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz -o /tmp/spice-account-wasm-bindgen.tar.gz
+          tar -xzf /tmp/spice-account-wasm-bindgen.tar.gz -C /tmp
+          echo /tmp/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl >> "$GITHUB_PATH"
+      - run: npm run build
+      - run: npm test
+      - run: npm run check:site
+      - name: Verify the rebuilt real native engine
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: |
+          node scripts/serve.mjs > /tmp/spice-account-native.log 2>&1 &
+          ADIGUN_TEST_URL=http://127.0.0.1:3000 node scripts/fixed-native-browser-check.mjs
+      - name: Preserve candidate for source and UI review, never publish
+        uses: actions/upload-artifact@v4
+        with:
+          name: spice-native-account-review-${{ github.sha }}
+          path: |
+            dist/native
+            dist/version.json
+          retention-days: 7

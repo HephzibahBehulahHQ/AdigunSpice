@@ -1,3 +1,15 @@
+# Current account/native integration — 20 December 2026
+
+The product is deployed at main0c8677160d65a0e8b40e28a77d875e3cfd54570e (Pages50637123750/deployment8705992240). Root deployed Edge v2 with reviewed four-file source and applied20261220140837_spice_additive_account_authority and20261220141212_spice_ticket_identity_hardening. Do not replay. Stable owner UUIDs and provider-bounded leases are implemented; this is not full account/native privacy acceptance.
+
+**Audit correction:** account/trial UI is already mounted transitively: index → adigun-shell.4e6d9f1fd255.js → hb-controls.dd157a351cbf.js → mountSpiceAccess. Earlier direct-import checks and historical status below incorrectly described it as unmounted. The existing native iframe does not yet have a validated account-owner boundary. Native ownership integration is active work on a separate branch; no new native/public artifact is approved yet.
+
+Current candidate resolves provider identity before importing the native App, prepares immutable owner-specific Storage/IndexedDB scopes and fences stale storage operations. Ten isolated native scope tests pass with a mocked provider and fake IndexedDB. This is a preparatory checkpoint: parent lifecycle wiring, private workspace checkpoints, stale operations, two tabs, real back/BFCache, explicit guest binding, named destination saves, full native rebuild and real two-account acceptance remain pending. A read-only native build/validation workflow prepares a review artifact without publishing. Existing release guards and historical receipts remain unchanged.
+
+The remaining document preserves historical acceptance and evidence. Statements about provider absence, legacy Pages ownership or unmounted accounts in that history are superseded by this current section; owner behaviour requirements remain binding.
+
+---
+
 # Adigun Spice current status
 
 ## 18 December2026 — cinematic frontend candidate (not published)
