@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify publication boundaries with isolated fixtures
-        run: node --test scripts/account-review-inventory.test.mjs scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs scripts/pages-publication-guard.test.mjs scripts/public-notification-event.test.mjs scripts/public-metadata-refinement.test.mjs scripts/pages-source-operator.test.mjs
+        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs scripts/pages-publication-guard.test.mjs scripts/public-notification-event.test.mjs scripts/public-metadata-refinement.test.mjs scripts/pages-source-operator.test.mjs
       - name: Stage only the reviewed hash-verified public manifest
         env:
           EXPECTED_HEAD: ${{ inputs.expected_head || github.sha }}

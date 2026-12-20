@@ -1,3 +1,4 @@
+import './account-review-inventory.test.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {createHash} from 'node:crypto';import {verifyEntries,verifyReviewedManifest} from './verify-staged-site.mjs';
 test('independent whole-directory inventory catches an unlisted private canary and same-size staged corruption',()=>{
  const root=fs.mkdtempSync(path.join(os.tmpdir(),'spice-inventory-')),bytes=Buffer.from('public fixture'),expected=[{path:'index.html',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}];

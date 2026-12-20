@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: '24'
       - name: Test staging, independent inventory and unfiltered static serving
-        run: node --test scripts/account-review-inventory.test.mjs scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs scripts/pages-publication-guard.test.mjs scripts/public-notification-event.test.mjs scripts/public-metadata-refinement.test.mjs scripts/pages-source-operator.test.mjs
+        run: node --test scripts/stage-public-site.test.mjs scripts/generic-staged-server.test.mjs scripts/verify-staged-site.test.mjs scripts/pages-publication-guard.test.mjs scripts/public-notification-event.test.mjs scripts/public-metadata-refinement.test.mjs scripts/pages-source-operator.test.mjs
       - name: Add local private canaries to the runner checkout
         run: |
           node --input-type=module -e 'import fs from "node:fs";import path from "node:path";for(const p of ["server/ci-private-canary.txt","supabase/ci-private-canary.sql","docs/account-operator-canary.md",".github/ci-private-canary.yml","accountdraft/canary.txt","scripts/ci-private-canary.mjs"]){if(fs.existsSync(p))throw Error("Canary path already exists");fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,"LOCAL PRIVATE STAGING CANARY — NEVER PUBLISH\n");}'
