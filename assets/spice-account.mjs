@@ -1,6 +1,6 @@
 import {createWorkspaceCoordinator,createNativeDOMAdapter} from './spice-workspace.mjs?v=f6290987dc3ad0d7';
-import {createSpiceAccount} from './spice-account-client.mjs?v=366dff8cae48d407';
-import {createSpiceAccountPanel} from './spice-account-panel.mjs?v=5ee64721d29d758d';
+import {createSpiceAccount} from './spice-account-client.mjs?v=fb65993bc84227f0';
+import {createSpiceAccountPanel} from './spice-account-panel.mjs?v=6a74056cc58a8957';
 
 export function mountSpiceAccess({profile, studio, locale, closeMenu, reposition}) {
 if (location.origin !== 'https://adigunspice.hephzibahbehulah.com') return undefined;
@@ -106,7 +106,7 @@ async function refresh() {
     const remaining = result.remainingMs - (performance.now() - started);
     if (remaining > 0) {
       deadline = performance.now() + remaining;
-      const authorized=await workspace.authorize({...result,remainingMs:remaining},{explicitLogin:!!explicitLogin&&result.userId===explicitLogin.userId&&performance.now()-explicitLogin.at<60000});
+      const authorized=await workspace.authorize({...result,remainingMs:remaining},{explicitLogin:!!explicitLogin&&result.userId===explicitLogin.userId});
       if(requestId!==revision||!authorized)return;
       explicitLogin=null;disposePanels();content.replaceChildren();
       studio.inert = false;
@@ -128,12 +128,12 @@ async function refresh() {
 
 window.addEventListener('adigunspice:identity-changing',event=>{
  const boundary=(async()=>{
- revision++;checking=false;clearTimeout(timer);signedIn=false;showStatus();studio.inert=true;
+ const boundaryRevision=++revision;checking=false;clearTimeout(timer);signedIn=false;showStatus();studio.inert=true;
+ if(event.detail?.reason==='sign-in'&&event.detail.explicit)explicitLogin={userId:event.detail.userId};else explicitLogin=null;
  disposePanels(event.detail?.instance);
  try{
   await workspace.suspend();
-  if(event.detail?.reason==='sign-in'&&event.detail.explicit)explicitLogin={userId:event.detail.userId,at:performance.now()};
-  else explicitLogin=null;
+  if(boundaryRevision!==revision)return;
   if(event.detail?.reason==='remote'){content.replaceChildren();closeMenu();lock(0);queueMicrotask(()=>void refresh());}
  }catch{
   explicitLogin=null;lock(2,true);throw Error('native-workspace-unavailable');
@@ -142,8 +142,8 @@ window.addEventListener('adigunspice:identity-changing',event=>{
  event.detail?.waitUntil?.(boundary);
  void boundary.catch(()=>{});
 });
-window.addEventListener('pagehide',async()=>{signedIn=false;disposePanels();content.replaceChildren();showStatus();try{await workspace.suspend();}catch{}});
-window.addEventListener('pageshow',async event=>{if(event.persisted){try{await workspace.suspend();}catch{}revision++;checking=false;void refresh();}});
+window.addEventListener('pagehide',async()=>{revision++;checking=false;clearTimeout(timer);client.cancelPending();signedIn=false;disposePanels();content.replaceChildren();showStatus();try{await workspace.suspend();}catch{}});
+window.addEventListener('pageshow',async event=>{if(event.persisted){const op=++revision;checking=false;clearTimeout(timer);client.cancelPending();try{await workspace.suspend();}catch{}if(op===revision)void refresh();}});
 window.addEventListener('message',async event=>{
  if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='adigunspice:private-expired')return;
  const bridge=frame.contentWindow?.__adigunSpicePrivateWorkspace;if(bridge?.nonce!==event.data.nonce)return;

@@ -10,7 +10,7 @@ export async function initializeNativePrivacy(){
  if(scope)throw Error('private-workspace-already-initialized');
  const local=window.localStorage,session=window.sessionStorage,factory=window.indexedDB;
  const originalTicket=session.getItem('adigunspice.account.session.v1'),originalBoundary=local.getItem('adigunspice.account.boundary.v1');
- const result=await resolveNativeOwner({storage:session});
+ const result=Object.freeze(await resolveNativeOwner({storage:session}));
  const selected=createPrivateScope({owner:result.owner,guestId:crypto.randomUUID(),local,session,indexedDB:factory});
  // This listener intentionally precedes the scoped storage-event facade.
  const changed=(event:StorageEvent)=>{if(event.key==='adigunspice.account.session.v1'||(event.key==='adigunspice.account.boundary.v1'&&event.newValue!==originalBoundary)){requestNativeFreeze();if(parent===window&&session.getItem('adigunspice.account.session.v1')===originalTicket)session.removeItem('adigunspice.account.session.v1');}};

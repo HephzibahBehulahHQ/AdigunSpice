@@ -26,13 +26,12 @@ async function remoteBoundary(nonce){
  let ticket;try{ticket=sessionStorage.getItem(sessionKey);}catch{}
  try{const waits=[];globalThis.dispatchEvent(new CustomEvent('adigunspice:identity-changing',{detail:{reason:'remote',waitUntil:value=>waits.push(Promise.resolve(value))}}));await Promise.all(waits);}finally{try{if(sessionStorage.getItem(sessionKey)===ticket)sessionStorage.removeItem(sessionKey);}catch{}discardTicket(ticket,fetch);}
 }
+function openBoundaryChannel(){if(!boundaryChannel&&typeof BroadcastChannel!=='undefined'){boundaryChannel=new BroadcastChannel('adigunspice.account-boundary.v1');boundaryChannel.onmessage=event=>{if(event.data?.type==='boundary')void remoteBoundary(event.data.nonce);};}}
 if(typeof window!=='undefined'){
- if(typeof BroadcastChannel!=='undefined'){
-  boundaryChannel=new BroadcastChannel('adigunspice.account-boundary.v1');
-  boundaryChannel.onmessage=event=>{if(event.data?.type==='boundary')void remoteBoundary(event.data.nonce);};
- }
+ openBoundaryChannel();
  window.addEventListener('storage',event=>{if(event.key===boundaryKey)void remoteBoundary(event.newValue);});
- window.addEventListener('pageshow',event=>{if(event.persisted){try{void remoteBoundary(localStorage.getItem(boundaryKey));}catch{}}});
+ window.addEventListener('pageshow',event=>{if(event.persisted){try{void remoteBoundary(localStorage.getItem(boundaryKey));}catch{}openBoundaryChannel();}});
+ window.addEventListener('pagehide',()=>{sharedEpoch++;for(const request of liveRequests)request.abort();boundaryChannel?.close();boundaryChannel=null;});
  window.addEventListener('online',()=>{for(const [ticket,fetcher] of [...pendingRevocations].slice(0,8))discardTicket(ticket,fetcher);});
 }
 const modes = new Set(['sign-in', 'register', 'reset-password']);
@@ -127,6 +126,7 @@ export function createSpiceAccount({fetcher = fetch, storage} = {}) {
 
   return {
     instance,
+    cancelPending(){epoch++;for(const controller of controllers)controller.abort();},
     dispose(){disposed=true;epoch++;challenge=null;if(pendingRevocation){discardTicket(pendingRevocation,fetcher);pendingRevocation=null;}for(const controller of controllers)controller.abort();controllers.clear();},
     startTrial(installationId) {
       try {
