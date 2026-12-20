@@ -2973,8 +2973,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 151032,
-      "sha256": "4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab"
+      "bytes": 151436,
+      "sha256": "60e02936bd74d890d00a1709bad2700acc6a164b1574169f6ea48b5645345bd8"
     },
     {
       "path": "kicad-simulation/index.html",
@@ -78350,6 +78350,26 @@
       "path": "vs-ltspice/index.html",
       "bytes": 26958,
       "sha256": "6c4f8f6718c538507bb815256b7c8d23fa67adfc2748a8c17d50f385e7a6beb3"
+    },
+    {
+      "path": "assets/icons/spice-192.png",
+      "bytes": 3101,
+      "sha256": "98a82225d583c32d87ad697a4f26c55021644326d8c9430332608a6d51711611"
+    },
+    {
+      "path": "assets/icons/spice-512.png",
+      "bytes": 8722,
+      "sha256": "b458272f1c6d44539fb28818eb35b87a5a2dbf55872a196c9726c57d8ae3c676"
+    },
+    {
+      "path": "assets/spice.webmanifest",
+      "bytes": 477,
+      "sha256": "b2d482baf6b4d6d28c701629f2383f2b4154fb97c03f673dd7187abc85de46bb"
+    },
+    {
+      "path": "spice-worker.js",
+      "bytes": 2124,
+      "sha256": "84760af605982a72e4d9164193e33a3f2e7ca3779e61a9b8ec69eebb43c8f596"
     }
   ]
 }

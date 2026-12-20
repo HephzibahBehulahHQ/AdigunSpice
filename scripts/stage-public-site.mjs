@@ -8,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const DOMAIN='adigunspice.hephzibahbehulah.com';
 const PRIVATE_ROOTS=new Set(['supabase','backend','server','scripts','tests','simulator','site','public','private','privateoperator','accountdraft','account-draft','account-client','.git','.github']);
 const PUBLIC_DIRS=new Set(['ai-agent-circuit-simulation','assets','best-spice-simulator','calc','calculators','circuit-simulator-mac','contact','features','kicad-simulation','license','manual','mcu-analog-simulation','multisim-live-alternative','native','ngspice-gui','open-ltspice-kicad-easyeda','part','parts','pspice-alternative','spice-simulator-linux','spice-simulator-windows','try','tutorial-buck-converter','tutorial-mcu-analog-circuit','tutorial-monte-carlo-worst-case','tutorial-op-amp-inverting-amplifier','tutorial-vendor-spice-model','tutorials','view','vs-ltspice']);
-const PUBLIC_EXACT=new Set(['index.html','version.json','LICENSE.txt','THIRD-PARTY-NOTICES.md','.well-known/hb-product.json','docs/BetterSPICE-User-Manual.pdf']);
+const PUBLIC_EXACT=new Set(['spice-worker.js','index.html','version.json','LICENSE.txt','THIRD-PARTY-NOTICES.md','.well-known/hb-product.json','docs/BetterSPICE-User-Manual.pdf']);
 const EXTRAS=['release.json','CNAME','.nojekyll'];
 const REQUIRED=['index.html','version.json','native/index.html','native/adigun-build.json','native/version.json','native/README.md','LICENSE.txt','THIRD-PARTY-NOTICES.md','.well-known/hb-product.json','docs/BetterSPICE-User-Manual.pdf','view/index.html','calc/index.html'];
 const sha256=b=>createHash('sha256').update(b).digest('hex');
