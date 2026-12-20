@@ -11,6 +11,7 @@ import { t } from '@/i18n';
 // KEEP_DAYS for File > Recover unsaved circuits (state/crashCore.ts, shell/CrashPrompt.tsx).
 import * as C from './circuit';
 import { IS_WEB_APP } from '../web/mode';
+import { nativeDisposalReady } from '../accounts/runtime';
 import { clearStaleWebWorkspace } from './webWorkspace';
 import { showToast } from './ui';
 import { saveSession, startupDocs, SESSION_KEY, restoreOnStart } from './session';
@@ -218,6 +219,8 @@ export function installAutosave(opts: { recover?: boolean; desktop?: boolean; se
       }
     });
     const beforeUnload = (event: BeforeUnloadEvent) => {
+      // Only a completed owner-checked checkpoint retained by the parent can release this old native realm.
+      if (nativeDisposalReady()) return;
       if (C.docs.peek().some(t => t.dirty)) { event.preventDefault(); event.returnValue = ''; }
     };
     window.addEventListener('beforeunload', beforeUnload);

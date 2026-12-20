@@ -6,6 +6,8 @@ import * as D from '../agent/desktop';
 import { inlineAsk } from './inline';
 import { showToast, whileBusy } from '../state/ui';
 import { fsaAvailable, setLastSave } from '../web/support';
+import { privateScope } from '../accounts/runtime';
+import { t } from '../i18n';
 
 const FILTERS = [{ name: 'Adigun Spice circuit', extensions: ['bsc', 'json'] }];
 
@@ -87,12 +89,14 @@ function askName(name: string): Promise<string | null> {
       validate: t => (t && !/[\\/:*?"<>|]/.test(t) ? null : 'Type a file name without \\ / : * ? " < > |.'),
       onCommit: t => resolve(t), onCancel: () => resolve(null),
     });
-    if (!shown) resolve(name);
+    if (!shown) resolve(null);
   });
 }
 
 /** Save to the current path (desktop), or show Save As / download. Resolves the saved path or name, null on cancel. */
 export async function saveFile(saveAs = false): Promise<string | null> {
+  const owner=privateScope();
+  const assertOwner=()=>{if(owner&&!owner.active)throw Error(t('The account workspace changed before saving'));};
   // what is written, and for which tab: edits (an agent, a slider) can land while the dialog or the write is open
   const r = C.root.peek(), tab = C.activeDoc.peek();
   const text = C.serialize(r);
@@ -101,6 +105,7 @@ export async function saveFile(saveAs = false): Promise<string | null> {
   // a circuit's own name may hold characters no file name can ("Isolated grounds: transformer and optocoupler")
   const name = C.filePath.peek()?.split(/[\\/]/).pop() || `${(r.name || 'circuit').replace(/\s*:\s*/g, ' - ').replace(/[\\/*?"<>|]+/g, '_').trim() || 'circuit'}.bsc`;
   try {
+    assertOwner();
     if (isDesktop()) {
       // only a real location is saved to without asking: an example or import carries just a file name, which the
       // desktop side would write into its own working folder
@@ -120,6 +125,7 @@ export async function saveFile(saveAs = false): Promise<string | null> {
     // the hosted web app in Chromium: back to the file the tab was opened from, else the Save picker (web/files.ts)
     if (fsaAvailable()) {
       const saved = await (await import('../web/files')).saveWeb(text, tab, name, saveAs);
+      assertOwner();
       if (saved) C.markSaved(saved, r, tab);
       return saved;
     }
@@ -128,9 +134,10 @@ export async function saveFile(saveAs = false): Promise<string | null> {
     const asked = saveAs || !C.filePath.peek() ? await askName(name) : name;
     if (asked === null) return null;
     const file = /\.bsc$/i.test(asked) ? asked : asked + '.bsc';
+    assertOwner();
     download(file, text);
     setLastSave('download');
-    C.markSaved(file, r, tab);
+    // A requested browser download has no durable-write confirmation; retain unsaved protection.
     return file;
   } catch (e) { fileError('Save', e); return null; }
 }

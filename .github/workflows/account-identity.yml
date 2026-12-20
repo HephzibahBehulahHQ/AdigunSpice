@@ -6,7 +6,7 @@ on:
       - 'assets/spice-account*'
       - 'public/assets/spice-account*'
       - 'tests/product-account-*'
-      - 'tests/managed-account-identity.test.mjs'
+      - 'tests/managed-account-*.test.mjs'
       - 'services/account-identity/**'
       - '.github/workflows/account-identity.yml'
   push:
@@ -16,7 +16,7 @@ on:
       - 'assets/spice-account*'
       - 'public/assets/spice-account*'
       - 'tests/product-account-*'
-      - 'tests/managed-account-identity.test.mjs'
+      - 'tests/managed-account-*.test.mjs'
       - 'services/account-identity/**'
       - '.github/workflows/account-identity.yml'
 permissions:
@@ -39,5 +39,5 @@ jobs:
       - run: node --check supabase/functions/adigunspice-accounts/account-core.mjs
       - run: node --check supabase/functions/adigunspice-accounts/provider-adapter.mjs
       - run: node --check assets/spice-account-client.mjs
-      - run: node --test tests/product-account-edge.test.mjs tests/product-account-provider.test.mjs tests/managed-account-identity.test.mjs
+      - run: node --test tests/product-account-edge.test.mjs tests/product-account-provider.test.mjs tests/managed-account-identity.test.mjs tests/managed-account-lifecycle.test.mjs
       - run: npm test --prefix services/account-identity

@@ -2110,5 +2110,17 @@
     "de": "Ruhestrom IQ",
     "yo": "Ìṣàn iná ní ìsinmi IQ",
     "pcm": "Quiescent current IQ"
+  },
+  "Download requested for {name}. Your browser chooses the location. Unsaved changes remain protected.": {
+    "en": "Download requested for {name}. Your browser chooses the location. Unsaved changes remain protected.",
+    "de": "Download für {name} angefordert. Ihr Browser wählt den Speicherort. Ungespeicherte Änderungen bleiben geschützt.",
+    "yo": "A ti béèrè ìgbàsílẹ̀ {name}. Aṣàwákiri rẹ yóò yan ibi ìpamọ́. Àwọn àtúnṣe tí a kò tíì fi pamọ́ ṣì ní ààbò.",
+    "pcm": "Download request don go for {name}. Your browser go choose where to save am. Unsaved changes still get protection."
+  },
+  "The account workspace changed before saving": {
+    "en": "The account workspace changed before saving",
+    "de": "Der Konto-Arbeitsbereich hat sich vor dem Speichern geändert",
+    "yo": "Àyè iṣẹ́ àkọọ́lẹ̀ ti yí padà kí ìpamọ́ tó parí",
+    "pcm": "Account workspace change before saving finish"
   }
 }

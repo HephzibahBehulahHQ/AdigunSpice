@@ -11,6 +11,7 @@ export class LiveClient {
   private core: Promise<LiveCore> | null = null;
   private chain: Promise<void> = Promise.resolve();
   private alive = false;
+  private disposed = false;
 
   /** onRestart: the worker failed after start; the client switched to the inline core and the caller must
    *  re-send the engine preference and the document. */
@@ -18,10 +19,10 @@ export class LiveClient {
     if (preferWorker && typeof Worker !== 'undefined') {
       try {
         const w = new Worker(new URL('./live.worker.ts', import.meta.url), { type: 'module', name: 'betterspice-live' });
-        w.onmessage = (e: MessageEvent<FromCore>) => { this.alive = true; this.onMsg(e.data); };
+        w.onmessage = (e: MessageEvent<FromCore>) => { if(this.disposed)return; this.alive = true; this.onMsg(e.data); };
         w.onerror = (e: ErrorEvent) => {
           console.error('live engine worker failed; running the engine on the UI thread instead:', e.message || e);
-          if (this.worker !== w) return;
+          if (this.disposed || this.worker !== w) return;
           w.terminate();
           this.worker = null;
           this.startInline();
@@ -41,13 +42,22 @@ export class LiveClient {
   get ready() { return this.mode === 'inline' || this.alive; }
 
   private startInline() {
+    if(this.disposed)return;
     this.mode = 'inline';
-    this.core = import('./core').then(({ LiveCore }) => new LiveCore(m => setTimeout(() => this.onMsg(m), 0)));
+    this.core = import('./core').then(({ LiveCore }) => new LiveCore(m => setTimeout(() => {if(!this.disposed)this.onMsg(m);}, 0)));
+  }
+
+  /** Account boundary: terminate the old owner, never revive it through a worker fallback. */
+  dispose(){
+    if(this.disposed)return;this.disposed=true;
+    if(this.worker){this.worker.onmessage=null;this.worker.onerror=null;this.worker.terminate();this.worker=null;}
+    void this.core?.then(core=>core.handle({t:'run',on:false}));
   }
 
   send(m: ToCore, transfer: Transferable[] = []) {
+    if(this.disposed)return;
     if (this.worker) { this.worker.postMessage(m, transfer); return; }
     const core = this.core!;
-    this.chain = this.chain.then(async () => (await core).handle(m)).catch(err => console.error('live engine:', err));
+    this.chain = this.chain.then(async () => {const engine=await core;if(!this.disposed)await engine.handle(m);}).catch(err => console.error('live engine:', err));
   }
 }
