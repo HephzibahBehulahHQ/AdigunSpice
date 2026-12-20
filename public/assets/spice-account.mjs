@@ -1,4 +1,4 @@
-import {createWorkspaceCoordinator,createNativeDOMAdapter} from './spice-workspace.mjs?v=f6290987dc3ad0d7';
+import {createWorkspaceCoordinator,createNativeDOMAdapter} from './spice-workspace.mjs?v=804f800b0aebc413';
 import {createSpiceAccount} from './spice-account-client.mjs?v=fb65993bc84227f0';
 import {createSpiceAccountPanel} from './spice-account-panel.mjs?v=6a74056cc58a8957';
 

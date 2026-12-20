@@ -1,4 +1,7 @@
 import {createPrivateScope,installScopeGlobals,resolveNativeOwner,type NativeOwner,type PrivateScope} from './privateScope.mjs';
+let boundaryDisposalReady=false;
+export const nativeDisposalReady=()=>boundaryDisposalReady;
+export function acknowledgeNativeDisposal(){boundaryDisposalReady=true;}
 let scope:PrivateScope|null=null;
 let identity:NativeOwner|null=null;
 let finish:(()=>void)|null=null;

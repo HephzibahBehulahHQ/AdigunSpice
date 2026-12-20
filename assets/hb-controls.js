@@ -1,4 +1,4 @@
-import {mountSpiceAccess} from './spice-account.mjs?v=767b84efd6e0317f';
+import {mountSpiceAccess} from './spice-account.mjs?v=3744faf0dbf39c3e';
 let openAccount, stopAccountPanel;
 // Product-local controls adapted from HB navigation and PowerLab's translated command/help patterns.
 // No cross-product runtime, account endpoint, or third-party icon dependency.

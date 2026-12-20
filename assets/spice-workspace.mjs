@@ -12,6 +12,7 @@ export function createWorkspaceCoordinator({native,clock=()=>performance.now(),c
    if(checkpoint.owner!==owner)throw Error('private-owner-mismatch');
    if(owner)checkpoints.set(owner,checkpoint);
    else {const key=checkpoint.storage?.identity??checkpoint.sourceNonce;let record=guestRecords.get(key);if(!record){record={checkpoint,claimedBy:null};guestRecords.set(key,record);}else record.checkpoint=checkpoint;guest=record;}
+   bridge.allowDisposal?.(owner);
   }else if(native.hasDocument())throw Error('native-workspace-update-required');
   if(operation===revision||native.bridge()===bridge)native.destroy();
   if(operation===revision)current=null;
