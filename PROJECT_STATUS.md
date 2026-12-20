@@ -6,6 +6,8 @@ The cinematic entrance is now published. This release adds Chrome installation a
 
 Local browser checks measured 3.33333 V after editing R2 to 2 kΩ. The AC divider returned 4 V and approximately 1.02 V peak-to-peak over 201 samples. A fresh browser context started empty and opened the downloaded .bsc with the edited resistance. The cleanup removes four unlisted older cinematic artifacts plus 632 unlisted, hash-matched generated JS, CSS and WASM files from historical manifests. The current native source and runtime remain unchanged.
 
+PR #22 deployed the reviewed application. A subsequent public check found that an offline launch could load the old page from Chrome’s HTTP cache. The launch worker now requests the root document with no-store. Reopening offline against a production-style 600-second HTTP cache showed the reconnect screen without mounting the editor. Retry after reconnecting opened the native Studio. Reproduce the local check with `SPICE_TEST_WARM_CACHE=1 node scripts/serve-reviewed-publication.mjs` and `node scripts/installed-studio.cjs`. The optional catalogue notification now targets the canonical name of the same transferred repository because the former name returned HTTP 307.
+
 The current workflow is the verified Pages artifact publisher. The sections below describe prior milestones and their limitations.
 
 ## 18 December 2026 — cinematic frontend candidate at the time of review
