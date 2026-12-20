@@ -39,7 +39,7 @@
     }
   ],
   "sourceReviewedAtCommit": "234eaef0b9f40866eea2610a05e6d8c535115535",
-  "status": "pending-source-review",
-  "reviewedBy": null,
+  "status": "root-source-reviewed",
+  "reviewedBy": "/root",
   "scope": "Only three existing unmounted account asset bytes; no account UI activation, provider deployment or native-source approval. Historical receipts remain unchanged."
 }
