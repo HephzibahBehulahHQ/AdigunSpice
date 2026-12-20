@@ -142,8 +142,8 @@ window.addEventListener('adigunspice:identity-changing',event=>{
  event.detail?.waitUntil?.(boundary);
  void boundary.catch(()=>{});
 });
-window.addEventListener('pagehide',async()=>{revision++;checking=false;clearTimeout(timer);client.cancelPending();signedIn=false;disposePanels();content.replaceChildren();showStatus();try{await workspace.suspend();}catch{}});
-window.addEventListener('pageshow',async event=>{if(event.persisted){const op=++revision;checking=false;clearTimeout(timer);client.cancelPending();try{await workspace.suspend();}catch{}if(op===revision)void refresh();}});
+window.addEventListener('pagehide',async()=>{explicitLogin=null;revision++;checking=false;clearTimeout(timer);client.cancelPending();signedIn=false;disposePanels();content.replaceChildren();showStatus();try{await workspace.suspend();}catch{}});
+window.addEventListener('pageshow',async event=>{if(event.persisted){explicitLogin=null;const op=++revision;checking=false;clearTimeout(timer);client.cancelPending();try{await workspace.suspend();}catch{}if(op===revision)void refresh();}});
 window.addEventListener('message',async event=>{
  if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='adigunspice:private-expired')return;
  const bridge=frame.contentWindow?.__adigunSpicePrivateWorkspace;if(bridge?.nonce!==event.data.nonce)return;
