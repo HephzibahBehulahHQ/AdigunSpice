@@ -90,12 +90,12 @@ test('sign-out revokes the verified product session, rejects replay and preserve
     assert.equal(saved.size, 1);
     const [session] = saved.values();
     const reopened = createSpiceAccount({fetcher, storage});
-    assert.deepEqual(await reopened.status(), verified);
+    const restored=await reopened.status();const {remainingMs:initialRemaining,...initialIdentity}=verified;const {remainingMs:restoredRemaining,...restoredIdentity}=restored;assert.deepEqual(restoredIdentity,initialIdentity);assert.ok(restoredRemaining>0&&restoredRemaining<=initialRemaining,'restoration never extends the server lease');
     const tickets = {session, trial: first.data.ticketUpdates.trial};
     const revoke=f.env.PRODUCT_SESSIONS.revoke;
     f.env.PRODUCT_SESSIONS.revoke=async()=>false;
     await assert.rejects(reopened.signOut(), /account-unavailable/);
-    assert.deepEqual([...saved.values()], [session]);
+    assert.equal(saved.size,0,'failed server revocation must still clear local account credentials');
     f.env.PRODUCT_SESSIONS.revoke=revoke;
     assert.deepEqual(await reopened.signOut(), {step: 'signed-out'});
     assert.equal(saved.size, 0);

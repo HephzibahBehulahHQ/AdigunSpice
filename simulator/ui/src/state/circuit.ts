@@ -1312,3 +1312,35 @@ export const crossProbe = signal(false);
 export const probeRequest = signal<{ kind: 'v' | 'i'; net?: string; at?: Pt; part?: string; label: string; t: number } | null>(null);
 /** Net or part to emphasise on the canvas while its trace is hovered in the waveform viewer (same naming as probeRequest). */
 export const netHighlight = signal<{ net?: string; at?: Pt; part?: string } | null>(null);
+
+/** In-page account handoff only. The parent keeps this private to its verified owner;
+ * it is never an automatic reload/recovery record or a replacement for the .bsc codec. */
+export interface AccountWorkspaceCheckpoint {
+  version: 1;
+  active: number;
+  tabs: {tab: DocTab; state: TabState}[];
+  activity: Activity[];
+  activitySequence: number;
+  files: {name:string;text:string}[];
+}
+export function captureAccountWorkspace(): AccountWorkspaceCheckpoint {
+  const active=activeDoc.peek();
+  const tabs=docs.peek().map(tab=>{
+    const state=tab.id===active ? {
+      root:root.peek(),path:sheetPath.peek(),file:filePath.peek(),dirty:dirty.peek(),saved:savedRoot,clean:cleanRoot,
+      undo:undoStack.slice(),redo:redoStack.slice(),view:{...view.peek()},selection:selection.peek(),diags:docDiags.peek(),notes:annotations.peek(),authors:lastAuthor.peek(),sheetFiles:new Map(loadedSheetFiles),
+    } : tabStates.get(tab.id);
+    if(!state)throw Error('Native document checkpoint unavailable');
+    return {tab:{...tab},state};
+  });
+  return {version:1,active,tabs,activity:activity.peek().slice(),activitySequence:actSeq,files:tabs.map(entry=>({name:entry.tab.title,text:serialize(entry.state.root,true,'',entry.state.sheetFiles)}))};
+}
+export function restoreAccountWorkspace(checkpoint:AccountWorkspaceCheckpoint){
+  if(checkpoint?.version!==1||!Array.isArray(checkpoint.tabs)||!checkpoint.tabs.length||!checkpoint.tabs.some(entry=>entry.tab.id===checkpoint.active))throw Error('Invalid native account checkpoint');
+  const ids=new Set(checkpoint.tabs.map(entry=>entry.tab.id));
+  if(ids.size!==checkpoint.tabs.length||checkpoint.tabs.some(entry=>!Number.isSafeInteger(entry.tab.id)||entry.state.root?.bsc!==1))throw Error('Invalid native document identities');
+  tabStates.clear();practiceTabs.clear();
+  for(const entry of checkpoint.tabs)tabStates.set(entry.tab.id,entry.state);
+  tabSeq=Math.max(1,...ids)+1;
+  batch(()=>{docs.value=checkpoint.tabs.map(entry=>({...entry.tab}));activity.value=checkpoint.activity;actSeq=checkpoint.activitySequence;tool.value={kind:'select'};sheetTabs.value={};restoreTab(checkpoint.active);});
+}

@@ -1232,3 +1232,6 @@ export function addLogicProbe(at: Pt, label: string, thr = 1.65, author: Author 
   applyOps({ op: 'probe', probe: { label, kind: 'v', at, logic: true, thr } as any }, author);
 }
 export { digital } from '../logic/digital';
+
+/** The native realm is about to be destroyed at an account boundary. */
+export function disposeForAccountBoundary(){running.value=false;client.dispose();dropInflight();}

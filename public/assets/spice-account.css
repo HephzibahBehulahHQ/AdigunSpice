@@ -8,3 +8,7 @@
 #studio-account-access input,[data-hb-shell="account"] .hb-panel-body input{width:100%;min-width:0}
 #studio-account-access button{margin:0 4px 4px 0;padding:7px 10px;border:1px solid #527695;border-radius:6px;color:inherit;background:#183145}
 #studio-account-access a{display:inline-block;margin-left:8px;color:inherit}
+
+#studio-account-access select,[data-hb-shell="account"] .hb-panel-body select{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:7px;border:1px solid #527695;border-radius:6px;background:#102234;color:#f2f7fb}
+[data-theme="light"] #studio-account-access{background:#f4f8fc;color:#132330;border-color:#7893aa}
+[data-theme="light"] #studio-account-access button,[data-theme="light"] #studio-account-access select,[data-theme="light"] [data-hb-shell="account"] .hb-panel-body select{background:#fff;color:#132330;border-color:#7893aa}

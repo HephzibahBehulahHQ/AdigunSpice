@@ -10,6 +10,7 @@ import './agent/bridge'; // AI control API bridge (AG2): lets agents drive this 
 import { startInterfaceSize } from './shell/interfaceSize';
 import { startOverstress } from './state/overstress'; // standing overstress warnings from the live readings
 import { IS_WEB_APP } from './web/mode';
+import {installNativeAccountBridge} from './accounts/bridge';
 import { installTutorial } from './tutorial'; // Help > Quick intro / Full tour and the first-open welcome
 import './tutorial/tutorial.css';
 
@@ -35,6 +36,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
   setTimeout(() => sp.remove(), 320);
 }));
 if (!IS_STANDALONE_CALC) installTutorial();
+if(IS_WEB_APP&&!IS_STANDALONE_CALC)installNativeAccountBridge();
 // the hosted web app only (npm run build:web): opens share links, tells an open tab about a new build. Never imported elsewhere.
 if (IS_WEB_APP && !IS_STANDALONE_CALC) {
   void import('./web/updateNotice').then(m => m.startUpdateWatch());

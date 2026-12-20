@@ -22,6 +22,10 @@ jobs:
       - run: npm ci --prefix services/native-account-tests --ignore-scripts --no-audit --no-fund
       - run: npm test --prefix services/native-account-tests
       - run: npm ci --prefix simulator/ui
+      - name: Verify actual browser storage boundaries
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: node services/native-account-tests/browser-storage-check.mjs
       - run: npm run typecheck
       - run: npm test
   native-build:
@@ -51,6 +55,7 @@ jobs:
           node scripts/serve.mjs > /tmp/spice-account-native.log 2>&1 &
           ADIGUN_TEST_URL=http://127.0.0.1:3000 node scripts/fixed-native-browser-check.mjs
       - name: Preserve candidate for source and UI review, never publish
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: spice-native-account-review-${{ github.sha }}

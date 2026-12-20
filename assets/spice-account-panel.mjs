@@ -1,4 +1,4 @@
-import {createSpiceAccount} from './spice-account-client.mjs?v=48024b1588d8849b';
+import {createSpiceAccount} from './spice-account-client.mjs?v=366dff8cae48d407';
 
 const translations = {
   en: {
@@ -57,8 +57,9 @@ const errors = {
 };
 
 export function createSpiceAccountPanel({
-  locale = 'en', account = createSpiceAccount(), close, onSessionChange = () => {},
+  locale = 'en', account = createSpiceAccount(), close, onSessionChange = () => {},workspace,
 } = {}) {
+  let disposed=false,revision=0;
   const words = translations[locale] ?? translations.en;
   const panel = document.createElement('section');
   const status = document.createElement('p');
@@ -86,18 +87,21 @@ export function createSpiceAccountPanel({
   }
 
   async function run(container, action, onSuccess, onFailure) {
-    if (panel.getAttribute('aria-busy') === 'true') return;
+    if(disposed||panel.getAttribute('aria-busy')==='true')return;
+    const operation=revision;
     panel.setAttribute('aria-busy', 'true');
     const previousFocus = document.activeElement;
     const controls = [...container.querySelectorAll('button, input')];
     controls.forEach(control => { control.disabled = true; });
     status.textContent = words.checking;
     try {
-      onSuccess(await action());
+      const value=await action();if(disposed||operation!==revision)return;await onSuccess(value);
     } catch (error) {
+      if(disposed||operation!==revision)return;
       onFailure?.();
       status.textContent = words[errors[error.message]] ?? words.unavailable;
     } finally {
+      if(disposed||operation!==revision)return;
       panel.removeAttribute('aria-busy');
       controls.forEach(control => { control.disabled = false; });
       if (controls.includes(previousFocus) && content.contains(previousFocus)) previousFocus.focus();
@@ -116,9 +120,15 @@ export function createSpiceAccountPanel({
   function member() {
     status.textContent = words.signedIn;
     const signOut = button(words.signOut, () => {
-      run(content, () => account.signOut(), () => { guest(words.signedOut, true); onSessionChange(); });
+      run(content, () => account.signOut(), async value => { guest(words.signedOut, true);await onSessionChange(value); });
     });
     content.replaceChildren(signOut);
+    if(workspace?.pendingGuest){
+      const labels={en:['Guest files kept privately','Download selected file','Continue with account workspace'],de:['Gastdateien privat aufbewahrt','Ausgewählte Datei herunterladen','Mit dem Kontoarbeitsbereich fortfahren'],yo:['Àwọn fáìlì àlejò wà ní ìpamọ́','Gba fáìlì tí o yàn','Tẹ̀síwájú pẹ̀lú àyè iṣẹ́ àkọọ́lẹ̀'],pcm:['Guest files dey private','Download di file wey you choose','Continue with account workspace']}[locale]??['Guest files kept privately','Download selected file','Continue with account workspace'];
+      const files=workspace.guestDownloads();
+      if(files.length){const label=document.createElement('label');label.textContent=labels[0];label.className='property';const select=document.createElement('select');select.setAttribute('aria-label',labels[0]);files.forEach((file,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=file.name;select.append(option);});label.append(select);content.append(label,button(labels[1],()=>{const file=workspace.guestDownloads()[Number(select.value)];if(!file)return;const url=URL.createObjectURL(file.blob),link=document.createElement('a');link.href=url;link.download=String(file.name).split(/[\\/]/).pop().replace(/[<>:"|?*\x00-\x1f]/g,'_')||'circuit.bsc';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}));}
+      if(workspace.guestConflict)content.append(button(labels[2],()=>run(content,()=>workspace.continueWithoutGuest(),async()=>{await onSessionChange();})));
+    }
     signOut.focus();
   }
 
@@ -148,8 +158,9 @@ export function createSpiceAccountPanel({
     form.append(button(words.verify, null, 'submit'), button(words.back, () => guest('', true)));
     form.addEventListener('submit', event => {
       event.preventDefault();
-      run(form, () => account.verify(code.value), ({step}) => {
-        if (step === 'signed-in') { member(); onSessionChange(); }
+      run(form, () => account.verify(code.value), async value => {
+        const {step}=value;
+        if (step === 'signed-in') { member();await onSessionChange({...value,explicitLogin:true}); }
         else guest(step === 'registered' ? words.registered : words.resetDone, true);
       });
     });
@@ -159,6 +170,8 @@ export function createSpiceAccountPanel({
 
   return {
     title: words.title,
+    instance:account.instance,
+    dispose(){disposed=true;revision++;account.dispose?.();for(const field of panel.querySelectorAll('input'))field.value='';content.replaceChildren();status.textContent='';},
     panel,
     start: () => run(content, () => account.status(), ({step}) => {
       if (step === 'signed-in') member();
