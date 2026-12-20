@@ -1333,7 +1333,7 @@ export function captureAccountWorkspace(): AccountWorkspaceCheckpoint {
     if(!state)throw Error('Native document checkpoint unavailable');
     return {tab:{...tab},state};
   });
-  return {version:1,active,tabs,activity:activity.peek().slice(),activitySequence:actSeq,files:tabs.map(entry=>({name:entry.tab.title,text:serialize(entry.state.root,true,'',entry.state.sheetFiles)}))};
+  return {version:1,active,tabs,activity:activity.peek().slice(),activitySequence:actSeq,files:tabs.map(entry=>({name:/\.bsc$/i.test(entry.tab.title)?entry.tab.title:entry.tab.title+'.bsc',text:serialize(entry.state.root,true,'',entry.state.sheetFiles)}))};
 }
 export function restoreAccountWorkspace(checkpoint:AccountWorkspaceCheckpoint){
   if(checkpoint?.version!==1||!Array.isArray(checkpoint.tabs)||!checkpoint.tabs.length||!checkpoint.tabs.some(entry=>entry.tab.id===checkpoint.active))throw Error('Invalid native account checkpoint');
