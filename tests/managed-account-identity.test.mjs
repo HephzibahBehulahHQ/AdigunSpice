@@ -8,7 +8,7 @@ const endpoint='https://fqcbfnktdvqojyezxeis.supabase.co/functions/v1/adigunspic
 const a='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 function fixture(){
  const sessions=new Map(),stats={mail:0,verifySession:0};let override;
- const env={SUPABASE_URL:'https://fqcbfnktdvqojyezxeis.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture-public',ACCOUNT_SECRET:'fixture-only-spice-key',ACCOUNT_RPC_PROOF:'fixture-only-proof',ACCOUNT_LIMITER:{limit:async()=>({success:true})},GUEST_TRIALS:{read:async()=>null,claim:async()=>{throw Error('must not start trial')}},PRODUCT_SESSIONS:{issue:async(id,expiresAt)=>{sessions.set(id,{owner:a,expiresAt});return true},active:async id=>(sessions.get(id)?.expiresAt??0)>Date.now(),owner:async id=>override===undefined?sessions.get(id)?.owner??null:override,revoke:async id=>{sessions.delete(id);return true}}};
+ const env={SUPABASE_URL:'https://fqcbfnktdvqojyezxeis.supabase.co',SUPABASE_PUBLISHABLE_KEY:'fixture-public',ACCOUNT_SECRET:'fixture-only-spice-key',ACCOUNT_RPC_PROOF:'fixture-only-proof',ACCOUNT_LIMITER:{limit:async()=>({success:true})},GUEST_TRIALS:{read:async()=>null,claim:async()=>{throw Error('must not start trial')}},PRODUCT_SESSIONS:{sessionAuthority:async()=>({serverNow:Date.now(),expiresAt:Date.now()+3600000}),authority:async id=>sessions.has(id)?{userId:sessions.get(id).owner,expiresAt:sessions.get(id).expiresAt,serverNow:Date.now()}:null,issue:async(id,expiresAt)=>{sessions.set(id,{owner:a,expiresAt});return true},active:async id=>(sessions.get(id)?.expiresAt??0)>Date.now(),owner:async id=>override===undefined?sessions.get(id)?.owner??null:override,revoke:async id=>{sessions.delete(id);return true}}};
  const handler=createEdgeAccountHandler({core,env});
  const post=async body=>{const response=await handler(new Request(endpoint,{method:'POST',headers:{Origin:PRODUCT_ORIGIN,'Content-Type':'application/json'},body:JSON.stringify(body)}));return {response,data:await response.json()}};
  const provider=()=>mock.method(globalThis,'fetch',async url=>{const path=new URL(url).pathname;if(path==='/auth/v1/otp'){stats.mail++;return Response.json({})}if(path==='/auth/v1/verify')return Response.json({access_token:'fixture-server-access',refresh_token:'fixture-server-refresh',user:{id:a,email:'fixture@example.invalid',email_confirmed_at:'2026-01-01'}});if(path.endsWith('verify_product_session'))stats.verifySession++;return Response.json(true)});
@@ -70,4 +70,18 @@ test('a member deadline that expires during the request is not adopted',async()=
  const ticket='a'.repeat(24)+'.'+'b'.repeat(64),now=Date.now();
  const client=createSpiceAccount({storage:{getItem:()=>ticket,setItem:()=>assert.fail('expired session must not be stored'),removeItem:()=>{}},fetcher:async()=>{await new Promise(resolve=>setTimeout(resolve,20));return Response.json({step:'signed-in',userId:a,privateIdentityReady:true,serverNow:now,expiresAt:now+1,remainingMs:1,ticketUpdates:{session:ticket}})}});
  await assert.rejects(client.status(),/account-unavailable/);
+});
+
+
+test('provider authority caps new and restored leases without renewing ticket rows',async()=>{
+ const f=fixture(),stub=f.provider();try{
+  f.env.PRODUCT_SESSIONS.sessionAuthority=async()=>({serverNow:Date.now(),expiresAt:Date.now()+45000});
+  const signed=await f.verify('sign-in');assert.equal(signed.data.step,'signed-in');assert.ok(signed.data.remainingMs<=45000);
+  const snapshot=JSON.stringify([...f.sessions]);
+  f.env.PRODUCT_SESSIONS.authority=async id=>({userId:a,serverNow:Date.now(),expiresAt:Math.min(f.sessions.get(id).expiresAt,Date.now()+15000)});
+  const restored=await f.post({step:'guest',allowStart:false,tickets:{session:signed.data.ticketUpdates.session}});
+  assert.equal(restored.data.step,'signed-in');assert.ok(restored.data.remainingMs<=15000);assert.equal(JSON.stringify([...f.sessions]),snapshot);assert.equal(restored.data.ticketUpdates.session,undefined);
+  f.env.PRODUCT_SESSIONS.sessionAuthority=async()=>({serverNow:Date.now(),expiresAt:Date.now()+9*3600000});
+  const denied=await f.verify('sign-in');assert.equal(denied.response.status,503);assert.equal(f.sessions.size,1,'malformed provider lease never issues');
+ }finally{stub.mock.restore()}
 });

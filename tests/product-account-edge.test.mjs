@@ -12,6 +12,8 @@ function fixture() {
     async claim(key){claims++;if(!leases.has(key))leases.set(key,{startedAt:now,expiresAt:now+240000});return {...leases.get(key),serverNow:now};},
     async read(key){reads++;return leases.has(key)?{...leases.get(key),serverNow:now}:null;}},
     PRODUCT_SESSIONS:{
+      async sessionAuthority(){return {serverNow:Date.now(),expiresAt:Date.now()+3600000};},
+      async authority(id){return sessions.has(id)?{userId:ownerId,expiresAt:sessions.get(id),serverNow:Date.now()}:null;},
       async owner(id){return (sessions.get(id)??0)>Date.now()?ownerId:null;},
       async issue(id,expiresAt){if(sessions.has(id))return false;sessions.set(id,expiresAt);return true;},
       async active(id){return (sessions.get(id)??0)>Date.now();},
