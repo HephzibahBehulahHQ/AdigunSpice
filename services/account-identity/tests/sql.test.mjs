@@ -19,7 +19,7 @@ test('additive PostgreSQL hardening preserves legacy UUID tickets and enforces l
  await query('insert into adigunspice_private.account_worker_key(proof_hash) values(sha256(convert_to($1,\'UTF8\')))',[proof]);
  await claims(a,'a@example.invalid',sidA);assert.equal(await rpc('activate_product_account'),true);assert.equal(await rpc('verify_product_session'),true);assert.equal(await issue(legacy),true);
  await db.exec('reset role');const before=await query('select * from adigunspice_private.account_tickets where id=$1',[legacy]);
- const stageOne=readFileSync(new URL('../../../supabase/migrations/DRAFT_spice_ticket_authority_additive.sql',import.meta.url),'utf8');
+ const stageOne=readFileSync(new URL('../../../supabase/migrations/20261220140837_spice_additive_account_authority.sql',import.meta.url),'utf8');
  const retained=(await query("select prosrc from pg_proc where oid='adigunspice_private.account_ticket(text,text,uuid,bigint)'::regprocedure"))[0].prosrc;await db.exec(stageOne);
  await claims(a,'a@example.invalid',sidA,{exp:Math.floor(Date.now()/1000)+60});assert.equal((await query("select public.adigunspice_account_ticket($1,'issue',$2,$3) as ok",[proof,'10000000-0000-4000-8000-000000000099',Date.now()+8*3600000]))[0].ok,true,'additive stage preserves deployed old Edge eight-hour issue contract');
  const stagedLease=(await query('select public.adigunspice_account_session_authority($1) as lease',[proof]))[0].lease;assert.ok(stagedLease.expiresAt-stagedLease.serverNow<=60000,'new Edge authority already caps shorter JWT before replacement');
