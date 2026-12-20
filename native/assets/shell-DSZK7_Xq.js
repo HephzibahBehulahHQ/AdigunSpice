@@ -1,1 +1,0 @@
-import{S as e,_ as t,l as n}from"./commands-Be8aAiTk.js";import{i as r}from"./ModelDialog-BAguyN8n.js";export{n as getCommand,r as openModelDialog,t as register,e as runCommand};

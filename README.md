@@ -1,14 +1,31 @@
-# Adigun Spice
+# AdigunSpice
 
-Live site: https://adigunspice.hephzibahbehulah.com/ — this is a partial implementation. Accounts, server trial, BOT and hosted share/MCP/report services are not configured. Full acceptance remains tracked in PROJECT_STATUS.md and docs/HB_ACCEPTANCE.md.
+[Open Studio](https://adigunspice.hephzibahbehulah.com/#studio) · [Product site](https://adigunspice.hephzibahbehulah.com/) · [Tutorials](https://adigunspice.hephzibahbehulah.com/tutorials/) · [Release status](PROJECT_STATUS.md)
 
-The existing GitHub Pages configuration serves `main` at `/`. After building and testing a reviewed source commit, `npm run release:pages` copies its generated files into that layout without overwriting tracked source files. `pages-manifest.json` records the generated file hashes and `release.json` identifies the built source. `.nojekyll` preserves native filenames; `CNAME` retains the existing product domain. Publication requires an explicit reviewed commit and merge/push. The static host cannot run account or other server APIs.
+AdigunSpice is HB Elektroniker’s browser-based schematic editor and SPICE simulator. Draw a circuit, inspect node voltages, run analyses and compare waveforms. The application uses the native Rust/WebAssembly engine in [simulator](simulator/).
 
-HB Elektroniker's independent, branded derivative of [BetterSPICE](https://github.com/arwidcool/BetterSPICE). The real native editor and Rust/WebAssembly simulator are preserved in `simulator/`. The public landing preserves the upstream page's content and interactions, with locally copied Hephzibah Behulah corporate navigation and identity. Enter the mounted native editor at `/#studio`.
+## First circuit
 
-## Build and run
+1. Download the [5 V divider](https://adigunspice.hephzibahbehulah.com/assets/lessons/divider-1k.bsc) and open it from **File → Open** in Studio.
+2. Run an operating-point analysis. Two equal 1 kΩ resistors put the output at 2.5 V.
+3. Edit R2 to 2 kΩ and repeat the analysis. The output should rise to about 3.33 V. Compare it with the [second circuit](https://adigunspice.hephzibahbehulah.com/assets/lessons/divider-2k.bsc).
+4. For a changing signal, open the [capacitive divider](https://adigunspice.hephzibahbehulah.com/native/examples/basics/capacitive-divider-with-leakage-dc-vs-ac-split.bsc). Run the simulation and compare the TOP and MID traces. The 1 kHz signal at MID should be about a quarter of the input amplitude.
 
-Requirements: Node 22+, npm, Rust toolchain from `simulator/rust-toolchain.toml`, `wasm32-unknown-unknown`, and native build tools. The upstream WASM script installs its matching `wasm-bindgen-cli` when needed.
+## Keep your work
+
+Use **File → Save As** to keep an editable `.bsc` file. Chrome can ask where to save it. Browsers without direct file access download a copy. Check that the file exists and reopen it before removing a previous copy.
+
+The landing and Studio controls preserve the mounted drawing within the same page. Refreshing or closing the app starts a new empty workspace. Save before leaving. A local file belongs to the computer’s file system and can be read by anyone with access to that folder. On shared equipment, use a separate operating-system profile and protected storage. Keep your own backup. Do not rely on cloud recovery.
+
+## Install on desktop Chrome
+
+Open the product site online. Choose the install icon in the address bar or **Save and share → Install page as app**. Choose **Open as window** if offered. The installed app starts in Studio. If an old shortcut opens the wrong page, save first and reinstall from the product site.
+
+**Internet access is required** for Studio access checks. An offline launch offers **Try again** after reconnecting. The launch worker does not cache account responses, sessions, projects or the editor. The guest trial is four minutes and uses this product’s own service. Account availability and remaining acceptance checks are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Build and verification
+
+Use Node.js 22+, npm, the Rust toolchain in [simulator/rust-toolchain.toml](simulator/rust-toolchain.toml), the wasm32-unknown-unknown target and native build tools.
 
 ```sh
 npm --prefix simulator/ui ci
@@ -16,20 +33,12 @@ npm run build
 npm start
 ```
 
-Open http://localhost:3000. Landing/Studio navigation keeps the same iframe mounted so returning does not discard the open circuit. Run `npm test` for product integration checks, `npm run typecheck` for native UI types, and see `simulator/tools/test/README.md` for the upstream engine/browser verification suites.
+Open http://localhost:3000. Use `npm test` and `npm run typecheck` for integration and native UI checks. See [engine tests](simulator/tools/test/README.md) for additional verification. The local development server does not provide production account services.
 
-## Source and services
+The [Pages workflow](.github/workflows/pages-publication.yml) publishes only hash-verified public files from the reviewed checkout. Run `node scripts/serve-reviewed-publication.mjs` to serve that inventory locally. In a separate terminal with Playwright and desktop Chromium on Linux, run `node scripts/installed-studio.cjs` to check installation and reconnect behavior. Use `node scripts/circuit-handoff.cjs` to exercise menus, the WebAssembly solver, scope traces and the browser download fallback. Keep the installation, account, cinematic and native release records together when reviewing a new build.
 
-See [source provenance](docs/UPSTREAM.md), [LICENSE](LICENSE), [third-party notices](simulator/THIRD-PARTY-NOTICES.md), and [current status](PROJECT_STATUS.md). This is a derivative under AGPLv3 with Commons Clause; it is not permission to sell a paid replica. Original authorship and notices are retained.
+## License and scope
 
-Local circuit editing, built-in simulation, examples, calculators, browser file open/save and model import use the native application. The hosted web build filters the model catalog by the original license ledger. The full vendor library remains a separate upstream download, with its own terms. Upstream verification figures/screenshots/downloads on the landing are reference material, not claims about a verified AdigunSpice release.
+This free distribution is an independent derivative of [BetterSPICE](https://github.com/arwidcool/BetterSPICE). The [license](LICENSE) includes the Commons Clause. Paid redistribution or commercial hosting requires separate license review. Preserve [source attribution](docs/UPSTREAM.md), the native About notice, [third-party notices](simulator/THIRD-PARTY-NOTICES.md) and vendor-model terms. The hosted catalog is filtered by the model license ledger. Simulation results require independent engineering review before hardware use.
 
-Share-link storage, remote MCP/OAuth, report collection, accounts, trials and cloud persistence are not deployed or configured. The local server returns explicit unavailable errors for those APIs. No upstream telemetry/signup is installed, and report submissions are redirected away from the original developer's service. No deployment or production account is created by this import. Company standards are copied locally; no dependency on the foundations repository is required.
-
-## Public site and educational calculators
-
-The build assembles all 12,148 captured public sitemap routes locally. Static source integrity is checked against the capture hashes; `npm run check:site` audits local resource/page targets. Manuals/search, calculator articles, catalog details and source worked examples use local resources. `npm run test:public` exercises actual browser workflows.
-
-The educational `/calc/?c=divider` surface renders the same native calculator components and definitions as Studio. Schematic placement/simulation controls are unavailable there, matching the original educational surface; Open Studio provides those native workspace actions.
-
-After a successful native build, `npm run build:site` reassembles only public pages/assets while retaining the recorded native build identity. Source capture tools are explicit authoring tools and are never runtime or build prerequisites.
+The source, assets and build scripts are maintained in this repository. No other HB product is needed to run it. Do not assume hosted sharing, remote MCP, AI assistance or reporting services are available. See the [acceptance contract](docs/HB_ACCEPTANCE.md) for the full verification scope.

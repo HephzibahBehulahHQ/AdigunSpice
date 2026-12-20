@@ -13,6 +13,9 @@ if(!/^[a-f0-9]{7,40}$/.test(version.commit))throw Error('Native build identity i
 const shellPath=resolve(root,'dist/assets/adigun-shell.js');
 writeFileSync(shellPath,readFileSync(shellPath,'utf8').replace('__ADIGUN_NATIVE_BUILD__',version.commit));
 assembleSite(resolve(root, 'dist'));
+for (const name of ['assets/icons/spice-192.png','assets/icons/spice-512.png','assets/spice.webmanifest','spice-worker.js']) {
+  cpSync(resolve(root,name), resolve(root,'dist',name));
+}
 adaptPageRuntimes(resolve(root,'dist'));
 fingerprintShellAssets(resolve(root,'dist'));
 cpSync(resolve(root, 'simulator/ui/dist-web'), resolve(root, 'dist/native'), { recursive: true });
