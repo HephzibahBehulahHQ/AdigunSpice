@@ -4,6 +4,8 @@
 
 The cinematic entrance is now published. This release adds Chrome installation at `/#studio` and an offline reconnect screen. Studio access still requires the live product service. The worker stores no response or project data. The local Chromium installation test opened the native menu in a standalone window, closed it, then recovered through Retry from an offline launch. All 38 publication tests passed locally. These checks do not certify customer accounts, cross-account isolation, paid licensing or full acceptance. The separate native account integration in PR #21 is outside this release.
 
+Local browser checks measured 3.33333 V after editing R2 to 2 kΩ. The AC divider returned 4 V and approximately 1.02 V peak-to-peak over 201 samples. A fresh browser context started empty and opened the downloaded .bsc with the edited resistance. The cleanup removes four unlisted older cinematic artifacts plus 632 unlisted, hash-matched generated JS, CSS and WASM files from historical manifests. The current native source and runtime remain unchanged.
+
 The current workflow is the verified Pages artifact publisher. The sections below describe prior milestones and their limitations.
 
 ## 18 December 2026 — cinematic frontend candidate at the time of review
