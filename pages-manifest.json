@@ -2973,8 +2973,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 151436,
-      "sha256": "60e02936bd74d890d00a1709bad2700acc6a164b1574169f6ea48b5645345bd8"
+      "bytes": 151508,
+      "sha256": "ef1a28d47104b72dca9fd6132c153619fa9172652c4ca9c1777a00ba34adf1a1"
     },
     {
       "path": "kicad-simulation/index.html",
@@ -78370,6 +78370,16 @@
       "path": "spice-worker.js",
       "bytes": 2223,
       "sha256": "d8ab8075d2c130418b72f38688ee97a1850a2ffa737275d3aaaf1e7d9c7ae1a4"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 85,
+      "sha256": "57aaee6fc653e80a5fcc4e0b9ace28b7a7281ed5714c9564ae38e03164be150c"
+    },
+    {
+      "path": "sitemap.xml",
+      "bytes": 1326206,
+      "sha256": "e9fcb29f768e662d7c819ff6e5549039cab5660a18faf0b7627aa5e7e559b19b"
     }
   ]
 }
