@@ -87,5 +87,35 @@
       "assets/spice-account.css",
       "assets/spice-studio-entry.js"
     ]
+  },
+  "approvedSearchMetadataRefinement": {
+    "nativeSourceUnchanged": "1f2be5f1e8470e353b1ff1f21ededae9a78ca420",
+    "beforeManifestSHA256": "95c8332474efa4c10451cc1c82e487beef345a4e9f3621941d7247b471dfa356",
+    "afterManifestSHA256": "bdba93391619496e99c4774306560c3db8ccdc28ef0144b6afc4a2cc0f049a0c",
+    "filesBefore": 15674,
+    "filesAfter": 15676,
+    "beforeEntry": {
+      "path": "index.html",
+      "bytes": 151032,
+      "sha256": "4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab"
+    },
+    "afterEntry": {
+      "path": "index.html",
+      "bytes": 151508,
+      "sha256": "ef1a28d47104b72dca9fd6132c153619fa9172652c4ca9c1777a00ba34adf1a1"
+    },
+    "addedEntries": [
+      {
+        "path": "robots.txt",
+        "bytes": 85,
+        "sha256": "57aaee6fc653e80a5fcc4e0b9ace28b7a7281ed5714c9564ae38e03164be150c"
+      },
+      {
+        "path": "sitemap.xml",
+        "bytes": 1326206,
+        "sha256": "e9fcb29f768e662d7c819ff6e5549039cab5660a18faf0b7627aa5e7e559b19b"
+      }
+    ],
+    "scope": "Only the canonical homepage and root crawler files change. Native source and every other public manifest entry remain unchanged; all full product acceptance gates remain pending."
   }
 }
