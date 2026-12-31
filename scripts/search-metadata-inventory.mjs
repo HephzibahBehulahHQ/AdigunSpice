@@ -14,8 +14,8 @@ export function restoreSearchMetadata(manifest, review) {
   assert.equal(manifestDigest(manifest), review.afterManifestSHA256);
   assert.deepEqual(review.beforeEntry, {
     path: 'index.html',
-    bytes: 151032,
-    sha256: '4752fd0eb3507070682b44e401f71ed450b911d46b5264a6322c0f43043fbbab'
+    bytes: 151436,
+    sha256: '60e02936bd74d890d00a1709bad2700acc6a164b1574169f6ea48b5645345bd8'
   });
   assert.deepEqual(review.afterEntry, {
     path: 'index.html',
