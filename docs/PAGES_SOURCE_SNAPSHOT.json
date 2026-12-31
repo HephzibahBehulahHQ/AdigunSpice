@@ -116,6 +116,7 @@
         "sha256": "e9fcb29f768e662d7c819ff6e5549039cab5660a18faf0b7627aa5e7e559b19b"
       }
     ],
-    "scope": "Only the canonical homepage and root crawler files change. Native source and every other public manifest entry remain unchanged; all full product acceptance gates remain pending."
+    "scope": "Only the canonical homepage and root crawler files change. Native source and every other public manifest entry remain unchanged; all full product acceptance gates remain pending.",
+    "product": "Adigun Spice"
   }
 }
