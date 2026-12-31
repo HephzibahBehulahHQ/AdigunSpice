@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://adigunspice.hephzibahbehulah.com/sitemap.xml
